@@ -21,6 +21,7 @@ import { facebookConfigured, publishToFacebook } from '@/lib/facebookPublish'
 import { instagramConfigured, publishToInstagram } from '@/lib/instagramPublish'
 import { sendReadyJobs } from '@/lib/videoJobs'
 import { sendWeeklyReport } from '@/lib/weeklyReport'
+import { weekTick } from '@/lib/weekPlan'
 import { fillLive } from '@/lib/livePlaceholders'
 import { publishToTelegram, telegramChannelConfigured } from '@/lib/telegramChannel'
 import { publishToYouTube, youtubeConfigured } from '@/lib/youtubePublish'
@@ -224,6 +225,9 @@ async function handleGET(req: Request) {
       await admin.from('social_tokens').insert({ name: `report-${now.toISOString().slice(0, 10)}`, token: 'sent', expires_at: new Date(now.getTime() + 86_400_000).toISOString() })
     }
   }
+
+  // Friday reminder about the next week and the «done» message from the Mac.
+  await weekTick(admin, chatId).catch((e) => report.errors.push(`week: ${String(e).slice(0, 200)}`))
 
   // 5. Finished videos from the owner's own footage (video_jobs) go back to him with the caption and the buttons.
   try {
