@@ -1,6 +1,7 @@
 import { NextResponse, after } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { withErrorReport } from '@/lib/serverErrors'
+import { newEditKey } from '@/lib/postRevision'
 import { requestWeek } from '@/lib/weekPlan'
 import { sendWeeklyReport } from '@/lib/weeklyReport'
 import { connectLink, tiktokConfigured } from '@/lib/tiktokPublish'
@@ -170,7 +171,7 @@ async function onOwnerText(admin: ReturnType<typeof createAdminClient>, chatId: 
     return
   }
   const feedback = [p.feedback, text].filter(Boolean).join('\n— ')
-  await admin.from('social_posts').update({ status: 'changes', feedback: feedback.slice(0, 4000), decided_at: nowIso(), updated_at: nowIso() }).eq('id', id)
+  await admin.from('social_posts').update({ status: 'changes', captions: { ...p.captions, _edit_key: newEditKey() }, feedback: feedback.slice(0, 4000), decided_at: nowIso(), updated_at: nowIso() }).eq('id', id)
   if (p.tg_message_id) {
     await tg('editMessageText', {
       chat_id: chatId,
@@ -179,7 +180,7 @@ async function onOwnerText(admin: ReturnType<typeof createAdminClient>, chatId: 
       parse_mode: 'HTML',
     }).catch(() => {})
   }
-  await tg('sendMessage', { chat_id: chatId, text: `Записал правку к посту #${id}. Переделаю и пришлю новый вариант.` })
+  await tg('sendMessage', { chat_id: chatId, text: `Записал правку к посту #${id}. Переделываю, новый вариант с кнопками пришлю сюда через несколько минут.` })
 }
 
 export const POST = withErrorReport('social-bot/webhook', handlePOST)
