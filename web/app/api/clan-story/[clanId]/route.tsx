@@ -132,7 +132,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ clan
   if (!clan || clan.disbanded_at) return new Response('not found', { status: 404 })
   const city = clan.city as CityId
   const [{ data: members }, { data: hq }, { data: species }] = (await Promise.all([
-    admin.from('clan_members').select('user_id').eq('clan_id', id),
+    admin.from('clan_members').select('user_id').eq('clan_id', id).is('left_at', null),
     admin.from('clan_hq').select('territory_id').eq('clan_id', id).maybeSingle(),
     admin.from('species').select('key, name'),
   ])) as [{ data: { user_id: string }[] | null }, { data: { territory_id: string } | null }, { data: { key: string; name: string }[] | null }]

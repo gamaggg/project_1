@@ -705,8 +705,12 @@ export function ActivityScreen({
                   : a.kind === 'clan_race_finished'
                     ? tn('activity.resultsNight')
                     : a.kind === 'clan_race_result' && w?.trophies
-                      ? tn('activity.clanTrophies', { count: w.trophies })
-                      : null
+                      ? w.xp
+                        ? tn('activity.clanTrophiesXp', { count: w.trophies, xp: w.xp })
+                        : tn('activity.clanTrophies', { count: w.trophies })
+                      : (a.kind === 'clan_race_result' || a.kind === 'clan_chest_reward') && w?.xp
+                        ? tn('activity.clanXp', { xp: w.xp })
+                        : null
               return (
                 <div className="activity-item tap-scale" key={a.id} style={{ cursor: 'pointer' }} onClick={() => (isRace ? onOpenRace() : a.clanId && onOpenClan(a.clanId))}>
                   <div style={{ flex: '0 0 auto' }}>

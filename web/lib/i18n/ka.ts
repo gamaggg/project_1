@@ -712,6 +712,8 @@ export const ka: Dict = {
     pull: 'მეტი ძალა ნიჩბებზე!',
     resultsNight: 'შედეგები და ჯილდოები — ორშაბათის ღამეს',
     clanTrophies: 'კლანს +{count} ტროფეი',
+    clanTrophiesXp: 'კლანს +{count} ტროფეი და +{xp} გამოცდილება',
+    clanXp: 'კლანს +{xp} გამოცდილება',
     clanLower: 'კლანი',
     refJoined: 'დარეგისტრირდა შენი ბმულით',
     refFirstCatch: 'პირველი დაჭერა გააკეთა შენი მოწვევით',

@@ -167,7 +167,6 @@ export function ChallengesScreen({ onBack, active, onSwitchCity }: { onBack: () 
           // Re-keyed each time the screen becomes the visible one, so the card plays its entrance again.
           <div key={active ? 'on' : 'off'} className={`challenges-week-card${allDone ? ' all-done' : ''}`}>
             <div className="challenges-week-pattern" />
-            <ChallengeCountdown endsAt={weekState?.weekEndsAt ?? null} />
             <div className="challenges-week-body">
               <div className="challenges-week-top">
                 <div className="challenges-week-ring-wrap">
@@ -197,6 +196,8 @@ export function ChallengesScreen({ onBack, active, onSwitchCity }: { onBack: () 
                     <CoinIcon size={16} />
                     <span>{tn('weekly.earned', { got: earnedCoins, total: weekCoins })}</span>
                   </div>
+                  {/* 30.11.2026: in its own line under the reward; pinned to the card's corner it covered the title. */}
+                  <ChallengeCountdown endsAt={weekState?.weekEndsAt ?? null} />
                 </div>
               </div>
               <div className="wk-path" data-tour="week-path" aria-label={tn('weekly.path')}>

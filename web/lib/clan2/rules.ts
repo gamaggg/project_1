@@ -232,7 +232,8 @@ export function questTarget(kind: QuestKind, activeMembers: number, members: num
     case 'big':
       return 1
     case 'length':
-      return Math.max(8, Math.round(1.6 * a))
+      // 30.11.2026: от 6 м (было от 8; за пять недель ни один клан не набрал).
+      return Math.max(6, Math.round(1.6 * a))
     case 'members':
       return Math.max(3, Math.ceil(members * 0.6))
     case 'days':
@@ -243,7 +244,8 @@ export function questTarget(kind: QuestKind, activeMembers: number, members: num
 }
 
 export function questReward(kind: QuestKind, board: ProjectLevel = 0): number {
-  const base: Record<QuestKind, number> = { catches: 150, species: 200, rare: 220, big: 200, length: 150, members: 180, days: 150, sectors: 170 }
+  // 30.11.2026: по сложности (сколько раз кланы задание выполнили); то же в clan_quest_claim на сервере.
+  const base: Record<QuestKind, number> = { catches: 150, species: 180, rare: 220, big: 220, length: 220, members: 150, days: 130, sectors: 100 }
   return Math.round(base[kind] * (1 + PROJECT_EFFECTS.board.questPct[board] / 100))
 }
 

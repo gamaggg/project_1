@@ -345,7 +345,7 @@ export type ActivityEntry = {
   clanRole: string | null
   // clan_chest_reward / clan_race_* — the week's numbers from the payload
   // (see settle_clan_week and clan_race_tick).
-  clanWeek: { tier: number | null; coins: number | null; place: number | null; finished: boolean; ahead: string | null; trophies: number | null } | null
+  clanWeek: { tier: number | null; coins: number | null; place: number | null; finished: boolean; ahead: string | null; trophies: number | null; xp: number | null } | null
   // 'system_alert' only — super admins' «something is broken» text (see
   // system_health_tick).
   alertText: string | null

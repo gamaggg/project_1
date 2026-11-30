@@ -1191,17 +1191,15 @@ html.has-lightbox:root .bottomnav::after{
 }
 .challenges-week-card > *:not(.challenges-week-pattern){position:relative; z-index:1;}
 .challenges-week-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:10px;}
-/* Beats the generic > *:not() rule above on specificity + source order, so
-   this stays absolute instead of inheriting position:relative from it. */
-.challenges-week-card > .challenge-countdown{
-  position:absolute; top:29px; right:14px; z-index:2;
-  display:flex; align-items:center; gap:5px;
+/* 30.11.2026: the countdown sits under the reward line (it was pinned to the card's corner and covered the title). */
+.challenges-week-info > .challenge-countdown{
+  display:inline-flex; align-items:center; gap:5px; margin-top:8px;
   background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18);
   border-radius:20px; padding:5px 10px 5px 8px;
   font-size:11px; font-weight:700; color:#fff; letter-spacing:.01em; white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
-.challenges-week-card > .challenge-countdown-done{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); color:rgba(255,255,255,.5);}
+.challenges-week-info > .challenge-countdown-done{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.08); color:rgba(255,255,255,.5);}
 .challenges-week-top{display:flex; align-items:center; gap:14px;}
 .challenges-week-ring-wrap{position:relative; width:76px; height:76px; flex:0 0 auto;}
 .challenges-week-ring-fill{transition:stroke-dashoffset .6s var(--ease);}
@@ -1210,8 +1208,6 @@ html.has-lightbox:root .bottomnav::after{
   font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; color:#fff;
 }
 .challenges-week-info{flex:1; min-width:0;}
-/* Longer words in en/ka wrap under the countdown chip pinned to the card's corner — leave it its own line. */
-html:not([lang="ru"]) .challenges-week-top{padding-top:22px;}
 .challenges-week-title{font-size:15px; font-weight:800; color:#fff; text-transform:uppercase; letter-spacing:.02em;}
 .challenges-week-reward{display:flex; align-items:center; gap:5px; margin-top:6px; font-size:13px; font-weight:700; color:rgba(255,255,255,.72);}
 .challenges-week-note{font-size:12px; line-height:1.4; color:rgba(255,255,255,.5);}

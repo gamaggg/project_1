@@ -710,6 +710,8 @@ export const en: Dict = {
     pull: 'Pull on the oars!',
     resultsNight: 'Results and rewards — on Monday night',
     clanTrophies: '+{count} trophies for the clan',
+    clanTrophiesXp: '+{count} trophies and +{xp} XP for the clan',
+    clanXp: '+{xp} XP for the clan',
     clanLower: 'clan',
     refJoined: 'signed up with your link',
     refFirstCatch: 'made their first catch after your invite',

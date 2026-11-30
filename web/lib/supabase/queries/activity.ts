@@ -29,6 +29,20 @@ const GAME_EVENT_KINDS = new Set(['hot_sector_week', 'hot_sector_won', 'legend_g
   // 20.11: the attacker's clan hears of its siege, of it being broken and of the HQ taken (hq-attackers-20-11).
   'clan_hq_siege_ours', 'clan_hq_siege_broken', 'clan_hq_taken', 'clan_quest_done', 'clan_quest_ready', 'clan_project_done', 'clan_item_bought', 'clan_recruit_joined', 'clan_recruit_paid', 'clan_week_digest', 'clan_nudge'])
 
+// The clan's experience from the week's chest or battle (30.11.2026). The server writes it into the payload
+// (_settle_clan_week_at, supabase-drafts/clan-fixes-30-11/03); older rows are worked out from the same rules:
+// the chest gives its tier × 15, the battle +40 for the finish and +30/20/10 for places 1–3 when two clans or
+// more raced (then the place also brought trophies: 30/15/5 on top of the finish's 10).
+function clanWeekXp(kind: string, p: Record<string, unknown>): number | null {
+  if (typeof p.xp === 'number') return p.xp
+  if (kind === 'clan_chest_reward') return typeof p.tier === 'number' ? p.tier * 15 : null
+  if (kind !== 'clan_race_result') return null
+  const finished = !!p.finished
+  const place = (p.place ?? p.rank) as number | undefined
+  const placeTrophies = ((p.trophies as number | undefined) ?? 0) - (finished ? 10 : 0)
+  return (finished ? 40 : 0) + (placeTrophies > 0 ? ({ 1: 30, 2: 20, 3: 10 }[place ?? 0] ?? 0) : 0)
+}
+
 export function useActivity() {
   const { user } = useAuth()
   return useQuery({
@@ -151,6 +165,7 @@ export function useActivity() {
                     finished: !!payload.finished,
                     ahead: (payload.ahead as string | undefined) ?? null,
                     trophies: (payload.trophies as number | undefined) ?? null,
+                    xp: clanWeekXp(kind, payload),
                   }
                 : null,
             alertText: kind === 'system_alert' ? ((payload.text as string) ?? null) : null,

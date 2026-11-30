@@ -711,6 +711,8 @@ export const ru = {
     pull: 'Налегайте на вёсла!',
     resultsNight: 'Итоги и награды — в ночь на понедельник',
     clanTrophies: 'Клану +{count} трофеев',
+    clanTrophiesXp: 'Клану +{count} трофеев и +{xp} опыта',
+    clanXp: 'Клану +{xp} опыта',
     clanLower: 'клан',
     refJoined: 'зарегистрировался по твоей ссылке',
     refFirstCatch: 'сделал первый улов по твоему приглашению',
