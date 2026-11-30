@@ -2133,6 +2133,7 @@ export const en: Dict = {
     xpTitle: 'How a clan earns XP',
     xpChest: 'for every open step of the weekly chest',
     xpRace: ' if the clan reached the finish in the clan battle',
+    xpPlaces: 'for places 1–3 in the clan battle if two or more clans race',
     levelsTitle: 'Levels and perks',
     xpNow: 'from the start',
     xpNeed: '{xp} XP',

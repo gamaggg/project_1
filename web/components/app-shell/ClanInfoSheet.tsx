@@ -69,6 +69,9 @@ function LevelInfo({ clan, clan2 }: { clan: ClanDetail; clan2?: boolean }) {
         <li>
           <b>+40</b>{tn('clanInfo.xpRace')}
         </li>
+        <li>
+          <b>+30 / +20 / +10</b> {tn('clanInfo.xpPlaces')}
+        </li>
       </ul>
 
       <div className="clan-info-section">{tn('clanInfo.levelsTitle')}</div>
