@@ -529,7 +529,6 @@ export const clan2En = {
     hint: "Tap a sector. The «Clans» layer shows HQs and skins.",
     hqCardRent: "The rent here is doubled: {n} coins a day",
     hqCardOpen: "Open the HQ",
-    hqRibbon: "HQ of the clan «{name}»",
     hqOf: "HQ of the clan «{name}»",
   },
   profile: {

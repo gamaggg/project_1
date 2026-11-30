@@ -2443,11 +2443,6 @@
    "en": "Open the HQ",
    "ka": "შტაბის გახსნა"
   },
-  "hqRibbon": {
-   "ru": "Штаб клана «{name}»",
-   "en": "HQ of the clan «{name}»",
-   "ka": "კლანის «{name}» შტაბი"
-  },
   "hqOf": {
    "ru": "Штаб клана «{name}»",
    "en": "HQ of the clan «{name}»",

@@ -13,9 +13,10 @@ import { setLiveUi, useLiveUi } from '@/lib/clan2/live/ui'
 import { DEFENSE_MAX } from '@/lib/clan2/rules'
 import { tn } from '@/lib/i18n/runtime'
 
-// The real sector screen of the sector that holds the clan's headquarters: a ribbon over the map and a card in the
-// clan's colour (defence or siege, the doubled rent, the way to the HQ). On another clan's HQ the card shows that
-// clan's base and the way into the clan (lib/clan2/live/otherHqs.ts). Both render nothing for any other sector.
+// The real sector screen of the sector that holds the clan's headquarters: a card in the clan's colour (defence or
+// siege, the doubled rent, the way to the HQ). On another clan's HQ the card shows that clan's base and the way into
+// the clan (lib/clan2/live/otherHqs.ts). It renders nothing for any other sector. The ribbon «Штаб клана «…»» over
+// the map was taken away on 30.11.2026 (owner: it ran into «Маршрут»; the card below says the same).
 function useHq(id: string) {
   const s = useDemoState()
   const sector = s.sectors.find((x) => x.id === id)
@@ -23,30 +24,12 @@ function useHq(id: string) {
   return { s, sector, color: resolveCrest(s.clan.crest).primary }
 }
 
-export function Clan2SectorHqRibbon({ id }: { id: string }) {
-  const hq = useHq(id)
-  const other = useOtherHq(id)
-  const { mapClanLayer } = useLiveUi()
-  if (!hq && !other) return null
-  const color = hq ? hq.color : resolveCrest(other!.crest).primary
-  const name = hq ? hq.s.clan.name : other!.name
-  return (
-    <div className={`c2-hq-ribbon${mapClanLayer ? ' clan' : ''}`} style={{ background: mapClanLayer ? color : '#17181B' }}>
-      <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">
-        <path d="M3 1.5v11" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
-        <path d="M3.6 2.2h7.2l-1.7 2.9 1.7 2.9H3.6z" fill="#fff" />
-      </svg>
-      <b>{tn('clan2.map.hqRibbon', { name })}</b>
-    </div>
-  )
-}
-
 export function Clan2SectorHqCard({ id, onOpenClan }: { id: string; onOpenClan: (clanId: number) => void }) {
   const hq = useHq(id)
   const other = useOtherHq(id)
   const now = useDemoNow()
   const { mapClanLayer } = useLiveUi()
-  // Opened from the «Игроки» layer the sector stays an ordinary one (with the tag over the map).
+  // Opened from the «Игроки» layer the sector stays an ordinary one.
   if (!mapClanLayer) return null
   if (!hq) return other ? <OtherHqCard hq={other} onOpenClan={onOpenClan} /> : null
   const { s, sector, color } = hq

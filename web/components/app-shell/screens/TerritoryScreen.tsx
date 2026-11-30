@@ -24,7 +24,7 @@ import { CoinIcon } from '@/components/app-shell/CoinIcon'
 import { CountUp } from '@/components/app-shell/CoinCountUp'
 import { useDoubleCoinsUntil } from '@/components/app-shell/DoubleCoinsChip'
 import { tn, currentLocale } from '@/lib/i18n'
-import { Clan2SectorHqCardLazy, Clan2SectorHqRibbonLazy } from '@/components/clan2/live/lazy'
+import { Clan2SectorHqCardLazy } from '@/components/clan2/live/lazy'
 import { useClan2Enabled } from '@/lib/clan2/live/flag'
 import { nameInitials } from '@/lib/initials'
 import { SectorBadgeInfo, type SectorBadgeKind } from '@/components/app-shell/SectorBadgeInfo'
@@ -248,7 +248,6 @@ export function TerritoryScreen({
           )}
         </div>
         {routeOpen && <RouteModal lat={territory.lat} lng={territory.lng} onClose={() => setRouteOpen(false)} />}
-        {clan2On && <Clan2SectorHqRibbonLazy id={territory.id} />}
         <div className="sector-hero-map-icons">
           <BackButton onClick={onBack} registerNative={false} />
           <div className="icon-btn tap-scale" onClick={onShare}>
