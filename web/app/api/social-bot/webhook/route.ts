@@ -71,6 +71,24 @@ async function onButton(admin: ReturnType<typeof createAdminClient>, chatId: num
   const [, action, idText] = parts
   const id = Number(idText)
   const answer = (text: string) => tg('answerCallbackQuery', { callback_query_id: cb.id, text }).catch(() => {})
+  if (action === 'okall') {
+    // Accept everything of one Batumi day that still waits for an answer.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(idText ?? '')) return answer('Не понял кнопку')
+    const from = new Date(`${idText}T00:00:00+04:00`)
+    const to = new Date(from.getTime() + 86_400_000)
+    const { data: rows } = await admin.from('social_posts').select('*').eq('status', 'sent').gte('scheduled_at', from.toISOString()).lt('scheduled_at', to.toISOString())
+    let n = 0
+    for (const r of rows ?? []) {
+      const q = readPost(r)
+      const { data: changed } = await admin.from('social_posts').update({ status: 'approved', decided_at: nowIso(), updated_at: nowIso() }).eq('id', q.id).eq('status', 'sent').select('id')
+      if (!changed?.length) continue
+      n++
+      if (q.tg_message_id) await tg('editMessageText', { chat_id: chatId, message_id: q.tg_message_id, text: previewHtml(q, `✅ <b>Принято.</b> Выйдет ${escapeHtml(whenText(q.scheduled_at))}.`), parse_mode: 'HTML' }).catch(() => {})
+    }
+    if (cb.message) await tg('editMessageReplyMarkup', { chat_id: chatId, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } }).catch(() => {})
+    await tg('sendMessage', { chat_id: chatId, text: n ? `✅ Принято постов: ${n}. Выйдут сами в назначенное время.` : 'Принимать нечего: все посты за этот день уже решены.' })
+    return answer(n ? `Принято: ${n}` : 'Нечего принимать')
+  }
   const { data: row } = await admin.from('social_posts').select('*').eq('id', id).maybeSingle()
   if (!row) return answer('Пост не найден')
   const p = readPost(row)
@@ -126,7 +144,7 @@ async function onOwnerText(admin: ReturnType<typeof createAdminClient>, chatId: 
   if (text.startsWith('/start')) {
     await tg('sendMessage', {
       chat_id: chatId,
-      text: 'Привет! Сюда за час до выхода будут приходить посты для соцсетей RANGE.\n\n✅ Принять: пост выйдет.\n✏️ Изменить: напиши, что поменять, пришлю новый вариант.\n❌ Отменить: пост не выйдет.\n\nБез «Принять» ничего не публикуется.\n\n🎬 Ролики: пришли сюда видео (как «видео», до 20 МБ), в подписи можно написать рыбу, вес и место. Я смонтирую без звука, с оболочкой RANGE, и верну с описанием и кнопками «Всё ок / Изменить». Выкладываешь сам.\n\n⌨️ Команды:\n/неделя: подготовить посты на следующую неделю (в пятницу вечером бот напомнит сам)\n/report: отчёт за прошлую неделю (по понедельникам приходит сам)\n/tiktok: ссылка, чтобы подключить TikTok (действует 15 минут)\n/start: эта памятка',
+      text: 'Привет! Сюда каждое утро в 10:00 (по Батуми) приходят все посты дня для соцсетей RANGE, а внизу кнопка «Принять всё».\n\n✅ Принять: пост выйдет.\n✏️ Изменить: напиши, что поменять, пришлю новый вариант.\n❌ Отменить: пост не выйдет.\n\nБез «Принять» ничего не публикуется.\n\n🎬 Ролики: пришли сюда видео (как «видео», до 20 МБ), в подписи можно написать рыбу, вес и место. Я смонтирую без звука, с оболочкой RANGE, и верну с описанием и кнопками «Всё ок / Изменить». Выкладываешь сам.\n\n⌨️ Команды:\n/неделя: подготовить посты на следующую неделю (в пятницу вечером бот напомнит сам)\n/report: отчёт за прошлую неделю (по понедельникам приходит сам)\n/tiktok: ссылка, чтобы подключить TikTok (действует 15 минут)\n/start: эта памятка',
     })
     return
   }

@@ -34,10 +34,13 @@ import { ensureThreadsToken, publishToThreads, threadsConfigured } from '@/lib/t
 //   2. a post whose time came without «Принять» is marked expired — it does not go out;
 //   3. an accepted post whose time came: «Пора выкладывать» with the files and the
 //      text to copy (until a platform publishes by itself, the owner posts by hand);
-//   4. previews for posts due within the hour.
+//   4. previews: the whole day at 10:00 Batumi (one «Принять всё» button), later additions as they come.
 // Plan: docs/10 Продукт/Продвижение в соцсетях.md
 
 const BATCH = 10
+const PREVIEW_BATCH = 25
+// From this Batumi hour the day's posts are sent for approval together.
+const DAILY_BATCH_HOUR = 10
 
 async function handleGET(req: Request) {
   if (!isCronRequest(req)) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
@@ -182,15 +185,20 @@ async function handleGET(req: Request) {
     }
   }
 
-  // 4. Previews for the next hour.
+  // 4. Previews. From 10:00 Batumi the whole day's posts come at once (the owner accepts them in one go);
+  // before that, only posts due within the hour (a post added or moved in the early morning).
+  const batumi = new Date(now.getTime() + 4 * 3_600_000)
+  const batumiDay = batumi.toISOString().slice(0, 10)
+  const dayEnd = new Date(`${batumiDay}T00:00:00+04:00`).getTime() + 86_400_000
+  const previewUntil = batumi.getUTCHours() >= DAILY_BATCH_HOUR ? Math.max(dayEnd, now.getTime() + PREVIEW_LEAD_MIN * 60_000) : now.getTime() + PREVIEW_LEAD_MIN * 60_000
   const { data: soon } = await admin
     .from('social_posts')
     .select('*')
     .eq('status', 'draft')
     .gt('scheduled_at', now.toISOString())
-    .lte('scheduled_at', new Date(now.getTime() + PREVIEW_LEAD_MIN * 60_000).toISOString())
+    .lte('scheduled_at', new Date(previewUntil).toISOString())
     .order('scheduled_at')
-    .limit(BATCH)
+    .limit(PREVIEW_BATCH)
   for (const row of soon ?? []) {
     let p = readPost(row)
     try {
@@ -215,6 +223,15 @@ async function handleGET(req: Request) {
       report.errors.push(`preview #${p.id}: ${msg}`)
       await admin.from('social_posts').update({ error: msg.slice(0, 500) }).eq('id', p.id)
     }
+  }
+
+  // One button for the whole day: «Принять всё» accepts every post of this Batumi day that waits for an answer.
+  if (report.previews >= 2) {
+    await tg('sendMessage', {
+      chat_id: chatId,
+      text: `📋 Посты на сегодня выше (${report.previews}). Если всё хорошо, прими их одной кнопкой. Любой пост можно поправить или отменить отдельно.`,
+      reply_markup: { inline_keyboard: [[{ text: `✅ Принять всё за ${batumiDay.slice(8, 10)}.${batumiDay.slice(5, 7)}`, callback_data: `sp:okall:${batumiDay}` }]] },
+    }).catch((e) => report.errors.push(`okall msg: ${String(e).slice(0, 200)}`))
   }
 
   // Monday 10:00 Batumi (06:00 UTC): the report for the past week, once (the tick runs at least every hour).
