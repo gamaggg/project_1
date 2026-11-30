@@ -1,0 +1,61 @@
+#!/bin/bash
+# Проверка очереди соцсетей RANGE без Claude и запуск Claude только когда есть работа.
+# Запускается launchd раз в 2 минуты (ru.range.social-runner.plist). Пока работы нет, тратит 0 токенов:
+# одна curl-проверка /api/social-bot/pending → {"posts":N,"reels":N}.
+# posts > 0: правка поста (runbook tools/social-edits/EDITS.md); reels > 0: монтаж ролика (tools/reels-lab/QUEUE.md).
+# Лог: ~/Library/Logs/range-social-runner.log. Описание: tools/social-runner/README.md
+
+PROJECT="/Users/mag/Workspace/Project 1"
+WORKDIR="/Users/mag/Workspace/social-runner"   # отдельная папка: без CLAUDE.md и памяти проекта, контекст маленький
+LOG="$HOME/Library/Logs/range-social-runner.log"
+LOCK="/tmp/range-social-runner.lock"
+MODEL="${RANGE_RUNNER_MODEL:-sonnet}"
+MAX_SECONDS=1500
+export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin"
+
+log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
+
+# окно работы: 7:00–23:59 по Mac (Батуми)
+H=$(date +%H); H=$((10#$H))
+[ "$H" -lt 7 ] && exit 0
+
+# защита от двойного запуска (замок старше 40 минут считается мёртвым)
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +40 2>/dev/null)" ]; then rm -rf "$LOCK"; mkdir "$LOCK" 2>/dev/null || exit 0; else exit 0; fi
+fi
+trap 'rm -rf "$LOCK"' EXIT
+
+RES=$(curl -fsS --max-time 15 "https://catchrange.com/api/social-bot/pending" 2>&1) || { log "check failed: $RES"; exit 0; }
+POSTS=$(echo "$RES" | sed -n 's/.*"posts":\([0-9]*\).*/\1/p'); POSTS=${POSTS:-0}
+REELS=$(echo "$RES" | sed -n 's/.*"reels":\([0-9]*\).*/\1/p'); REELS=${REELS:-0}
+[ "$POSTS" -eq 0 ] && [ "$REELS" -eq 0 ] && exit 0   # пусто: тихо выходим, в лог не пишем
+
+# какой claude: свой из PATH или встроенный в приложение Claude (самый новый)
+CLAUDE=$(command -v claude)
+[ -z "$CLAUDE" ] && CLAUDE=$(ls -d "$HOME/Library/Application Support/Claude/claude-code"/*/*/claude.app/Contents/MacOS/claude 2>/dev/null | sort -V | tail -1)
+[ -z "$CLAUDE" ] && { log "claude not found"; exit 0; }
+
+run_claude() { # $1 метка, $2 промпт
+  local out="$WORKDIR/last-$1.json"
+  log "start $1 (posts=$POSTS reels=$REELS)"
+  ( cd "$WORKDIR" && "$CLAUDE" -p "$2" --model "$MODEL" --output-format json --max-turns 80 \
+      --add-dir "$PROJECT" --add-dir "/Users/mag/Workspace/reels-lab" \
+      --permission-mode bypassPermissions > "$out" 2>> "$LOG" ) &
+  local pid=$! waited=0
+  while kill -0 "$pid" 2>/dev/null; do
+    sleep 5; waited=$((waited + 5))
+    if [ "$waited" -ge "$MAX_SECONDS" ]; then kill "$pid" 2>/dev/null; log "timeout $1"; break; fi
+  done
+  wait "$pid" 2>/dev/null
+  local cost tokens err
+  cost=$(sed -n 's/.*"total_cost_usd":\([0-9.e-]*\).*/\1/p' "$out" | head -1)
+  err=$(sed -n 's/.*"is_error":\(true\|false\).*/\1/p' "$out" | head -1)
+  log "done $1 cost_usd=${cost:-?} is_error=${err:-?}"
+}
+
+if [ "$POSTS" -gt 0 ]; then
+  run_claude edits "Обработай правки постов RANGE. Прочитай и выполни runbook: $PROJECT/tools/social-edits/EDITS.md. Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz (таблица social_posts). Ничего не публикуй, не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски."
+fi
+if [ "$REELS" -gt 0 ]; then
+  run_claude reels "Обработай очередь монтажа роликов RANGE. Прочитай и выполни runbook: $PROJECT/tools/reels-lab/QUEUE.md. Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz (таблица video_jobs). Ничего не публикуй, не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски."
+fi

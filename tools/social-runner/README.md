@@ -1,0 +1,18 @@
+# Запуск Claude только когда есть работа (соцсети RANGE)
+
+**Зачем.** Раньше две задачи по расписанию в приложении Claude (правки постов раз в 5 минут, монтаж роликов раз в 10) запускали Claude вхолостую: ~400 запусков за 2 дня, почти все с ответом «пусто», каждый грузил весь контекст проекта (~40% и ~47% расхода лимита). Теперь Claude не запускается, пока работы нет.
+
+**Как устроено.**
+1. launchd-агент `ru.range.social-runner` каждые 2 минуты запускает `run.sh` (на Mac, окно 7:00–23:59).
+2. `run.sh` делает один `curl` на `https://catchrange.com/api/social-bot/pending` и получает `{"posts":N,"reels":N}`: N постов, где владелец нажал «Изменить», и N видео от владельца в очереди. Без содержимого, без токенов.
+3. Оба нуля: выход, ничего не запускается, лог не пишется.
+4. Не ноль: запускается `claude -p` на один проход по тому же runbook'у (`tools/social-edits/EDITS.md` или `tools/reels-lab/QUEUE.md`), из отдельной папки `/Users/mag/Workspace/social-runner` (в ней свой маленький `CLAUDE.md`, без памяти и правил проекта), модель `sonnet`.
+5. Защита от двойного запуска: замок `/tmp/range-social-runner.lock` (старше 40 минут считается мёртвым); лимит одного прохода 25 минут.
+6. Лог: `~/Library/Logs/range-social-runner.log` (когда запускался, сколько стоил проход, ошибки).
+
+**Установка (один раз).**
+1. Войти в Claude CLI: открыть Терминал и выполнить `"$HOME/Library/Application Support/Claude/claude-code/"*/*/claude.app/Contents/MacOS/claude` (первый запуск попросит `/login`; вход делает владелец сам).
+2. `cp tools/social-runner/ru.range.social-runner.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/ru.range.social-runner.plist`
+3. Остановить: `launchctl unload ~/Library/LaunchAgents/ru.range.social-runner.plist`.
+
+Старые задачи `post-edits` и `reels-queue` в приложении Claude выключены (не удалены).
