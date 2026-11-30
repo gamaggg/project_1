@@ -48,7 +48,6 @@ export async function sendRevisedPreview(admin: Admin, chatId: number, id: numbe
       status: 'sent',
       scheduled_at: scheduled,
       captions: withoutEditNotes(p.captions) as never,
-      feedback: null,
       tg_message_id: msg.message_id,
       preview_sent_at: new Date().toISOString(),
       error: null,
