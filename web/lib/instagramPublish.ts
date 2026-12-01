@@ -65,8 +65,18 @@ export async function publishToInstagram(p: SocialPost, story: boolean): Promise
   if (!story) params.caption = instagramCaption(p)
 
   const container = await call<{ id: string }>(`/${userId()}/media`, params)
-  if (media.type === 'video') await waitFinished(container.id)
-  const published = await call<{ id: string }>(`/${userId()}/media_publish`, { creation_id: container.id })
+  // Photos need processing too: publishing right away gives «Media ID is not available».
+  await waitFinished(container.id)
+  let published: { id: string } | null = null
+  for (let i = 0; i < 4 && !published; i++) {
+    try {
+      published = await call<{ id: string }>(`/${userId()}/media_publish`, { creation_id: container.id })
+    } catch (e) {
+      if (i === 3 || !/not available|not ready/i.test(String(e))) throw e
+      await new Promise((r) => setTimeout(r, 5000))
+    }
+  }
+  if (!published) throw new Error('instagram: publish failed')
   const info = await call<{ permalink?: string }>(`/${published.id}`, { fields: 'permalink' }, 'GET').catch(() => ({ permalink: undefined }))
   return { id: published.id, link: info.permalink ?? null }
 }
