@@ -791,12 +791,12 @@ export const clan2En = {
     hintClose: "Hide the hint",
   },
   tg: {
-    weekTitle: "The week of the clan «{clan}»",
-    weekMoney: "Treasury: {income} came in",
-    weekMoneySpent: "Treasury: {income} came in, {spent} spent",
-    weekTop: "Gave the most: {list}",
-    weekBuilt: "Built: {list}",
-    weekWater: "Sectors: {sectors} · catches: {catches} · fished: {fishers}",
+    weekTitle: "📊 The week of the clan «{clan}»",
+    weekMoney: "💰 Treasury: {income} came in",
+    weekMoneySpent: "💰 Treasury: {income} came in, {spent} spent",
+    weekTop: "🏅 Gave the most:\n{list}",
+    weekBuilt: "🏗 Built:\n{list}",
+    weekWater: "🎣 Sectors: {sectors} · catches: {catches} · fished: {fishers}",
   },
   activity: {
     weekSub: "Treasury +{income} · catches {catches} · fished {fishers}",

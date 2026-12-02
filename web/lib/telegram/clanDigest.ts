@@ -36,12 +36,15 @@ export function readClanWeekDigest(payload: Record<string, unknown> | null): Cla
   }
 }
 
+// Each part its own paragraph, the top givers and the buildings one per line (owner, 01.12.2026: in one block it read hard).
+const MEDALS = ['🥇', '🥈', '🥉']
+
 export function clanWeekDigestText(d: ClanWeekDigest): string {
-  const lines = [tn('clan2.tg.weekTitle', { clan: d.clanName })]
+  const parts = [tn('clan2.tg.weekTitle', { clan: d.clanName })]
   if (d.income > 0 || d.spent > 0)
-    lines.push(d.spent > 0 ? tn('clan2.tg.weekMoneySpent', { income: num(d.income), spent: num(d.spent) }) : tn('clan2.tg.weekMoney', { income: num(d.income) }))
-  if (d.top.length) lines.push(tn('clan2.tg.weekTop', { list: d.top.map((x) => `${x.name} — ${num(x.coins)}`).join(', ') }))
-  if (d.built.length) lines.push(tn('clan2.tg.weekBuilt', { list: d.built.map((x) => tn('clan2.journal.projectLevel', { name: tnd(`clan2.project.${x.project}.name`), n: x.level })).join(', ') }))
-  lines.push(tn('clan2.tg.weekWater', { sectors: d.sectors, catches: d.catches, fishers: d.fishers }))
-  return lines.join('\n')
+    parts.push(d.spent > 0 ? tn('clan2.tg.weekMoneySpent', { income: num(d.income), spent: num(d.spent) }) : tn('clan2.tg.weekMoney', { income: num(d.income) }))
+  if (d.top.length) parts.push(tn('clan2.tg.weekTop', { list: d.top.map((x, i) => `${MEDALS[i] ?? '•'} ${x.name} — ${num(x.coins)}`).join('\n') }))
+  if (d.built.length) parts.push(tn('clan2.tg.weekBuilt', { list: d.built.map((x) => tn('clan2.journal.projectLevel', { name: tnd(`clan2.project.${x.project}.name`), n: x.level })).join('\n') }))
+  parts.push(tn('clan2.tg.weekWater', { sectors: d.sectors, catches: d.catches, fishers: d.fishers }))
+  return parts.join('\n\n')
 }

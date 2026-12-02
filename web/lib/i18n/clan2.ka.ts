@@ -791,12 +791,12 @@ export const clan2Ka = {
     hintClose: "მინიშნების დამალვა",
   },
   tg: {
-    weekTitle: "კლანის «{clan}» კვირის შედეგები",
-    weekMoney: "სალარო: შემოვიდა {income}",
-    weekMoneySpent: "სალარო: შემოვიდა {income}, დაიხარჯა {spent}",
-    weekTop: "ყველაზე მეტი შეიტანეს: {list}",
-    weekBuilt: "აშენდა: {list}",
-    weekWater: "სექტორები: {sectors} · დაჭერები: {catches} · თევზაობდა: {fishers}",
+    weekTitle: "📊 კლანის «{clan}» კვირის შედეგები",
+    weekMoney: "💰 სალარო: შემოვიდა {income}",
+    weekMoneySpent: "💰 სალარო: შემოვიდა {income}, დაიხარჯა {spent}",
+    weekTop: "🏅 ყველაზე მეტი შეიტანეს:\n{list}",
+    weekBuilt: "🏗 აშენდა:\n{list}",
+    weekWater: "🎣 სექტორები: {sectors} · დაჭერები: {catches} · თევზაობდა: {fishers}",
   },
   activity: {
     weekSub: "სალარო +{income} · დაჭერები {catches} · თევზაობდა {fishers}",

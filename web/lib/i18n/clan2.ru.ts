@@ -791,12 +791,12 @@ export const clan2Ru = {
     hintClose: "Скрыть подсказку",
   },
   tg: {
-    weekTitle: "Итоги недели клана «{clan}»",
-    weekMoney: "Общак: пришло {income}",
-    weekMoneySpent: "Общак: пришло {income}, потрачено {spent}",
-    weekTop: "Больше всех вложили: {list}",
-    weekBuilt: "Построено: {list}",
-    weekWater: "Секторов: {sectors} · уловов: {catches} · ловили: {fishers}",
+    weekTitle: "📊 Итоги недели клана «{clan}»",
+    weekMoney: "💰 Общак: пришло {income}",
+    weekMoneySpent: "💰 Общак: пришло {income}, потрачено {spent}",
+    weekTop: "🏅 Больше всех вложили:\n{list}",
+    weekBuilt: "🏗 Построено:\n{list}",
+    weekWater: "🎣 Секторов: {sectors} · уловов: {catches} · ловили: {fishers}",
   },
   activity: {
     weekSub: "Общак +{income} · уловов {catches} · ловили {fishers}",

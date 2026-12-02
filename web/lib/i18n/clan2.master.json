@@ -3645,34 +3645,34 @@
  },
  "tg": {
   "weekTitle": {
-   "ru": "Итоги недели клана «{clan}»",
-   "en": "The week of the clan «{clan}»",
-   "ka": "კლანის «{clan}» კვირის შედეგები"
+   "ru": "📊 Итоги недели клана «{clan}»",
+   "en": "📊 The week of the clan «{clan}»",
+   "ka": "📊 კლანის «{clan}» კვირის შედეგები"
   },
   "weekMoney": {
-   "ru": "Общак: пришло {income}",
-   "en": "Treasury: {income} came in",
-   "ka": "სალარო: შემოვიდა {income}"
+   "ru": "💰 Общак: пришло {income}",
+   "en": "💰 Treasury: {income} came in",
+   "ka": "💰 სალარო: შემოვიდა {income}"
   },
   "weekMoneySpent": {
-   "ru": "Общак: пришло {income}, потрачено {spent}",
-   "en": "Treasury: {income} came in, {spent} spent",
-   "ka": "სალარო: შემოვიდა {income}, დაიხარჯა {spent}"
+   "ru": "💰 Общак: пришло {income}, потрачено {spent}",
+   "en": "💰 Treasury: {income} came in, {spent} spent",
+   "ka": "💰 სალარო: შემოვიდა {income}, დაიხარჯა {spent}"
   },
   "weekTop": {
-   "ru": "Больше всех вложили: {list}",
-   "en": "Gave the most: {list}",
-   "ka": "ყველაზე მეტი შეიტანეს: {list}"
+   "ru": "🏅 Больше всех вложили:\n{list}",
+   "en": "🏅 Gave the most:\n{list}",
+   "ka": "🏅 ყველაზე მეტი შეიტანეს:\n{list}"
   },
   "weekBuilt": {
-   "ru": "Построено: {list}",
-   "en": "Built: {list}",
-   "ka": "აშენდა: {list}"
+   "ru": "🏗 Построено:\n{list}",
+   "en": "🏗 Built:\n{list}",
+   "ka": "🏗 აშენდა:\n{list}"
   },
   "weekWater": {
-   "ru": "Секторов: {sectors} · уловов: {catches} · ловили: {fishers}",
-   "en": "Sectors: {sectors} · catches: {catches} · fished: {fishers}",
-   "ka": "სექტორები: {sectors} · დაჭერები: {catches} · თევზაობდა: {fishers}"
+   "ru": "🎣 Секторов: {sectors} · уловов: {catches} · ловили: {fishers}",
+   "en": "🎣 Sectors: {sectors} · catches: {catches} · fished: {fishers}",
+   "ka": "🎣 სექტორები: {sectors} · დაჭერები: {catches} · თევზაობდა: {fishers}"
   }
  },
  "activity": {
