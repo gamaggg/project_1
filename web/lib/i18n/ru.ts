@@ -2295,6 +2295,8 @@ export const ru = {
     tier: { common: 'Обычная', rare: 'Редкая', epic: 'Эпическая', legendary: 'Легендарная' },
     open: 'Открыть',
     openFree: 'Открыть бесплатно',
+    openKey: 'Ключом',
+    byCoins: 'Монетами',
     freeCount: 'Бесплатных открытий: {n}',
     opening: 'Открываем…',
     notEnough: 'Не хватает монет',

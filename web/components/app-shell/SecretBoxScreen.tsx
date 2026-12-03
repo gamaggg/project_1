@@ -14,6 +14,8 @@ import { useAuth } from '@/components/providers/AuthProvider'
 import { useEquipShopItem, useMyInventory, useOpenSecretBox, useProfile, useSecretBox, useShopItems } from '@/lib/supabase/queries'
 import { HERO_BACKGROUNDS } from '@/lib/data/heroBackgrounds'
 import { tn } from '@/lib/i18n/runtime'
+import { StarIcon, StarsOpening, useStarsBuy } from '@/components/app-shell/StarsShop'
+import { useStarsProducts } from '@/lib/supabase/queries/stars'
 import { thumbUrl } from '@/lib/supabase/imageUrl'
 import type { TKey } from '@/lib/i18n/core'
 import { hapticBuildUp, hapticSelect, hapticSuccess, hapticTap } from '@/lib/telegram/haptics'
@@ -159,6 +161,7 @@ export function SecretBoxScreen({
   onEquip,
   onBack,
   onAgain,
+  keyOffer,
   registerNativeBack = false,
 }: {
   // Everything that can drop (the Shop's items sold for coins) and what the player already has (marked «есть»).
@@ -175,6 +178,9 @@ export function SecretBoxScreen({
   onBack: () => void
   // The demo page only: open it again and again.
   onAgain?: () => void
+  // «Открыть ключом» under the price when there is no key (owner, 03.12.2026): one key for Stars, and once it is paid
+  // the box opens by itself. `waiting` — paid, the key is on its way (the bot gives it a moment later).
+  keyOffer?: { stars: number; onBuy: () => void; busy: boolean; waiting: boolean; note: string | null }
   registerNativeBack?: boolean
 }) {
   const [phase, setPhase] = useState<Phase>('idle')
@@ -214,6 +220,13 @@ export function SecretBoxScreen({
   const canOpen = !!state && coins >= cost
   const busy = phase === 'charge' || phase === 'burst' || phase === 'spin'
   const reason = state && coins < cost ? tn('box.notEnough') : null
+  const waitingKey = !!keyOffer?.waiting
+
+  // The key bought on this screen has come: open the box with it straight away.
+  useEffect(() => {
+    if (waitingKey && free > 0 && phase === 'idle') void go()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- go() reads this render's values; it runs once the key is in
+  }, [waitingKey, free, phase])
 
   async function go() {
     if (!canOpen || phase !== 'idle') return
@@ -409,19 +422,46 @@ export function SecretBoxScreen({
           <>
             {reason && <p className="sbx-note">{reason}</p>}
             {error && <p className="sbx-note error">{error}</p>}
-            <button type="button" className="sbx-go" disabled={!canOpen} onClick={() => void go()}>
-              {free > 0 ? (
-                <>
-                  {tn('box.openFree')}
-                  {free > 1 && ` ×${free}`}
-                </>
-              ) : (
-                <>
-                  {tn('box.open')} · {price}
-                  <CoinIcon size={20} />
-                </>
-              )}
-            </button>
+            {keyOffer && free === 0 ? (
+              // No key: the button split in half — coins on the left, a key for Stars on the right (owner, 03.12.2026).
+              <div className="sbx-go-split">
+                <button type="button" className="sbx-go sbx-go-half" disabled={!canOpen || waitingKey} onClick={() => void go()}>
+                  <small>{tn('box.byCoins')}</small>
+                  <span>
+                    {price}
+                    <CoinIcon size={20} />
+                  </span>
+                </button>
+                <button type="button" className="sbx-go sbx-go-half sbx-go-key" disabled={keyOffer.busy || waitingKey} onClick={keyOffer.onBuy}>
+                  {waitingKey ? (
+                    <small>{tn('box.opening')}</small>
+                  ) : (
+                    <>
+                      <small>{tn('box.openKey')}</small>
+                      <span>
+                        {keyOffer.stars}
+                        <StarIcon size={20} />
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : (
+              <button type="button" className="sbx-go" disabled={!canOpen} onClick={() => void go()}>
+                {free > 0 ? (
+                  <>
+                    {tn('box.openFree')}
+                    {free > 1 && ` ×${free}`}
+                  </>
+                ) : (
+                  <>
+                    {tn('box.open')} · {price}
+                    <CoinIcon size={20} />
+                  </>
+                )}
+              </button>
+            )}
+            {keyOffer?.note && <p className="sbx-note error">{keyOffer.note}</p>}
             {onAgain && (
               <button type="button" className="sbx-again" onClick={onAgain}>
                 +2 000 монет (только в демо)
@@ -538,9 +578,23 @@ export function SecretBoxAppScreen({ onBack }: { onBack: () => void }) {
   const { data: box } = useSecretBox()
   const open = useOpenSecretBox()
   const equip = useEquipShopItem()
+  // «Открыть ключом»: the one-key product for Stars (none listed — no button).
+  const { data: stars = [] } = useStarsProducts()
+  const oneKey = stars.find((p) => p.kind === 'keys' && p.amount === 1)
+  const [waitKey, setWaitKey] = useState(false)
+  const buy = useStarsBuy(false, () => setWaitKey(true))
+  // The key normally comes within a few seconds; if it hasn't in 15, stop waiting (it will show as «Открыть бесплатно»).
+  useEffect(() => {
+    if (!waitKey) return
+    const t = window.setTimeout(() => setWaitKey(false), 15000)
+    return () => window.clearTimeout(t)
+  }, [waitKey])
   // What can drop: everything sold for coins (no free backgrounds, no slot prizes) — as open_secret_box picks.
   const sold = items.filter((i) => i.purchasable && i.price > 0)
   return (
+    <>
+    <StarsOpening show={buy.opening} />
+    {buy.telegramOffer}
     <SecretBoxScreen
       all={sold}
       owned={owned ?? EMPTY}
@@ -549,10 +603,15 @@ export function SecretBoxAppScreen({ onBack }: { onBack: () => void }) {
       color={profile?.territoryColor ?? DEFAULT_TERRITORY_COLOR}
       displayName={profile?.displayName ?? tn('common.angler')}
       avatarUrl={profile?.avatarUrl ?? null}
-      onOpen={() => open.mutateAsync()}
+      onOpen={() => {
+        setWaitKey(false)
+        return open.mutateAsync()
+      }}
       onEquip={(it) => equip.mutate({ itemId: it.id })}
       onBack={onBack}
+      keyOffer={oneKey ? { stars: oneKey.stars, onBuy: () => buy.start(oneKey, null, tn('stars.key1')), busy: buy.busy, waiting: waitKey, note: buy.note } : undefined}
     />
+    </>
   )
 }
 const EMPTY = new Set<string>()

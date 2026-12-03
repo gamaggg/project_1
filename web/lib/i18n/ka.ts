@@ -2291,6 +2291,8 @@ export const ka: Dict = {
     tier: { common: 'ჩვეულებრივი', rare: 'იშვიათი', epic: 'ეპიკური', legendary: 'ლეგენდარული' },
     open: 'გახსნა',
     openFree: 'უფასოდ გახსნა',
+    openKey: 'გასაღებით',
+    byCoins: 'მონეტებით',
     freeCount: 'უფასო გახსნები: {n}',
     opening: 'იხსნება…',
     notEnough: 'მონეტები არ გყოფნის',

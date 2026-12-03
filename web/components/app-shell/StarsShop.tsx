@@ -36,8 +36,9 @@ export function StarIcon({ size = 16 }: { size?: number }) {
 const COIN_PIC: Record<number, number> = { 500: 1, 1500: 2, 5000: 3 }
 
 // Buying for Stars, shared by the «Звёзды» tab and the Stars skins on the «Скины» tab: opens Telegram's payment sheet
-// and keeps a short note of how it went. `demo` only says where to buy.
-export function useStarsBuy(demo = false) {
+// and keeps a short note of how it went. `demo` only says where to buy. `onPaid`: the caller takes it from there itself
+// (the box's «Открыть ключом» opens the box at once), so no «Готово» note.
+export function useStarsBuy(demo = false, onPaid?: () => void) {
   const buy = useBuyForStars()
   const [note, setNote] = useState<string | null>(null)
   // From the tap until Telegram's payment sheet is up (the invoice is made on the server first): a waiting screen.
@@ -58,7 +59,8 @@ export function useStarsBuy(demo = false) {
     buy.mutate({ productId: p.id, preset, onOpened: () => setOpening(false) }, {
       onSettled: () => setOpening(false),
       onSuccess: (status) => {
-        if (status === 'paid') setNote(tn(p.kind === 'coins' ? 'stars.paidCoins' : p.kind === 'keys' ? 'stars.paidKeys' : p.kind === 'kit' ? 'stars.paidKit' : p.itemId?.startsWith('skin_') ? 'stars.paidSkin' : 'stars.paidItem'))
+        if (status === 'paid' && onPaid) onPaid()
+        else if (status === 'paid') setNote(tn(p.kind === 'coins' ? 'stars.paidCoins' : p.kind === 'keys' ? 'stars.paidKeys' : p.kind === 'kit' ? 'stars.paidKit' : p.itemId?.startsWith('skin_') ? 'stars.paidSkin' : 'stars.paidItem'))
         else if (status === 'failed') setNote(tn('stars.failed'))
       },
       onError: (e) => setNote(tn(/STARS:owned/.test(String((e as Error).message)) ? 'stars.owned' : 'stars.failed')),

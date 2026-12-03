@@ -5602,6 +5602,16 @@ button.geo-fact{cursor:pointer;}
 .sbx-go:disabled{filter:grayscale(.85) brightness(.6); box-shadow:0 4px 0 #3a3a3a; cursor:default;}
 .sbx-go.small{height:50px; font-size:19px; box-shadow:0 5px 0 #A8650A, inset 0 1px 0 rgba(255,255,255,.7);}
 .sbx-ghost{height:50px; border-radius:16px; border:1.5px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#fff; font:inherit; font-size:15px; font-weight:800; cursor:pointer;}
+.sbx-go-split{display:flex; gap:10px; width:100%;}
+.sbx-go-half{flex:1 1 0; min-width:0; flex-direction:column; gap:1px; font-variant-numeric:tabular-nums;}
+.sbx-go-half small{font-family:'Manrope',sans-serif; font-size:11px; font-weight:800; letter-spacing:.06em; line-height:1; opacity:.75;}
+.sbx-go-half span{display:inline-flex; align-items:center; gap:6px; line-height:1.05;}
+.sbx-go-key{color:#fff; background:linear-gradient(180deg,#B89BFF 0%,#8A5CF6 50%,#6936D9 100%);
+  box-shadow:0 6px 0 #45209A, 0 12px 28px rgba(138,92,246,.35), inset 0 1px 0 rgba(255,255,255,.45);}
+.sbx-go-key:not(:disabled){animation:none;}
+.sbx-go-key:active:not(:disabled){box-shadow:0 2px 0 #45209A, 0 6px 16px rgba(138,92,246,.3), inset 0 1px 0 rgba(255,255,255,.45);}
+.sbx-go-key small{opacity:.85;}
+.sbx-go-key .stars-icon{filter:drop-shadow(0 1px 1px rgba(40,10,90,.55));}
 .sbx-again{border:none; background:none; color:#CDB8FF; font:inherit; font-size:13px; font-weight:800; text-decoration:underline; cursor:pointer;}
 .sbx-note{margin:0; font-size:13.5px; font-weight:700; color:rgba(255,255,255,.72); text-align:center;}
 .sbx-note b{color:#fff;}

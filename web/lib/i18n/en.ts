@@ -2289,6 +2289,8 @@ export const en: Dict = {
     tier: { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' },
     open: 'Open',
     openFree: 'Open for free',
+    openKey: 'With a key',
+    byCoins: 'With coins',
     freeCount: 'Free openings: {n}',
     opening: 'Opening…',
     notEnough: 'Not enough coins',
