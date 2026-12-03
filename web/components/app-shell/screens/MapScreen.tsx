@@ -612,7 +612,7 @@ export const MapScreen = forwardRef<
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <div style={{ fontSize: 21, fontWeight: 800, flex: '0 0 auto' }}>{t.id}</div>
                   {t.status !== 'free' && t.ownerDisplayName && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flex: '1 1 auto' }}>
+                    <div className="map-sheet-holders" style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flex: '1 1 auto' }}>
                       {/* Shared by clan-mates: every holder's face, stacked, in
                           place of the name — four avatars and a name don't
                           fit a phone-width row (names are on the sector screen).

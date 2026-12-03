@@ -39,39 +39,46 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
   let active = true
   let zooming = false
 
-  // The canvas is as big as the screen (about 5 MB on a phone), and few players have an
-  // animated skin: with nothing to draw it is shrunk to 0×0, which frees its memory, and
-  // it is sized up again when the first animated sector arrives (set below).
-  function resize() {
-    if (entries.length === 0) {
-      canvas.width = 0
-      canvas.height = 0
-      return
-    }
+  // The canvas is as big as the screen (about 5 MB on a phone): it holds that memory only
+  // while an animated sector is in view. With none on screen (none in the city, the map
+  // panned away from them, or mid-zoom) it is shrunk to 0×0, which frees the memory and
+  // leaves nothing to clear 30 times a second; the first frame with one in view sizes it
+  // up again before drawing (03.12.2026; it used to stay full size, redrawn empty, while
+  // the city had any animated skin anywhere).
+  let sized = false
+  function release() {
+    if (!sized) return
+    sized = false
+    canvas.width = 0
+    canvas.height = 0
+  }
+  function ensureSized() {
+    if (sized) return
+    sized = true
     const size = map.getSize()
     canvas.width = Math.round(size.x * dpr)
     canvas.height = Math.round(size.y * dpr)
     canvas.style.width = `${size.x}px`
     canvas.style.height = `${size.y}px`
   }
+  function resize() {
+    // A new screen size: sized again on the next frame that has something to draw.
+    release()
+  }
 
-  function paint() {
-    if (!ctx) return
-    // The pane moves with the map; keep the canvas pinned over the viewport.
-    L.DomUtil.setPosition(canvas, map.containerPointToLayerPoint([0, 0]))
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    if (zooming) return
+  type Visible = { draw: (typeof ANIMATED_SKINS)[string]; e: AnimatedSkinEntry; left: number; top: number; w: number; h: number }
+  function inView(): Visible[] {
     const size = map.getSize()
+    const out: Visible[] = []
     for (const e of entries) {
       const draw = ANIMATED_SKINS[e.skinId]
       if (!draw) continue
-      const tile = e.tile.map(([lat, lng]) => map.latLngToContainerPoint([lat, lng]))
       let left = Infinity
       let top = Infinity
       let right = -Infinity
       let bottom = -Infinity
-      for (const p of tile) {
+      for (const [lat, lng] of e.tile) {
+        const p = map.latLngToContainerPoint([lat, lng])
         if (p.x < left) left = p.x
         if (p.x > right) right = p.x
         if (p.y < top) top = p.y
@@ -80,6 +87,24 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
       const w = right - left
       const h = bottom - top
       if (w < 8 || h < 8 || right < 0 || bottom < 0 || left > size.x || top > size.y) continue
+      out.push({ draw, e, left, top, w, h })
+    }
+    return out
+  }
+
+  function paint() {
+    if (!ctx) return
+    const visible = zooming ? [] : inView()
+    if (visible.length === 0) {
+      release()
+      return
+    }
+    ensureSized()
+    // The pane moves with the map; keep the canvas pinned over the viewport.
+    L.DomUtil.setPosition(canvas, map.containerPointToLayerPoint([0, 0]))
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    for (const { draw, e, left, top, w, h } of visible) {
       ctx.save()
       ctx.beginPath()
       e.clip.forEach(([lat, lng], i) => {

@@ -113,7 +113,7 @@ export const FAQ_EN: FaqSection[] = [
       },
       {
         q: 'A clanmate caught on my sector. Did they take it?',
-        a: ['No. Clanmates do not take sectors from each other: the catch adds the clanmate as a co-holder, and a sector can have up to 4 owners. Any of them strengthens the defence. On the map such a sector is split into equal parts — each owner has their own, with their avatar and skin. In the profile, in «My» territories and in achievements it counts for each owner as a whole sector.'],
+        a: ['No. Clanmates do not take sectors from each other: the catch adds the clanmate as a co-holder, and a sector can have up to 4 owners. Any of them strengthens the defence. On the map such a sector is split into equal parts — each owner has their own, with their avatar and skin. In the profile, in «My» sectors and in achievements it counts for each owner as a whole sector.'],
       },
       {
         q: 'What are hot sectors?',
@@ -373,7 +373,7 @@ export const FAQ_EN: FaqSection[] = [
       },
       {
         q: 'How do I quickly get a route to a sector?',
-        a: ['On the «Rating» tab → «Territories», swipe a sector row to the left — «Route» (pick a maps app: Google, Yandex, Apple) and «On the map» (for sectors of the city on the map now) appear. On the sector screen «Route» is on the map at the top, next to «On the map»; the route window also lets you copy the coordinates.'],
+        a: ['On the «Rating» tab → «Sectors», swipe a sector row to the left — «Route» (pick a maps app: Google, Yandex, Apple) and «On the map» (for sectors of the city on the map now) appear. On the sector screen «Route» is on the map at the top, next to «On the map»; the route window also lets you copy the coordinates.'],
       },
       {
         q: 'What is «Week in the city»?',

@@ -922,8 +922,16 @@ export const LeafletMap = forwardRef<
     // Init once. Deliberately not re-run on territory changes.
     useEffect(() => {
       let cancelled = false
-      Promise.all([import('leaflet'), import('mapbox-gl-leaflet')]).then(([LModule]) => {
+      Promise.all([import('leaflet'), import('mapbox-gl-leaflet'), import('mapbox-gl')]).then(([LModule, , glModule]) => {
         if (cancelled || !containerRef.current || mapRef.current) return
+        // Old and weak phones get a lighter map (lower pixel ratio, smaller buffers and tile cache).
+        const load = mapLoad()
+        // Mapbox parses tiles in background workers (two by default), and every worker keeps its
+        // own copy of the style, glyphs and parsed tiles — in the page's memory, which is what iOS
+        // counts before it throws the page away. On a light map one worker does the same work
+        // (03.12.2026). Set before the first GL map is made: the pool is created with it.
+        const mapboxgl = (glModule as unknown as { default?: { workerCount: number } }).default
+        if (load.light && mapboxgl && mapboxgl.workerCount > 1) mapboxgl.workerCount = 1
         // mapbox-gl-leaflet is a CJS-only UMD plugin: it does its own internal
         // require('leaflet') and mutates that module's exports object with
         // `L.mapboxGL` as a side effect (no named export of its own — see its
@@ -937,8 +945,6 @@ export const LeafletMap = forwardRef<
         leafletRef.current = L
         guardMapboxBridge(L)
 
-        // Old and weak phones get a lighter map (lower pixel ratio, smaller buffers and tile cache).
-        const load = mapLoad()
         const map = L.map(containerRef.current, {
           zoomControl: false,
           attributionControl: false,

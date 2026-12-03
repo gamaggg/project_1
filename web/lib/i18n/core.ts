@@ -1,6 +1,4 @@
 import { ru } from '@/lib/i18n/ru'
-import { en } from '@/lib/i18n/en'
-import { ka } from '@/lib/i18n/ka'
 
 // Russian for everyone until the whole app is translated (BIG_UPDATE item
 // 11, decided 06.10): most screens were still Russian in code, so following an
@@ -36,7 +34,31 @@ export type TKey = Paths<Dict>
 
 export type TVars = Record<string, string | number>
 
-const DICTS: Record<Lang, Dict> = { ru, en, ka }
+// Russian is always here. English and Georgian (with the clan update's texts, ~0.5 MB of
+// source, Georgian at 3 bytes a letter) are not in the phone's startup code (03.12.2026):
+// most players read Russian, so the app fetches the other dictionary only for whoever
+// reads it (loadDict, called by I18nProvider before it switches). The server — Telegram
+// messages, pictures, the landing pages — writes in every language, so it has them all at
+// once: `typeof window` is replaced at build time, and the client build drops this branch
+// together with the two requires.
+const DICTS: Partial<Record<Lang, Dict>> = { ru }
+if (typeof window === 'undefined') {
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  DICTS.en = (require('@/lib/i18n/en') as typeof import('@/lib/i18n/en')).en
+  DICTS.ka = (require('@/lib/i18n/ka') as typeof import('@/lib/i18n/ka')).ka
+  /* eslint-enable @typescript-eslint/no-require-imports */
+}
+
+export function hasDict(lang: Lang): boolean {
+  return DICTS[lang] !== undefined
+}
+
+// Fetches the dictionary of `lang` (a chunk of its own) and keeps it. Russian is always there.
+export async function loadDict(lang: Lang): Promise<void> {
+  if (DICTS[lang]) return
+  if (lang === 'en') DICTS.en = (await import('@/lib/i18n/en')).en
+  else if (lang === 'ka') DICTS.ka = (await import('@/lib/i18n/ka')).ka
+}
 
 export function isLang(value: unknown): value is Lang {
   return value === 'ru' || value === 'en' || value === 'ka'
@@ -76,7 +98,8 @@ function pluralForm(lang: Lang, forms: PluralForms, count: number): string {
 // vars; a plural entry needs vars.count. A key missing in the language
 // falls back to Russian, then to the key itself.
 export function translate(lang: Lang, key: TKey, vars?: TVars): string {
-  const leaf = lookup(DICTS[lang], key) ?? lookup(DICTS.ru, key)
+  const dict = DICTS[lang]
+  const leaf = (dict ? lookup(dict, key) : undefined) ?? lookup(ru, key)
   if (leaf === undefined) return key
   const text = typeof leaf === 'string' ? leaf : pluralForm(lang, leaf, Number(vars?.count ?? 0))
   const out = vars ? text.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match)) : text

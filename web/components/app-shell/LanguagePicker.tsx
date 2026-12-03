@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LANGS, useI18n, type Lang } from '@/lib/i18n'
-import { translate } from '@/lib/i18n/core'
+import { loadDict, translate } from '@/lib/i18n/core'
 
 // «Язык · Language · ენა»: three chips, each in its own language. The choice
 // is kept on the device (and drives the Telegram bot's messages too once the
@@ -44,7 +44,11 @@ export function LanguagePicker() {
 
   function choose(next: Lang) {
     if (next === lang || asking) return
-    setAsking(next)
+    // The question is asked in the language picked: its dictionary is fetched first (only
+    // Russian ships with the app, see loadDict). Offline it falls back to Russian.
+    void loadDict(next)
+      .catch(() => {})
+      .then(() => setAsking(next))
   }
   function confirm(next: Lang) {
     setAsking(null)

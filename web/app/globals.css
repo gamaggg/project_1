@@ -2299,6 +2299,12 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
 .avatar-stack .avatar + .avatar{margin-left:-8px; box-shadow:0 0 0 2px var(--surface);}
 /* The map's sector card: a holder's face, or the owner's face and name, opens their profile. */
 .map-sheet-owner{display:flex; align-items:center; gap:6px; min-width:0; flex:0 1 auto; padding:0; border:none; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer;}
+/* Several holders + a shield + 🔥 + «МОЯ» don't fit one row on a narrow phone (360px and less):
+   the stack never shrank and ran under the shield pill. Now it gives way down to one face, the
+   rest tucked under its edge (the padding keeps the white rings between faces); at 340px and less
+   there is no room even for that, so the faces and crest are cut off rather than overlap (03.12.2026). */
+.map-sheet-holders .avatar-stack{flex:0 1 auto; min-width:28px; overflow:hidden; padding:2px; margin:-2px;}
+@media (max-width:340px){ .map-sheet-holders{overflow:hidden;} }
 .map-sheet-owner-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13.5px; font-weight:700;}
 .map-sheet-holder{padding:0; border:none; cursor:pointer;}
 .map-sheet-owner:active,.map-sheet-holder:active{opacity:.65;}
@@ -5244,6 +5250,11 @@ button.geo-fact{cursor:pointer;}
 .admin-geo-tabs button{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:0; padding:9px 2px; border:none; border-radius:9px; background:none; color:var(--ink-soft); font:inherit; font-size:12px; font-weight:800; letter-spacing:-.01em; cursor:pointer; white-space:nowrap;}
 .admin-geo-tabs button.on{background:#fff; color:var(--ink); box-shadow:var(--shadow-sm);}
 .admin-geo-tabs.small button{padding:6px; font-size:12px;}
+/* Twelve cities since the second wave (22.11.2026) don't fit one row: the buttons squeezed to nothing and the names
+   lay on top of each other. The row of cities now scrolls sideways, each city at its full width (03.12.2026). */
+.admin-geo-tabs.small{overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;}
+.admin-geo-tabs.small::-webkit-scrollbar{display:none;}
+.admin-geo-tabs.small button{flex:0 0 auto; padding:6px 10px;}
 .admin-geo-tab-n{font-size:10.5px; font-weight:800; color:var(--ink-soft); opacity:.75; font-variant-numeric:tabular-nums;}
 .admin-geo-tabs button.on .admin-geo-tab-n{opacity:1; color:#1F8A70;}
 .admin-geo-progress{display:flex; flex-direction:column; gap:6px;}
@@ -5764,6 +5775,17 @@ button.geo-fact{cursor:pointer;}
 .kits-head-title{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#FC5200; -webkit-text-fill-color:#FC5200; padding-right:0;}
 .shop-wallet-actions{flex:0 0 auto;}
 .shop-wallet-line > .shop-wallet-num{align-self:baseline;}
+/* Narrow phones (03.12.2026, the check at 320–430px): where the number and «История» don't fit beside «Пополнить»
+   (a 320px phone, or a big balance), «История» moves under the number instead of slipping under the button.
+   Where they fit nothing changes. At 340px and less the two game tiles are 139px wide: the reels step back a little
+   so the arrow doesn't sit on them, and the name runs on under the arrow's corner (the arrow is up by the picture),
+   so «Секретный» is whole, not «Секретн…». */
+.shop-wallet-line{flex-wrap:wrap; row-gap:2px;}
+@media (max-width:340px){
+  .shop-games > .slots-card:not(:only-child) .slots-card-text,.shop-games > .secret-box-card .secret-box-card-text{width:calc(100% + 26px);}
+  .shop-games > .slots-card:not(:only-child) .slots-card-reels{transform:rotate(-3deg) scale(.74);}
+  .shop-games > .slots-card:not(:only-child):active .slots-card-reels{transform:rotate(-3deg) scale(.68);}
+}
 
 /* The try-on window, more compact (owner, 25.11.2026: the paid backgrounds' window was too tall, under Telegram's buttons). */
 .tryon-card{max-height:calc(100dvh - env(safe-area-inset-top) - var(--tg-safe-area-top, 0px) - 28px); overflow-y:auto; overscroll-behavior:contain;}

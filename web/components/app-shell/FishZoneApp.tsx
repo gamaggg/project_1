@@ -110,25 +110,26 @@ import {
   AdminPermissionsModal,
   AchievementsScreen,
   AchievementDetailScreen,
+  ShopScreen,
+  SlotsScreen,
+  SecretBoxAppScreen,
+  TopUpScreen,
+  GeoScreen,
+  SpeciesScreen,
+  FaqScreen,
+  PartnerStatsScreen,
+  AdminGeoScreen,
+  AdminStatsScreen,
+  AdminLimitsScreen,
+  AdminPartnersScreen,
   preloadLazyScreens,
 } from '@/components/app-shell/lazyScreens'
 import { CommentsSheet } from '@/components/app-shell/CommentsSheet'
 import { MapScreen, type MapScreenHandle } from '@/components/app-shell/screens/MapScreen'
 import { TerritoryScreen } from '@/components/app-shell/screens/TerritoryScreen'
 import { TerritoriesListScreen, type Mode as RatingMode } from '@/components/app-shell/screens/TerritoriesListScreen'
-import { ShopScreen } from '@/components/app-shell/screens/ShopScreen'
-import { SlotsScreen } from '@/components/app-shell/screens/SlotsScreen'
-import { SecretBoxAppScreen } from '@/components/app-shell/SecretBoxScreen'
-import { TopUpScreen } from '@/components/app-shell/StarsShop'
-import { GeoScreen } from '@/components/app-shell/screens/GeoScreen'
-import { AdminGeoScreen } from '@/components/app-shell/screens/AdminGeoScreen'
 import { BackButton } from '@/components/app-shell/BackButton'
 import { ChallengesScreen } from '@/components/app-shell/screens/ChallengesScreen'
-import { AdminStatsScreen } from '@/components/app-shell/screens/AdminStatsScreen'
-import { AdminLimitsScreen } from '@/components/app-shell/screens/AdminLimitsScreen'
-import { AdminPartnersScreen } from '@/components/app-shell/screens/AdminPartnersScreen'
-import { PartnerStatsScreen } from '@/components/app-shell/screens/PartnerStatsScreen'
-import { FaqScreen } from '@/components/app-shell/screens/FaqScreen'
 import { ClanListScreen } from '@/components/app-shell/screens/ClanListScreen'
 import { ClanScreen } from '@/components/app-shell/screens/ClanScreen'
 import { MyCatchesScreen } from '@/components/app-shell/screens/MyCatchesScreen'
@@ -138,7 +139,6 @@ import { ActivityScreen } from '@/components/app-shell/screens/ActivityScreen'
 import { ProfileScreen, EditProfileModal, ChangeColorModal } from '@/components/app-shell/screens/ProfileScreen'
 import { CityPickerModal } from '@/components/app-shell/CityPickerModal'
 import { UserProfileScreen, AvatarPreviewModal } from '@/components/app-shell/screens/UserProfileScreen'
-import { SpeciesScreen } from '@/components/app-shell/screens/SpeciesScreen'
 import { ReportPhotoModal } from '@/components/app-shell/screens/ReportPhotoModal'
 import { DeleteCatchModal } from '@/components/app-shell/screens/DeleteCatchModal'
 import { CatchPhotoScreen } from '@/components/app-shell/screens/CatchPhotoScreen'

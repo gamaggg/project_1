@@ -38,8 +38,24 @@ export const AchievementUnlockedModal = lazyComponent(() =>
   import('@/components/app-shell/screens/AchievementUnlockedModal').then((m) => m.AchievementUnlockedModal),
 )
 export const ClanBattleCeremony = lazyComponent(() => import('@/components/app-shell/ClanBattleCeremony').then((m) => m.ClanBattleCeremony))
+// Moved out of the startup bundle 03.12.2026: opened by many players, but not at launch — the shop and
+// what it leads to (slots, the secret box, top-up), «Где это?», the species screen, the FAQ (with its
+// texts in three languages) and a partner's own statistics. Preloaded once the app is idle, like the
+// screens above, so the first open still finds the code here.
+export const ShopScreen = lazyComponent(() => import('@/components/app-shell/screens/ShopScreen').then((m) => m.ShopScreen))
+export const SlotsScreen = lazyComponent(() => import('@/components/app-shell/screens/SlotsScreen').then((m) => m.SlotsScreen))
+export const SecretBoxAppScreen = lazyComponent(() => import('@/components/app-shell/SecretBoxScreen').then((m) => m.SecretBoxAppScreen))
+export const TopUpScreen = lazyComponent(() => import('@/components/app-shell/StarsShop').then((m) => m.TopUpScreen))
+export const GeoScreen = lazyComponent(() => import('@/components/app-shell/screens/GeoScreen').then((m) => m.GeoScreen))
+export const SpeciesScreen = lazyComponent(() => import('@/components/app-shell/screens/SpeciesScreen').then((m) => m.SpeciesScreen))
+export const FaqScreen = lazyComponent(() => import('@/components/app-shell/screens/FaqScreen').then((m) => m.FaqScreen))
+export const PartnerStatsScreen = lazyComponent(() => import('@/components/app-shell/screens/PartnerStatsScreen').then((m) => m.PartnerStatsScreen))
 
 // Admin tools — only preloaded for admins.
+export const AdminGeoScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminGeoScreen').then((m) => m.AdminGeoScreen))
+export const AdminStatsScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminStatsScreen').then((m) => m.AdminStatsScreen))
+export const AdminLimitsScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminLimitsScreen').then((m) => m.AdminLimitsScreen))
+export const AdminPartnersScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminPartnersScreen').then((m) => m.AdminPartnersScreen))
 export const AdminReportsScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminReportsScreen').then((m) => m.AdminReportsScreen))
 export const AdminActionsScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminActionsScreen').then((m) => m.AdminActionsScreen))
 export const AdminAccessScreen = lazyComponent(() => import('@/components/app-shell/screens/AdminAccessScreen').then((m) => m.AdminAccessScreen))
@@ -74,9 +90,21 @@ const everyone = [
   WeekTopModal,
   AchievementUnlockedModal,
   ClanBattleCeremony,
+  ShopScreen,
+  SlotsScreen,
+  SecretBoxAppScreen,
+  TopUpScreen,
+  GeoScreen,
+  SpeciesScreen,
+  FaqScreen,
+  PartnerStatsScreen,
 ]
 
 const adminOnly = [
+  AdminGeoScreen,
+  AdminStatsScreen,
+  AdminLimitsScreen,
+  AdminPartnersScreen,
   AdminReportsScreen,
   AdminActionsScreen,
   AdminAccessScreen,

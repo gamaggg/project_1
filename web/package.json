@@ -22,7 +22,7 @@
     "leaflet": "^1.9.4",
     "mapbox-gl": "^3.30.0",
     "mapbox-gl-leaflet": "^0.0.16",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "pdf-lib": "^1.17.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -35,7 +35,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "typescript": "^5"
   }
 }

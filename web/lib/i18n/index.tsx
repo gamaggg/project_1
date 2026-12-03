@@ -2,7 +2,7 @@
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { setCurrentLanguage } from '@/lib/i18n/runtime'
-import { TRANSLATION_READY, isLang, langFromLocale, translate, type Lang, type TKey, type TVars } from '@/lib/i18n/core'
+import { TRANSLATION_READY, hasDict, isLang, langFromLocale, loadDict, translate, type Lang, type TKey, type TVars } from '@/lib/i18n/core'
 
 export { LANGS, type Lang, type TKey } from '@/lib/i18n/core'
 
@@ -53,9 +53,27 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     // Syncing with the device's saved choice / Telegram's language — external
     // sources that only exist after mount.
     const detected = detectLang()
-    setCurrentLanguage(detected)
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLangState(detected)
+    const apply = () => {
+      setCurrentLanguage(detected)
+      setLangState(detected)
+    }
+    if (hasDict(detected)) {
+      apply()
+      return
+    }
+    // English or Georgian: its dictionary is fetched first (only Russian ships with the
+    // app, see loadDict), then the app switches to it. Not fetched (offline, no cached
+    // copy): the app stays Russian rather than show keys.
+    let cancelled = false
+    loadDict(detected).then(
+      () => {
+        if (!cancelled) apply()
+      },
+      () => {}
+    )
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   useEffect(() => {
