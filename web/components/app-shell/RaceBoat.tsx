@@ -318,10 +318,11 @@ function boatParts(uid: string, primary: string, secondary: string, crew: number
   )
 }
 
-// `unit` is px per boat unit. The clan's crest and the roster size sit above
-// the stern as a tag — the boat itself carries no flag. `skin`: the boat the clan
+// `unit` is px per boat unit. The clan's crest and its name (the roster size
+// where no name is given, e.g. the shop preview) sit above the stern as a tag —
+// the boat itself carries no flag. `skin`: the boat the clan
 // bought in its shop (an id of BOAT_LOOKS); none — the clan's own colours.
-export const RaceBoat = memo(function RaceBoat({ crest, crew, unit, skin = null }: { crest: unknown; crew: number; unit: number; skin?: string | null }) {
+export const RaceBoat = memo(function RaceBoat({ crest, crew, unit, skin = null, name }: { crest: unknown; crew: number; unit: number; skin?: string | null; name?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const c = resolveCrest(crest)
   const look = skin ? BOAT_LOOKS[skin] : undefined
@@ -339,7 +340,7 @@ export const RaceBoat = memo(function RaceBoat({ crest, crew, unit, skin = null 
       </svg>
       <span className="race-boat-tag">
         <ClanCrest crest={crest} size={15} />
-        <span>{tn('race.warPlayers', { count: crew })}</span>
+        <span className="race-boat-tag-text">{name ?? tn('race.warPlayers', { count: crew })}</span>
       </span>
     </span>
   )

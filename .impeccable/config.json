@@ -146,6 +146,27 @@
         "value": "cubic-bezier(.3, .7, .3, 1.2)",
         "createdAt": "2026-11-02T12:01:16.230Z",
         "reason": "Claude: one-shot celebratory pops in a game UI (sector claim, shield fill, item equipped, coin flip/hop), matching the app's existing overshoot pops (thumbPartIn); list and switch motion moved to ease-out-quint"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "brag-output-2026-11-02-alive/work/index.html"
+        ],
+        "createdAt": "2026-11-02T16:40:54.772Z",
+        "reason": "Claude: tracking is only on two short uppercase labels in the video (the «ОБНОВЛЕНИЕ 02.11» pill and the CATCHRANGE.COM · @CATCHRANGEBOT line), no body text"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(.2, 1.25, .35, 1)",
+        "createdAt": "2026-11-17T08:30:22.235Z",
+        "reason": "Owner required widget animations to match the app exactly; this is the app's .away-card awayDrop easing (web/app/globals.css)"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(.5, 0, .6, 1.4)",
+        "createdAt": "2026-11-17T08:30:22.264Z",
+        "reason": "Owner required widget animations to match the app exactly; this is the app's .away-face.by awayCharge easing (web/app/globals.css)"
       }
     ]
   }

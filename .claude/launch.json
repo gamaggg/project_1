@@ -4,7 +4,11 @@
     {
       "name": "fishzone-static",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8743"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8743"
+      ],
       "port": 8743
     },
     {
@@ -20,6 +24,15 @@
     {
       "name": "fishzone-web-running",
       "url": "http://localhost:3300"
+    },
+    {
+      "name": "clan-update-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/mag/Workspace/Project 1/.claude/worktrees/clan-update/web' && PATH='/Users/mag/Workspace/Project 1/.tools/node/bin':\"$PATH\" npx next dev -p 3310"
+      ],
+      "port": 3310
     }
   ]
 }

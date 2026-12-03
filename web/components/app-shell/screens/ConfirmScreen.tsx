@@ -3,7 +3,7 @@
 import { HexLoader } from '@/components/app-shell/HexLoader'
 import { useEffect, useRef, useState } from 'react'
 import { useCatchesByUser, useSpecies, useLastCatchChoices } from '@/lib/supabase/queries'
-import { CATEGORIES_BY_CITY, KIND_LABEL, METHODS, BAITS_BY_CITY, speciesBaseKey, speciesOfCity } from '@/lib/data/species'
+import { CATEGORIES_BY_CITY, KIND_LABEL, METHODS_BY_CITY, BAITS_BY_CITY, speciesBaseKey, speciesOfCity } from '@/lib/data/species'
 import { matchFishialSpecies } from '@/lib/data/fishSpeciesMatch'
 import { createClient } from '@/lib/supabase/client'
 import { cityForSectorId } from '@/lib/data/city'
@@ -97,6 +97,7 @@ export function ConfirmScreen({
   const city = cityForSectorId(territory.id)
   const categories = CATEGORIES_BY_CITY[city]
   const baits = BAITS_BY_CITY[city]
+  const methods = METHODS_BY_CITY[city]
   const { data: species = [] } = useSpecies()
   // The whole city's fish in one list (see SpeciesPicker).
   const speciesOptions = speciesOfCity(species, city)
@@ -130,7 +131,7 @@ export function ConfirmScreen({
   const [prefilled, setPrefilled] = useState(false)
   if (!prefilled && lastChoices && speciesOptions.length > 0) {
     setPrefilled(true)
-    const lastMethod = lastChoices.methods.find((m) => METHODS.includes(m))
+    const lastMethod = lastChoices.methods.find((m) => methods.includes(m))
     const lastBait = lastChoices.baits.find((b) => baits.includes(b))
     if (lastMethod && !method) {
       setMethod(lastMethod)
@@ -400,9 +401,9 @@ export function ConfirmScreen({
               {methodFromLast && <span className="species-guess-badge">{tn('catch.fromLast')}</span>}
             </label>
             <MethodPicker
-              methods={METHODS}
+              methods={methods}
               value={method}
-              frequent={(lastChoices?.frequentMethods ?? []).filter((m) => METHODS.includes(m))}
+              frequent={(lastChoices?.frequentMethods ?? []).filter((m) => methods.includes(m))}
               onChange={(m) => {
                 setMethodFromLast(false)
                 setMethod(m)

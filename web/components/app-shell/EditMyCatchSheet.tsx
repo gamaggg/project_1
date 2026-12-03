@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useEditMyCatch, useLastCatchChoices, useSpecies } from '@/lib/supabase/queries'
-import { BAITS_BY_CITY, METHODS, speciesOfCity } from '@/lib/data/species'
+import { BAITS_BY_CITY, METHODS_BY_CITY, speciesOfCity } from '@/lib/data/species'
 import { cityForSectorId } from '@/lib/data/city'
 import { formatWeightGrams } from '@/lib/format'
 import { useKeyboardInset } from '@/lib/useKeyboardInset'
@@ -64,7 +64,10 @@ export function EditMyCatchSheet({ c, onClose, onSaved }: { c: Catch; onClose: (
     const list = BAITS_BY_CITY[cityForSectorId(c.territoryId)]
     return c.bait && !list.includes(c.bait) ? [...list, c.bait] : list
   }, [c.territoryId, c.bait])
-  const methods = useMemo(() => (c.method && !METHODS.includes(c.method) ? [...METHODS, c.method] : METHODS), [c.method])
+  const methods = useMemo(() => {
+    const list = METHODS_BY_CITY[cityForSectorId(c.territoryId)]
+    return c.method && !list.includes(c.method) ? [...list, c.method] : list
+  }, [c.territoryId, c.method])
 
   // The whole city's fish, as in the catch form.
   const speciesOptions = useMemo(() => {

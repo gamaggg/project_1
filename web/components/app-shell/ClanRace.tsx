@@ -94,7 +94,7 @@ export function RaceRiver({
                 <span className="race-boat-pos">
                   <span className="race-trail" />
                   <span className="race-boat-bob">
-                    <RaceBoat crest={c.crest} crew={crews[i]} unit={unit} skin={boatSkins?.[c.id] ?? serverBoats?.[c.id] ?? null} />
+                    <RaceBoat crest={c.crest} crew={crews[i]} unit={unit} name={c.name} skin={boatSkins?.[c.id] ?? serverBoats?.[c.id] ?? null} />
                   </span>
                   {/* Crossed the line: sparks around the boat, which rests and glows. */}
                   {c.finishedAt && (

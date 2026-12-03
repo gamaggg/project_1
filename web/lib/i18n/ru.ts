@@ -1709,6 +1709,11 @@ export const ru = {
     worm: 'Червь',
     maggot: 'Опарыш',
     corn: 'Кукуруза',
+    bezmotylka: 'Безмотылка',
+    balancer: 'Балансир',
+    rattlin: 'Раттлин (виб)',
+    bloodworm: 'Мотыль',
+    livebait: 'Живец',
   },
   method: {
     spinning: 'Спиннинг',
@@ -1716,6 +1721,10 @@ export const ru = {
     float: 'Поплавочная удочка',
     fly: 'Нахлыст',
     tenkara: 'Тенкара',
+    iceJig: 'Зимняя мормышка',
+    iceFloat: 'Зимняя поплавочная удочка',
+    tipUp: 'Жерлицы',
+    iceSpoon: 'Блеснение со льда',
   },
   ach: {
     firstTitle: 'Первый улов',

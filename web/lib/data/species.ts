@@ -70,18 +70,30 @@ export function categoryForKind(kind: Database['public']['Enums']['territory_kin
   return kind === 'sea' ? 'marine' : 'freshwater'
 }
 
+// The base methods — also the «Всеядный» target (achievements.ts; the database's
+// _sync_achievements_for_user counts 5), so the winter ones below never raise it.
 export const METHODS = ['Спиннинг', 'Донная снасть', 'Поплавочная удочка', 'Нахлыст', 'Тенкара']
+
+// Ice fishing (added 03.12.2026): only the fresh-water cities, the sea ones don't freeze.
+const WINTER_METHODS = ['Зимняя мормышка', 'Зимняя поплавочная удочка', 'Жерлицы', 'Блеснение со льда']
+const WINTER_BAITS = ['Мормышка', 'Безмотылка', 'Балансир', 'Раттлин (виб)', 'Мотыль', 'Живец']
+
+export const METHODS_BY_CITY = Object.fromEntries(
+  cityIds.map((id) => [id, CITIES[id].theme === 'fresh' ? [...METHODS, ...WINTER_METHODS] : METHODS]),
+) as Record<CityId, string[]>
 
 const BAITS_BY_THEME: Record<'sea' | 'fresh', string[]> = {
   sea: ['Микроджиг', 'Силикон', 'Блесна', 'Воблер', 'Креветка', 'Морской червь', 'Навозный червь', 'Вертушка', 'Бомбарда', 'Пилькер', 'Булер', 'Мормышка', 'Мушка', 'Хлеб (тесто)'],
   fresh: ['Микроджиг', 'Блесна', 'Воблер', 'Червь', 'Опарыш', 'Кукуруза', 'Мушка', 'Хлеб (тесто)'],
 }
-export const BAITS_BY_CITY = Object.fromEntries(cityIds.map((id) => [id, BAITS_BY_THEME[CITIES[id].theme]])) as Record<CityId, string[]>
+export const BAITS_BY_CITY = Object.fromEntries(
+  cityIds.map((id) => [id, CITIES[id].theme === 'fresh' ? [...BAITS_BY_THEME.fresh, ...WINTER_BAITS] : BAITS_BY_THEME.sea]),
+) as Record<CityId, string[]>
 
-// Union across both cities' baits — used only as the "tried every bait"
-// achievement target, which is computed globally rather than per city (see
-// achievements.ts).
-export const ALL_BAITS = Array.from(new Set(Object.values(BAITS_BY_CITY).flat()))
+// Union of the base baits (without the winter ones) — used only as the "tried
+// every bait" achievement target, which is computed globally rather than per
+// city (see achievements.ts).
+export const ALL_BAITS = Array.from(new Set(Object.values(BAITS_BY_THEME).flat()))
 
 // Water types each city's map actually has — streams were merged into rivers,
 // and Moscow has no sea. 'stream' stays in the DB enum only so old rows and

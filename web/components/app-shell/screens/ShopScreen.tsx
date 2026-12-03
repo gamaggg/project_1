@@ -614,7 +614,10 @@ function BuffsSection({
   return (
     <div style={{ marginTop: 4, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {shownBuffs.map((buff) => {
-        const active = activeBuffs.find((a) => a.buffId === buff.id)
+        // A tide/echo that already fired keeps its row for the rest of its 7 days,
+        // but activate_buff lets the player buy the next one at once — so a used
+        // one doesn't count here (it showed «до ЧЧ:ММ» instead of the price).
+        const active = activeBuffs.find((a) => a.buffId === buff.id && !(buff.durationHours === null && a.consumed))
         return (
           <BuffRow
             key={buff.id}

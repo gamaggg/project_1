@@ -3726,6 +3726,7 @@ button.race-lane{cursor:pointer;}
 @keyframes rb-twinkle{0%,100%{opacity:0; transform:scale(.4)}50%{opacity:1; transform:scale(1)}}
 /* Crest and roster size above the stern. */
 .race-boat-tag{position:absolute; left:0; bottom:100%; margin-bottom:1px; display:flex; align-items:center; gap:4px; white-space:nowrap; font-size:10px; font-weight:800; line-height:1; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.5);}
+.race-boat-tag-text{max-width:150px; overflow:hidden; text-overflow:ellipsis;}
 .race-lane-empty{display:flex; align-items:center; justify-content:center; padding:0 40px;}
 .race-empty-text{font-size:12.5px; font-weight:700; color:rgba(255,255,255,.75); text-align:center;}
 

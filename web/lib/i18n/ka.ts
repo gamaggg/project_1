@@ -1705,6 +1705,11 @@ export const ka: Dict = {
     worm: 'ჭია',
     maggot: 'ჭიამატლა',
     corn: 'სიმინდი',
+    bezmotylka: 'უმატლო მორმიშკა',
+    balancer: 'ბალანსირი',
+    rattlin: 'რატლინი (ვიბი)',
+    bloodworm: 'მოტილი',
+    livebait: 'ცოცხალი სატყუარა',
   },
   method: {
     spinning: 'სპინინგი',
@@ -1712,6 +1717,10 @@ export const ka: Dict = {
     float: 'მცურავიანი ანკესი',
     fly: 'ფლაიფიშინგი',
     tenkara: 'ტენკარა',
+    iceJig: 'ზამთრის მორმიშკა',
+    iceFloat: 'ზამთრის მცურავიანი ანკესი',
+    tipUp: 'ჟერლიცები',
+    iceSpoon: 'ყინულიდან ბლესნაობა',
   },
   ach: {
     firstTitle: 'პირველი დაჭერა',

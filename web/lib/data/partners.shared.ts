@@ -24,13 +24,13 @@ export const PARTNER_CONTACTS = {
   phone: '+995 595 509 668',
 }
 
-// Figures from the database on 23.11.2026 (404 registered, not blocked; 197 of them in Batumi and 204 in Moscow
-// and the region; Batumi shows «200+» by the owner's decision of 23.11.2026, three short of 200; 1 734 catches, admins' included (owner's decision 23.11.2026);
-// 12 cities in the game). Rounded down with a plus. Update before a new wave of outreach.
+// Figures from the database on 01.12.2026 (408 registered, not blocked; 201 of them in Batumi and 205 in Moscow
+// and the region; 1 941 catches, admins' included (owner's decision 23.11.2026); 12 cities in the game).
+// Rounded down with a plus; figures only go up (Batumi «200+» set by the owner on 23.11.2026 at 197). Update before a new wave of outreach.
 export const PARTNER_STATS = {
   players: '400+',
   city: { batumi: '200+', moscow: '200+' } as Record<PartnerCity, string>,
-  catches: '1\u00A0700+',
+  catches: '1\u00A0900+',
   cities: '12',
 }
 

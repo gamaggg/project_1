@@ -1703,6 +1703,11 @@ export const en: Dict = {
     worm: 'Worm',
     maggot: 'Maggot',
     corn: 'Corn',
+    bezmotylka: 'Baitless jig',
+    balancer: 'Ice jigging minnow',
+    rattlin: 'Rattlin (vib)',
+    bloodworm: 'Bloodworm',
+    livebait: 'Live bait',
   },
   method: {
     spinning: 'Spinning',
@@ -1710,6 +1715,10 @@ export const en: Dict = {
     float: 'Float rod',
     fly: 'Fly fishing',
     tenkara: 'Tenkara',
+    iceJig: 'Ice jig (mormyshka)',
+    iceFloat: 'Ice float rod',
+    tipUp: 'Tip-ups',
+    iceSpoon: 'Ice jigging',
   },
   ach: {
     firstTitle: 'First catch',
