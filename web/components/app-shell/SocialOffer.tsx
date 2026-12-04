@@ -6,6 +6,7 @@ import { useAuth } from '@/components/providers/AuthProvider'
 import { SocialLinks } from '@/components/app-shell/SocialLinks'
 import { tourLocked } from '@/lib/tourLock'
 import { useUiState } from '@/lib/uiState'
+import { useNow } from '@/lib/useNow'
 import { tn } from '@/lib/i18n/runtime'
 
 // Once per account (and per device, for a device that cannot reach the
@@ -25,6 +26,7 @@ export function SocialOffer({ blocked, memberSince }: { blocked: boolean; member
   const ui = useUiState()
   const [seenHere, setSeenHere] = useState<boolean | null>(null)
   const [open, setOpen] = useState(false)
+  const now = useNow()
 
   useEffect(() => {
     if (!user) return
@@ -38,7 +40,7 @@ export function SocialOffer({ blocked, memberSince }: { blocked: boolean; member
     setSeenHere(seen)
   }, [user])
 
-  const settled = !!memberSince && Date.now() - new Date(memberSince).getTime() >= DAY_MS
+  const settled = !!memberSince && now - new Date(memberSince).getTime() >= DAY_MS
   const seenOnAccount = ui.state?.[UI_KEY] === true
   const due = !!user && ui.ready && seenHere === false && !seenOnAccount && settled && !blocked && !open
 

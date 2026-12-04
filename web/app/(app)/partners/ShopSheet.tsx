@@ -69,12 +69,16 @@ export function ShopSheet({ doc, city, open, promo, week, coords, onClose, inlin
     }
   }, [open, onClose, inline])
 
-  useEffect(() => {
+  // Closed: forget how far it was dragged and replay the rise next time (adjusted while
+  // rendering when `open` changes, like `pulse` above, not in an effect).
+  const [seenOpen, setSeenOpen] = useState(open)
+  if (open !== seenOpen) {
+    setSeenOpen(open)
     if (!open) {
       setShown(false)
       setDragY(0)
     }
-  }, [open])
+  }
 
   const onGallery = () => {
     const el = galleryRef.current

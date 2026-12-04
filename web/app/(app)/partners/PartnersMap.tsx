@@ -76,9 +76,13 @@ export function PartnersMap({ city, shopName, discount, promo, week, opened, onO
   const markerRef = useRef<L.Marker | null>(null)
   const leafletRef = useRef<typeof L | null>(null)
   const onOpenRef = useRef(onOpen)
-  onOpenRef.current = onOpen
   const latest = useRef({ shopName, discount, promo, week, opened })
-  latest.current = { shopName, discount, promo, week, opened }
+  // Refreshed after each render (not during it); declared before the map's effect, so
+  // the map reads this render's values when it is built.
+  useEffect(() => {
+    onOpenRef.current = onOpen
+    latest.current = { shopName, discount, promo, week, opened }
+  })
 
   useEffect(() => {
     const box = boxRef.current

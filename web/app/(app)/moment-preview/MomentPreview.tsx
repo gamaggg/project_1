@@ -57,22 +57,22 @@ export function MomentPreview() {
   // the pill and its sheet read this from the query cache, as in the app.
   const queryClient = useQueryClient()
   const [newbie, setNewbie] = useState(false)
-  const newbieData = useRef({
+  const [newbieData] = useState(() => ({
     eligible: true,
     claimed: false,
     reward: 100,
     newbie_until: new Date(Date.now() + (4 * 24 + 3) * 3_600_000).toISOString(),
     steps: { catch: false, treasury: false, daily: false, fortify: false, challenge: false, clan: false },
-  })
+  }))
   // The pill refetches on tap; signed out here, that comes back empty — put the
   // made-up newcomer back each time.
   useEffect(() => {
     if (!newbie) return
     const key = ['first-steps', null]
-    queryClient.setQueryData(key, newbieData.current)
+    queryClient.setQueryData(key, newbieData)
     return queryClient.getQueryCache().subscribe((e) => {
-      if (e.query.queryHash === JSON.stringify(key) && e.query.state.data !== newbieData.current && e.query.state.status !== 'pending')
-        queueMicrotask(() => queryClient.setQueryData(key, newbieData.current))
+      if (e.query.queryHash === JSON.stringify(key) && e.query.state.data !== newbieData && e.query.state.status !== 'pending')
+        queueMicrotask(() => queryClient.setQueryData(key, newbieData))
     })
   }, [newbie, queryClient])
   function showNewbie() {
