@@ -978,6 +978,12 @@ html.has-lightbox:root .bottomnav::after{
    sets display:block on every marker icon, which pushed the flame into the
    corner. */
 .leaflet-marker-icon.hot-sector-badge{display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:#FC5200; box-shadow:0 0 0 2px #fff, 0 3px 10px rgba(252,82,0,.55); pointer-events:none;}
+/* The owner's face one zoom step out from the labels (LeafletMap drawFaces): a round avatar with a white ring;
+   on a hot sector the ring turns orange and a small flame sits on its shoulder. */
+.leaflet-marker-icon.sector-face{pointer-events:none;}
+.sector-face .leaflet-territory-avatar{width:24px; height:24px; border-width:2px; font-size:9px; box-shadow:0 2px 6px rgba(23,24,27,0.35);}
+.sector-face.hot .leaflet-territory-avatar{border-color:#FC5200; box-shadow:0 0 0 1.5px #fff, 0 3px 10px rgba(252,82,0,.5);}
+.sector-face-flame{position:absolute; top:-5px; right:-6px; width:14px; height:14px; border-radius:50%; background:#FC5200; box-shadow:0 0 0 1.5px #fff; display:flex; align-items:center; justify-content:center;}
 .leaflet-territory-label.hot{display:flex; align-items:center; gap:2px; padding:2px 6px 2px 4px; background:#FC5200; box-shadow:0 0 0 1.5px #fff, 0 2px 8px rgba(252,82,0,.5);}
 .leaflet-territory-label.hot svg{flex:0 0 auto; display:block;}
 
@@ -1564,12 +1570,14 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
   display:flex; flex-direction:column; align-items:center; gap:12px;
   z-index:500;
 }
+/* Half-see-through (04.12.2026): the buttons stood over the sectors at the right edge and hid them. */
 .map-control-group{
   display:flex; flex-direction:column;
-  background:rgba(255,255,255,0.95);
+  background:rgba(255,255,255,0.5);
   border-radius:14px;
-  box-shadow:var(--shadow);
-  backdrop-filter: blur(6px);
+  box-shadow:0 2px 8px rgba(23,24,27,0.12);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   overflow:hidden;
 }
 .map-control-btn{
@@ -1577,12 +1585,13 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
   display:flex; align-items:center; justify-content:center;
   background:none; border:none; cursor:pointer; padding:0;
 }
-.map-control-group .map-control-btn + .map-control-btn{border-top:1px solid var(--line);}
+.map-control-group .map-control-btn + .map-control-btn{border-top:1px solid rgba(23,24,27,0.08);}
 .map-control-locate{
-  background:rgba(255,255,255,0.95);
+  background:rgba(255,255,255,0.5);
   border-radius:50%;
-  box-shadow:var(--shadow);
-  backdrop-filter: blur(6px);
+  box-shadow:0 2px 8px rgba(23,24,27,0.12);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 /* Super-admin multi-select for bulk sector deletion (long-press a sector on
    the map to start/extend it) — see MapScreen.tsx/LeafletMap.tsx. Top-center,

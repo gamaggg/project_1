@@ -86,6 +86,10 @@ export type SectorMoment = {
 export type GeoMarks = { picked: string | null; answer: string | null; spot: [number, number] | null; dim: boolean }
 
 const LABEL_MIN_ZOOM = 14
+// One zoom step further out than the labels (04.12.2026): the labels are gone, but a sector is still big
+// enough for one round face — the player who took it (the owner, not the clan-mates holding a part).
+// Further out still, no faces: only the hot sectors' flames.
+const FACE_ZOOM_SPAN = 1
 // The same zoom shows a sector bigger the further north the city is (web mercator
 // stretches by 1/cos(latitude)): Moscow at Batumi's zoom looks ~1.3× closer. Zooms
 // in this file are written for Batumi and carried to Moscow with a fixed shift, so a
@@ -366,6 +370,8 @@ export const LeafletMap = forwardRef<
     const markersLayerRef = useRef<L.LayerGroup | null>(null)
     const labelsLayerRef = useRef<L.LayerGroup | null>(null)
     const hotBadgesLayerRef = useRef<L.LayerGroup | null>(null)
+    // The owners' faces one zoom step out from the labels (see FACE_ZOOM_SPAN), rebuilt with the labels.
+    const facesLayerRef = useRef<L.LayerGroup | null>(null)
     // Last set `draw` was given, so the viewport-driven label rebuild below
     // can run from a map event without re-running the whole polygon pass.
     const territoriesRef = useRef<Territory[]>([])
@@ -677,8 +683,8 @@ export const LeafletMap = forwardRef<
       const labelsLayer = labelsLayerRef.current
       if (!L || !map || !labelsLayer) return
       labelsLayer.clearLayers()
+      facesLayerRef.current?.clearLayers()
       labelMarkersRef.current = new Map()
-      if (map.getZoom() < withShift(LABEL_MIN_ZOOM, zoomShiftRef.current)) return
       const keepLabel = (id: string, marker: L.Marker) => {
         const list = labelMarkersRef.current.get(id)
         if (list) list.push(marker)
@@ -689,6 +695,17 @@ export const LeafletMap = forwardRef<
       // edge — the strip just outside the viewport is already built by the
       // time a drag brings it in.
       const bounds = map.getBounds().pad(0.3)
+      const labelZoom = withShift(LABEL_MIN_ZOOM, zoomShiftRef.current)
+      // The other way round for the hot-sector badges: they stand in for the labels' flame when the labels
+      // are hidden — except where the owners' faces show, which bring the flames with them (see drawFaces).
+      const badges = hotBadgesLayerRef.current
+      const wantBadges = map.getZoom() < labelZoom && !inFaceZoom(map.getZoom())
+      if (badges && wantBadges && !map.hasLayer(badges)) badges.addTo(map)
+      if (badges && !wantBadges && map.hasLayer(badges)) map.removeLayer(badges)
+      if (map.getZoom() < labelZoom) {
+        if (inFaceZoom(map.getZoom())) drawFaces(bounds, keepLabel)
+        return
+      }
       territoriesRef.current.forEach((t) => {
         if (!bounds.contains([t.lat, t.lng])) return
         const isOccupied = t.status !== 'free' && !!t.ownerId && !plainRef.current
@@ -732,6 +749,45 @@ export const LeafletMap = forwardRef<
           interactive: false,
         }).addTo(labelsLayer)
         keepLabel(t.id, marker)
+      })
+    }
+
+    // Between the far zoom and the labels: each held sector shows one round face, its owner's — the one who
+    // took it, even when clan-mates hold parts of it. A hot sector's face gets an orange ring and a small
+    // flame; a hot sector nobody holds keeps the plain flame badge (the hot-badge layer is off here, so the
+    // flame is drawn with the faces and never stacks under a face). Not on the «Кланы» layer — that one shows
+    // crests and headquarters — and not in «Где это?».
+    function inFaceZoom(z: number) {
+      const labelZoom = withShift(LABEL_MIN_ZOOM, zoomShiftRef.current)
+      return z < labelZoom && z >= labelZoom - FACE_ZOOM_SPAN && !clanLayerRef.current && !plainRef.current
+    }
+
+    function drawFaces(bounds: L.LatLngBounds, keep: (id: string, marker: L.Marker) => void) {
+      const L = leafletRef.current
+      const layer = facesLayerRef.current
+      if (!L || !layer) return
+      territoriesRef.current.forEach((t) => {
+        if (!bounds.contains([t.lat, t.lng])) return
+        const hot = isHotNow(t)
+        const held = t.status !== 'free' && !!t.ownerId && !selectedIdsRef.current?.has(t.id)
+        if (!held && !hot) return
+        const marker = held
+          ? L.marker([t.lat, t.lng], {
+              icon: L.divIcon({
+                className: `sector-face${hot ? ' hot' : ''}`,
+                html: `<div class="leaflet-territory-avatar">${avatarInnerHtml(t.ownerAvatarUrl, t.ownerDisplayName)}</div>${hot ? `<span class="sector-face-flame">${hotFlameSvg(7, '#fff')}</span>` : ''}`,
+                iconSize: [24, 24],
+                iconAnchor: [12, 12],
+              }),
+              interactive: false,
+              keyboard: false,
+            })
+          : L.marker([t.lat, t.lng], {
+              icon: L.divIcon({ className: 'hot-sector-badge', html: hotFlameSvg(12, '#fff'), iconSize: [22, 22], iconAnchor: [11, 11] }),
+              interactive: false,
+              keyboard: false,
+            })
+        keep(t.id, marker.addTo(layer))
       })
     }
 
@@ -991,6 +1047,7 @@ export const LeafletMap = forwardRef<
         markersLayerRef.current = L.layerGroup().addTo(map)
         labelsLayerRef.current = L.layerGroup()
         hotBadgesLayerRef.current = L.layerGroup()
+        facesLayerRef.current = L.layerGroup().addTo(map)
         // Only ever holds the one highlighted sector, so it doesn't need the
         // polygon canvas's wide swipe buffer — at 0.6 this <svg> (and the
         // compositing layer its glow filter gets) was 2.2× the viewport.
@@ -1062,11 +1119,7 @@ export const LeafletMap = forwardRef<
           const show = map.getZoom() >= withShift(LABEL_MIN_ZOOM, zoomShiftRef.current)
           if (show && !map.hasLayer(labelsLayerRef.current!)) labelsLayerRef.current!.addTo(map)
           if (!show && map.hasLayer(labelsLayerRef.current!)) map.removeLayer(labelsLayerRef.current!)
-          // The other way round for the hot-sector badges: they stand in for
-          // the labels' flame when the labels are hidden.
-          const badges = hotBadgesLayerRef.current!
-          if (!show && !map.hasLayer(badges)) badges.addTo(map)
-          if (show && map.hasLayer(badges)) map.removeLayer(badges)
+          // The hot-sector badges are put on and taken off in drawLabels (they depend on the layer too).
         }
         map.on('zoomend', updateLabelVisibility)
         // Labels only exist for the current viewport (see drawLabels), so
