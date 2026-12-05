@@ -16,7 +16,7 @@ export const FAQ_EN: FaqSection[] = [
             'An advent calendar until New Year: from 5 to 31 December a new door with a surprise gift every day.',
             'Holiday challenges: during the holiday the light challenge of the week is a New Year one, worth 40–60 coins.',
             'The New Year collection in the Shop and 40% off coins and keys for Stars until 15 January.',
-            '«My year in RANGE»: your 2026 — catches, days on the water, species, sectors, best catch. Share it as a story picture. From 25 December it pops up when you open the app, sits as a sticker on the map and as a card on the New Year screen.',
+            '«My year in RANGE»: your 2026 — catches, days on the water, species, sectors, best catch. Share it as a story picture. It is available right away and counts up to today: it pops up once when you open the app, sits as a sticker on the map and as a card on the New Year screen.',
             'On 31 December the bot congratulates you with a short summary of your year.',
           ],
           'Snow on the map is turned off in your profile, in the settings at the bottom of the screen.',

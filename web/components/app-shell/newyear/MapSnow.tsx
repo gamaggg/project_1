@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
+import { SNOWFLAKE_PATH } from '@/lib/newYear'
 
 // Снег над картой (Новый год, 04.12.2026). Один холст 2D поверх карты, сквозь него всё нажимается
 // (pointer-events: none). Бережём слабые телефоны: плотность 1× (без двойного разрешения — хлопья круглые и мягкие,
@@ -132,8 +133,7 @@ export function MapSnow() {
 export function SnowToggleIcon({ on }: { on: boolean }) {
   return (
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={on ? '#2F7BEF' : '#9AA0AA'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" />
-      <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.7 10.4l3.4-.9-.9-3.4M20.3 13.6l-3.4.9.9 3.4M6.2 17.9l.9-3.4-3.4-.9M17.8 6.1l-.9 3.4 3.4.9" />
+      <path d={SNOWFLAKE_PATH} />
       {!on && <path d="M4 4l16 16" stroke="#E2261C" strokeWidth="2.2" />}
     </svg>
   )

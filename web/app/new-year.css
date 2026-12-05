@@ -106,7 +106,7 @@
 .ny-shop-head::after {
   /* Снежинки по углу: тот же рисунок, что у кнопки снега на карте. */
   content: ''; position: absolute; right: -14px; top: -14px; width: 92px; height: 92px; opacity: .22;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9.5 3.5L12 6l2.5-2.5M3.38 9.92L6.8 9l-.91-3.42M5.89 18.42L6.8 15l-3.42-.92M14.5 20.5L12 18l-2.5 2.5M20.62 14.08L17.2 15l.91 3.42M18.11 5.58L17.2 9l3.42.92'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ny-shop-head { display: flex; align-items: center; gap: 12px; }
 .ny-shop-head-text { position: relative; z-index: 1; flex: 1; min-width: 0; }
@@ -509,3 +509,71 @@ button.ny-card { cursor: pointer; }
 /* Карточка «Мой год» на экране «Новый год» с 25 декабря (YearTopCard inline): та же, что окно, во всю ширину. */
 .unlock-modal-card.ny-year-top.inline { max-width: none; margin: 0 0 14px; padding: 26px 20px 20px; }
 .ny-year-top.inline .ny-year-top-body { margin-bottom: 18px; }
+
+/* ---------- «Мой год»: пробный слайд в новом стиле (05.12.2026, на согласование) ----------
+   Фон — StoryBg (canvas): из чёрного загорается неоновый контур, потом заливается цвет.
+   Текст проявляется из темноты: сначала тусклый и размытый, потом ярко-жёлтый. */
+.ny-v2-tunnel { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; filter: blur(2.5px) saturate(1.2); pointer-events: none; }
+.ny-v2 { justify-content: center; gap: 0; padding: 0 22px; text-align: left; align-items: stretch; color: #FFF35C; text-shadow: 0 2px 14px rgba(60, 0, 0, .35); }
+.ny-v2-lead { align-self: center; margin-bottom: 26px; font-size: 17px; font-weight: 700; text-align: center; animation: nyV2In 1.1s .5s both; }
+.ny-v2-list { display: flex; flex-direction: column; gap: 18px; }
+.ny-v2-row { display: flex; align-items: center; gap: 14px; animation: nyV2In 1.1s calc(.75s + var(--i) * .14s) both; }
+.ny-v2-place { width: 40px; flex: none; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.ny-v2-tile { flex: none; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: rgba(255, 255, 255, .92); box-shadow: 0 12px 30px rgba(60, 0, 0, .35); }
+.ny-v2-fish { width: 64px; height: 40px; object-fit: contain; }
+.ny-v2-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ny-v2-text b { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 27px; font-weight: 800; line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ny-v2-text span { font-size: 16px; font-weight: 600; opacity: .92; }
+.ny-v2-total { align-self: center; margin-top: 30px; font-size: 15px; font-weight: 800; animation: nyV2In 1.1s calc(.9s + 5 * .14s) both; }
+/* Проявление из темноты: прозрачный и размытый → тусклый → яркий. */
+@keyframes nyV2In {
+  0% { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(10px) brightness(.4); }
+  45% { opacity: .55; transform: translateY(4px); filter: blur(2px) brightness(.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1.2); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ny-v2-lead, .ny-v2-row, .ny-v2-total { animation: none; } }
+
+/* «Мой год» в новом стиле — все слайды (05.12.2026). Фон — StoryBg на чёрном; текст жёлтый, крупный жирный,
+   проявляется из темноты по очереди (сначала тусклый и размытый, потом яркий). */
+.ny-yr-v2 { background: #000; }
+.ny-yr-v2 .ny-yr-snow { opacity: .3; }
+.ny-yr-v2 .ny-yr-hearts { display: none; }
+.ny-yr-v2 .ny-yr-slide-wrap { animation: none; }
+.ny-yr-v2 .ny-yr-slide { color: #FFF35C; text-shadow: 0 2px 16px rgba(0, 0, 0, .35); }
+.ny-yr-v2 .ny-yr-slide:not(.ny-v2) > * { animation: nyV2In 1.1s both; animation-delay: .5s; }
+.ny-yr-v2 .ny-yr-slide:not(.ny-v2) > :nth-child(2) { animation-delay: .64s; }
+.ny-yr-v2 .ny-yr-slide:not(.ny-v2) > :nth-child(3) { animation-delay: .78s; }
+.ny-yr-v2 .ny-yr-slide:not(.ny-v2) > :nth-child(4) { animation-delay: .92s; }
+.ny-yr-v2 .ny-yr-slide:not(.ny-v2) > :nth-child(5) { animation-delay: 1.06s; }
+.ny-yr-v2 .ny-yr-slide:not(.ny-v2) > :nth-child(n + 6) { animation-delay: 1.2s; }
+.ny-yr-v2 .ny-yr-kicker { font-size: 16px; font-weight: 700; text-transform: none; letter-spacing: 0; color: #FFF35C; opacity: .92; }
+.ny-yr-v2 .ny-yr-title { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+.ny-yr-v2 .ny-yr-huge { font-size: 110px; letter-spacing: -.04em; }
+.ny-yr-v2 .ny-yr-big { font-size: 76px; letter-spacing: -.03em; }
+.ny-yr-v2 .ny-yr-caption { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 26px; opacity: 1; }
+.ny-yr-v2 .ny-yr-line { font-size: 16px; font-weight: 600; opacity: .92; }
+.ny-yr-v2 .ny-yr-name { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 30px; }
+.ny-yr-v2 .ny-yr-avatar { box-shadow: 0 0 0 4px #FFF35C, 0 14px 34px rgba(0, 0, 0, .4); }
+.ny-yr-v2 .ny-yr-year span { background: none; color: #FFF35C; -webkit-background-clip: border-box; background-clip: border-box; }
+.ny-yr-v2 .ny-yr-chip, .ny-yr-v2 .ny-yr-fav { background: rgba(0, 0, 0, .22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #FFF35C; }
+.ny-yr-v2 .ny-yr-fav-hex { background: #FFF35C; }
+.ny-yr-v2 .ny-yr-cal { width: 168px; border-radius: 26px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 243, 92, .35); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); color: #FFF35C; box-shadow: 0 18px 44px rgba(0, 10, 40, .35), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.ny-yr-v2 .ny-yr-cal-m { background: none; color: #FFF35C; border-bottom: 1px solid rgba(255, 243, 92, .25); padding: 10px 0 8px; font-size: 15px; }
+.ny-yr-v2 .ny-yr-cal-d { padding: 4px 0 14px; font-size: 96px; letter-spacing: -.04em; text-shadow: 0 6px 26px rgba(255, 243, 92, .35); }
+.ny-yr-v2 .ny-yr-bar-fill { background: rgba(255, 243, 92, .35); }
+.ny-yr-v2 .ny-yr-bar.best .ny-yr-bar-fill { background: #FFF35C; box-shadow: 0 0 22px rgba(255, 243, 92, .6); }
+.ny-yr-v2 .ny-yr-rank { color: #FFF35C; text-shadow: 0 8px 34px rgba(255, 243, 92, .4); }
+.ny-yr-v2 .ny-yr-slide > .ny-yr-persona-badge.ny-yr-persona-badge { animation: nyV2In 1.1s .64s both; background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 243, 92, .45); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: 0 18px 44px rgba(0, 30, 15, .35), inset 0 1px 0 rgba(255, 255, 255, .25); }
+/* Значок характера стоит ровно, без вращения; только мягко дышит свечение. */
+.ny-yr-v2 .ny-yr-persona-badge span { width: 100%; height: 100%; background: radial-gradient(circle, rgba(255, 243, 92, .22), transparent 68%); color: #FFF35C; animation: nyV2Breathe 3.2s ease-in-out 1.6s infinite; }
+.ny-yr-v2 .ny-yr-persona-badge svg { width: 72px; height: 72px; filter: drop-shadow(0 0 14px rgba(255, 243, 92, .45)); }
+@keyframes nyV2Breathe { 50% { transform: scale(1.06); filter: brightness(1.15); } }
+.ny-yr-v2 .ny-yr-persona-name { font-size: 40px; text-transform: none; letter-spacing: -.02em; }
+.ny-yr-v2 .ny-yr-grid > div { background: rgba(0, 0, 0, .22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ny-yr-v2 .ny-yr-grid span { color: #FFF35C; opacity: .85; }
+.ny-yr-v2 .ny-yr-wish { color: #FFF35C; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 22px; }
+.ny-yr-v2 .ny-yr-actions { animation: nyV2In 1.1s 1.2s both; }
+.ny-yr-v2 .ny-yr-actions .btn-primary { background: #FFF35C; color: #1A1400; border-radius: 999px; }
+.ny-yr-v2 .ny-yr-actions .btn-secondary { border-radius: 999px; color: #FFF35C; border-color: rgba(255, 243, 92, .4); background: rgba(0, 0, 0, .25); }
+@media (prefers-reduced-motion: reduce) { .ny-yr-v2 .ny-yr-slide > *, .ny-yr-v2 .ny-yr-actions, .ny-yr-v2 .ny-yr-persona-badge span { animation: none !important; } }
+

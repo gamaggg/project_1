@@ -11,7 +11,7 @@ import { useAuth } from '@/components/providers/AuthProvider'
 import { useProfile } from '@/lib/supabase/queries'
 import { useClaimNyAdvent, useNyAdvent, useYearRecap, type AdventClaim, type AdventState, type YearRecap } from '@/lib/supabase/queries/newYear'
 import { DEFAULT_TERRITORY_COLOR } from '@/lib/data/territoryColors'
-import { NY_COLLECTION_DISCOUNT, NY_ITEMS, NY_SALE_PERCENT, isAdventOver, isNySaleActive, YEAR_TOP_FROM } from '@/lib/newYear'
+import { NY_COLLECTION_DISCOUNT, NY_ITEMS, NY_SALE_PERCENT, isAdventOver, isNySaleActive } from '@/lib/newYear'
 import { useNow } from '@/lib/useNow'
 import { useI18n } from '@/lib/i18n'
 import { tn } from '@/lib/i18n/runtime'
@@ -32,8 +32,6 @@ export type NewYearBodyProps = {
   onOpenTopUp: () => void
   // Для отчёта: показать скидку независимо от даты.
   saleOn?: boolean
-  // Для отчёта: показать карточку «Мой год» как с 25 декабря.
-  yearTopOn?: boolean
 }
 
 // Полночь 1 января по времени устройства.
@@ -65,13 +63,12 @@ function Countdown() {
 
 const HERO_BULBS = 11
 
-export function NewYearBody({ advent, onClaim, year, yearUserId, skinColor, onOpenShop, onOpenTopUp, saleOn, yearTopOn }: NewYearBodyProps) {
+export function NewYearBody({ advent, onClaim, year, yearUserId, skinColor, onOpenShop, onOpenTopUp, saleOn }: NewYearBodyProps) {
   const { lang } = useI18n()
   const [yearOpen, setYearOpen] = useState(false)
   const sale = saleOn ?? isNySaleActive()
-  // С 25 декабря (дата устройства) вместо тизера — карточка итогов, как окно «Мой год», и она идёт сразу под шапкой.
-  const [yearTopDate] = useState(() => Date.now() >= YEAR_TOP_FROM)
-  const yearTop = !!year && (yearTopOn ?? yearTopDate)
+  // Есть итоги — сразу карточка, как окно «Мой год», под шапкой; тизер остаётся, только пока итогов нет.
+  const yearTop = !!year
   return (
     <div className="ny-screen">
       <div className="ny-hero">

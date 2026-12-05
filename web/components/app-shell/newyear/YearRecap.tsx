@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { CoinIcon } from '@/components/app-shell/CoinIcon'
 import { FishDrawing } from '@/components/app-shell/FishDrawing'
 import { NewYearSnowfall } from '@/components/app-shell/newyear/NewYearLoading'
+import { StoryBg, type StoryBgVariant } from '@/components/app-shell/newyear/StoryBg'
 import type { YearRecap } from '@/lib/supabase/queries/newYear'
 import { CITIES } from '@/lib/data/city'
 import { localSpeciesName } from '@/lib/data/species'
@@ -21,20 +22,21 @@ import { nameInitials } from '@/lib/initials'
 // рисует картинкой 1080×1920 для истории, app/api/year-story/[userId]). Слайд без данных пропускается.
 
 type SlideId = 'intro' | 'catches' | 'first' | 'months' | 'species' | 'best' | 'likes' | 'sectors' | 'rank' | 'persona' | 'final'
-const SLIDE_MS = 5600
+const SLIDE_MS = 8000
 
-const BG: Record<SlideId, [string, string, string]> = {
-  intro: ['linear-gradient(160deg,#C8211A 0%,#8E140E 70%,#5C0B07 100%)', '#FFD25E', '#FF6B4A'],
-  catches: ['linear-gradient(160deg,#FC5200 0%,#B53400 100%)', '#FFD25E', '#FF2E63'],
-  first: ['linear-gradient(160deg,#123A5A 0%,#06142B 100%)', '#7DFFCF', '#5AA9FF'],
-  months: ['linear-gradient(160deg,#0B1230 0%,#14245A 100%)', '#5AA9FF', '#C77DFF'],
-  species: ['linear-gradient(160deg,#0E5B4A 0%,#06372C 100%)', '#38E1A0', '#FFD25E'],
-  best: ['linear-gradient(160deg,#141821 0%,#05070B 100%)', '#FFD25E', '#5AA9FF'],
-  likes: ['linear-gradient(160deg,#FF2E63 0%,#9E0F3A 100%)', '#FFB3C7', '#FFD25E'],
-  sectors: ['linear-gradient(160deg,#FC5200 0%,#C23A00 100%)', '#FFD25E', '#FF2E63'],
-  rank: ['linear-gradient(160deg,#3A1C8C 0%,#160A40 100%)', '#FFD25E', '#FF4FA3'],
-  persona: ['linear-gradient(160deg,#0B1230 0%,#2A0F4A 100%)', '#FF4FA3', '#38E1A0'],
-  final: ['linear-gradient(160deg,#C8211A 0%,#6E0F0A 100%)', '#FFD25E', '#FF6B4A'],
+// Живой фон каждого слайда (StoryBg): мотив и цвета. Шестиугольники — только у видов рыбы и секторов.
+const SCENE: Record<SlideId, [StoryBgVariant, string, string]> = {
+  intro: ['rays', '#B0127A', '#FF7AD9'],
+  catches: ['ripples', '#E85A00', '#FFB37A'],
+  first: ['arcs', '#1557D6', '#8EC2FF'],
+  months: ['waves', '#6A2BD9', '#C9A8FF'],
+  species: ['tunnel', '#E3122B', '#FF9AA6'],
+  best: ['spot', '#0A8C7A', '#7FFFE0'],
+  likes: ['bubbles', '#E0156B', '#FF9CC6'],
+  sectors: ['honey', '#D9361C', '#FFC07A'],
+  rank: ['stripes', '#3B2BD9', '#9FA8FF'],
+  persona: ['aurora', '#0E9A4C', '#9DFFC9'],
+  final: ['rays', '#C8211A', '#FFD25E'],
 }
 
 function slidesOf(d: YearRecap): SlideId[] {
@@ -69,6 +71,17 @@ const PERSONA_PATH: Record<Persona, string> = {
   machine: 'M13 2.5L5 13.5h6l-1 8 8-11h-6z',
   regular: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8',
   rookie: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z',
+}
+
+// Сдвиг, чтобы значок стоял по центру круга на глаз: середина между рамкой значка и «центром тяжести» линий
+// (у флажка полотнище тянет вверх-вправо, у молнии рамка смещена влево). Посчитано 05.12.2026.
+const PERSONA_SHIFT: Record<Persona, string> = {
+  conqueror: 'translate(1.1 0.9)',
+  collector: 'translate(0 0.25)',
+  star: 'translate(0 0)',
+  machine: 'translate(0.5 0)',
+  regular: 'translate(0 0)',
+  rookie: 'translate(0 0)',
 }
 
 // Число «набегает» с нуля, когда слайд появляется.
@@ -172,23 +185,28 @@ function Slide({ id, d }: { id: SlideId; d: YearRecap }) {
         </div>
       )
     }
+    // Пробный слайд в новом стиле (05.12.2026, на согласование): крупный жирный шрифт, мягкие размытые арки на фоне,
+    // строки всплывают по очереди из размытия. Если владелец одобрит — так же переделать остальные слайды.
     case 'species':
       return (
-        <div className="ny-yr-slide">
-          <div className="ny-yr-kicker">{tn('ny.yrSpeciesKicker')}</div>
-          <div className="ny-yr-huge">
-            <CountUp value={d.species} ms={900} />
-          </div>
-          <div className="ny-yr-caption">{tn('ny.yrSpecies', { count: d.species })}</div>
-          <div className="ny-yr-top">
-            {d.topSpecies.slice(0, 3).map((s, i) => (
-              <div key={s.key} className="ny-yr-top-row">
-                <span className="ny-yr-top-place">{i + 1}</span>
-                <FishDrawing speciesKey={s.key} className="ny-yr-top-fish" />
-                <span className="ny-yr-top-name">{localSpeciesName(s.name, s.key)}</span>
-                <b>{s.count}</b>
+        <div className="ny-yr-slide ny-v2">
+          <div className="ny-v2-lead">{tn('ny.yrSpeciesTop')}</div>
+          <div className="ny-v2-list">
+            {d.topSpecies.slice(0, 5).map((s, i) => (
+              <div key={s.key} className="ny-v2-row" style={{ '--i': i } as CSSProperties}>
+                <span className="ny-v2-place">{i + 1}.</span>
+                <span className="ny-v2-tile">
+                  <FishDrawing speciesKey={s.key} className="ny-v2-fish" />
+                </span>
+                <span className="ny-v2-text">
+                  <b>{localSpeciesName(s.name, s.key)}</b>
+                  <span>{tn('ny.yrSpeciesRow', { count: s.count })}</span>
+                </span>
               </div>
             ))}
+          </div>
+          <div className="ny-v2-total">
+            <CountUp value={d.species} ms={900} /> {tn('ny.yrSpecies', { count: d.species })}
           </div>
         </div>
       )
@@ -250,7 +268,7 @@ function Slide({ id, d }: { id: SlideId; d: YearRecap }) {
           <div className="ny-yr-persona-badge" aria-hidden>
             <span>
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d={PERSONA_PATH[p]} />
+                <path d={PERSONA_PATH[p]} transform={PERSONA_SHIFT[p]} />
               </svg>
             </span>
           </div>
@@ -410,9 +428,8 @@ export function YearRecapPlayer({
 
   const id = slides[index]
   return createPortal(
-    <div className="ny-yr-player" role="dialog" aria-label={tn('ny.yrKicker')} style={{ background: BG[id][0], '--b1': BG[id][1], '--b2': BG[id][2] } as CSSProperties}>
-      <span className="ny-yr-blob b1" aria-hidden />
-      <span className="ny-yr-blob b2" aria-hidden />
+    <div className="ny-yr-player ny-yr-v2" role="dialog" aria-label={tn('ny.yrKicker')}>
+      <StoryBg key={index} variant={SCENE[id][0]} color={SCENE[id][1]} glow={SCENE[id][2]} />
       <NewYearSnowfall count={14} className="ny-yr-snow" />
       <div className="ny-yr-bars-top" aria-hidden>
         {slides.map((s, i) => (

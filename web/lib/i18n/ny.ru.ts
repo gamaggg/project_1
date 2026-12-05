@@ -75,6 +75,8 @@ export const nyRu = {
   yrBestMonth: 'Лучший месяц — {month}',
   yrMonthsLine: 'Уловов в этом месяце: {count}',
   yrSpeciesKicker: 'Коллекция',
+  yrSpeciesTop: 'Кто клевал у тебя чаще всех:',
+  yrSpeciesRow: { one: '{count} улов', few: '{count} улова', many: '{count} уловов', other: '{count} улова' },
   yrSpecies: { one: 'вид рыбы', few: 'вида рыбы', many: 'видов рыбы', other: 'вида рыбы' },
   yrBestKicker: 'Улов года',
   yrCm: '{n} см',

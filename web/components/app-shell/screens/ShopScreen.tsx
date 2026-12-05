@@ -27,7 +27,7 @@ import { useMyGlPresets, useSetHeroBgPreset } from '@/lib/supabase/queries/glPre
 import { KitsSection, PresetLine, kitInsteadLabel } from '@/components/app-shell/GlShop'
 import { GL_FAMILIES, glPresetOf, type GlFamily } from '@/components/app-shell/glFamilies'
 import { GL_KITS, NY_KIT, glBgId, glFamilyOf, glKitOf, joinHeroBg, splitHeroBg, type GlKit } from '@/lib/data/glKits'
-import { NY_END, NY_ITEMS, isNewYearActive, isNewYearItem } from '@/lib/newYear'
+import { NY_END, NY_ITEMS, SNOWFLAKE_PATH, isNewYearActive, isNewYearItem } from '@/lib/newYear'
 import { useNow } from '@/lib/useNow'
 import { useNewYearActive } from '@/lib/useNewYear'
 import { useMaintenance } from '@/lib/supabase/queries/maintenance'
@@ -88,8 +88,7 @@ const NY_TAB: { id: Category; label: string; icon: React.ReactNode } = {
   },
   icon: (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" />
-      <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5" />
+      <path d={SNOWFLAKE_PATH} />
     </svg>
   ),
 }

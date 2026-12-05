@@ -77,6 +77,8 @@ export const nyKa: Dict['ny'] = {
   yrBestMonth: 'საუკეთესო თვე — {month}',
   yrMonthsLine: 'დაჭერა ამ თვეში: {count}',
   yrSpeciesKicker: 'კოლექცია',
+  yrSpeciesTop: 'ვინ გეკბინა ყველაზე ხშირად:',
+  yrSpeciesRow: { one: '{count} დაჭერა', other: '{count} დაჭერა' },
   yrSpecies: { one: 'თევზის სახეობა', other: 'თევზის სახეობა' },
   yrBestKicker: 'წლის დაჭერა',
   yrCm: '{n} სმ',

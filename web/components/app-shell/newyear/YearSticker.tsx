@@ -7,18 +7,18 @@ import { useUiState } from '@/lib/uiState'
 import { useHideAllStickers } from '@/components/app-shell/StickerStack'
 import { hapticTap } from '@/lib/telegram/haptics'
 import { tn } from '@/lib/i18n/runtime'
-import { NY_END, YEAR_TOP_FROM } from '@/lib/newYear'
+import { NY_END } from '@/lib/newYear'
 
 const UI_KEY = 'year_sticker_hidden'
 
-// Стикер «Мой год в RANGE» на карте (05.12.2026): с 25 декабря (дата устройства) до конца Нового года (NY_END),
+// Стикер «Мой год в RANGE» на карте (05.12.2026): сразу (владелец, не с 25 декабря) до конца Нового года (NY_END),
 // в общей пачке стикеров первым — сверху стопки и слева в веере. Тап — экран события и сразу история «Мой год».
 // Крестик (с подтверждением) и «Скрыть все» убирают его насовсем: итоги остаются в профиле, на плашке «Новый год в
 // RANGE». Нет итогов (событие не выпущено для игрока) — нет и стикера. `year` — для страницы-обзора, без базы.
 export function YearSticker({ onOpen, year: yearProp }: { onOpen: () => void; year?: number }) {
   const ui = useUiState()
   const [now] = useState(() => Date.now())
-  const inWindow = yearProp !== undefined || (now >= YEAR_TOP_FROM && now < NY_END)
+  const inWindow = yearProp !== undefined || now < NY_END
   const { data } = useYearRecap(inWindow && yearProp === undefined)
   const [hiddenHere, setHiddenHere] = useState(false)
   const [asking, setAsking] = useState(false)

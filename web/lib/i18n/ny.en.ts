@@ -77,6 +77,8 @@ export const nyEn: Dict['ny'] = {
   yrBestMonth: 'Best month — {month}',
   yrMonthsLine: 'Catches that month: {count}',
   yrSpeciesKicker: 'Collection',
+  yrSpeciesTop: 'Who bit the most for you:',
+  yrSpeciesRow: { one: '{count} catch', other: '{count} catches' },
   yrSpecies: { one: 'fish species', other: 'fish species' },
   yrBestKicker: 'Catch of the year',
   yrCm: '{n} cm',

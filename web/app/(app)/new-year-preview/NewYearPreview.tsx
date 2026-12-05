@@ -67,6 +67,8 @@ const YEAR: YearRecap = {
     { key: 'stavrida', name: 'Ставрида', count: 189 },
     { key: 'skorpena', name: 'Скорпена', count: 43 },
     { key: 'barabulya', name: 'Барабуля', count: 30 },
+    { key: 'kefal', name: 'Кефаль', count: 12 },
+    { key: 'sargan', name: 'Сарган', count: 4 },
   ],
   best: { species: 'kefal', name: 'Кефаль', lengthCm: 41, weightKg: 0.9, photoUrl: null, caughtAt: '2026-10-18T07:10:00Z' },
   favSector: { territoryId: 'B1173', catches: 144 },
@@ -158,7 +160,6 @@ export function NewYearPreview() {
   const [worn, setWorn] = useState<{ frame?: string; name?: string; bg?: boolean }>({ frame: NY_ITEMS.garlandFrame, name: NY_ITEMS.frostName, bg: true })
   const [yearOpen, setYearOpen] = useState(false)
   const [yearTop, setYearTop] = useState(false)
-  const [after25, setAfter25] = useState(false)
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the demo's saved state, read once after the first paint
@@ -294,9 +295,6 @@ export function NewYearPreview() {
             <Chip on={anyDoor} onClick={() => setAnyDoor((v) => !v)}>
               открыть любую дверцу
             </Chip>
-            <Chip on={after25} onClick={() => setAfter25((v) => !v)}>
-              с 25 декабря («Мой год» карточкой)
-            </Chip>
           </div>
           <div className={anyDoor ? 'ny-preview-anydoor' : undefined} style={{ background: 'var(--bg)', borderRadius: 20, border: '1px solid var(--line)', padding: '12px 12px 16px' }}>
             <NewYearBody
@@ -308,7 +306,6 @@ export function NewYearPreview() {
               onOpenShop={() => go('ny-shop')}
               onOpenTopUp={() => go('ny-stars')}
               saleOn={sale}
-              yearTopOn={after25}
             />
           </div>
           <button className="btn-secondary" style={{ marginTop: 10 }} onClick={() => setDemo(DEMO0)}>
