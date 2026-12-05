@@ -95,6 +95,7 @@ export const nyKa: Dict['ny'] = {
   yrFavFish: 'ყველაზე ხშირად კბენდა: {name}',
   yrClan: 'კლანი «{name}»',
   yrWish: 'გილოცავ ახალ წელს! კარგ კბენას 2027-ში',
+  yrWishSoon: 'გილოცავ მოახლოებულ ახალ წელს! კარგ კბენას 2027-ში',
   yrShare: 'ისტორიაში',
   yrDownload: 'ჩამოტვირთვა',
   yrShareCaption: 'ჩემი 2026 RANGE-ში',

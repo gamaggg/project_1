@@ -10,6 +10,12 @@ export function useNewYearActive(): boolean {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the device's own override, read once after the first paint
     setOn(isNewYearActive())
+    // Приложение открыто в момент окончания (15.01, 22:00 UTC): событие гаснет без перезагрузки. Дальше ~24 дней
+    // таймер не ставится (предел setTimeout), до конца тогда хватит перезапуска приложения.
+    const left = NY_END - Date.now()
+    if (left <= 0 || left > 2_147_000_000) return
+    const id = window.setTimeout(() => setOn(isNewYearActive()), left + 1000)
+    return () => window.clearTimeout(id)
   }, [])
   return on
 }

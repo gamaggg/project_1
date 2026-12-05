@@ -93,6 +93,7 @@ export const nyRu = {
   yrFavFish: 'Чаще всего клевал: {name}',
   yrClan: 'Клан «{name}»',
   yrWish: 'С Новым годом! Клёва в 2027-м',
+  yrWishSoon: 'С наступающим! Клёва в 2027-м',
   yrShare: 'В историю',
   yrDownload: 'Скачать',
   yrShareCaption: 'Мой 2026 в RANGE',

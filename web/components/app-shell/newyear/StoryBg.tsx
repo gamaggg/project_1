@@ -370,7 +370,8 @@ export function StoryBg({ variant, color, glow: glowColor }: { variant: StoryBgV
     let w = 0
     let h = 0
     const resize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      // Фон мягкий (градиенты, свечение): 1.5× хватает и на ретине, а пикселей на 44% меньше, чем при 2×.
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1)
       w = canvas.clientWidth
       h = canvas.clientHeight
       canvas.width = Math.round(w * dpr)
@@ -380,8 +381,16 @@ export function StoryBg({ variant, color, glow: glowColor }: { variant: StoryBgV
     resize()
     window.addEventListener('resize', resize)
     const t0 = performance.now()
+    let lastDrawn = 0
     const frame = (now: number) => {
       const t = still ? 6 : (now - t0) / 1000
+      // Проявление (первые 1.6 с) — каждый кадр, дальше фон медленный: ~30 кадров в секунду (бережём слабые телефоны
+      // и экраны 120 Гц).
+      if (!still && t > 1.6 && now - lastDrawn < 1000 / 30 - 1) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      lastDrawn = now
       ctx.globalCompositeOperation = 'source-over'
       ctx.fillStyle = '#000'
       ctx.fillRect(0, 0, w, h)

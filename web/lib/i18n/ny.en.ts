@@ -95,6 +95,7 @@ export const nyEn: Dict['ny'] = {
   yrFavFish: 'Bit most: {name}',
   yrClan: 'Clan «{name}»',
   yrWish: 'Happy New Year! Tight lines in 2027',
+  yrWishSoon: 'Happy holidays! Tight lines in 2027',
   yrShare: 'Share to story',
   yrDownload: 'Download',
   yrShareCaption: 'My 2026 in RANGE',

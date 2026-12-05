@@ -14,10 +14,10 @@ import { mapYearRecap } from '@/lib/supabase/queries/newYearMap'
 const W = 1080
 const H = 1920
 
-const T: Record<Lang, { kicker: string; catches: string; species: string; sectors: string; coins: string; fav: (n: string) => string; clan: (n: string) => string; wish: string; days: (n: number) => string }> = {
-  ru: { kicker: 'Мой 2026 в RANGE', catches: 'уловов', species: 'видов', sectors: 'секторов', coins: 'монет', fav: (n) => `Чаще всего клевал: ${n}`, clan: (n) => `Клан «${n}»`, wish: 'С Новым годом! Клёва в 2027-м', days: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дня' : 'дней'} на воде` },
-  en: { kicker: 'My 2026 in RANGE', catches: 'catches', species: 'species', sectors: 'sectors', coins: 'coins', fav: (n) => `Bit most: ${n}`, clan: (n) => `Clan «${n}»`, wish: 'Happy New Year! Tight lines in 2027', days: (n) => `${n} ${n === 1 ? 'day' : 'days'} on the water` },
-  ka: { kicker: 'ჩემი 2026 RANGE-ში', catches: 'დაჭერა', species: 'სახეობა', sectors: 'სექტორი', coins: 'მონეტა', fav: (n) => `ყველაზე ხშირად კბენდა: ${n}`, clan: (n) => `კლანი «${n}»`, wish: 'გილოცავ ახალ წელს! კარგ კბენას 2027-ში', days: (n) => `${n} დღე წყალზე` },
+const T: Record<Lang, { kicker: string; catches: string; species: string; sectors: string; coins: string; fav: (n: string) => string; clan: (n: string) => string; wish: string; wishSoon: string; days: (n: number) => string }> = {
+  ru: { kicker: 'Мой 2026 в RANGE', catches: 'уловов', species: 'видов', sectors: 'секторов', coins: 'монет', fav: (n) => `Чаще всего клевал: ${n}`, clan: (n) => `Клан «${n}»`, wish: 'С Новым годом! Клёва в 2027-м', wishSoon: 'С наступающим! Клёва в 2027-м', days: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дня' : 'дней'} на воде` },
+  en: { kicker: 'My 2026 in RANGE', catches: 'catches', species: 'species', sectors: 'sectors', coins: 'coins', fav: (n) => `Bit most: ${n}`, clan: (n) => `Clan «${n}»`, wish: 'Happy New Year! Tight lines in 2027', wishSoon: 'Happy holidays! Tight lines in 2027', days: (n) => `${n} ${n === 1 ? 'day' : 'days'} on the water` },
+  ka: { kicker: 'ჩემი 2026 RANGE-ში', catches: 'დაჭერა', species: 'სახეობა', sectors: 'სექტორი', coins: 'მონეტა', fav: (n) => `ყველაზე ხშირად კბენდა: ${n}`, clan: (n) => `კლანი «${n}»`, wish: 'გილოცავ ახალ წელს! კარგ კბენას 2027-ში', wishSoon: 'გილოცავ მოახლოებულ ახალ წელს! კარგ კბენას 2027-ში', days: (n) => `${n} დღე წყალზე` },
 }
 
 const fontCache = new Map<string, Promise<ArrayBuffer>>()
@@ -99,6 +99,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
   const url = new URL(request.url)
   const lang = (['ru', 'en', 'ka'].includes(url.searchParams.get('lang') ?? '') ? url.searchParams.get('lang') : 'ru') as Lang
   const t = T[lang]
+  // w=soon|new присылает приложение по времени устройства; без него — по Москве (полночь 1 января = 21:00 UTC 31.12).
+  const w = url.searchParams.get('w')
+  const wish = (w === 'new' || w === 'soon' ? w === 'new' : Date.now() >= Date.parse('2026-12-31T21:00:00Z')) ? t.wish : t.wishSoon
 
   const admin = createAdminClient()
   const { data, error } = await (admin.rpc as unknown as (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>)('_ny_year_recap', { p_user: userId, p_year: 2026 })
@@ -156,7 +159,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
           </div>
           {favName && <div style={{ display: 'flex', marginTop: 56, fontSize: 40, opacity: 0.92 }}>{t.fav(favName)}</div>}
           {d.clan && <div style={{ display: 'flex', marginTop: 16, fontSize: 36, opacity: 0.85 }}>{t.clan(d.clan.name)}</div>}
-          <div style={{ display: 'flex', position: 'absolute', bottom: 170, fontFamily: displayFont, fontSize: 58, color: YELLOW }}>{t.wish}</div>
+          <div style={{ display: 'flex', position: 'absolute', bottom: 170, fontFamily: displayFont, fontSize: 58, color: YELLOW }}>{wish}</div>
           <div style={{ display: 'flex', position: 'absolute', bottom: 90, fontSize: 30, opacity: 0.6 }}>catchrange.com</div>
         </div>
       ),

@@ -25,7 +25,8 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
   const pane = map.getPane('animatedSkins') ?? map.createPane('animatedSkins')
   pane.style.zIndex = '450'
   pane.style.pointerEvents = 'none'
-  const canvas = L.DomUtil.create('canvas', '', pane) as HTMLCanvasElement
+  // leaflet-zoom-animated: на анимированном зуме Leaflet плавно двигает такой элемент вместе с картой (transform).
+  const canvas = L.DomUtil.create('canvas', 'leaflet-zoom-animated', pane) as HTMLCanvasElement
   canvas.style.pointerEvents = 'none'
   const ctx = canvas.getContext('2d')
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -38,6 +39,10 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
   let running = false
   let active = true
   let zooming = false
+  // Где лежит последний нарисованный кадр: углы холста на карте и зум, при котором он нарисован. Во время зума кадр
+  // не стирается, а растягивается вместе с картой (05.12.2026: раньше холст на зуме очищался, и живые скины —
+  // новогодние, «Молния», клановые, GL — на миг пропадали, а обычные, нарисованные самой картой, оставались).
+  let painted: { nw: Leaflet.LatLng; se: Leaflet.LatLng; zoom: number } | null = null
 
   // The canvas is as big as the screen (about 5 MB on a phone): it holds that memory only
   // while an animated sector is in view. With none on screen (none in the city, the map
@@ -49,6 +54,7 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
   function release() {
     if (!sized) return
     sized = false
+    painted = null
     canvas.width = 0
     canvas.height = 0
   }
@@ -94,7 +100,9 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
 
   function paint() {
     if (!ctx) return
-    const visible = zooming ? [] : inView()
+    // Во время зума держим последний кадр (его двигает scaleTo), новые кадры — после zoomend.
+    if (zooming) return
+    const visible = inView()
     if (visible.length === 0) {
       release()
       return
@@ -102,6 +110,8 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
     ensureSized()
     // The pane moves with the map; keep the canvas pinned over the viewport.
     L.DomUtil.setPosition(canvas, map.containerPointToLayerPoint([0, 0]))
+    const size = map.getSize()
+    painted = { nw: map.containerPointToLatLng([0, 0]), se: map.containerPointToLatLng([size.x, size.y]), zoom: map.getZoom() }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     for (const { draw, e, left, top, w, h } of visible) {
@@ -144,9 +154,22 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
     cancelAnimationFrame(frameId)
   }
 
+  // Поставить последний кадр туда, где его углы окажутся при зуме `zoom` с центром `center` (как ImageOverlay в Leaflet).
+  type MapPrivate = { _latLngBoundsToNewLayerBounds(b: Leaflet.LatLngBounds, zoom: number, center: Leaflet.LatLng): Leaflet.Bounds }
+  function scaleTo(center: Leaflet.LatLng, zoom: number) {
+    if (!painted || !sized) return
+    const scale = map.getZoomScale(zoom, painted.zoom)
+    const offset = (map as unknown as MapPrivate)._latLngBoundsToNewLayerBounds(L.latLngBounds(painted.nw, painted.se), zoom, center).min
+    if (offset) L.DomUtil.setTransform(canvas, offset, scale)
+  }
   const onZoomStart = () => {
     zooming = true
-    paint()
+  }
+  // Анимированный зум (кнопки, двойной тап, flyTo): Leaflet сообщает, куда придёт карта, и CSS плавно ведёт холст.
+  const onZoomAnim = (e: Leaflet.ZoomAnimEvent) => scaleTo(e.center, e.zoom)
+  // Щипок двумя пальцами: карта меняет зум на каждом шаге — холст следует за ней.
+  const onZoom = () => {
+    if (zooming) scaleTo(map.getCenter(), map.getZoom())
   }
   const onZoomEnd = () => {
     zooming = false
@@ -163,6 +186,8 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
   resize()
   map.on('zoomstart', onZoomStart)
   map.on('zoomend', onZoomEnd)
+  map.on('zoomanim', onZoomAnim)
+  map.on('zoom', onZoom)
   map.on('move', onMove)
   map.on('resize', onResize)
   const stopWatching = observeScreenActive(map.getContainer(), (a) => {
@@ -188,6 +213,8 @@ export function createAnimatedSkinLayer(L: typeof Leaflet, map: Leaflet.Map) {
       stopWatching()
       map.off('zoomstart', onZoomStart)
       map.off('zoomend', onZoomEnd)
+      map.off('zoomanim', onZoomAnim)
+      map.off('zoom', onZoom)
       map.off('move', onMove)
       map.off('resize', onResize)
       canvas.remove()

@@ -391,7 +391,7 @@ button.ny-card { cursor: pointer; }
 .ny-yr-slide-wrap { flex: 1; display: flex; animation: nyLineIn .45s var(--ease-out, ease-out) both; }
 .ny-yr-slide { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 26px; text-align: center; }
 .ny-yr-kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: #FFD25E; }
-.ny-yr-avatar { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #FC5200; color: #fff; font-weight: 800; box-shadow: 0 0 0 4px rgba(255, 255, 255, .85); }
+.ny-yr-avatar { flex: none; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #FC5200; color: #fff; font-weight: 800; box-shadow: 0 0 0 4px rgba(255, 255, 255, .85); }
 .ny-yr-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .ny-yr-name { font-size: 22px; font-weight: 800; }
 .ny-yr-huge { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 96px; font-weight: 800; line-height: .95; letter-spacing: -.02em; }
@@ -577,3 +577,13 @@ button.ny-card { cursor: pointer; }
 .ny-yr-v2 .ny-yr-actions .btn-secondary { border-radius: 999px; color: #FFF35C; border-color: rgba(255, 243, 92, .4); background: rgba(0, 0, 0, .25); }
 @media (prefers-reduced-motion: reduce) { .ny-yr-v2 .ny-yr-slide > *, .ny-yr-v2 .ny-yr-actions, .ny-yr-v2 .ny-yr-persona-badge span { animation: none !important; } }
 
+
+/* Финальный слайд на низких экранах (iPhone 11 Pro и др. в Telegram, 05.12.2026): аватар больше не сжимается
+   (flex: none), поэтому место берём у отступов, аватара и плашек — иначе пожелание заезжает на кнопки. */
+@media (max-height: 700px) {
+  .ny-yr-player .ny-yr-final { gap: 6px; padding-top: 4px; padding-bottom: 4px; }
+  .ny-yr-player .ny-yr-final .ny-yr-avatar { width: 64px !important; height: 64px !important; font-size: 22px !important; }
+  .ny-yr-player .ny-yr-final .ny-yr-grid > div { padding: 8px 6px; }
+  .ny-yr-player .ny-yr-final .ny-yr-grid b { font-size: 26px; }
+  .ny-yr-player .ny-yr-final .ny-yr-line { line-height: 1.25; }
+}

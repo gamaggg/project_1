@@ -14,6 +14,7 @@ import { downloadImage, shareImageToStory } from '@/lib/story'
 import { currentLocale, tn } from '@/lib/i18n/runtime'
 import type { Lang, TKey } from '@/lib/i18n/core'
 import { nameInitials } from '@/lib/initials'
+import { nyWishIsNew } from '@/lib/newYear'
 
 // «Мой год в RANGE» (Новый год, 04.12.2026; 05.12 — больше слайдов, как итоги года у музыкальных сервисов): итоги
 // 2026 года игрока историей. Полоски сверху, нажатие справа — дальше, слева — назад, удержание — пауза. Цифры
@@ -338,7 +339,7 @@ export function YearCard({ d }: { d: YearRecap }) {
       </div>
       {d.topSpecies[0] && <div className="ny-yr-line">{tn('ny.yrFavFish', { name: localSpeciesName(d.topSpecies[0].name, d.topSpecies[0].key) })}</div>}
       {d.clan && <div className="ny-yr-line">{tn('ny.yrClan', { name: d.clan.name })}</div>}
-      <div className="ny-yr-wish">{tn('ny.yrWish')}</div>
+      <div className="ny-yr-wish">{tn(nyWishIsNew() ? 'ny.yrWish' : 'ny.yrWishSoon')}</div>
     </div>
   )
 }
@@ -412,7 +413,7 @@ export function YearRecapPlayer({
     return () => window.removeEventListener('keydown', onKey)
   }, [step])
 
-  const imageUrl = () => `${window.location.origin}/api/year-story/${userId}?lang=${lang}&v=${data.catches}-${data.sectorsTaken}`
+  const imageUrl = () => `${window.location.origin}/api/year-story/${userId}?lang=${lang}&w=${nyWishIsNew() ? 'new' : 'soon'}&v=${data.catches}-${data.sectorsTaken}`
   async function share() {
     if (!userId) return
     setSharing(true)
