@@ -354,6 +354,19 @@ export const HERO_BACKGROUNDS: HeroBackground[] = [
       glFamily: f,
     }),
   ),
+  // Новый год (04.12.2026, 150 ⭐, до 15 января): «Салют в полночь» — живой фон с пресетами (glFamilies.tsx).
+  {
+    id: 'bg_gl_salute',
+    get label() {
+      return tnd('heroBg.bg_gl_salute')
+    },
+    base: 'linear-gradient(180deg,#0B1230,#050814)',
+    css: 'radial-gradient(60% 50% at 65% 30%, rgba(255,210,94,.35), transparent 70%), linear-gradient(180deg,#0B1230,#050814)',
+    accentRgb: '255,210,94',
+    animated: true,
+    kind: 'gl',
+    glFamily: 'salute',
+  },
   {
     id: 'deepwater',
     get label() {

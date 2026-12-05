@@ -29,6 +29,11 @@ export function AvatarFrameRing({ frame }: { frame: AvatarFrame | null | undefin
         Array.from({ length: frame.gl.sparkles }, (_, i) => (
           <i key={i} className="frame-sparkle" style={{ '--a': `${i * (360 / frame.gl!.sparkles!) + 40}deg`, '--d': `${i * -0.9}s` } as CSSProperties} />
         ))}
+      {/* Новый год: 12 лампочек гирлянды по кольцу, цвета по кругу, огонёк бежит (задержка по порядку). */}
+      {frame.fx === 'garland' &&
+        Array.from({ length: 12 }, (_, i) => (
+          <i key={i} className={`frame-bulb b${i % 4}`} style={{ '--a': `${i * 30 + 15}deg`, '--d': `${(i * 0.15).toFixed(2)}s` } as CSSProperties} />
+        ))}
       {frame.fx === 'royal' &&
         [0, 120, 240].map((a, i) => <i key={a} className="frame-sparkle" style={{ '--a': `${a}deg`, '--d': `${i * -0.9}s` } as CSSProperties} />)}
       {frame.fx === 'katran' &&

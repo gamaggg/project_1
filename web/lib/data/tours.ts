@@ -70,6 +70,8 @@ export type TourKey =
   | 'warHow'
   | 'speciesAlbum'
   | 'secretBox'
+  | 'nyBanner'
+  | 'nySnow'
 export type TourStep = { target: string; key: TourKey }
 // `always`: shown even to a player who pressed «Пропустить» on the tours.
 // `unlessSeen`: not shown once the tour with that id has been seen.
@@ -263,8 +265,22 @@ const SECRET_BOX_TOUR: Tour = {
   always: true,
 }
 
+// 05.12.2026: Новый год — в профиле плашка события (календарь, «Мой год», коллекция) и выключатель снега в настройках.
+// Для всех, один раз на аккаунт даже после «Пропустить»; стоит первым, пока плашка есть (до 15 января).
+const NEW_YEAR_TOUR: Tour = {
+  id: 'u0512-new-year',
+  screen: 'screen-profile',
+  requires: 'ny-banner',
+  steps: [
+    { target: 'ny-banner', key: 'nyBanner' },
+    { target: 'ny-snow', key: 'nySnow' },
+  ],
+  always: true,
+}
+
 export const TOURS: Record<TourAudience, Tour[]> = {
   whatsNew: [
+    NEW_YEAR_TOUR,
     SPECIES_ALBUM_TOUR,
     {
       id: 'map',
@@ -309,6 +325,7 @@ export const TOURS: Record<TourAudience, Tour[]> = {
     ...UPDATE_19_10_TOURS,
   ],
   newcomer: [
+    NEW_YEAR_TOUR,
     SPECIES_ALBUM_TOUR,
     {
       id: 'map',

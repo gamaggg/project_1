@@ -17,10 +17,15 @@ export type NameStyle = {
   // shop swatch / fallback): «Стикер» — white letters, dark outline, orange drop; «Неоновая вывеска» — glowing tube
   // letters that flicker now and then; «Волна» — each letter bobs in turn like a float; «Пузырьки» — an ocean fill
   // with bubbles rising off the name.
-  effect?: 'sticker' | 'neon' | 'wave' | 'bubbles'
+  effect?: 'sticker' | 'neon' | 'wave' | 'bubbles' | 'frost'
 }
 
 export const NAME_STYLES: NameStyle[] = [
+  // «Иней» (Новый год, 700 монет, продаётся до 15 января): ледяные буквы — белое в голубое, по ним проходит
+  // морозный отблеск, с букв слетают снежинки (StyledName.tsx, new-year.css).
+  { id: 'name_ny_frost', get label() {
+      return tnd('nameStyle.name_ny_frost')
+    }, gradient: 'linear-gradient(180deg,#FFFFFF 0%,#D8ECFF 38%,#7DB8F0 70%,#3A86D6 100%)', effect: 'frost' },
   // Новинки 24.11.2026 (shop_items sort_order −4…−1): sticker 300, neon sign 700, wave 1 100, bubbles 1 800.
   { id: 'name_sticker', get label() {
       return tnd('nameStyle.name_sticker')

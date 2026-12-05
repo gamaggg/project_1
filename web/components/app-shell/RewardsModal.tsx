@@ -22,7 +22,7 @@ import { tn } from '@/lib/i18n/runtime'
 export function RewardsModal({ treasury, onClose, onToast }: { treasury: TreasuryState | null; onClose: () => void; onToast: (msg: string) => void }) {
   const { t } = useI18n()
   const { data: daily } = useDailyRewardState()
-  const dailyReady = !!daily && !daily.claimedToday
+  const dailyReady = !!daily && !daily.claimedToday && !daily.paused
   const treasuryReady = !!treasury && treasury.available > 0
   const [tab, setTab] = useState<'daily' | 'treasury'>(dailyReady || !treasuryReady ? 'daily' : 'treasury')
   // With the clan update the personal Казна is closed (09.11.2026): the sheet
@@ -138,7 +138,10 @@ function DailyTab({ onToast }: { onToast: (msg: string) => void }) {
         })}
       </div>
 
-      {claimed ? (
+      {state.paused ? (
+        // Новый год (10_daily_pause.sql): по 31 декабря награду не забрать, вместо неё дверца календаря.
+        <div className="rewards-done">{tn('ny.dailyPaused')}</div>
+      ) : claimed ? (
         <div className="rewards-done">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="m5 12.5 4.5 4.5L19 7.5" />
@@ -170,7 +173,9 @@ function DailyTab({ onToast }: { onToast: (msg: string) => void }) {
         </button>
       )}
       </div>
-      <div className="double-modal-note rewards-note">{state.broken && !claimed ? t('daily.broken') : t('daily.hint')}</div>
+      <div className="double-modal-note rewards-note">
+        {state.paused ? tn('ny.dailyPausedNote', { day: today }) : state.broken && !claimed ? t('daily.broken') : t('daily.hint')}
+      </div>
     </>
   )
 }

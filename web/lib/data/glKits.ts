@@ -16,8 +16,15 @@ export const glFrameId = (f: string) => `frame_gl_${f}`
 export const glNameId = (f: string) => `name_gl_${f}`
 export const glKitId = (f: string) => `kit_gl_${f}`
 
+// Новый год (04.12.2026): «Салют в полночь» — живой фон с пресетами, как семь семейств выше, но только фон
+// (id bg_gl_salute, чтобы пресет хранился так же, «bg_gl_salute~frost»). Его рамка и имя — новогодние вещи за Звёзды
+// (frame_ny_garland, name_ny_frost), а комплект «Новогодний» (kit_ny) собран из них — NY_KIT ниже.
+export const SALUTE_FAMILY = 'salute' as const
+export type LiveFamilyId = GlFamilyId | typeof SALUTE_FAMILY
+
 // The family an id belongs to (a background, frame, name style or kit) — null for anything else.
-export function glFamilyOf(id: string | null | undefined): GlFamilyId | null {
+export function glFamilyOf(id: string | null | undefined): LiveFamilyId | null {
+  if (id === 'bg_gl_salute') return SALUTE_FAMILY
   const m = /^(?:bg|frame|name|kit)_gl_([a-z]+)$/.exec(id ?? '')
   return m && (GL_FAMILY_IDS as readonly string[]).includes(m[1]) ? (m[1] as GlFamilyId) : null
 }
@@ -105,6 +112,9 @@ export const GL_LOOKS: Record<GlFamilyId, Look> = {
 }
 
 // The seven kits, in the order they stand in the shop.
-export const GL_KITS = GL_FAMILY_IDS.map((f) => ({ family: f, kit: glKitId(f), bg: glBgId(f), frame: glFrameId(f), name: glNameId(f) }))
-export type GlKit = (typeof GL_KITS)[number]
-export const glKitOf = (kitId: string | null | undefined): GlKit | undefined => GL_KITS.find((k) => k.kit === kitId)
+export type GlKit = { family: LiveFamilyId; kit: string; bg: string; frame: string; name: string }
+export const GL_KITS: GlKit[] = GL_FAMILY_IDS.map((f) => ({ family: f, kit: glKitId(f), bg: glBgId(f), frame: glFrameId(f), name: glNameId(f) }))
+// Комплект «Новогодний» (300 ⭐, до 15 января): «Салют в полночь» + рамка «Гирлянда» + имя «Иней». Стоит на вкладке
+// «Новый год», не среди семи комплектов.
+export const NY_KIT: GlKit = { family: SALUTE_FAMILY, kit: 'kit_ny', bg: 'bg_gl_salute', frame: 'frame_ny_garland', name: 'name_ny_frost' }
+export const glKitOf = (kitId: string | null | undefined): GlKit | undefined => (kitId === NY_KIT.kit ? NY_KIT : GL_KITS.find((k) => k.kit === kitId))

@@ -255,6 +255,8 @@ export function ChallengesScreen({ onBack, active, onSwitchCity }: { onBack: () 
                   <span className="challenge-tier-row">
                     <span className="challenge-tier-dot" style={{ background: TIER_COLOR[ch.tier] }} />
                     <span className="challenge-tier-label">{TIER_LABEL[ch.tier]}</span>
+                    {/* Новый год: праздничное задание (id ny_*) — метка со снежинкой. */}
+                    {ch.challengeId.startsWith('ny_') && <span className="ny-challenge-tag">{tn('ny.challengeTag')}</span>}
                     {done ? (
                       <span className="challenge-done-badge" aria-hidden>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">

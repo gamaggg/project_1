@@ -417,6 +417,26 @@ export function renderMessage(notification: NotificationRef): Message | null {
         url: `${SITE_URL}/?geo=1`,
       }
     }
+    case 'ny_greeting': {
+      // Новый год: поздравление 31 декабря с мини-итогами года (ny_greeting_tick).
+      const catches = Number(notification.payload?.catches ?? 0)
+      const sectors = Number(notification.payload?.sectors ?? 0)
+      const species = Number(notification.payload?.species ?? 0)
+      return {
+        text: catches > 0 ? tn('ny.tgGreeting', { catches: `${catches} ${pluralCatches(catches)}`, sectors: `${sectors} ${pluralSectors(sectors)}`, species }) : tn('ny.tgGreetingNew'),
+        buttonLabel: tn('ny.tgBtnYear'),
+        url: `${SITE_URL}/?year=1`,
+      }
+    }
+    case 'ny_advent_reminder': {
+      // Новый год: пока ежедневная награда на паузе, в 19:00 «дверца ждёт» (remind_daily_rewards, 10_daily_pause.sql).
+      const day = Number(notification.payload?.day ?? 0)
+      return {
+        text: tn('ny.tgDoorReminder', { n: day > 0 ? 4 + day : '' }),
+        buttonLabel: tn('ny.tgBtnDoor'),
+        url: `${SITE_URL}/?advent=1`,
+      }
+    }
     case 'catch_species_changed': {
       // An admin corrected the species of this player's catch (admin_edit_catch).
       if (!notification.catch_id) return null

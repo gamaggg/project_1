@@ -9,7 +9,8 @@ import { useAuth } from '@/components/providers/AuthProvider'
 // before that the showcase is simply empty.
 // kind 'kit' (25.11.2026): a background + frame + name style of one family sold together (glKits.ts) — `owned` when all
 // three are the player's, `ownedAny` when at least one is (then the kit can't be bought, the rest goes one by one).
-export type StarsProduct = { id: string; kind: 'coins' | 'keys' | 'item' | 'kit'; amount: number; itemId: string | null; stars: number; owned: boolean; ownedAny: boolean }
+// oldStars: прежняя цена пакета монет или ключей во время новогодней скидки −40% (до 15.01.2027; get_stars_products, new-year-2027/08), иначе null; stars тогда уже со скидкой.
+export type StarsProduct = { id: string; kind: 'coins' | 'keys' | 'item' | 'kit'; amount: number; itemId: string | null; stars: number; owned: boolean; ownedAny: boolean; oldStars?: number | null }
 
 type LooseRpc = (fn: string, args?: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>
 
@@ -22,7 +23,7 @@ export function useStarsProducts() {
       const supabase = createClient()
       const { data, error } = await (supabase.rpc.bind(supabase) as unknown as LooseRpc)('get_stars_products')
       if (error || !Array.isArray(data)) return []
-      return (data as { id: string; kind: StarsProduct['kind']; amount: number; item_id: string | null; stars: number; owned: boolean; owned_any?: boolean }[]).map((p) => ({
+      return (data as { id: string; kind: StarsProduct['kind']; amount: number; item_id: string | null; stars: number; owned: boolean; owned_any?: boolean; old_stars?: number | null }[]).map((p) => ({
         id: p.id,
         kind: p.kind,
         amount: p.amount,
@@ -30,6 +31,7 @@ export function useStarsProducts() {
         stars: p.stars,
         owned: p.owned,
         ownedAny: p.owned_any ?? p.owned,
+        oldStars: p.old_stars ?? null,
       }))
     },
   })

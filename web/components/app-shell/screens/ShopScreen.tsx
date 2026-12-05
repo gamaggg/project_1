@@ -24,9 +24,12 @@ import { SlotsCard } from '@/components/app-shell/SlotsCard'
 import { StarIcon, StarsOpening, useStarsBuy } from '@/components/app-shell/StarsShop'
 import { useStarsProducts } from '@/lib/supabase/queries/stars'
 import { useMyGlPresets, useSetHeroBgPreset } from '@/lib/supabase/queries/glPresets'
-import { KitsSection, PresetLine } from '@/components/app-shell/GlShop'
+import { KitsSection, PresetLine, kitInsteadLabel } from '@/components/app-shell/GlShop'
 import { GL_FAMILIES, glPresetOf, type GlFamily } from '@/components/app-shell/glFamilies'
-import { GL_KITS, glBgId, glFamilyOf, glKitOf, joinHeroBg, splitHeroBg, type GlKit } from '@/lib/data/glKits'
+import { GL_KITS, NY_KIT, glBgId, glFamilyOf, glKitOf, joinHeroBg, splitHeroBg, type GlKit } from '@/lib/data/glKits'
+import { NY_END, NY_ITEMS, isNewYearActive, isNewYearItem } from '@/lib/newYear'
+import { useNow } from '@/lib/useNow'
+import { useNewYearActive } from '@/lib/useNewYear'
 import { useMaintenance } from '@/lib/supabase/queries/maintenance'
 import type { CityId } from '@/lib/data/city'
 import {
@@ -67,7 +70,7 @@ function rarityClass(price: number): string {
   return 'shop-card-common'
 }
 
-type Category = 'avatar_frame' | 'hero_bg' | 'name_style' | 'kits' | 'territory_skin' | 'buffs'
+type Category = 'newyear' | 'avatar_frame' | 'hero_bg' | 'name_style' | 'kits' | 'territory_skin' | 'buffs'
 const SEEN_NEW_KEY = 'shop-new-tabs-seen'
 const CATEGORIES: { id: Category; label: string; icon: React.ReactNode }[] = [
   { id: 'avatar_frame', get label() { return tn('shop.tabFrames') }, icon: SHOP_TAB_ICONS.frame },
@@ -77,6 +80,42 @@ const CATEGORIES: { id: Category; label: string; icon: React.ReactNode }[] = [
   { id: 'kits', get label() { return tn('shop.tabKits') }, icon: SHOP_TAB_ICONS.kit },
   { id: 'buffs', get label() { return tn('shop.tabBuffs') }, icon: SHOP_TAB_ICONS.bolt },
 ]
+// Новый год (до 15 января): своя вкладка первой — комплект «Новогодний» и вся коллекция.
+const NY_TAB: { id: Category; label: string; icon: React.ReactNode } = {
+  id: 'newyear',
+  get label() {
+    return tn('ny.shopTab')
+  },
+  icon: (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" />
+      <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5" />
+    </svg>
+  ),
+}
+// Порядок вещей на вкладке «Новый год»: сначала за Звёзды, потом за монеты, в конце — скин из календаря.
+const NY_ORDER: string[] = [NY_ITEMS.saluteBg, NY_ITEMS.garlandSkin, NY_ITEMS.garlandFrame, NY_ITEMS.frostName, NY_ITEMS.snowflakesSkin, NY_ITEMS.ornamentSkin]
+
+// Шапка новогодней коллекции: сколько осталось до конца продаж (NY_END), дни : часы : минуты.
+export function NySaleTimer() {
+  const left = Math.max(0, NY_END - useNow(1000))
+  const cell = (v: number, label: string) => (
+    <span className="ny-shop-timer-cell">
+      <b suppressHydrationWarning>{String(v).padStart(2, '0')}</b>
+      <span>{label}</span>
+    </span>
+  )
+  return (
+    <div className="ny-shop-timer">
+      <div className="ny-shop-timer-label">{tn('ny.shopTimer')}</div>
+      <div className="ny-shop-timer-row">
+        {cell(Math.floor(left / 86_400_000), tn('ny.shopTD'))}
+        {cell(Math.floor(left / 3_600_000) % 24, tn('ny.shopTH'))}
+        {cell(Math.floor(left / 60_000) % 60, tn('ny.shopTM'))}
+      </div>
+    </div>
+  )
+}
 
 export function ShopScreen({
   onBack,
@@ -119,7 +158,9 @@ export function ShopScreen({
     if (loadedCoins !== null && prevCoins !== null) setCoinDelta({ n: (coinDelta?.n ?? 0) + 1, amount: loadedCoins - prevCoins })
   }
   const { request, modal: purchaseModal } = usePurchaseFlow(coins)
-  const [category, setCategory] = useState<Category>('avatar_frame')
+  const nyOn = useNewYearActive()
+  const [category, setCategory] = useState<Category>(() => (isNewYearActive() ? 'newyear' : 'avatar_frame'))
+  const tabs = nyOn ? [NY_TAB, ...CATEGORIES] : CATEGORIES
   const [historyOpen, setHistoryOpen] = useState(false)
   // Only the balance stays pinned (owner, 25.11.2026: the whole header covered the screen when scrolling): the games
   // scroll away, and the tabs stick right under the pinned part, whose height is measured here.
@@ -128,9 +169,12 @@ export function ShopScreen({
   useEffect(() => {
     const el = pinnedRef.current
     if (!el) return
-    const ro = new ResizeObserver(() => setPinnedH(el.offsetHeight))
+    // Дробная высота вниз и 1 px нахлёста (05.12.2026): offsetHeight округлял вверх, и между балансом и вкладками
+    // оставалась щель, в которую просвечивали карточки. Вкладки (z-index 4) уходят под баланс (5), щели нет.
+    const measure = () => setPinnedH(Math.floor(el.getBoundingClientRect().height) - 1)
+    const ro = new ResizeObserver(measure)
     ro.observe(el)
-    setPinnedH(el.offsetHeight)
+    measure()
     return () => ro.disconnect()
   }, [])
   const [tryOn, setTryOn] = useState<ShopItem | null>(null)
@@ -208,16 +252,17 @@ export function ShopScreen({
   }
   const kitOwned = (kit: GlKit) => owned.has(kit.bg) && owned.has(kit.frame) && owned.has(kit.name)
   const kitWorn = (kit: GlKit) => wornBg.id === kit.bg && profile?.equippedFrame === kit.frame && profile?.equippedNameStyle === kit.name
-  const kitTitle = (kit: GlKit) => tn('shop.kitName', { name: items.find((i) => i.id === kit.bg)?.name ?? kit.family })
-  const tabOf = (i: ShopItem): Category => i.category as Category
+  const kitTitle = (kit: GlKit) => (kit.kit === NY_KIT.kit ? tn('ny.kitTitle') : tn('shop.kitName', { name: items.find((i) => i.id === kit.bg)?.name ?? kit.family }))
+  // Во время Нового года новогодние вещи живут на своей вкладке (и точка «новое» — на ней).
+  const tabOf = (i: ShopItem): Category => (nyOn && isNewYearItem(i.id) ? 'newyear' : (i.category as Category))
   useEffect(() => {
     if (!buyRequest || !starsFetched || items.length === 0) return
-    const kit = GL_KITS.find((k) => k.kit === buyRequest)
+    const kit = glKitOf(buyRequest)
     const itemId = starsProducts.find((p) => p.id === buyRequest)?.itemId
     const item = itemId ? items.find((i) => i.id === itemId) : undefined
     /* eslint-disable react-hooks/set-state-in-effect -- opens a tab and a window once, from the launch link (external input) */
     if (kit && kitProducts.has(kit.kit)) {
-      setCategory('kits')
+      setCategory(kit === NY_KIT ? 'newyear' : 'kits')
       openTryOn({ id: kit.kit, category: 'hero_bg', name: kitTitle(kit), price: 0, purchasable: false })
     } else if (item) {
       setCategory(tabOf(item))
@@ -257,19 +302,22 @@ export function ShopScreen({
   // slots there can give) or to whoever already won it.
   // The paid live families' pieces stand in only while Stars are open to the player (or once they own them).
   const glShown = (i: ShopItem) => !glFamilyOf(i.id) || owned.has(i.id) || starsByItem.has(i.id)
+  // Новогодние вещи: пока идёт событие, они и на вкладке «Новый год», и на своих обычных вкладках (скины, рамки,
+  // имена, фоны), чтобы их легко было найти (05.12.2026). После 15 января — только у тех, кто купил.
+  const nyHidden = (i: ShopItem) => isNewYearItem(i.id) && !owned.has(i.id) && !nyOn
   const frames = items.filter(
-    (i) => i.category === 'avatar_frame' && glShown(i) && (i.purchasable || owned.has(i.id) || i.id === JACKPOT_FRAME[city] || starsByItem.has(i.id))
+    (i) => i.category === 'avatar_frame' && glShown(i) && !nyHidden(i) && (i.purchasable || owned.has(i.id) || i.id === JACKPOT_FRAME[city] || starsByItem.has(i.id))
   )
   // The plain colour presets (Огонь/Океан/Лес/…) aren't in PREMIUM_HERO_BG_IDS
   // — they've always been free, picked straight from ChangeColorModal with no
   // shop_items row needed at all. Listing them here too just gives everyone
   // one place to browse every background, animated or not; ownedBg below is
   // what actually keeps them free (never gated behind a purchase).
-  const backgrounds = items.filter((i) => i.category === 'hero_bg' && glShown(i))
+  const backgrounds = items.filter((i) => i.category === 'hero_bg' && glShown(i) && !nyHidden(i))
   function ownedBg(id: string) {
     return owned.has(id) || !PREMIUM_HERO_BG_IDS.has(id)
   }
-  const nameStyles = items.filter((i) => i.category === 'name_style' && glShown(i))
+  const nameStyles = items.filter((i) => i.category === 'name_style' && glShown(i) && !nyHidden(i))
   function tryOnState(item: ShopItem): 'equipped' | 'owned' | 'locked' {
     const kit = glKitOf(item.id)
     if (kit) return kitOwned(kit) ? (kitWorn(kit) ? 'equipped' : 'owned') : 'locked'
@@ -286,7 +334,110 @@ export function ShopScreen({
     return has ? 'owned' : 'locked'
   }
   // A Stars skin shows only while Stars are open to the player (or once it is theirs).
-  const skins = items.filter((i) => i.category === 'territory_skin' && (i.purchasable || owned.has(i.id) || starsByItem.has(i.id)))
+  const skins = items.filter((i) => i.category === 'territory_skin' && !nyHidden(i) && (i.purchasable || owned.has(i.id) || starsByItem.has(i.id)))
+  // Вкладка «Новый год»: все новогодние вещи, что есть в базе, по порядку NY_ORDER. За Звёзды — пока Звёзды открыты
+  // игроку (или вещь уже его), как у живых фонов.
+  const nyItems = NY_ORDER.flatMap((id) => {
+    const it = items.find((i) => i.id === id)
+    if (!it) return []
+    if ((id === NY_ITEMS.saluteBg || id === NY_ITEMS.garlandSkin) && !starsByItem.has(id) && !owned.has(id)) return []
+    return [it]
+  })
+
+  // Карточки вещей — одни и те же на своих вкладках и на вкладке «Новый год».
+  const renderFrame = (item: ShopItem) => (
+    <FrameCard
+      key={item.id}
+      item={item}
+      avatarUrl={profile?.avatarUrl ?? null}
+      initials={nameInitials(profile?.displayName ?? tn('common.angler'), 2)}
+      owned={owned.has(item.id)}
+      equipped={profile?.equippedFrame === item.id}
+      stars={starsByItem.get(item.id)?.stars}
+      oldStars={starsByItem.get(item.id)?.oldStars}
+      onBuy={() => {
+        const sp = starsByItem.get(item.id)
+        if (sp) starsBuy.start(sp, null, item.name)
+        else request(item.price, item.name, () => buyItem.mutate(item.id))
+      }}
+      onEquip={() => equipItem.mutate({ itemId: item.id })}
+      onUnequip={() => equipItem.mutate({ itemId: null, category: 'avatar_frame' })}
+      busy={buyItem.isPending || equipItem.isPending || starsBuy.busy}
+      onTryOn={() => openTryOn(item)}
+      onGoSlots={onOpenSlots}
+      onRefund={
+        isSuperAdmin && owned.has(item.id) && item.purchasable
+          ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price })
+          : undefined
+      }
+    />
+  )
+  const renderBg = (item: ShopItem) => {
+    const fam = GL_FAMILIES.find((f) => glBgId(f.id) === item.id)
+    return (
+      <BgCard
+        key={item.id}
+        item={item}
+        owned={ownedBg(item.id)}
+        equipped={wornBg.id === item.id}
+        stars={starsByItem.get(item.id)?.stars}
+        oldStars={starsByItem.get(item.id)?.oldStars}
+        gl={fam ? { family: fam, preset: presetFor(fam) } : undefined}
+        onBuy={() => {
+          const sp = starsByItem.get(item.id)
+          if (sp) starsBuy.start(sp, fam ? presetFor(fam) : null, item.name)
+          else request(item.price, item.name, () => buyItem.mutate(item.id))
+        }}
+        onEquip={() => equipAny(item)}
+        busy={buyItem.isPending || equipItem.isPending || setPreset.isPending || starsBuy.busy}
+        onTryOn={() => openTryOn(item)}
+        onRefund={isSuperAdmin && owned.has(item.id) && item.purchasable ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price }) : undefined}
+      />
+    )
+  }
+  const renderName = (item: ShopItem) => (
+    <NameStyleCard
+      key={item.id}
+      item={item}
+      owned={owned.has(item.id)}
+      equipped={profile?.equippedNameStyle === item.id}
+      displayName={profile?.displayName ?? tn('shop.nameFallback')}
+      stars={starsByItem.get(item.id)?.stars}
+      oldStars={starsByItem.get(item.id)?.oldStars}
+      onBuy={() => {
+        const sp = starsByItem.get(item.id)
+        if (sp) starsBuy.start(sp, null, item.name)
+        else request(item.price, item.name, () => buyItem.mutate(item.id))
+      }}
+      onEquip={() => equipItem.mutate({ itemId: item.id })}
+      onUnequip={() => equipItem.mutate({ itemId: null, category: 'name_style' })}
+      busy={buyItem.isPending || equipItem.isPending || starsBuy.busy}
+      onTryOn={() => openTryOn(item)}
+      onRefund={isSuperAdmin && owned.has(item.id) ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price }) : undefined}
+    />
+  )
+  const renderSkin = (item: ShopItem, lockNote?: string) => (
+    <SkinCard
+      lockNote={lockNote}
+      key={item.id}
+      item={item}
+      owned={owned.has(item.id)}
+      equipped={profile?.equippedSkin === item.id}
+      previewColor={profile?.territoryColor ?? DEFAULT_TERRITORY_COLOR}
+      stars={starsByItem.get(item.id)?.stars}
+      oldStars={starsByItem.get(item.id)?.oldStars}
+      onBuy={() => {
+        const sp = starsByItem.get(item.id)
+        if (sp) starsBuy.start(sp, null, item.name)
+        else request(item.price, item.name, () => buyItem.mutate(item.id))
+      }}
+      onEquip={() => equipItem.mutate({ itemId: item.id })}
+      onUnequip={() => equipItem.mutate({ itemId: null, category: 'territory_skin' })}
+      busy={buyItem.isPending || equipItem.isPending || starsBuy.busy}
+      onTryOn={() => openTryOn(item)}
+      onRefund={isSuperAdmin && owned.has(item.id) ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price }) : undefined}
+    />
+  )
 
   if (shopClosed && !isSuperAdmin) return <ShopClosed onBack={onBack} />
 
@@ -350,7 +501,7 @@ export function ShopScreen({
       </div>
       <div className="shop-tabs-wrap" style={{ '--shop-pinned-h': `${pinnedH}px` } as CSSProperties}>
         <div className="shop-tabs">
-          {CATEGORIES.map((c) => (
+          {tabs.map((c) => (
             <button key={c.id} className={`shop-tab${category === c.id ? ' active' : ''}`} onClick={() => setCategory(c.id)}>
               <span>{c.icon}</span>
               {c.label}
@@ -360,34 +511,50 @@ export function ShopScreen({
         </div>
       </div>
       <div className="screen-inner">
+        {category === 'newyear' && nyOn && (
+          <>
+            <div className="ny-shop-head">
+              <div className="ny-shop-head-text">
+                {starsProducts.some((p) => p.oldStars && isNewYearItem(p.itemId ?? p.id)) && <span className="ny-shop-discount">{tn('ny.collectionDiscount')}</span>}
+                <div className="ny-shop-head-title">{tn('ny.shopTitle')}</div>
+                <div className="ny-shop-head-sub">{tn('ny.shopSub')}</div>
+              </div>
+              <NySaleTimer />
+            </div>
+            {starsBuy.note && <p className="stars-note">{starsBuy.note}</p>}
+            {kitProducts.has(NY_KIT.kit) && (
+              <KitsSection
+                kits={[NY_KIT]}
+                products={kitProducts}
+                owned={owned}
+                wornKit={kitWorn}
+                presetFor={presetFor}
+                displayName={profile?.displayName ?? tn('shop.nameFallback')}
+                avatarUrl={profile?.avatarUrl ?? null}
+                onBuy={(product, fam) => starsBuy.start(product, presetFor(fam), kitTitle(NY_KIT))}
+                onEquip={equipKit}
+                onTryOn={(kit) => openTryOn({ id: kit.kit, category: 'hero_bg', name: kitTitle(kit), price: 0, purchasable: false })}
+                busy={equipItem.isPending || setPreset.isPending || starsBuy.busy}
+                kitTitle={kitTitle}
+                head={null}
+              />
+            )}
+            <div className="shop-grid ny-shop-grid">
+              {nyItems.map((item) =>
+                item.category === 'avatar_frame'
+                  ? renderFrame(item)
+                  : item.category === 'hero_bg'
+                    ? renderBg(item)
+                    : item.category === 'name_style'
+                      ? renderName(item)
+                      : renderSkin(item, item.id === NY_ITEMS.ornamentSkin && !owned.has(item.id) ? tn('ny.ornamentLock') : undefined),
+              )}
+            </div>
+          </>
+        )}
         {category === 'avatar_frame' && (
           <div className="shop-grid">
-            {frames.map((item) => (
-              <FrameCard
-                key={item.id}
-                item={item}
-                avatarUrl={profile?.avatarUrl ?? null}
-                initials={nameInitials(profile?.displayName ?? tn('common.angler'), 2)}
-                owned={owned.has(item.id)}
-                equipped={profile?.equippedFrame === item.id}
-                stars={starsByItem.get(item.id)?.stars}
-                onBuy={() => {
-                  const sp = starsByItem.get(item.id)
-                  if (sp) starsBuy.start(sp, null, item.name)
-                  else request(item.price, item.name, () => buyItem.mutate(item.id))
-                }}
-                onEquip={() => equipItem.mutate({ itemId: item.id })}
-                onUnequip={() => equipItem.mutate({ itemId: null, category: 'avatar_frame' })}
-                busy={buyItem.isPending || equipItem.isPending || starsBuy.busy}
-                onTryOn={() => openTryOn(item)}
-                onGoSlots={onOpenSlots}
-                onRefund={
-                  isSuperAdmin && owned.has(item.id) && item.purchasable
-                    ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price })
-                    : undefined
-                }
-              />
-            ))}
+            {frames.map(renderFrame)}
           </div>
         )}
 
@@ -398,53 +565,13 @@ export function ShopScreen({
                 {starsBuy.note}
               </p>
             )}
-            {backgrounds.map((item) => {
-              const fam = GL_FAMILIES.find((f) => glBgId(f.id) === item.id)
-              return (
-                <BgCard
-                  key={item.id}
-                  item={item}
-                  owned={ownedBg(item.id)}
-                  equipped={wornBg.id === item.id}
-                  stars={starsByItem.get(item.id)?.stars}
-                  gl={fam ? { family: fam, preset: presetFor(fam) } : undefined}
-                  onBuy={() => {
-                    const sp = starsByItem.get(item.id)
-                    if (sp) starsBuy.start(sp, fam ? presetFor(fam) : null, item.name)
-                    else request(item.price, item.name, () => buyItem.mutate(item.id))
-                  }}
-                  onEquip={() => equipAny(item)}
-                  busy={buyItem.isPending || equipItem.isPending || setPreset.isPending || starsBuy.busy}
-                  onTryOn={() => openTryOn(item)}
-                  onRefund={isSuperAdmin && owned.has(item.id) && item.purchasable ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price }) : undefined}
-                />
-              )
-            })}
+            {backgrounds.map(renderBg)}
           </div>
         )}
 
         {category === 'name_style' && (
           <div className="shop-grid">
-            {nameStyles.map((item) => (
-              <NameStyleCard
-                key={item.id}
-                item={item}
-                owned={owned.has(item.id)}
-                equipped={profile?.equippedNameStyle === item.id}
-                displayName={profile?.displayName ?? tn('shop.nameFallback')}
-                stars={starsByItem.get(item.id)?.stars}
-                onBuy={() => {
-                  const sp = starsByItem.get(item.id)
-                  if (sp) starsBuy.start(sp, null, item.name)
-                  else request(item.price, item.name, () => buyItem.mutate(item.id))
-                }}
-                onEquip={() => equipItem.mutate({ itemId: item.id })}
-                onUnequip={() => equipItem.mutate({ itemId: null, category: 'name_style' })}
-                busy={buyItem.isPending || equipItem.isPending || starsBuy.busy}
-                onTryOn={() => openTryOn(item)}
-                onRefund={isSuperAdmin && owned.has(item.id) ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price }) : undefined}
-              />
-            ))}
+            {nameStyles.map(renderName)}
           </div>
         )}
 
@@ -476,26 +603,7 @@ export function ShopScreen({
             <div className="shop-section-caption">{tn('shop.skinCaption')}</div>
             {starsBuy.note && <p className="stars-note">{starsBuy.note}</p>}
             <div className="shop-grid">
-              {skins.map((item) => (
-                <SkinCard
-                  key={item.id}
-                  item={item}
-                  owned={owned.has(item.id)}
-                  equipped={profile?.equippedSkin === item.id}
-                  previewColor={profile?.territoryColor ?? DEFAULT_TERRITORY_COLOR}
-                  stars={starsByItem.get(item.id)?.stars}
-                  onBuy={() => {
-                    const sp = starsByItem.get(item.id)
-                    if (sp) starsBuy.start(sp, null, item.name)
-                    else request(item.price, item.name, () => buyItem.mutate(item.id))
-                  }}
-                  onEquip={() => equipItem.mutate({ itemId: item.id })}
-                  onUnequip={() => equipItem.mutate({ itemId: null, category: 'territory_skin' })}
-                  busy={buyItem.isPending || equipItem.isPending || starsBuy.busy}
-                  onTryOn={() => openTryOn(item)}
-                  onRefund={isSuperAdmin && owned.has(item.id) ? () => setRefunding({ kind: 'item', id: item.id, name: item.name, price: item.price }) : undefined}
-                />
-              ))}
+              {skins.map((item) => renderSkin(item))}
             </div>
           </>
         )}
@@ -524,13 +632,13 @@ export function ShopScreen({
         const product = starsByItem.get(tryOn.id) ?? kitProducts.get(tryOn.id)
         // The kit of this item's family offered in the window of its background, frame or name style (not owned yet, no
         // piece of the kit bought, and not the kit's own window).
-        const itemFamId = glFamilyOf(tryOn.id)
-        const offerKit = !kit && itemFamId ? GL_KITS.find((k) => k.family === itemFamId) : undefined
+        // По составу: так находится и «Новогодний» (его рамка и имя — вещи за монеты, не из семейства).
+        const offerKit = !kit ? [...GL_KITS, NY_KIT].find((k) => k.bg === tryOn.id || k.frame === tryOn.id || k.name === tryOn.id) : undefined
         const offerProduct = offerKit ? kitProducts.get(offerKit.kit) : undefined
         const offerFam = offerKit ? GL_FAMILIES.find((f) => f.id === offerKit.family) : undefined
         const kitOffer =
           offerKit && offerProduct && offerFam && !offerProduct.ownedAny && tryOnState(tryOn) === 'locked'
-            ? { title: kitTitle(offerKit), stars: offerProduct.stars, onView: () => openTryOn({ id: offerKit.kit, category: 'hero_bg', name: kitTitle(offerKit), price: 0, purchasable: false }) }
+            ? { title: kitTitle(offerKit), stars: offerProduct.stars, instead: kitInsteadLabel(offerProduct.oldStars), onView: () => openTryOn({ id: offerKit.kit, category: 'hero_bg', name: kitTitle(offerKit), price: 0, purchasable: false }) }
             : undefined
         const state = tryOnState(tryOn)
         // An owned live background or kit: the preset is drafted here and saved with the button.
@@ -550,6 +658,7 @@ export function ShopScreen({
             }}
             state={state}
             stars={product?.stars}
+            oldStars={product?.oldStars}
             kit={kit}
             kitOffer={kitOffer}
             glPreset={fam ? { family: fam, value: shownPreset, onChange: (p) => choosePreset(fam, p) } : undefined}
@@ -729,6 +838,7 @@ function FrameCard({
   onGoSlots,
   onRefund,
   stars,
+  oldStars,
 }: {
   item: ShopItem
   // The player's own avatar inside the frame — they're choosing how *they*
@@ -746,6 +856,8 @@ function FrameCard({
   onRefund?: () => void
   // Sold only for Telegram Stars (the paid live families' frames): the price in Stars, three sparks on the tag.
   stars?: number
+  // Новогодняя скидка (05.12.2026): прежняя цена в Звёздах, зачёркнута рядом с новой.
+  oldStars?: number | null
 }) {
   const frame = AVATAR_FRAMES.find((f) => f.id === item.id)
   const prize = !item.purchasable && !stars && !glFamilyOf(item.id)
@@ -787,6 +899,7 @@ function FrameCard({
         <button className={`btn-secondary shop-price-btn${stars ? ' stars-price-btn' : ''}`} onClick={onBuy} disabled={busy}>
           {stars ? <StarIcon size={16} /> : <CoinIcon size={16} />}
           {stars ?? item.price}
+          {stars && oldStars ? <s className="ny-sale-old">{oldStars}</s> : null}
         </button>
       )}
       {!owned && (
@@ -813,6 +926,7 @@ function BgCard({
   onTryOn,
   onRefund,
   stars,
+  oldStars,
   gl,
 }: {
   item: ShopItem
@@ -825,6 +939,7 @@ function BgCard({
   onRefund?: () => void
   // Sold only for Telegram Stars: the price in Stars, three sparks on the tag.
   stars?: number
+  oldStars?: number | null
   // A live family: the card's picture follows the preset picked (the presets themselves are in the try-on window).
   gl?: { family: GlFamily; preset: string }
 }) {
@@ -851,6 +966,7 @@ function BgCard({
         <button className={`btn-secondary shop-price-btn${stars ? ' stars-price-btn' : ''}`} onClick={onBuy} disabled={busy}>
           {stars ? <StarIcon size={16} /> : <CoinIcon size={16} />}
           {stars ?? item.price}
+          {stars && oldStars ? <s className="ny-sale-old">{oldStars}</s> : null}
         </button>
       )}
       {!owned && (
@@ -879,6 +995,7 @@ function NameStyleCard({
   onTryOn,
   onRefund,
   stars,
+  oldStars,
 }: {
   item: ShopItem
   owned: boolean
@@ -892,6 +1009,8 @@ function NameStyleCard({
   onRefund?: () => void
   // Sold only for Telegram Stars: the price in Stars, three sparks on the tag.
   stars?: number
+  // Новогодняя скидка (05.12.2026): прежняя цена в Звёздах, зачёркнута рядом с новой.
+  oldStars?: number | null
 }) {
   const isNew = useIsShopNew(item.id)
   return (
@@ -914,6 +1033,7 @@ function NameStyleCard({
         <button className={`btn-secondary shop-price-btn${stars ? ' stars-price-btn' : ''}`} onClick={onBuy} disabled={busy}>
           {stars ? <StarIcon size={16} /> : <CoinIcon size={16} />}
           {stars ?? item.price}
+          {stars && oldStars ? <s className="ny-sale-old">{oldStars}</s> : null}
         </button>
       )}
       {!owned && (
@@ -942,11 +1062,15 @@ function SkinCard({
   onTryOn,
   onRefund,
   stars,
+  oldStars,
+  lockNote,
 }: {
   item: ShopItem
   owned: boolean
   equipped: boolean
   previewColor: string
+  // Не продаётся, а выдаётся (Новый год: «Ёлочная игрушка» — дверца календаря 31 декабря): вместо цены — откуда она.
+  lockNote?: string
   onBuy: () => void
   onEquip: () => void
   onUnequip: () => void
@@ -955,6 +1079,8 @@ function SkinCard({
   onRefund?: () => void
   // Sold only for Telegram Stars: the price in Stars, and three sparks on the card's tag.
   stars?: number
+  // Новогодняя скидка (05.12.2026): прежняя цена в Звёздах, зачёркнута рядом с новой.
+  oldStars?: number | null
 }) {
   const isNew = useIsShopNew(item.id)
   return (
@@ -970,10 +1096,13 @@ function SkinCard({
         <button className="btn-primary" onClick={onEquip} disabled={busy}>
           {tn('shop.apply')}
         </button>
+      ) : lockNote ? (
+        <div className="ny-lock-note">{lockNote}</div>
       ) : (
         <button className={`btn-secondary shop-price-btn${stars ? ' stars-price-btn' : ''}`} onClick={onBuy} disabled={busy}>
           {stars ? <StarIcon size={16} /> : <CoinIcon size={16} />}
           {stars ?? item.price}
+          {stars && oldStars ? <s className="ny-sale-old">{oldStars}</s> : null}
         </button>
       )}
       {!owned && (

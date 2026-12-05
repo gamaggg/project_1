@@ -1,4 +1,5 @@
 import { clan2Ru } from '@/lib/i18n/clan2.ru'
+import { nyRu } from '@/lib/i18n/ny.ru'
 // Source dictionary. en.ts and ka.ts must mirror every key here (enforced by
 // the Dict type in core.ts). Plural entries: { one, few, many, other } —
 // «1 улов / 2 улова / 5 уловов».
@@ -396,6 +397,14 @@ export const ru = {
     failed: 'Не получилось собрать картинку, попробуй ещё раз',
     preparing: 'Готовим картинку…',
   },
+  stickers: {
+    openStack: 'Стикеры на карте: {count}. Раскрыть',
+    hideAll: 'Скрыть все',
+    fold: 'Свернуть',
+    hideAllTitle: 'Скрыть все стикеры?',
+    hideAllText: 'Каждый уберётся так же, как своим крестиком: «Неделя» вернётся с итогами следующей недели, «Слоты» — с новым вращением. «Мой год» можно будет посмотреть в профиле, на плашке «Новый год в RANGE».',
+    cancel: 'Отмена',
+  },
   recap: {
     cityIn: { batumi: 'в Батуми', moscow: 'в Москве и МО', spb: 'в Петербурге', sochi: 'в Сочи/Адлере', tbilisi: 'в Тбилиси', kazan: 'в Казани', nnov: 'в Нижнем Новгороде', varna: 'в Варне/Бургасе', anapa: 'в Анапе', kyiv: 'в Киеве', odesa: 'в Одессе', yerevan: 'в Ереване/Севане' },
     stickerWeek: 'Неделя',
@@ -562,6 +571,8 @@ export const ru = {
     warCard: { title: 'Состав и старт битвы', text: 'Глава или соруководитель выбирает состав — от 3 игроков до всего клана — и начинает битву. Метры идут только у состава. После старта игроков можно добавлять, убрать нельзя.' },
     warHow: { title: 'Как проходит битва', text: 'Четыре шага: состав, метры, финиш и награды. В каждом можно нажимать и пробовать — например, посчитать длину финиша для своего состава.' },
     secretBox: { title: 'Секретный бокс', text: 'Внутри — случайная вещь из магазина или монеты, до 2 500. Открывай сколько хочешь. Нажми — и посмотри, что выпадет.' },
+    nyBanner: { title: 'Новый год в RANGE', text: 'Здесь всё праздничное: календарь с подарком каждый день до 31 декабря, «Мой год в RANGE» и новогодняя коллекция со скидкой.' },
+    nySnow: { title: 'Снег на карте', text: 'Если снег мешает или телефон греется, выключи его здесь. Включить обратно можно в любой момент.' },
     speciesAlbum: { title: 'Виды рыб — теперь альбом', text: 'Нажми — откроется твоя коллекция: каждая рыба нарисована, видно, сколько собрано в каждой категории, рекорды и кого ещё не поймал. Коллекцией можно поделиться в истории.' },
   },
   faq: {
@@ -1453,6 +1464,7 @@ export const ru = {
     sunset: 'Закат',
   },
   heroBg: {
+    bg_gl_salute: 'Салют в полночь',
     default: 'Огонь',
     ocean: 'Океан',
     forest: 'Лес',
@@ -1519,8 +1531,12 @@ export const ru = {
     skin_lilies: 'Кувшинки',
     skin_bubbles: 'Пузыри',
     skin_whirlpool: 'Водоворот',
+    skin_ny_garland: 'Гирлянда',
+    skin_ny_snowflakes: 'Снежинки',
+    skin_ny_ornament: 'Ёлочная игрушка',
   },
   shopFrame: {
+    frame_ny_garland: 'Гирлянда',
     frame_bronze: 'Бронзовая рамка',
     frame_silver: 'Серебряная рамка',
     frame_gold: 'Золотая рамка',
@@ -1547,6 +1563,7 @@ export const ru = {
     frame_gl_fog: 'Рамка «Дымка»',
   },
   nameStyle: {
+    name_ny_frost: 'Иней',
     name_fire: 'Огненное имя',
     name_ocean: 'Океаническое имя',
     name_gold: 'Золотое имя',
@@ -2840,6 +2857,16 @@ export const ru = {
     ch_po_forme_d: 'Улов с заполненными и длиной, и весом',
     ch_pochin_n: 'Почин',
     ch_pochin_d: 'Любой улов за неделю — просто выйди на воду',
+    ch_ny_zimniy_pochin_n: 'Зимний почин',
+    ch_ny_zimniy_pochin_d: 'Любой улов за праздничную неделю',
+    ch_ny_moroznoe_utro_n: 'Морозное утро',
+    ch_ny_moroznoe_utro_d: 'Улов до 08:00',
+    ch_ny_novogodnyaya_noch_n: 'Новогодняя ночь',
+    ch_ny_novogodnyaya_noch_d: 'Улов между 00:00 и 05:00',
+    ch_ny_trofey_n: 'Праздничный трофей',
+    ch_ny_trofey_d: 'Улов больше 30 см',
+    ch_ny_kanikuly_n: 'Каникулы',
+    ch_ny_kanikuly_d: 'Улов в субботу или воскресенье',
     ch_podpischik_n: 'Подписчик',
     ch_podpischik_d: 'Подпишись на двух рыбаков',
     ch_rannyaya_n: 'Ранняя пташка',
@@ -3116,6 +3143,7 @@ export const ru = {
     cities: { one: '{count} город', few: '{count} города', many: '{count} городов', other: '{count} города' },
   },
   clan2: clan2Ru,
+  ny: nyRu,
   maintenance: {
     title: 'Идут технические работы',
     text: 'Готовим обновление RANGE. Уловы, сектора и монеты на месте — скоро вернёмся.',

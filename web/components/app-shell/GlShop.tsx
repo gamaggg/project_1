@@ -55,6 +55,12 @@ export function PresetLine({ family, preset }: { family: GlFamily; preset: strin
   )
 }
 
+// «вместо …» у цены комплекта: сумма трёх вещей в Звёздах (у «Новогоднего» те же 150 + 100 + 100).
+// oldStars: прежняя цена комплекта во время новогодней скидки (05.12.2026) — тогда «вместо» показывает её.
+export function kitInsteadLabel(oldStars?: number | null): string {
+  return tn('shop.kitInstead', { price: oldStars ?? GL_STARS.bg + GL_STARS.frame + GL_STARS.name })
+}
+
 // The kit as a profile header in small: the background, the avatar in the frame, the name in the style.
 export function KitPreview({
   kit,
@@ -98,7 +104,10 @@ export function KitsSection({
   onTryOn,
   busy,
   kitTitle,
+  head,
 }: {
+  // null — без общего заголовка «Весь образ сразу» (на вкладке «Новый год» свой).
+  head?: null
   kits: GlKit[]
   products: Map<string, StarsProduct>
   owned: Set<string>
@@ -114,10 +123,12 @@ export function KitsSection({
 }) {
   return (
     <>
-      <div className="kits-head">
-        <div className="kits-head-title">{tn('shop.kitsTitle')}</div>
-        <div className="kits-head-sub">{tn('shop.kitCaption')}</div>
-      </div>
+      {head !== null && (
+        <div className="kits-head">
+          <div className="kits-head-title">{tn('shop.kitsTitle')}</div>
+          <div className="kits-head-sub">{tn('shop.kitCaption')}</div>
+        </div>
+      )}
       <div className="kit-list">
         {kits.map((kit) => {
           const family = GL_FAMILIES.find((f) => f.id === kit.family)
@@ -154,7 +165,7 @@ export function KitsSection({
                 <button className="btn-secondary shop-price-btn stars-price-btn" onClick={() => onBuy(product, family)} disabled={busy}>
                   <StarIcon size={16} />
                   {product.stars}
-                  <span className="kit-instead">{tn('shop.kitInstead', { price: GL_STARS.bg + GL_STARS.frame + GL_STARS.name })}</span>
+                  <span className="kit-instead">{kitInsteadLabel(product.oldStars)}</span>
                 </button>
               ) : null}
               {!all && (

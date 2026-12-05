@@ -1,4 +1,5 @@
 import { clan2En } from '@/lib/i18n/clan2.en'
+import { nyEn } from '@/lib/i18n/ny.en'
 import type { Dict } from '@/lib/i18n/core'
 
 export const en: Dict = {
@@ -395,6 +396,14 @@ export const en: Dict = {
     failed: 'Couldn’t make the image, try again',
     preparing: 'Preparing the image…',
   },
+  stickers: {
+    openStack: 'Map stickers: {count}. Open',
+    hideAll: 'Hide all',
+    fold: 'Fold',
+    hideAllTitle: 'Hide all stickers?',
+    hideAllText: 'Each goes away just like with its own cross: «Week» comes back with next week’s recap, «Slots» with a new spin. «My year» you can still watch in your profile, on the «New Year in RANGE» banner.',
+    cancel: 'Cancel',
+  },
   recap: {
     cityIn: { batumi: 'in Batumi', moscow: 'in Moscow & MO', spb: 'in Saint Petersburg', sochi: 'in Sochi/Adler', tbilisi: 'in Tbilisi', kazan: 'in Kazan', nnov: 'in Nizhny Novgorod', varna: 'in Varna/Burgas', anapa: 'in Anapa', kyiv: 'in Kyiv', odesa: 'in Odesa', yerevan: 'in Yerevan/Sevan' },
     stickerWeek: 'Week',
@@ -561,6 +570,8 @@ export const en: Dict = {
     warCard: { title: 'Roster and start', text: 'The leader or a co-leader picks the roster — from 3 players up to the whole clan — and starts the battle. Only the roster’s metres count. After the start players can be added, not removed.' },
     warHow: { title: 'How the battle goes', text: 'Four steps: roster, metres, finish and rewards. Tap and try in each — for example, work out how long the finish is for your roster.' },
     secretBox: { title: 'The secret box', text: 'Inside — a random shop item or coins, up to 2,500. Open as many as you like. Tap it and see what drops.' },
+    nyBanner: { title: 'New Year in RANGE', text: 'Everything festive is here: a calendar with a gift every day until 31 December, «My year in RANGE» and the discounted New Year collection.' },
+    nySnow: { title: 'Snow on the map', text: 'If the snow gets in the way or your phone heats up, turn it off here. You can switch it back on any time.' },
     speciesAlbum: { title: 'Fish species — now an album', text: 'Tap to open your collection: every fish is drawn, and you can see how many you have in each category, your records and who’s still to catch. You can share the collection to a story.' },
   },
   faq: {
@@ -1447,6 +1458,7 @@ export const en: Dict = {
     sunset: 'Sunset',
   },
   heroBg: {
+    bg_gl_salute: 'Midnight Fireworks',
     default: 'Fire',
     ocean: 'Ocean',
     forest: 'Forest',
@@ -1513,8 +1525,12 @@ export const en: Dict = {
     skin_lilies: 'Water lilies',
     skin_bubbles: 'Bubbles',
     skin_whirlpool: 'Whirlpool',
+    skin_ny_garland: 'Garland',
+    skin_ny_snowflakes: 'Snowflakes',
+    skin_ny_ornament: 'Christmas Ornament',
   },
   shopFrame: {
+    frame_ny_garland: 'Garland',
     frame_bronze: 'Bronze frame',
     frame_silver: 'Silver frame',
     frame_gold: 'Gold frame',
@@ -1541,6 +1557,7 @@ export const en: Dict = {
     frame_gl_fog: '“Haze” frame',
   },
   nameStyle: {
+    name_ny_frost: 'Hoarfrost',
     name_fire: 'Fiery name',
     name_ocean: 'Ocean name',
     name_gold: 'Golden name',
@@ -2834,6 +2851,16 @@ export const en: Dict = {
     ch_po_forme_d: 'A catch with both length and weight filled in',
     ch_pochin_n: 'First cast',
     ch_pochin_d: 'Any catch in the week — just get out on the water',
+    ch_ny_zimniy_pochin_n: 'Winter first cast',
+    ch_ny_zimniy_pochin_d: 'Any catch in the holiday week',
+    ch_ny_moroznoe_utro_n: 'Frosty morning',
+    ch_ny_moroznoe_utro_d: 'A catch before 08:00',
+    ch_ny_novogodnyaya_noch_n: 'New Year night',
+    ch_ny_novogodnyaya_noch_d: 'A catch between 00:00 and 05:00',
+    ch_ny_trofey_n: 'Holiday trophy',
+    ch_ny_trofey_d: 'A catch over 30 cm',
+    ch_ny_kanikuly_n: 'Holidays',
+    ch_ny_kanikuly_d: 'A catch on Saturday or Sunday',
     ch_podpischik_n: 'Follower',
     ch_podpischik_d: 'Follow two anglers',
     ch_rannyaya_n: 'Early bird',
@@ -3110,6 +3137,7 @@ export const en: Dict = {
     cities: { one: '{count} city', other: '{count} cities' },
   },
   clan2: clan2En,
+  ny: nyEn,
   maintenance: {
     title: 'Maintenance in progress',
     text: 'We are getting a RANGE update ready. Your catches, sectors and coins are safe — back soon.',

@@ -7,7 +7,8 @@ import { CoinIcon } from '@/components/app-shell/CoinIcon'
 import { StarIcon } from '@/components/app-shell/StarsShop'
 import { GlPresetPicker } from '@/components/app-shell/GlShop'
 import type { GlFamily } from '@/components/app-shell/glFamilies'
-import { GL_STARS, joinHeroBg, type GlKit } from '@/lib/data/glKits'
+import { joinHeroBg, type GlKit } from '@/lib/data/glKits'
+import { kitInsteadLabel } from '@/components/app-shell/GlShop'
 import { HeroBgLive } from '@/components/app-shell/HeroBgLive'
 import { TerritoryColorPreviewMap } from '@/components/app-shell/TerritoryColorPreviewMap'
 import { StyledName } from '@/components/app-shell/StyledName'
@@ -43,6 +44,7 @@ export function ShopTryOn({
   onEquip,
   onClose,
   stars,
+  oldStars,
   kit,
   glPreset,
   kitBlocked,
@@ -57,6 +59,8 @@ export function ShopTryOn({
   onClose: () => void
   // Sold only for Telegram Stars (25.11.2026): the price in Stars instead of coins.
   stars?: number
+  // Новогодняя скидка (05.12.2026): прежняя цена в Звёздах.
+  oldStars?: number | null
   // A kit of the paid live backgrounds: the background, frame and name style of one family at once (glKits.ts).
   kit?: GlKit
   // A live background (or a kit's): its ready presets, changed right here before buying and after.
@@ -64,7 +68,7 @@ export function ShopTryOn({
   // Part of the kit is already the player's: it can't be bought whole.
   kitBlocked?: boolean
   // The whole kit of this item's family, offered under the buy button of a background, frame or name style.
-  kitOffer?: { title: string; stars: number; onView: () => void }
+  kitOffer?: { title: string; stars: number; instead: string; onView: () => void }
   // An owned live background or kit (26.11.2026): a tapped preset is a draft until this button saves it. `dirty` — the
   // draft differs from what is kept; `saved` — the last save went through.
   glSave?: { dirty: boolean; saved: boolean; busy: boolean; onSave: () => void }
@@ -137,7 +141,7 @@ export function ShopTryOn({
           ) : state === 'locked' && stars ? (
             <button className="btn-primary shop-price-btn" onClick={onBuy}>
               {tn('shop.buyFor')} <StarIcon size={16} /> {stars}
-              {kit && <span className="kit-instead">{tn('shop.kitInstead', { price: GL_STARS.bg + GL_STARS.frame + GL_STARS.name })}</span>}
+              {kit ? <span className="kit-instead">{kitInsteadLabel(oldStars)}</span> : oldStars ? <s className="ny-sale-old">{oldStars}</s> : null}
             </button>
           ) : state === 'locked' && !item.purchasable ? (
             <button className="btn-primary" onClick={onBuy}>
@@ -163,7 +167,7 @@ export function ShopTryOn({
                 <div className="kit-offer-price">
                   <StarIcon size={13} />
                   <b>{kitOffer.stars}</b>
-                  <span className="kit-instead">{tn('shop.kitInstead', { price: GL_STARS.bg + GL_STARS.frame + GL_STARS.name })}</span>
+                  <span className="kit-instead">{kitOffer.instead}</span>
                 </div>
               </div>
               <button className="btn-secondary kit-offer-btn" onClick={kitOffer.onView}>

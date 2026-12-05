@@ -145,7 +145,9 @@ export function useAdminGrantSpins() {
   })
 }
 
-export type DailyRewardState = { claimedToday: boolean; day: number; broken: boolean; amounts: number[]; nextReset: string }
+// paused — новогодняя пауза (supabase-drafts/new-year-2027/10_daily_pause.sql): пока идёт адвент-календарь (по 31.12),
+// награду не забрать, вместо неё дверца; серия заморожена и с 1 января продолжается.
+export type DailyRewardState = { claimedToday: boolean; day: number; broken: boolean; amounts: number[]; nextReset: string; paused: boolean }
 
 // The 10-day login reward under the Shop's balance. `day` is today's step
 // of the run — the one to claim, or the one already claimed today.
@@ -158,8 +160,8 @@ export function useDailyRewardState() {
       const supabase = createClient()
       const { data, error } = await supabase.rpc('get_daily_reward_state')
       if (error) throw error
-      const d = data as { claimed_today: boolean; day: number; broken: boolean; amounts: number[]; next_reset: string }
-      return { claimedToday: d.claimed_today, day: d.day, broken: d.broken, amounts: d.amounts, nextReset: d.next_reset }
+      const d = data as { claimed_today: boolean; day: number; broken: boolean; amounts: number[]; next_reset: string; paused?: boolean }
+      return { claimedToday: d.claimed_today, day: d.day, broken: d.broken, amounts: d.amounts, nextReset: d.next_reset, paused: !!d.paused }
     },
   })
 }

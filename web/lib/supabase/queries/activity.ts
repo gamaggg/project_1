@@ -27,7 +27,9 @@ const GAME_EVENT_KINDS = new Set(['hot_sector_week', 'hot_sector_won', 'legend_g
   // The clan update (supabase-drafts/clan-update-06-11/04_clan_notifications.sql).
   'clan_hq_attacked', 'clan_hq_siege', 'clan_hq_saved', 'clan_hq_fell', 'clan_buff_planned',
   // 20.11: the attacker's clan hears of its siege, of it being broken and of the HQ taken (hq-attackers-20-11).
-  'clan_hq_siege_ours', 'clan_hq_siege_broken', 'clan_hq_taken', 'clan_quest_done', 'clan_quest_ready', 'clan_project_done', 'clan_item_bought', 'clan_recruit_joined', 'clan_recruit_paid', 'clan_week_digest', 'clan_nudge'])
+  'clan_hq_siege_ours', 'clan_hq_siege_broken', 'clan_hq_taken', 'clan_quest_done', 'clan_quest_ready', 'clan_project_done', 'clan_item_bought', 'clan_recruit_joined', 'clan_recruit_paid', 'clan_week_digest', 'clan_nudge',
+  // Новый год (supabase-drafts/new-year-2027): поздравление 31 декабря.
+  'ny_greeting', 'ny_advent_reminder'])
 
 // The clan's experience from the week's chest or battle (30.11.2026). The server writes it into the payload
 // (_settle_clan_week_at, supabase-drafts/clan-fixes-30-11/03); older rows are worked out from the same rules:

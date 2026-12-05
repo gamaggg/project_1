@@ -66,12 +66,27 @@ import { tn } from '@/lib/i18n'
 import { Flag } from '@/components/app-shell/Flag'
 import { EconomyAdminLazy } from '@/components/clan2/live/lazy'
 import { nameInitials } from '@/lib/initials'
+import { useNewYearActive, useSnowEnabled } from '@/lib/useNewYear'
+import { NewYearBanner } from '@/components/app-shell/newyear/NewYearBanner'
 
 // Telegram notifications, as one row rather than a screen of its own —
 // there's a single setting to make so far. Which control it shows depends on
 // whether the bot is actually able to reach this person: being signed in
 // through Telegram isn't enough, a bot may only write to someone who has
 // opened a chat with it first.
+// Новый год (до 15 января): снег над картой. По умолчанию включён, выбор хранится на устройстве.
+function SnowSettingRow() {
+  const nyOn = useNewYearActive()
+  const [snowOn, setSnowOn] = useSnowEnabled()
+  if (!nyOn) return null
+  return (
+    <div className="perm-switch-row" data-tour="ny-snow" style={{ borderBottom: 'none', padding: 0, marginTop: 12 }}>
+      <div className="perm-switch-label">{tn('ny.snowSetting')}</div>
+      <button className={`perm-switch${snowOn ? ' on' : ''}`} aria-label={tn('ny.snowSetting')} aria-pressed={snowOn} onClick={() => setSnowOn(!snowOn)} />
+    </div>
+  )
+}
+
 function TelegramNotificationsRow() {
   const { data: state } = useTelegramNotificationState()
   const setEnabled = useSetTelegramNotifications()
@@ -439,6 +454,7 @@ export function ProfileScreen({
   onOpenMaintenance,
   onOpenShop,
   onOpenChallenges,
+  onOpenNewYear,
   onOpenClans,
   onOpenClan,
   onOpenClanInCity,
@@ -486,6 +502,8 @@ export function ProfileScreen({
   onOpenMaintenance: () => void
   onOpenShop: () => void
   onOpenChallenges: () => void
+  // Новый год (до 15 января): плашка между статистикой и «Челленджами» ведёт на экран события.
+  onOpenNewYear?: () => void
   onOpenClans: () => void
   onOpenClan: (id: number) => void
   // The player's own clan in another city: the city switches to it first, so the clan opens with its management
@@ -504,6 +522,7 @@ export function ProfileScreen({
 }) {
   const { user } = useAuth()
   const { data: profile } = useProfile(user?.id ?? null)
+  const nyOn = useNewYearActive()
   // «Клановая экономика» (super admin): the clan update's switch and its pilot clans.
   const [economyOpen, setEconomyOpen] = useState(false)
   // «Заглушка магазина» (25.11.2026): its own switch, next to «Технические работы».
@@ -690,6 +709,8 @@ export function ProfileScreen({
           <span>{pluralFollowers(profile?.followersCount ?? 0)}</span>
         </button>
       </div>
+
+      {nyOn && onOpenNewYear && <NewYearBanner onOpen={onOpenNewYear} />}
 
       <div className="profile-cta-row">
         <button data-tour="challenges" className="profile-cta-btn profile-cta-challenges tap-scale" onClick={onOpenChallenges}>
@@ -952,6 +973,8 @@ export function ProfileScreen({
       <div style={{ marginTop: 12 }}>
         <TelegramNotificationsRow />
       </div>
+
+      <SnowSettingRow />
 
       {(TRANSLATION_READY || isSuperAdmin) && <LanguagePicker />}
 

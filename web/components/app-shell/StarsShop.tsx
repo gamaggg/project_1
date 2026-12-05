@@ -10,6 +10,7 @@ import { useProfile } from '@/lib/supabase/queries'
 import { canPayWithStars, useBuyForStars, useStarsProducts, type StarsProduct } from '@/lib/supabase/queries/stars'
 import { tn } from '@/lib/i18n/runtime'
 import { BuyInTelegram } from '@/components/app-shell/BuyInTelegram'
+import { NY_SALE_PERCENT } from '@/lib/newYear'
 
 // The Shop's «За Звёзды» tab (25.11.2026, supabase-drafts/economy-24-11/11): coins, keys (a free secret box opening
 // each) and three sector skins sold only for Telegram Stars. Paid on Telegram's own sheet, so outside Telegram the
@@ -99,6 +100,7 @@ export function StarsShop({ demo }: { demo?: StarsProduct[] }) {
     <button className="btn-secondary shop-price-btn stars-price-btn" onClick={() => start(p, null, title(p))} disabled={busy}>
       <StarIcon size={16} />
       {p.stars}
+      {p.oldStars ? <s className="ny-sale-old">{p.oldStars}</s> : null}
     </button>
   )
 
@@ -114,13 +116,20 @@ export function StarsShop({ demo }: { demo?: StarsProduct[] }) {
         </div>
       </div>
       {note && <p className="stars-note">{note}</p>}
+      {/* Новый год: скидка −40% на монеты и ключи (сервер отдаёт old_stars только в её дни). */}
+      {products.some((p) => p.oldStars) && (
+        <div className="ny-sale-strip">
+          <span className="ny-sale-badge">−{NY_SALE_PERCENT}%</span>
+          <span>{tn('ny.saleStrip')}</span>
+        </div>
+      )}
 
       {coins.length > 0 && (
         <>
           <div className="shop-section-caption">{tn('stars.coins')}</div>
           <div className="stars-grid">
             {coins.map((p) => (
-              <div key={p.id} className="shop-card stars-card">
+              <div key={p.id} className={`shop-card stars-card${p.oldStars ? ' ny-sale' : ''}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- the box's own coin heaps */}
                 <img className="stars-card-pic" src={`/shop/coins-${COIN_PIC[p.amount] ?? 1}.webp?v=3`} alt="" />
                 <div className="shop-card-name">{tn('stars.coinsN', { n: p.amount.toLocaleString('ru-RU') })}</div>
@@ -136,7 +145,7 @@ export function StarsShop({ demo }: { demo?: StarsProduct[] }) {
           <div className="shop-section-caption">{tn('stars.keys')}</div>
           <div className="stars-grid">
             {keys.map((p) => (
-              <div key={p.id} className="shop-card stars-card">
+              <div key={p.id} className={`shop-card stars-card${p.oldStars ? ' ny-sale' : ''}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- the key pictures: one, three, five */}
                 <img className="stars-card-pic stars-key-pic" src={`/shop/keys-${[1, 3, 5].includes(p.amount) ? p.amount : 1}.webp?v=2`} alt="" />
                 <div className="shop-card-name">{tn(p.amount === 1 ? 'stars.key1' : p.amount < 5 ? 'stars.keysN' : 'stars.keysMany', { n: p.amount })}</div>

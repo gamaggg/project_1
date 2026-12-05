@@ -11,6 +11,7 @@ import { BEAMS_PRESETS, BEAMS_SCENE, beamsUniforms } from '@/lib/data/glScenes/b
 import { MATRIX_PRESETS, MATRIX_SCENE, matrixUniforms } from '@/lib/data/glScenes/matrix'
 import { FOG_PRESETS, FOG_SCENE, fogUniforms } from '@/lib/data/glScenes/fog'
 import { currentLocale } from '@/lib/i18n/runtime'
+import { SALUTE_PRESETS, SaluteBackground } from '@/components/app-shell/newyear/SaluteBackground'
 
 // The paid live profile backgrounds (25.11.2026), each a family with its ready presets: the player buys the family and
 // then picks a preset (nothing finer — owner: «only presets»). The presets come from the shadcn.io pages the scenes are
@@ -107,6 +108,16 @@ export const GL_FAMILIES: GlFamily[] = [
       const p = FOG_PRESETS.find((x) => x.id === id) ?? FOG_PRESETS[0]
       return <BackgroundGL scene={FOG_SCENE} {...fogUniforms(p.props)} frozen={frozen} />
     },
+  },
+  // Новый год (04.12.2026): «Салют в полночь», холст 2D (newyear/SaluteBackground.tsx), три пресета.
+  {
+    id: 'salute',
+    ru: 'Салют в полночь',
+    en: 'Midnight fireworks',
+    get presets() {
+      return SALUTE_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
+    },
+    render: (id, frozen) => <SaluteBackground preset={id} frozen={frozen} />,
   },
 ]
 

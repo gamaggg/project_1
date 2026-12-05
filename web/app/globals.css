@@ -5854,3 +5854,32 @@ button.geo-fact{cursor:pointer;}
 .buy-tg-err{color:#B3261E; margin-top:8px;}
 .tg-claim-wait,.tg-claim{z-index:10000;}
 
+
+/* ---- Стикеры на карте пачкой (StickerStack, 05.12.2026) ----
+   Два и больше стикера лежат стопкой (сетка 1×1, все в одной клетке) со счётчиком; тап раскрывает веер:
+   каждый стикер уезжает вправо на свой --fan-x и наклоняется на --fan-rot. Одиночный стикер — как раньше. */
+.sticker-stack{position:relative; align-self:flex-end; margin-left:18px; display:flex; align-items:flex-end; gap:6px;}
+.sticker-stack:empty{display:none;}
+.sticker-stack:not(.stacked) > [data-sticker]{margin-left:0;}
+.sticker-stack.stacked{display:grid; grid-template-areas:'s'; align-items:end; justify-items:start; transition:width .35s cubic-bezier(.34,1.3,.64,1);}
+.sticker-stack.stacked > [data-sticker]{grid-area:s; margin:0; animation:none; transition:transform .38s cubic-bezier(.34,1.3,.64,1);}
+/* Стопка: верхний ровно, под ним — выглядывают со сдвигом и поворотом. */
+.sticker-stack.stacked:not(.open) > [data-sticker]{transform:translate(calc(var(--stack-d) * 10px), calc(var(--stack-d) * -6px)) rotate(calc(-3deg + var(--stack-d) * 8deg));}
+.sticker-stack.stacked:not(.open) .recap-sticker-close{display:none;}
+.sticker-stack.open > [data-sticker]{transform:translate(var(--fan-x), var(--fan-y)) rotate(var(--fan-rot));}
+.sticker-stack-tap{position:absolute; inset:-6px; z-index:20; border:none; background:transparent; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.sticker-stack-count{position:absolute; top:-10px; right:-10px; z-index:21; min-width:28px; height:28px; padding:0 7px; display:flex; align-items:center; justify-content:center; border:2.5px solid #fff; border-radius:999px; background:#17181B; color:#fff; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; box-shadow:0 3px 8px rgba(0,0,0,.28); pointer-events:none; animation:stickerCountIn .3s .2s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes stickerCountIn{from{opacity:0; transform:scale(.4);}}
+.sticker-stack-bar{position:absolute; left:0; bottom:calc(100% + 16px); z-index:30; display:flex; gap:6px; animation:stickerBarIn .25s ease both;}
+@keyframes stickerBarIn{from{opacity:0; transform:translateY(6px);}}
+.sticker-stack-btn{height:32px; padding:0 13px; border:none; border-radius:999px; background:var(--surface); color:var(--ink); font:inherit; font-size:12.5px; font-weight:800; white-space:nowrap; box-shadow:var(--shadow); cursor:pointer;}
+.sticker-stack-btn.dark{background:#17181B; color:#fff;}
+.sticker-stack-btn:active{transform:scale(.96);}
+@media (prefers-reduced-motion: reduce){.sticker-stack.stacked > [data-sticker], .sticker-stack.stacked{transition:none;}}
+/* Все стикеры на карте одного размера (владелец, 05.12.2026): «Неделя в городе» — 96×96, как «Слоты» и «Где это?». */
+.recap-sticker{width:96px; height:96px; padding:6px; border-width:3px; border-radius:22px;}
+.recap-sticker-spark{width:22px; height:22px;}
+.recap-sticker-week{font-size:20px;}
+.recap-sticker-city{font-size:12.5px;}
+.recap-sticker-dates{font-size:10.5px; margin-top:1px;}
+.recap-sticker-wrap{align-self:flex-end;}

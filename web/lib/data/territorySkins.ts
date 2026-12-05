@@ -18,6 +18,17 @@ export type TerritorySkin = {
 }
 
 export const TERRITORY_SKINS: TerritorySkin[] = [
+  // Новый год (04.12.2026, supabase-drafts/new-year-2027): «Гирлянда» 150 ⭐ (−30% до 15.01) и «Снежинки» 1100 монет продаются до
+  // 15 января; «Ёлочная игрушка» — только из 12-го дня календаря. Купленные остаются навсегда.
+  { id: 'skin_ny_garland', animated: true, get label() {
+      return tnd('skin.skin_ny_garland')
+    } },
+  { id: 'skin_ny_snowflakes', get label() {
+      return tnd('skin.skin_ny_snowflakes')
+    } },
+  { id: 'skin_ny_ornament', animated: true, get label() {
+      return tnd('skin.skin_ny_ornament')
+    } },
   // За Звёзды Telegram (25.11.2026, supabase-drafts/economy-24-11/15): по одному скину к пяти из платных живых
   // фонов (glKits.ts: сияние, звёздное небо, частицы, лучи, матрица); только за Звёзды, не за монеты, не из бокса и не в комплекте.
   ...['aurora', 'starfield', 'particles', 'beams', 'matrix'].map(

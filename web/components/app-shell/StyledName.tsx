@@ -30,6 +30,20 @@ export function StyledName({ name, styleId, className }: { name: string; styleId
       </span>
     )
   }
+  // Новый год, «Иней»: ледяная заливка и три снежинки, слетающие с букв (aria-hidden). Без бегущего отблеска: его
+  // у стилей имени убрали 25.11.2026.
+  if (style.effect === 'frost') {
+    return (
+      <span className={[className, 'name-fx-frost'].filter(Boolean).join(' ')}>
+        <span className="name-fx-frost-text" style={{ backgroundImage: style.gradient }}>
+          {name}
+        </span>
+        {[18, 52, 84].map((x, i) => (
+          <i key={x} aria-hidden style={{ left: `${x}%`, animationDelay: `${i * -1.1}s` }} />
+        ))}
+      </span>
+    )
+  }
   // 25.11.2026, the Stars sets' name styles: the letters themselves plus a few sparks around them (aria-hidden).
   if (style.effect === 'bubbles') {
     return (

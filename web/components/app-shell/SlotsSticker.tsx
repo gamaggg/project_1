@@ -9,6 +9,7 @@ import { useUiState } from '@/lib/uiState'
 import { useNow } from '@/lib/useNow'
 import { hapticTap } from '@/lib/telegram/haptics'
 import type { CityId } from '@/lib/data/city'
+import { useHideAllStickers } from '@/components/app-shell/StickerStack'
 
 // A sticker on the map while a slot spin is waiting — the slots live in the
 // Shop now and players forgot them. The × asks how long to keep it away:
@@ -22,6 +23,10 @@ export function SlotsSticker({ city, onOpen }: { city: CityId; onOpen: () => voi
   const ui = useUiState()
   const now = useNow(60_000)
   const [asking, setAsking] = useState(false)
+  // «Скрыть все» в пачке стикеров (StickerStack) — как «в этот раз» у крестика.
+  useHideAllStickers(() => {
+    if (state && state.left > 0) ui.set('slots_sticker_hidden', { until: state.nextReset, left: state.left })
+  })
   if (!state || !ui.ready || state.left === 0) return null
   if (ui.state?.slots_sticker_off === true) return null
   const hidden = (ui.state?.slots_sticker_hidden as Hidden | undefined) ?? null
@@ -29,7 +34,7 @@ export function SlotsSticker({ city, onOpen }: { city: CityId; onOpen: () => voi
 
   return (
     <>
-      <div className="slots-sticker-wrap">
+      <div className="slots-sticker-wrap" data-sticker>
         <button
           type="button"
           className="slots-sticker"

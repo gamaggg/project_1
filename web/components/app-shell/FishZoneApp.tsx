@@ -46,6 +46,7 @@ import { useAdminActionsReadState } from '@/lib/activityRead'
 import { useAchievementUnlock } from '@/lib/achievementUnlock'
 import { APP_LINK_EVENT } from '@/components/app-shell/AppLinkText'
 import { useWeekTopModal } from '@/lib/weekTopModal'
+import { useYearTopModal } from '@/lib/yearTopModal'
 import { InstallOffer } from '@/components/app-shell/InstallOffer'
 import { SocialOffer } from '@/components/app-shell/SocialOffer'
 import { useClanBattleCeremony } from '@/lib/clanBattleCeremony'
@@ -84,6 +85,8 @@ import { useUiState } from '@/lib/uiState'
 import { GeoPausedScreen } from '@/components/app-shell/screens/GeoPausedScreen'
 import { BottomNav } from '@/components/app-shell/BottomNav'
 import { HexLoader } from '@/components/app-shell/HexLoader'
+import { NewYearLoading } from '@/components/app-shell/newyear/NewYearLoading'
+import { isNewYearActive } from '@/lib/newYear'
 import { SpotlightTours } from '@/components/app-shell/SpotlightTours'
 import {
   ClanBattleCeremony,
@@ -94,6 +97,7 @@ import {
   ClanChatScreen,
   ClanEditorScreen,
   WeekTopModal,
+  YearTopModal,
   UsersListScreen,
   PostAnnouncementModal,
   DeleteTerritoryModal,
@@ -122,6 +126,7 @@ import {
   AdminStatsScreen,
   AdminLimitsScreen,
   AdminPartnersScreen,
+  NewYearScreen,
   preloadLazyScreens,
 } from '@/components/app-shell/lazyScreens'
 import { CommentsSheet } from '@/components/app-shell/CommentsSheet'
@@ -190,6 +195,7 @@ export type ScreenId =
   | 'screen-clan-editor'
   | 'screen-clan-race'
   | 'screen-clan-chat'
+  | 'screen-newyear'
 
 export type TabScreenId = 'screen-map' | 'screen-territories' | 'screen-activity' | 'screen-profile'
 const NAV_SCREENS: ScreenId[] = ['screen-map', 'screen-territories', 'screen-activity', 'screen-profile']
@@ -236,6 +242,7 @@ type StackEntry =
   | { screen: 'screen-clan-editor'; mode: 'create' | 'edit'; clanId: number | null }
   | { screen: 'screen-clan-race' }
   | { screen: 'screen-clan-chat'; clanId: number }
+  | { screen: 'screen-newyear'; openYear?: boolean }
 
 export function FishZoneApp() {
   const { user, loading: authLoading, signOut } = useAuth()
@@ -302,6 +309,7 @@ export function FishZoneApp() {
   const isNewbie = myCatchesReady && (myCatchesForNewbie?.length ?? 0) === 0
   const { current: unlockedAchievement, dismiss: dismissUnlockedAchievement } = useAchievementUnlock(territories, territoriesReady, city)
   const { show: showWeekTop, entry: weekTopEntry, leader: weekTopLeader, dismiss: dismissWeekTop } = useWeekTopModal(city)
+  const yearTop = useYearTopModal()
   const clanCeremony = useClanBattleCeremony(city, myProfile?.clanId ?? null)
   // The clan update: for whom the server lets in (the super admin and the pilot clans during the hidden launch, then
   // everyone), or a developer's browser; the player's real clan, read, and a layer on top of the app.
@@ -590,6 +598,8 @@ export function FishZoneApp() {
   // The trophy-card celebration is full-bleed and edge-to-edge on purpose —
   // both the nav and any achievement popup stay off it, see below.
   const showingTrophyScene = currentScreen === 'screen-confirm' && confirmStep === 'success'
+  // «Мой год» (с 25.12): всегда первым (владелец, 05.12.2026) — «Итоги недели», достижение и остальное ждут, пока его закроют.
+  const yearTopShown = yearTop.show && !!myProfile?.onboardingCompleted && !showingTrophyScene
   // Telegram on iPhone paints its own strip under the page (by the home
   // indicator), white by default — a white band under the dark camera and
   // the dark trophy scene. Match it to whatever dark screen is up.
@@ -788,6 +798,10 @@ export function FishZoneApp() {
   }
   function openSecretBox() {
     push({ screen: 'screen-secret-box' })
+  }
+  // Новый год: экран события (стикер на карте, поздравление 31.12, ?year=1).
+  function openNewYear(openYear = false) {
+    push({ screen: 'screen-newyear', openYear })
   }
   function openClans() {
     push({ screen: 'screen-clans' })
@@ -1600,6 +1614,20 @@ export function FishZoneApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user])
 
+  // Новый год: ?year=1 (поздравление 31.12 в Telegram) — экран события и сразу «Мой год в RANGE»;
+  // ?advent=1 (напоминание «дверца ждёт») — просто экран события с календарём.
+  const yearDeepLinkOpened = useRef(false)
+  useEffect(() => {
+    if (yearDeepLinkOpened.current || !user) return
+    const q = new URLSearchParams(window.location.search)
+    const year = q.get('year') === '1'
+    if (!year && q.get('advent') !== '1') return
+    yearDeepLinkOpened.current = true
+    openNewYear(year)
+    window.history.replaceState(null, '', window.location.pathname)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user])
+
   // Opens a ?geo=1 link (a shared «Где это?» result) straight into the game.
   const geoDeepLinkOpened = useRef(false)
   useEffect(() => {
@@ -1852,6 +1880,8 @@ export function FishZoneApp() {
             onToast={showToast}
             onOpenSlots={openSlots}
             onOpenGeo={openGeo}
+            onOpenNewYear={() => openNewYear()}
+            onOpenYear={() => openNewYear(true)}
             newbie={isNewbie}
             offlinePending={offlineQueue}
             geo={
@@ -1935,6 +1965,16 @@ export function FishZoneApp() {
         {/* «Пополнить»: coins and keys for Telegram Stars (25.11.2026). */}
         <Screen id="screen-topup" current={currentScreen} onBack={pop}>
           {myProfile && <TopUpScreen onBack={pop} />}
+        </Screen>
+        <Screen id="screen-newyear" current={currentScreen} onBack={pop}>
+          {myProfile && currentScreen === 'screen-newyear' && (
+            <NewYearScreen
+              onBack={pop}
+              onOpenShop={openShop}
+              onOpenTopUp={openTopUp}
+              openYear={topEntry.screen === 'screen-newyear' && !!topEntry.openYear}
+            />
+          )}
         </Screen>
         {/* «Где это?» — the panorama of the day; the profile's card opens it. */}
         <Screen id="screen-geo" current={currentScreen} onBack={pop}>
@@ -2123,6 +2163,7 @@ export function FishZoneApp() {
             onOpenShop={openShop}
             onOpenMap={() => navClick('screen-map')}
             onOpenFaq={openSupportChat}
+            onOpenNewYear={() => openNewYear(true)}
           />
         </Screen>
         <Screen id="screen-profile" current={currentScreen}>
@@ -2163,6 +2204,7 @@ export function FishZoneApp() {
             onGrantCoins={setGrantingCoinsUserId}
             onGrantSpins={setGrantingSpinsUserId}
             onOpenShop={openShop}
+            onOpenNewYear={() => openNewYear()}
             onOpenChallenges={openChallenges}
             onOpenClans={openClans}
             onOpenClan={openClan}
@@ -2489,13 +2531,13 @@ export function FishZoneApp() {
       {/* Held back while the trophy-card success screen is up so it never stacks
           on top of that screen's own celebration — it shows right after
           "Готово"/"Поделиться уловом" moves on, instead. */}
-      {unlockedAchievement && !showingTrophyScene && (
+      {unlockedAchievement && !showingTrophyScene && !yearTopShown && (
         <AchievementUnlockedModal achievement={unlockedAchievement} onClose={dismissUnlockedAchievement} onShowToast={showToast} />
       )}
       {openAward && <AwardDetailModal group={openAward} city={city} onClose={() => setOpenAward(null)} />}
       {/* Deferred behind the achievement modal above so the two celebrations
           never stack — this one waits its turn and appears once that clears. */}
-      {showWeekTop && weekTopLeader && !unlockedAchievement && !showingTrophyScene && (
+      {showWeekTop && weekTopLeader && !unlockedAchievement && !showingTrophyScene && !yearTopShown && (
         <WeekTopModal
           entry={weekTopEntry}
           leader={weekTopLeader}
@@ -2511,12 +2553,25 @@ export function FishZoneApp() {
           onClose={dismissWeekTop}
         />
       )}
+      {/* «Мой год в RANGE» с 25 декабря — один раз, первым из всех окон (одно окно за раз). */}
+      {yearTopShown && yearTop.year && (
+        <YearTopModal
+          data={yearTop.year}
+          userId={user?.id ?? null}
+          onWatch={() => {
+            yearTop.dismiss()
+            openNewYear(true)
+          }}
+          onClose={yearTop.dismiss}
+        />
+      )}
       {clan2On && (
         <Clan2Live territories={cityTerritories} profile={myProfile} clan={myClanDetail} visible={currentScreen === 'screen-map' || currentScreen === 'screen-clan'} onOpenClan={openClan} />
       )}
       {/* The clan battle's results wait their turn behind the personal week
           recap and the achievement modal — one celebration at a time. */}
-      {clanCeremony.show && clanCeremony.race && clanCeremony.clanId && !showWeekTop && !unlockedAchievement && !showingTrophyScene && (
+      {clanCeremony.show && clanCeremony.race && clanCeremony.clanId && !showWeekTop &&
+        !yearTopShown && !unlockedAchievement && !showingTrophyScene && (
         <ClanBattleCeremony
           race={clanCeremony.race}
           clanId={clanCeremony.clanId}
@@ -2536,6 +2591,7 @@ export function FishZoneApp() {
           currentScreen !== 'screen-map' ||
           !!geoPlay ||
           showWeekTop ||
+          yearTopShown ||
           clanCeremony.show ||
           !!unlockedAchievement ||
           showingTrophyScene ||
@@ -2552,6 +2608,7 @@ export function FishZoneApp() {
           currentScreen !== 'screen-map' ||
           !!geoPlay ||
           showWeekTop ||
+          yearTopShown ||
           clanCeremony.show ||
           !!unlockedAchievement ||
           showingTrophyScene ||
@@ -2569,6 +2626,7 @@ export function FishZoneApp() {
         !geoPlay &&
         currentScreen === 'screen-map' &&
         !showWeekTop &&
+        !yearTopShown &&
         !clanCeremony.show &&
         !unlockedAchievement &&
         !showingTrophyScene && (
@@ -2590,6 +2648,7 @@ export function FishZoneApp() {
         myProfile?.onboardingCompleted &&
         currentScreen === 'screen-map' &&
         !showWeekTop &&
+        !yearTopShown &&
         !clanCeremony.show &&
         !unlockedAchievement &&
         !showingTrophyScene && (
@@ -2611,6 +2670,7 @@ export function FishZoneApp() {
         myProfile?.onboardingCompleted &&
         currentScreen === 'screen-map' &&
         !showWeekTop &&
+        !yearTopShown &&
         !clanCeremony.show &&
         !unlockedAchievement &&
         !showingTrophyScene && (
@@ -2752,6 +2812,8 @@ function resumeUrlFor(entry: StackEntry, userPublicId: string | null): string {
 }
 
 function LoadingShell() {
+  // Новый год (04.12.2026): с выкладки до конца 15.01 — новогодний экран загрузки.
+  if (isNewYearActive()) return <NewYearLoading />
   return (
     <div className="app-shell loading-shell">
       {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset, same as MapScreen's brandmark */}

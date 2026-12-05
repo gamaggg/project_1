@@ -24,6 +24,8 @@ export const LinkEmailFlow = lazyComponent(
   spinner,
 )
 
+// Новый год (04.12.2026): экран события — календарь, «Мой год в RANGE».
+export const NewYearScreen = lazyComponent(() => import('@/components/app-shell/newyear/NewYearScreen').then((m) => m.NewYearScreen))
 export const LastWeekScreen = lazyComponent(() => import('@/components/app-shell/screens/LastWeekScreen').then((m) => m.LastWeekScreen))
 export const ClanRaceScreen = lazyComponent(() => import('@/components/app-shell/screens/ClanRaceScreen').then((m) => m.ClanRaceScreen))
 export const ClanChatScreen = lazyComponent(() => import('@/components/app-shell/screens/ClanChatScreen').then((m) => m.ClanChatScreen))
@@ -34,6 +36,7 @@ export const AchievementDetailScreen = lazyComponent(() =>
   import('@/components/app-shell/screens/AchievementDetailScreen').then((m) => m.AchievementDetailScreen),
 )
 export const WeekTopModal = lazyComponent(() => import('@/components/app-shell/screens/WeekTopModal').then((m) => m.WeekTopModal))
+export const YearTopModal = lazyComponent(() => import('@/components/app-shell/newyear/YearTopModal').then((m) => m.YearTopModal))
 export const AchievementUnlockedModal = lazyComponent(() =>
   import('@/components/app-shell/screens/AchievementUnlockedModal').then((m) => m.AchievementUnlockedModal),
 )
@@ -88,6 +91,7 @@ const everyone = [
   AchievementsScreen,
   AchievementDetailScreen,
   WeekTopModal,
+  YearTopModal,
   AchievementUnlockedModal,
   ClanBattleCeremony,
   ShopScreen,

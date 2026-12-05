@@ -26,6 +26,8 @@ import { MapRacePill } from '@/components/app-shell/ClanRace'
 import { TreasuryChip } from '@/components/app-shell/TreasuryChip'
 import { SlotsSticker } from '@/components/app-shell/SlotsSticker'
 import { GeoSticker } from '@/components/app-shell/GeoSticker'
+import { StickerStack } from '@/components/app-shell/StickerStack'
+import { YearSticker } from '@/components/app-shell/newyear/YearSticker'
 import { GEO_PAUSED } from '@/lib/geo'
 import { HudBoosts } from '@/components/app-shell/HudBoosts'
 import { HOT_FLAME_SVG } from '@/lib/map/hotFlame'
@@ -39,6 +41,8 @@ import { Clan2SoloHintLazy } from '@/components/clan2/live/lazy'
 import { useClan2Enabled } from '@/lib/clan2/live/flag'
 import { setLiveUi } from '@/lib/clan2/live/ui'
 import { nameInitials } from '@/lib/initials'
+import { MapSnow } from '@/components/app-shell/newyear/MapSnow'
+import { useNewYearActive, useSnowEnabled } from '@/lib/useNewYear'
 
 function statusBadge(status: Territory['status'], myTerritoryColor: string, myShare = false) {
   // myShare: a clan-mate's sector the viewer holds a part of.
@@ -108,6 +112,10 @@ export const MapScreen = forwardRef<
     onOpenSlots?: () => void
     // The «Где это?» sticker (GeoSticker) opens the game.
     onOpenGeo?: () => void
+    // Новый год: пока ежедневная награда на паузе, монетный значок ведёт к дверце календаря (экран события).
+    onOpenNewYear?: () => void
+    // «Мой год в RANGE» (стикер с 25 декабря): экран события и сразу история.
+    onOpenYear?: () => void
     // No catches yet: the «Ближайший свободный сектор» button shows.
     newbie?: boolean
     // Catches saved without a connection, still waiting to go out.
@@ -136,6 +144,8 @@ export const MapScreen = forwardRef<
     onOpenClan,
     race,
     onToast,
+    onOpenNewYear,
+    onOpenYear,
     onOpenSlots,
     onOpenGeo,
     newbie,
@@ -158,6 +168,9 @@ export const MapScreen = forwardRef<
   const [partnerId, setPartnerId] = useState<number | null>(null)
   const openPartner = partnerId != null ? partnerPoints?.find((p) => p.id === partnerId) ?? null : null
   const firstStepsShown = !!firstSteps && firstSteps.eligible && !firstSteps.claimed
+  // Новый год (до 15 января): снег над картой. Выключается в профиле, в настройках внизу экрана.
+  const nyOn = useNewYearActive()
+  const [snowOn] = useSnowEnabled()
   const isHot = (s: Territory) => !!s.hotUntil && new Date(s.hotUntil).getTime() > now
   // «Кланы» layer toggle — remembered per device, a pure viewing preference.
   const [clanLayer, setClanLayer] = useState(() => {
@@ -453,6 +466,7 @@ export const MapScreen = forwardRef<
             trackPartner(id, 'pin')
           }}
         />
+        {nyOn && snowOn && !geo && <MapSnow />}
         {/* Map chrome, top: ONE panel on a single edge instead of pieces
             floating at different sizes — brand + «Игроки | Кланы» on the
             first line, what the colours mean right under it, and for clan
@@ -461,7 +475,7 @@ export const MapScreen = forwardRef<
           <div className="map-hud-bar">
             {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset, next/image's optimizer is overkill here */}
             <img src="/brand/logo_2.svg" alt="RANGE" className="map-hud-logo" />
-            <TreasuryChip enabled={holdsSector && !clan2On} onToast={(msg) => onToast?.(msg)} />
+            <TreasuryChip enabled={holdsSector && !clan2On} onToast={(msg) => onToast?.(msg)} onOpenNewYear={onOpenNewYear} />
             <HudBoosts />
             <div className="map-layer-switch" role="radiogroup" aria-label={tn('map.layerLabel')} ref={layerSwitchRef}>
               <span className="map-layer-thumb" ref={layerThumbRef} aria-hidden />
@@ -578,12 +592,17 @@ export const MapScreen = forwardRef<
             // The «Неделя» sticker on the left, «Первые шаги» on the right —
             // one row, so neither pushes the other up over the map.
             <div className="map-sheet-extras">
-              {!selectedIds?.size && !pendingAddDrafts?.length && <RecapBanner city={city} onFindFree={() => void startNearestFree()} />}
-              {/* Newcomers have «Первые шаги» on this row instead — two
-                  stickers and the pill don't fit side by side. */}
-              {!selectedIds?.size && !pendingAddDrafts?.length && !firstStepsShown && onOpenSlots && <SlotsSticker city={city} onOpen={onOpenSlots} />}
-              {/* «Где это?» is on pause (GEO_PAUSED): no sticker for anyone. */}
-              {!GEO_PAUSED && !selectedIds?.size && !pendingAddDrafts?.length && !firstStepsShown && onOpenGeo && <GeoSticker onOpen={onOpenGeo} />}
+              {/* Два и больше стикера — пачкой, тап раскрывает веер (StickerStack, 05.12.2026). */}
+              <StickerStack>
+                {/* По важности: «Мой год» (с 25.12), «Неделя в городе», «Слоты», «Где это?». Первый — сверху стопки. */}
+                {!selectedIds?.size && !pendingAddDrafts?.length && onOpenYear && <YearSticker onOpen={onOpenYear} />}
+                {!selectedIds?.size && !pendingAddDrafts?.length && <RecapBanner city={city} onFindFree={() => void startNearestFree()} />}
+                {/* Newcomers have «Первые шаги» on this row instead — two
+                    stickers and the pill don't fit side by side. */}
+                {!selectedIds?.size && !pendingAddDrafts?.length && !firstStepsShown && onOpenSlots && <SlotsSticker city={city} onOpen={onOpenSlots} />}
+                {/* «Где это?» is on pause (GEO_PAUSED): no sticker for anyone. */}
+                {!GEO_PAUSED && !selectedIds?.size && !pendingAddDrafts?.length && !firstStepsShown && onOpenGeo && <GeoSticker onOpen={onOpenGeo} />}
+              </StickerStack>
               <FirstStepsPill onToast={onToast} />
             </div>
           )}

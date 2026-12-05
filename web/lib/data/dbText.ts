@@ -179,6 +179,9 @@ export function localTxLabel(reason: string, label: string): string {
     case 'geo_bonus':
       out = byMatch(/^Где это\? · улов в секторе (\S+)$/, (m) => T('dbText.txGeoBonus', { id: m[1] }))
       break
+    case 'ny_advent':
+      out = byMatch(/^Новогодний календарь · день (\d+)$/, (m) => T('ny.txAdvent', { day: m[1] }))
+      break
     case 'geo_guess':
       out = byMatch(/^Где это\? · угадан сектор (\S+)$/, (m) => T('dbText.txGeoGuess', { id: m[1] }))
       break

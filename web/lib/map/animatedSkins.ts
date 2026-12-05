@@ -8,6 +8,7 @@
 // picture: the skin uses it for direction, speed, phase and what it shows.
 import { CLAN_ANIMATED_SKINS } from '@/lib/map/clanSkins'
 import { GL_ANIMATED_SKINS } from '@/lib/map/glSkins'
+import { NEW_YEAR_ANIMATED_SKINS } from '@/lib/map/newYearSkins'
 
 export type AnimatedSkinDraw = (ctx: CanvasRenderingContext2D, w: number, h: number, t: number, color: string, seed?: number) => void
 
@@ -937,6 +938,8 @@ const whirlpool: AnimatedSkinDraw = (ctx, w, h, t, color, seed = 0) => {
 export const ANIMATED_SKINS: Record<string, AnimatedSkinDraw> = {
   // The sector skins of the paid live-background families (lib/map/glSkins.ts, 25.11.2026).
   ...GL_ANIMATED_SKINS,
+  // Новый год (lib/map/newYearSkins.ts, 04.12.2026).
+  ...NEW_YEAR_ANIMATED_SKINS,
   skin_whirlpool: whirlpool,
   // The clan skins (lib/map/clanSkins.ts).
   ...CLAN_ANIMATED_SKINS,

@@ -8,6 +8,7 @@ import { useUiState } from '@/lib/uiState'
 import { hapticTap } from '@/lib/telegram/haptics'
 import { GEO_COINS } from '@/lib/geo'
 import { tn } from '@/lib/i18n/runtime'
+import { useHideAllStickers } from '@/components/app-shell/StickerStack'
 
 // A sticker on the map while today's «Где это?» try is still there — like
 // the slots' one (SlotsSticker), and gone once the player has answered. The ×
@@ -17,13 +18,17 @@ export function GeoSticker({ onOpen }: { onOpen: () => void }) {
   const { data: today } = useGeoToday()
   const ui = useUiState()
   const [asking, setAsking] = useState(false)
+  // «Скрыть все» в пачке стикеров (StickerStack) — как «на сегодня» у крестика.
+  useHideAllStickers(() => {
+    if (today?.panorama && !today.result) ui.set('geo_sticker_hidden', today.day)
+  })
   if (!today?.panorama || today.result || !ui.ready) return null
   if (ui.state?.geo_sticker_off === true) return null
   if (ui.state?.geo_sticker_hidden === today.day) return null
 
   return (
     <>
-      <div className="geo-sticker-wrap">
+      <div className="geo-sticker-wrap" data-sticker>
         <button
           type="button"
           className="geo-sticker"

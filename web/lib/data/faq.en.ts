@@ -6,6 +6,43 @@ import { BATUMI_ROWS, MOSCOW_ROWS, SPB_ROWS, TBILISI_ROWS } from '@/lib/data/faq
 // The coin tables reuse the Russian rows; faqFor() renames the fish.
 export const FAQ_EN: FaqSection[] = [
   {
+    title: 'New Year (until 15 January)',
+    items: [
+      {
+        q: 'What happens for New Year?',
+        a: [
+          'From the update until the end of 15 January the game celebrates. Open it from the «New Year in RANGE» card in your profile.',
+          [
+            'An advent calendar until New Year: from 5 to 31 December a new door with a surprise gift every day.',
+            'Holiday challenges: during the holiday the light challenge of the week is a New Year one, worth 40–60 coins.',
+            'The New Year collection in the Shop and 40% off coins and keys for Stars until 15 January.',
+            '«My year in RANGE»: your 2026 — catches, days on the water, species, sectors, best catch. Share it as a story picture. From 25 December it pops up when you open the app, sits as a sticker on the map and as a card on the New Year screen.',
+            'On 31 December the bot congratulates you with a short summary of your year.',
+          ],
+          'Snow on the map is turned off in your profile, in the settings at the bottom of the screen.',
+        ],
+      },
+      {
+        q: 'How does the New Year calendar work?',
+        a: [
+          'It is an advent calendar: 27 doors, one for each day from 5 to 31 December (your city time). What is behind a door is a secret until you open it. Only today’s door opens: miss a day and its gift is gone. Doors for days before the update are not shown.',
+          { title: 'Coins by day', rows: [[30, '5 and 6 December'], [35, '7 and 8 December'], [40, '9 and 11 December'], [45, '12 and 14 December'], [50, '15 and 16 December'], [55, '17 and 18 December'], [60, '19 and 22 December'], [65, '23 and 25 December'], [70, '26 and 28 December'], [75, '29 December'], [80, '30 December']] },
+          '13, 20 and 27 December — a secret box key. 10 and 21 December — a shield (100 coins instead if you already hold 3). 24 December — double coins for 24 hours. 31 December — the «Christmas ornament» sector skin: not sold in the Shop, only here. 1 055 coins in total.',
+          'While the calendar runs (from the update until 31 December), it replaces the daily reward: the map shows a «Door» badge instead of «+N», and at 19:00 the bot reminds you if today’s door is still closed. Your daily reward streak is frozen meanwhile and continues from the same day on 1 January. An opened door counts for «First steps» and for the weekly task about the daily reward. On 1 January the calendar disappears.',
+        ],
+      },
+      {
+        q: 'What is in the New Year collection and what is the discount?',
+        a: [
+          'The «New Year» tab in the Shop. Everything is sold only until the end of 15 January and never drops from the secret box. What you buy stays forever.',
+          { title: 'For coins', rows: [[1100, '«Snowflakes» sector skin']] },
+          'For Stars, 30% off until the end of 15 January: «Garland» frame — 70 ⭐ (instead of 100), «Frost» name style — 70 ⭐ (instead of 100), «Garland» sector skin — 105 ⭐ (instead of 150), «Midnight fireworks» live background (three scenes: city, embankment, winter forest) — 105 ⭐ (instead of 150), the «New Year» kit (background, «Garland» frame and «Frost» name) — 210 ⭐ (instead of 300).',
+          'Discount: until the end of 15 January every pack of coins and keys for Stars is 40% cheaper. Coins: 500 — 30 ⭐ instead of 50, 1,500 — 75 ⭐ instead of 125, 5,000 — 210 ⭐ instead of 350. Keys: 1 — 24 ⭐ instead of 40, 3 — 60 ⭐ instead of 100, 5 — 90 ⭐ instead of 150. The price is fixed when you place the order.',
+        ],
+      },
+    ],
+  },
+  {
     title: 'How to play',
     items: [
       {
@@ -170,7 +207,7 @@ export const FAQ_EN: FaqSection[] = [
       },
       {
         q: 'How does the daily reward work?',
-        a: ['Come in every day and collect the reward — the coin badge at the top of the map, by the logo: 10, 15, 20, 25, 30, 35, 40, 50, 60 and 100 coins for 10 days in a row, then it starts over. Miss a day — the streak starts again.'],
+        a: ['Come in every day and collect the reward — the coin badge at the top of the map, by the logo: 10, 15, 20, 25, 30, 35, 40, 50, 60 and 100 coins for 10 days in a row, then it starts over. Miss a day — the streak starts again.', 'From the New Year update until 31 December the reward is paused: the New Year calendar door takes its place. The streak doesn’t burn and continues from the same day on 1 January.'],
       },
       {
         q: 'What do I spend coins on?',

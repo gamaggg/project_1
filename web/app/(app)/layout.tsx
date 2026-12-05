@@ -10,6 +10,7 @@ import '../hex-loader.css'
 import '../profile-blocks.css'
 import '../alive.css'
 import '../species-screen.css'
+import '../new-year.css'
 
 // The app and the pages built on its pieces (partners, previews). A route group:
 // the addresses are unchanged. The landing (/about) and the privacy policy sit

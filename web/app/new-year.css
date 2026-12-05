@@ -1,0 +1,511 @@
+/* Новый год в RANGE (04.12.2026): экран загрузки, снег, новогодняя коллекция, календарь,
+   «Мой год в RANGE». Всё новогоднее — здесь, чтобы после события убрать одним файлом. */
+
+/* ---------- Экран загрузки ---------- */
+.ny-loading { overflow: hidden; } /* position не трогаем: у .app-shell fixed + inset 0, иначе экран теряет высоту */
+.ny-loading > :not(.ny-snowfall) { position: relative; z-index: 1; }
+.hexloader-garland .hexloader-tri { filter: drop-shadow(0 0 10px var(--hl-glow)); }
+.ny-load-line {
+  min-height: 20px; margin-top: -10px; font-size: 14.5px; font-weight: 800; color: #E2261C; letter-spacing: -.01em;
+  animation: nyLineIn .45s var(--ease-out, ease-out) both;
+}
+@keyframes nyLineIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Падающий снег (CSS): лёгкие голубоватые хлопья на белом. */
+.ny-snowfall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.ny-snowfall i {
+  position: absolute; top: -12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 30%, #CFE0F2 60%, #A9C4E2);
+  box-shadow: 0 0 4px rgba(150, 185, 225, .55);
+  animation-name: nySnowFall; animation-timing-function: linear; animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes nySnowFall {
+  0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translate3d(var(--drift, 10px), 50vh, 0); }
+  92% { opacity: .9; }
+  100% { transform: translate3d(0, 104vh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-snowfall { display: none; }
+  .ny-load-line { animation: none; }
+}
+
+/* ---------- Снег над картой ---------- */
+/* Над сектором и маркерами, под шапкой (500) и кнопками карты; сквозь него всё нажимается. */
+.ny-map-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 450; pointer-events: none; }
+
+/* Покачивание новогодней коробки (стикер «12 дней»). */
+@keyframes nyGiftSway {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+/* ---------- Рамка «Гирлянда» (AvatarFrameRing, fx 'garland') ---------- */
+/* Еловое кольцо поворачивается медленно, свечение под ним тёплое; лампочки сидят на кольце (как пятна «Катрана»),
+   огонёк бежит по кругу за 1,8 с. Кольцо крутится — лампочки крутятся вместе с ним. */
+.avatar-frame-fx.fx-garland { animation-duration: 40s; }
+.avatar-frame-fx.fx-garland::after { box-shadow: 0 0 0 1px rgba(10, 60, 30, .5); }
+.avatar-frame-fx.fx-garland::before { background: conic-gradient(#FF3B30, #FFC531, #2BD47D, #3B8BFF, #FF3B30); inset: -4px; filter: blur(8px); opacity: .55; animation-duration: 2.4s; }
+.frame-bulb {
+  position: absolute; left: 50%; top: 50%; width: 8%; aspect-ratio: .78; margin: -5.1% 0 0 -4%;
+  transform: rotate(var(--a)) translateY(-445%); z-index: 1;
+}
+.frame-bulb::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  background: var(--bulb); box-shadow: 0 0 5px 1px var(--bulb);
+  animation: bulbChase 1.8s linear var(--d) infinite;
+}
+.frame-bulb.b0 { --bulb: #FF3B30; }
+.frame-bulb.b1 { --bulb: #FFC531; }
+.frame-bulb.b2 { --bulb: #2BD47D; }
+.frame-bulb.b3 { --bulb: #3B8BFF; }
+@keyframes bulbChase {
+  0%, 100% { opacity: .45; filter: brightness(.75); transform: scale(.85); }
+  12% { opacity: 1; filter: brightness(1.35); transform: scale(1.12); }
+  30% { opacity: .55; filter: brightness(.85); transform: scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame-bulb::before { animation: none; opacity: .95; }
+}
+
+/* ---------- Имя «Иней» (StyledName, effect 'frost') ---------- */
+/* Ледяная заливка (белое → голубое) с тонкой синей кромкой, чтобы буквы читались на белом; с букв слетают три
+   снежинки. Бегущего отблеска нет: его у стилей имени убрали 25.11.2026. */
+.name-fx-frost { position: relative; display: inline-block; max-width: 100%; }
+.name-fx-frost-text {
+  background-size: 100% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .5px rgba(40, 100, 170, .55);
+  filter: drop-shadow(0 1px 0 rgba(30, 80, 150, .35));
+  isolation: isolate; transform: translateZ(0);
+}
+.name-fx-frost > i {
+  position: absolute; top: .1em; width: .34em; height: .34em; pointer-events: none;
+  background: #FFFFFF; filter: drop-shadow(0 0 1.5px rgba(70, 140, 220, .95));
+  clip-path: polygon(50% 0, 58% 36%, 93% 25%, 64% 50%, 93% 75%, 58% 64%, 50% 100%, 42% 64%, 7% 75%, 36% 50%, 7% 25%, 42% 36%);
+  animation: nameFrostFlake 3.3s linear infinite;
+}
+@keyframes nameFrostFlake {
+  0% { transform: translateY(-.2em) rotate(0deg) scale(.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(1.1em) rotate(120deg) scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-fx-frost > i { animation: none; }
+  .name-fx-frost > i { opacity: .8; }
+}
+
+/* ---------- Магазин: вкладка «Новый год» ---------- */
+.ny-shop-head {
+  position: relative; overflow: hidden; margin: 4px 0 14px; padding: 16px 16px 15px; border-radius: 20px;
+  background: linear-gradient(140deg, #C8211A 0%, #E2261C 45%, #8E140E 100%); color: #fff;
+  box-shadow: 0 8px 22px rgba(170, 25, 15, .25);
+}
+.ny-shop-head::after {
+  /* Снежинки по углу: тот же рисунок, что у кнопки снега на карте. */
+  content: ''; position: absolute; right: -14px; top: -14px; width: 92px; height: 92px; opacity: .22;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ny-shop-head { display: flex; align-items: center; gap: 12px; }
+.ny-shop-head-text { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.ny-shop-timer { position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ny-shop-timer-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .85; white-space: nowrap; }
+.ny-shop-timer-row { display: flex; gap: 4px; }
+.ny-shop-timer-cell { display: flex; flex-direction: column; align-items: center; min-width: 36px; padding: 6px 3px 4px; border-radius: 11px; background: rgba(60, 0, 0, .3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.ny-shop-timer-cell b { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 19px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ny-shop-timer-cell span { margin-top: 2px; font-size: 9px; font-weight: 800; opacity: .75; }
+.ny-shop-discount { display: inline-block; margin-bottom: 6px; padding: 4px 10px; border-radius: 999px; background: #FFD34D; color: #8A1A0C; font-size: 12px; font-weight: 800; box-shadow: 0 3px 8px rgba(0, 0, 0, .18); }
+.ny-shop-head-title { font-family: var(--font-display), 'Manrope', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1; text-transform: uppercase; letter-spacing: .01em; }
+.ny-shop-head-sub { margin-top: 6px; max-width: 30ch; font-size: 13px; line-height: 1.4; font-weight: 600; opacity: .92; }
+.ny-shop-grid { margin-top: 14px; }
+.ny-lock-note { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 4px 8px; border-radius: 12px; background: #FDECEA; color: #B3170F; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.25; }
+
+/* ---------- Праздничное задание недели ---------- */
+.ny-challenge-tag {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 8px 2px 6px; border-radius: 999px;
+  background: #FDECEA; color: #B3170F; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase;
+}
+.ny-challenge-tag::before {
+  content: ''; width: 10px; height: 10px; background: currentColor;
+  clip-path: polygon(50% 0, 58% 36%, 93% 25%, 64% 50%, 93% 75%, 58% 64%, 50% 100%, 42% 64%, 7% 75%, 36% 50%, 7% 25%, 42% 36%);
+}
+
+/* ---------- Плашка «Новый год в RANGE» в профиле ---------- */
+/* Карточка того же вида, что «Челленджи» и «Магазин» (profile-cta-btn в globals.css и nav-glass.css), в красном. */
+.profile-cta-ny, :is(#screen-profile, #screen-user-profile) .profile-cta-ny {
+  color: #fff; border-color: transparent;
+  background: radial-gradient(90% 130% at 100% 0%, rgba(255, 140, 120, .45), transparent 60%), linear-gradient(105deg, #B8180F 0%, #D9261C 50%, #EF4034 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 10px 24px rgba(181, 23, 15, .32);
+}
+.profile-cta-ny .profile-cta-pattern { opacity: 1; background-image: repeating-radial-gradient(circle at 100% 0%, transparent 0 7px, rgba(255, 255, 255, .07) 7px 8px); }
+.profile-cta-ny .profile-cta-arrow { background: rgba(255, 255, 255, .22); }
+.profile-cta-ny .profile-cta-sub { opacity: .9; }
+.ny-cta-dot { position: absolute; top: -3px; right: -5px; width: 10px; height: 10px; border-radius: 50%; background: #FFC531; border: 2px solid #C8211A; animation: nyDot 1.6s ease-in-out infinite; }
+@keyframes nyDot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .ny-cta-dot { animation: none; } }
+
+/* ---------- Экран «Новый год» (05.12.2026: шапка с отсчётом, адвент-календарь, «Мой год», витрина) ---------- */
+.ny-screen { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; }
+.ny-hero {
+  position: relative; overflow: hidden; padding: 30px 18px 18px; border-radius: 26px; color: #fff; isolation: isolate;
+  background: radial-gradient(110% 80% at 85% -10%, rgba(255, 197, 49, .35), transparent 55%), radial-gradient(90% 70% at 0% 110%, rgba(255, 90, 60, .35), transparent 60%), linear-gradient(155deg, #D9261C 0%, #9E150E 60%, #6E0D08 100%);
+  box-shadow: 0 14px 30px rgba(150, 20, 12, .32);
+  /* Всё по центру (05.12): слева текст, справа пустота смотрелись криво. */
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.ny-hero-glow { position: absolute; z-index: -1; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 225, 140, .45), transparent 65%); animation: nyGlow 5s ease-in-out infinite; }
+@keyframes nyGlow { 50% { transform: scale(1.15); opacity: .7; } }
+.ny-hero .ny-snowfall i { background: #fff; box-shadow: none; opacity: .8; }
+.ny-hero-garland { position: absolute; top: 0; left: 0; right: 0; height: 22px; display: flex; justify-content: space-around; pointer-events: none; }
+.ny-hero-garland::before { content: ''; position: absolute; left: -5%; right: -5%; top: -16px; height: 26px; border-bottom: 1.5px solid rgba(40, 0, 0, .45); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.ny-hero-garland i {
+  position: relative; top: 5px; width: 8px; height: 12px; border-radius: 50% 50% 45% 45%;
+  background: hsl(calc(var(--i) * 83 + 40), 95%, 64%); box-shadow: 0 0 10px hsl(calc(var(--i) * 83 + 40), 95%, 62%);
+  animation: nyBulb 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.19s);
+}
+.ny-hero-garland i:nth-child(odd) { top: 9px; }
+.ny-hero-kicker { position: relative; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; color: #FFE7A0; }
+.ny-hero-title { position: relative; display: flex; flex-direction: column; margin-top: 4px; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 34px; font-weight: 800; line-height: .98; text-transform: uppercase; letter-spacing: -.005em; text-shadow: 0 2px 0 rgba(90, 0, 0, .35); }
+.ny-hero-title-2 {
+  background: linear-gradient(100deg, #FFE7A0 0%, #FFFFFF 30%, #FFD25E 50%, #FFFFFF 70%, #FFE7A0 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; /* без бегущего блика (05.12.2026): перерисовка каждый кадр при прокрутке */
+}
+.ny-cd { position: relative; display: flex; align-items: center; gap: 4px; margin-top: 14px; }
+.ny-cd-cell { display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 7px 4px 5px; border-radius: 14px; background: rgba(60, 0, 0, .28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.ny-cd-cell b { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ny-cd-cell span { margin-top: 3px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+.ny-cd-sep { font-style: normal; font-weight: 800; font-size: 18px; opacity: .55; margin-bottom: 12px; }
+.ny-hero-hny { position: relative; margin-top: 12px; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 22px; font-weight: 800; color: #FFE7A0; }
+.ny-hero-sub { position: relative; margin-top: 12px; font-size: 12.5px; line-height: 1.4; font-weight: 600; opacity: .9; max-width: 34ch; }
+@media (prefers-reduced-motion: reduce) { .ny-hero-glow, .ny-hero-garland i, .ny-hero-title-2 { animation: none; } }
+
+.ny-card {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface); color: var(--ink); font: inherit; text-align: left;
+}
+button.ny-card { cursor: pointer; }
+.ny-card:disabled { opacity: .7; }
+.ny-card-muted { color: var(--ink-soft); font-size: 13.5px; font-weight: 600; }
+.ny-card-icon { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+.ny-card-icon svg { width: 36px; height: 36px; }
+.ny-card-tag { width: auto; height: auto; padding: 4px 8px; border-radius: 999px; background: #FDECEA; color: #B3170F; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.ny-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ny-card-text b { font-size: 15px; font-weight: 800; }
+.ny-card-text > span { font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); font-weight: 600; }
+.ny-card-chev { flex: 0 0 auto; color: var(--ink-faint); }
+/* «Мой год в RANGE»: без цифр, только кнопка «Смотреть». */
+.ny-year-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: 18px 18px 16px; border-radius: 24px; color: #fff;
+  background: radial-gradient(80% 90% at 100% 0%, rgba(124, 92, 255, .45), transparent 60%), radial-gradient(70% 80% at 0% 100%, rgba(255, 79, 163, .35), transparent 60%), linear-gradient(150deg, #0B1230, #1A1F5C);
+  box-shadow: 0 12px 26px rgba(14, 18, 60, .3);
+}
+.ny-year-sparkles i {
+  position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #FFE7A0;
+  box-shadow: 0 0 8px #FFE7A0; animation: nyTwinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.37s);
+}
+@keyframes nyTwinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+.ny-year-num {
+  position: absolute; right: -6px; bottom: -18px; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 92px; font-weight: 800; line-height: 1; letter-spacing: -.03em;
+  background: linear-gradient(180deg, rgba(255, 210, 94, .55), rgba(255, 79, 163, .15)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ny-year-title { position: relative; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; line-height: 1.05; }
+.ny-year-sub { position: relative; margin-top: 6px; max-width: 24ch; font-size: 13px; line-height: 1.35; font-weight: 600; opacity: .82; }
+.ny-year-btn {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 11px 18px; border: none; border-radius: 999px;
+  background: #FFD25E; color: #2A1600; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 210, 94, .35);
+}
+.ny-year-btn:disabled { opacity: .6; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .ny-year-sparkles i { animation: none; } }
+
+/* Витрина новогодней коллекции. */
+.ny-collection {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 18px 16px 16px; border: none; border-radius: 24px;
+  font: inherit; color: #5A1208; text-align: center;
+  background: radial-gradient(circle, rgba(200, 33, 26, .07) 1.5px, transparent 2px) 0 0 / 14px 14px, linear-gradient(180deg, #FFF7EC, #FFE9D0);
+  box-shadow: inset 0 0 0 1.5px rgba(226, 150, 40, .45), 0 10px 22px rgba(160, 80, 10, .14);
+}
+.ny-collection-badge { position: absolute; top: 12px; right: 12px; padding: 4px 9px; border-radius: 999px; background: #E2261C; color: #fff; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.ny-collection-discount { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 4px 9px; border-radius: 999px; background: #FFD34D; color: #8A1A0C; font-size: 12px; font-weight: 800; box-shadow: 0 3px 8px rgba(160, 80, 10, .25); }
+.ny-collection-hexes { display: flex; align-items: center; justify-content: center; height: 116px; margin: 4px 0 6px; }
+.ny-collection-hex { display: flex; filter: drop-shadow(0 6px 10px rgba(120, 40, 0, .22)); animation: nyFloat 3.6s ease-in-out infinite; will-change: translate; }
+.ny-collection-hex.h0 { transform: rotate(-8deg); margin-right: -10px; animation-delay: -.6s; }
+.ny-collection-hex.h1 { position: relative; z-index: 1; animation-delay: -1.8s; }
+.ny-collection-hex.h2 { transform: rotate(8deg); margin-left: -10px; animation-delay: -2.9s; }
+@keyframes nyFloat { 50% { translate: 0 -5px; } }
+.ny-collection-title { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 20px; font-weight: 800; text-transform: uppercase; color: #B3170F; }
+.ny-collection-sub { margin-top: 4px; max-width: 30ch; font-size: 12.5px; line-height: 1.4; font-weight: 600; color: #7A3A1A; }
+.ny-collection-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 10px 18px; border-radius: 999px; background: #E2261C; color: #fff; font-size: 14px; font-weight: 800; box-shadow: 0 6px 14px rgba(226, 38, 28, .3); }
+.ny-collection-cta .ny-card-chev { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .ny-collection-hex { animation: none; } }
+.ny-collection-main { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: center; cursor: pointer; }
+/* Скидка −40% на монеты и ключи — нижняя часть общего блока с коллекцией. */
+.ny-collection-sale {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 12px 12px 10px; border: none; border-radius: 18px;
+  font: inherit; color: #5A1208; text-align: left; cursor: pointer;
+  background: linear-gradient(135deg, #FFF6DA, #FFE19A); box-shadow: inset 0 0 0 1.5px #F2C230, 0 6px 14px rgba(200, 140, 0, .18);
+}
+.ny-collection-sale .ny-sale-badge { font-size: 17px; padding: 8px 10px; box-shadow: 0 4px 10px rgba(226, 38, 28, .3); }
+.ny-collection-sale .ny-card-text > span { color: #7A4A10; }
+.ny-sale-badge { flex: 0 0 auto; padding: 6px 9px; border-radius: 12px; background: #E2261C; color: #fff; font-weight: 800; font-size: 15px; }
+
+/* ---------- Адвент-календарь «До Нового года» (5–31 декабря) ---------- */
+.ny-adv {
+  position: relative; overflow: hidden; padding: 22px 14px 14px; border-radius: 24px; color: #fff;
+  background: radial-gradient(120% 60% at 50% 0%, rgba(56, 225, 160, .18), transparent 60%), linear-gradient(180deg, #0E5B4A 0%, #073B30 100%);
+  box-shadow: 0 10px 26px rgba(5, 50, 40, .28);
+}
+/* Гирлянда по верхнему краю. */
+.ny-adv-lights { position: absolute; top: 0; left: 0; right: 0; height: 18px; display: flex; justify-content: space-around; pointer-events: none; }
+.ny-adv-lights::before { content: ''; position: absolute; left: -4%; right: -4%; top: -14px; height: 22px; border-bottom: 1.5px solid rgba(0, 0, 0, .35); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.ny-adv-lights i {
+  position: relative; top: 4px; width: 7px; height: 10px; border-radius: 50% 50% 45% 45%;
+  background: hsl(calc(var(--i) * 77), 90%, 62%); box-shadow: 0 0 8px hsl(calc(var(--i) * 77), 95%, 60%);
+  animation: nyBulb 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.23s);
+}
+.ny-adv-lights i:nth-child(odd) { top: 7px; }
+/* Только прозрачность (05.12.2026): анимация box-shadow перерисовывала страницу каждый кадр и мерцала при прокрутке. */
+@keyframes nyBulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.ny-adv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 6px 2px 8px; }
+.ny-adv-title { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+.ny-adv-sub { font-size: 12px; font-weight: 800; color: #BFF2DE; white-space: nowrap; }
+.ny-adv-progress { height: 6px; margin: 0 2px 14px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.ny-adv-progress i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #FFD25E, #FFF0B8); transition: width .8s cubic-bezier(.16, 1, .3, 1); }
+.ny-adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+/* Дверца: внутри — подарок, сверху — створка-упаковка на петлях слева. */
+.ny-door {
+  position: relative; aspect-ratio: .86; padding: 0; border: none; border-radius: 14px; font: inherit; color: #fff; cursor: pointer;
+  background: rgba(0, 0, 0, .28); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .45); -webkit-tap-highlight-color: transparent;
+}
+.ny-door.wide { grid-column: span 2; aspect-ratio: 1.8; }
+.ny-door-inside { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: radial-gradient(70% 60% at 50% 45%, rgba(255, 210, 94, .22), transparent 70%); }
+.ny-door-front {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: inherit; overflow: hidden;
+  transform-origin: 0 50%; transition: transform .75s cubic-bezier(.3, 1.35, .45, 1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 3px 8px rgba(0, 0, 0, .25);
+}
+/* Створка распахивается и тает: открытая дверца — просто пустая ячейка с наградой (05.12). Уже открытые при загрузке
+   сразу без створки: класс .open стоит с первого кадра, переход не играет. */
+.ny-door.open .ny-door-front { transform: rotateY(-74deg); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .75s cubic-bezier(.3, 1.35, .45, 1), opacity .3s ease .5s, visibility 0s linear .8s; }
+.ny-door.open .ny-door-label, .ny-door.open .ny-door-tag { opacity: 0; transition: opacity .2s ease; }
+.ny-door.opening .ny-door-front { transition-duration: .7s, .3s, 0s; }
+/* Упаковки. */
+.ny-door.w0 .ny-door-front { background: radial-gradient(circle, rgba(255, 210, 94, .5) 1.4px, transparent 1.8px) 0 0 / 10px 10px, linear-gradient(160deg, #E2261C, #A3140D); }
+.ny-door.w1 .ny-door-front { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .14) 0 4px, transparent 4px 10px), linear-gradient(160deg, #1F9A6E, #0C5E42); }
+.ny-door.w2 .ny-door-front { background: repeating-linear-gradient(90deg, rgba(226, 38, 28, .55) 0 3px, transparent 3px 9px), linear-gradient(160deg, #FFF6E6, #F2DFC0); color: #8E140E; }
+.ny-door.w3 .ny-door-front { background: radial-gradient(circle, rgba(255, 255, 255, .45) 1px, transparent 1.6px) 0 0 / 8px 8px, linear-gradient(160deg, #2A4AA8, #142A6B); }
+.ny-door.w4 .ny-door-front { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .22) 0 2px, transparent 2px 8px), linear-gradient(160deg, #F6C24A, #D18C12); color: #5C3A00; }
+.ny-door.w5 .ny-door-front { background: linear-gradient(90deg, rgba(255, 255, 255, .1) 50%, transparent 50%) 0 0 / 12px 12px, linear-gradient(0deg, rgba(255, 255, 255, .1) 50%, transparent 50%) 0 0 / 12px 12px, linear-gradient(160deg, #8E1C3C, #5A0E24); }
+.ny-door-ribbon-v, .ny-door-ribbon-h { position: absolute; background: rgba(255, 215, 110, .85); box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+.ny-door-ribbon-v { top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px; }
+.ny-door-ribbon-h { left: 0; right: 0; top: 30%; height: 6px; margin-top: -3px; }
+.ny-door.w2 .ny-door-ribbon-v, .ny-door.w2 .ny-door-ribbon-h, .ny-door.w4 .ny-door-ribbon-v, .ny-door.w4 .ny-door-ribbon-h { background: rgba(200, 33, 26, .85); }
+.ny-door-bow { position: absolute; top: 30%; left: 50%; width: 16px; height: 9px; margin: -6px 0 0 -8px; }
+.ny-door-bow::before, .ny-door-bow::after { content: ''; position: absolute; top: 0; width: 8px; height: 9px; border: 2px solid rgba(255, 225, 140, .95); border-radius: 50%; }
+.ny-door-bow::before { left: -2px; transform: rotate(-25deg); }
+.ny-door-bow::after { right: -2px; transform: rotate(25deg); }
+.ny-door.w2 .ny-door-bow::before, .ny-door.w2 .ny-door-bow::after, .ny-door.w4 .ny-door-bow::before, .ny-door.w4 .ny-door-bow::after { border-color: rgba(200, 33, 26, .9); }
+.ny-door-label {
+  position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 26%; min-width: 34px; padding: 4px 6px 3px; border-radius: 9px;
+  background: #FFFDF6; color: #8E140E; box-shadow: 0 2px 5px rgba(0, 0, 0, .28);
+}
+.ny-door-label::before { content: ''; position: absolute; top: -5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 253, 246, .9); }
+.ny-door-num { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 19px; font-weight: 800; line-height: 1; }
+.ny-door-mon { font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.ny-door.wide .ny-door-label { flex-direction: row; align-items: baseline; gap: 6px; margin: 0 0 18px; padding: 5px 12px 5px; } /* 05.12.2026: «31 декабря» в одну строку — в две уходило под «Открыть» на узких экранах */
+.ny-door.wide .ny-door-num { font-size: 26px; }
+.ny-door.wide .ny-door-mon { font-size: 9px; }
+.ny-door-tag { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); padding: 2px 7px; border-radius: 999px; background: #FFD25E; color: #7A1A00; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+/* Сегодня: светится и покачивается, зовёт открыть. */
+.ny-door.today:not(.open) { box-shadow: 0 0 0 2px #FFD25E, 0 0 18px rgba(255, 210, 94, .7); animation: nyDoorWiggle 2.6s ease-in-out infinite; z-index: 1; }
+.ny-door.today:not(.open):active { transform: scale(.94); }
+/* Страница-обзор, режим «открыть любую дверцу»: все 27 дверец «сегодняшние» — без покачивания и свечения, иначе мерцает весь экран. */
+.ny-preview-anydoor .ny-door.today:not(.open) { animation: none; box-shadow: none; }
+@keyframes nyDoorWiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-4deg) scale(1.04); } 82% { transform: rotate(4deg) scale(1.04); } 88% { transform: rotate(-2deg); } 94% { transform: rotate(1deg); } }
+.ny-door.opening { perspective: 240px; perspective-origin: 30% 50%; }
+/* Будущие и пропущенные — затемнены простым слоем, без filter (05.12.2026): 26 дверец с filter и своей 3D-сценой
+   давали десятки слоёв, и экран мерцал при прокрутке. 3D (perspective) — только у открывающейся и открытой. */
+.ny-door.future .ny-door-front::after, .ny-door.missed .ny-door-front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.ny-door.future .ny-door-front::after { background: rgba(10, 30, 25, .22); }
+.ny-door.missed .ny-door-front::after { background: rgba(40, 45, 50, .55); }
+.ny-door-frost { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(220, 240, 255, .35), transparent 45%, rgba(220, 240, 255, .25)); }
+.ny-door.shake { animation: nyDoorShake .42s ease both; }
+@keyframes nyDoorShake { 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.ny-door.claimed .ny-door-inside .ny-adv-art { animation: none; }
+.ny-door.opening .ny-door-inside .ny-adv-art { animation: nyArtPop .6s .25s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes nyArtPop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.ny-adv-art { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.ny-adv-coins b { font-size: 13px; font-weight: 800; }
+.ny-adv-x2 b { font-size: 18px; font-weight: 800; color: #FFD25E; }
+.ny-adv-hint { min-height: 32px; margin: 12px 2px 0; font-size: 11.5px; line-height: 1.4; color: #BFF2DE; font-weight: 600; transition: color .2s ease; }
+.ny-adv-hint.on { color: #FFE7A0; font-weight: 800; }
+.ny-adv-error { margin: 6px 2px 0; font-size: 12.5px; color: #FFD3CF; font-weight: 700; }
+
+/* Окно награды. */
+.ny-adv-modal-wrap { z-index: 1500; }
+.ny-adv-modal {
+  position: relative; overflow: hidden; width: min(320px, calc(100vw - 40px)); padding: 22px 20px 18px; border-radius: 26px; text-align: center; color: #fff;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(255, 210, 94, .35), transparent 60%), linear-gradient(160deg, #C8211A, #7E0F09);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35); animation: nyModalPop .55s cubic-bezier(.16, 1, .3, 1) both;
+}
+.ny-adv-confetti { position: absolute; inset: 0; pointer-events: none; }
+.ny-adv-confetti i { position: absolute; top: -12px; height: 12px; border-radius: 2px; animation: nyConfetti 1.6s cubic-bezier(.3, .6, .5, 1) both; }
+@keyframes nyConfetti { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(440px) rotate(calc(var(--rot) + 540deg)); opacity: 0; } }
+.ny-adv-modal-day { position: relative; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #FFD25E; }
+.ny-adv-modal-art { position: relative; display: flex; justify-content: center; align-items: center; margin: 12px 0 10px; min-height: 130px; }
+.ny-adv-rays {
+  position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 225, 140, .22) 0 10deg, transparent 10deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: nyRays 9s linear infinite;
+}
+@keyframes nyRays { to { transform: rotate(360deg); } }
+.ny-adv-modal-art .ny-adv-art { position: relative; animation: nyArtPop .7s .15s cubic-bezier(.16, 1.4, .3, 1) both; }
+.ny-adv-modal-art .ny-adv-coins b { font-size: 36px; margin-left: 6px; }
+.ny-adv-modal-art .ny-adv-x2 b { font-size: 64px; }
+.ny-adv-modal-title { position: relative; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.ny-adv-modal-sub { position: relative; margin-top: 6px; font-size: 13px; line-height: 1.4; opacity: .9; font-weight: 600; }
+.ny-adv-modal-next { position: relative; margin-top: 8px; font-size: 12px; font-weight: 700; color: #FFE7A0; }
+.ny-adv-modal .btn-primary { position: relative; margin-top: 16px; width: 100%; background: #fff; color: #B3170F; }
+@keyframes nyModalPop { from { opacity: 0; transform: scale(.7) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ny-door.today:not(.open), .ny-adv-modal, .ny-adv-lights i, .ny-adv-rays, .ny-adv-confetti, .ny-door.shake { animation: none; }
+  .ny-door-front { transition: none; }
+}
+
+/* ---------- «Мой год в RANGE» ---------- */
+.ny-yr-player {
+  position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; color: #fff; transition: background .5s ease;
+  padding: calc(env(safe-area-inset-top) + var(--tg-safe-area-top, 0px) + 10px) 0 calc(env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px) + 14px);
+}
+.ny-yr-snow { opacity: .5; }
+.ny-yr-snow i { background: #fff; box-shadow: none; }
+.ny-yr-bars-top { position: relative; z-index: 2; display: flex; gap: 4px; padding: 0 12px; }
+.ny-yr-progress { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.ny-yr-progress i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
+.ny-yr-close { position: relative; z-index: 3; align-self: flex-end; margin: 8px 10px 0 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 50%; background: rgba(0, 0, 0, .2); cursor: pointer; }
+.ny-yr-stage { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ny-yr-slide-wrap { flex: 1; display: flex; animation: nyLineIn .45s var(--ease-out, ease-out) both; }
+.ny-yr-slide { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 26px; text-align: center; }
+.ny-yr-kicker { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: #FFD25E; }
+.ny-yr-avatar { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #FC5200; color: #fff; font-weight: 800; box-shadow: 0 0 0 4px rgba(255, 255, 255, .85); }
+.ny-yr-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ny-yr-name { font-size: 22px; font-weight: 800; }
+.ny-yr-huge { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 96px; font-weight: 800; line-height: .95; letter-spacing: -.02em; }
+.ny-yr-big { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; }
+.ny-yr-caption { font-size: 16px; font-weight: 700; opacity: .9; }
+.ny-yr-title { font-size: 24px; font-weight: 800; line-height: 1.15; }
+.ny-yr-line { font-size: 14.5px; font-weight: 600; opacity: .88; line-height: 1.4; }
+.ny-yr-bars { display: flex; align-items: flex-end; gap: 4px; width: 100%; max-width: 340px; height: 200px; margin: 10px 0; }
+.ny-yr-bar { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.ny-yr-bar-n { font-size: 10px; font-weight: 800; opacity: .8; }
+.ny-yr-bar-fill { width: 100%; height: var(--h); border-radius: 5px 5px 2px 2px; background: rgba(255, 255, 255, .35); transform-origin: 50% 100%; animation: nyBarUp .7s var(--ease-out, ease-out) both; }
+.ny-yr-bar.best .ny-yr-bar-fill { background: #FFD25E; }
+.ny-yr-bar-m { font-size: 9px; font-weight: 700; opacity: .75; text-transform: lowercase; }
+@keyframes nyBarUp { from { transform: scaleY(0); } to { transform: none; } }
+.ny-yr-top { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 320px; margin-top: 8px; }
+.ny-yr-top-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .1); }
+.ny-yr-top-place { width: 22px; font-weight: 800; color: #FFD25E; }
+.ny-yr-top-fish { width: 64px; height: 32px; object-fit: contain; }
+.ny-yr-top-name { flex: 1; text-align: left; font-weight: 700; }
+.ny-yr-photo { width: min(78vw, 320px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
+.ny-yr-best-fish { width: min(78vw, 320px); height: auto; }
+.ny-yr-pair { display: flex; gap: 34px; }
+.ny-yr-fav { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: rgba(0, 0, 0, .16); font-weight: 700; }
+.ny-yr-fav-hex { width: 26px; background: #fff; }
+.ny-yr-final { gap: 12px; }
+.ny-yr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 320px; margin: 4px 0; }
+.ny-yr-grid > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 8px; border-radius: 16px; background: rgba(255, 255, 255, .12); }
+.ny-yr-grid b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 30px; font-weight: 800; }
+.ny-yr-grid span { font-size: 12px; font-weight: 700; opacity: .8; text-transform: uppercase; letter-spacing: .04em; }
+.ny-yr-coins { font-size: 26px !important; }
+.ny-yr-wish { margin-top: 4px; font-size: 17px; font-weight: 800; color: #FFD25E; }
+.ny-yr-actions { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 0 22px; }
+.ny-yr-actions .btn-primary { background: #fff; color: #B3170F; }
+.ny-yr-actions .btn-secondary { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .ny-yr-slide-wrap, .ny-yr-bar-fill { animation: none; } }
+
+/* «Мой год»: плывущие пятна света и новые слайды (05.12.2026). */
+.ny-yr-player { overflow: hidden; }
+.ny-yr-blob { position: absolute; z-index: 0; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(60px); opacity: .42; pointer-events: none; transition: background .6s ease; }
+.ny-yr-blob.b1 { left: -30vmax; top: -25vmax; background: var(--b1); animation: nyBlob1 14s ease-in-out infinite; }
+.ny-yr-blob.b2 { right: -35vmax; bottom: -30vmax; background: var(--b2); animation: nyBlob2 17s ease-in-out infinite; }
+@keyframes nyBlob1 { 50% { transform: translate(18vmax, 22vmax) scale(1.1); } }
+@keyframes nyBlob2 { 50% { transform: translate(-20vmax, -16vmax) scale(.9); } }
+.ny-yr-year { display: flex; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 112px; font-weight: 800; line-height: .9; letter-spacing: -.03em; }
+.ny-yr-year span { display: inline-block; background: linear-gradient(180deg, #FFF3C4, #FFD25E 60%, #FF9A3D); -webkit-background-clip: text; background-clip: text; color: transparent; animation: nyYearIn .7s cubic-bezier(.16, 1.4, .3, 1) both; }
+@keyframes nyYearIn { from { opacity: 0; transform: translateY(40px) rotate(-12deg) scale(.6); } to { opacity: 1; transform: none; } }
+.ny-yr-tap { margin-top: 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; opacity: .7; animation: nyTapHint 1.8s ease-in-out infinite; }
+@keyframes nyTapHint { 50% { opacity: .3; transform: translateX(6px); } }
+.ny-yr-chip { margin-top: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(0, 0, 0, .2); font-size: 13px; font-weight: 800; }
+.ny-yr-cal { display: flex; flex-direction: column; width: 150px; overflow: hidden; border-radius: 22px; background: #fff; color: #1A1A1A; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); animation: nyCalDrop .8s cubic-bezier(.16, 1.4, .3, 1) both; }
+.ny-yr-cal-m { padding: 8px 0; background: #E2261C; color: #fff; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.ny-yr-cal-d { padding: 6px 0 12px; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 72px; font-weight: 800; line-height: 1; }
+@keyframes nyCalDrop { from { opacity: 0; transform: translateY(-60px) rotate(-10deg); } to { opacity: 1; transform: none; } }
+.ny-yr-hearts { position: absolute; inset: 0; pointer-events: none; }
+.ny-yr-hearts i { position: absolute; bottom: -30px; font-style: normal; color: rgba(255, 255, 255, .55); animation: nyHeartUp 3.2s ease-in infinite; }
+@keyframes nyHeartUp { from { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-110vh) scale(1.3); opacity: 0; } }
+.ny-yr-rank { display: flex; align-items: flex-start; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 130px; font-weight: 800; line-height: .9; color: #FFD25E; text-shadow: 0 8px 30px rgba(255, 210, 94, .45); }
+.ny-yr-rank span { font-size: 60px; margin-top: 12px; opacity: .8; }
+.ny-yr-persona-badge {
+  display: flex; align-items: center; justify-content: center; width: 150px; height: 150px; margin: 8px 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, #FF4FA3, #FFD25E, #38E1A0, #5AA9FF, #C77DFF, #FF4FA3); animation: nyBadgeSpin 6s linear infinite, nyArtPop .8s cubic-bezier(.16, 1.4, .3, 1) both;
+  box-shadow: 0 0 50px rgba(255, 79, 163, .45);
+}
+.ny-yr-persona-badge span { display: flex; align-items: center; justify-content: center; width: 124px; height: 124px; border-radius: 50%; background: #120A2E; font-size: 60px; color: #FFD25E; animation: nyBadgeSpin 6s linear infinite reverse; }
+@keyframes nyBadgeSpin { to { transform: rotate(360deg); } }
+.ny-yr-persona-name { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 34px; font-weight: 800; line-height: 1.05; text-transform: uppercase; animation: nyLineIn .5s .4s both; }
+@media (prefers-reduced-motion: reduce) { .ny-yr-blob, .ny-yr-year span, .ny-yr-tap, .ny-yr-cal, .ny-yr-hearts i, .ny-yr-persona-badge, .ny-yr-persona-badge span { animation: none; } }
+
+/* ---------- Распродажа монет за Звёзды ---------- */
+.ny-sale-strip { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; padding: 10px 12px; border-radius: 16px; background: linear-gradient(135deg, #FFF6DA, #FFE7A8); box-shadow: inset 0 0 0 1.5px #F2C230; font-size: 13px; line-height: 1.35; font-weight: 700; color: #6B4A00; }
+.stars-card.ny-sale { box-shadow: 0 0 0 2px #E2261C; }
+.ny-sale-old { opacity: .5; font-weight: 700; }
+/* Щит в открытой дверце: на светлом кружке, как в окне запаса щитов (иначе бирюзовый тонет в зелёном). */
+.ny-adv-shield-chip { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 38%, #F2FFFC, #CFF3EC); box-shadow: inset 0 0 0 1.5px rgba(14, 128, 116, .22), 0 4px 10px rgba(0, 0, 0, .25); }
+/* Большое окно награды: как кружок в окне «Запас щитов» (88 px, щит 46–50). */
+.ny-adv-key-pic { display: block; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25)); }
+.ny-adv-shield-chip.big { width: 92px; height: 92px; box-shadow: inset 0 0 0 1.5px rgba(14, 128, 116, .22), 0 6px 16px rgba(14, 128, 116, .18); }
+
+/* 05.12.2026, мерцание при прокрутке экрана события: каждый блок рисуется отдельно, анимации внутри не перерисовывают
+   соседей и страницу; лампочки, снег и свечение — на своих слоях. */
+.ny-hero, .ny-adv, .ny-year-card, .ny-collection { contain: paint; }
+.ny-collection-hex { will-change: auto; }
+
+/* Новый год (10_daily_pause.sql): «Дверца» на карте вместо «+N» ежедневной награды, пока сегодняшняя дверца закрыта. */
+.treasury-chip.treasury-chip-ny { gap: 5px; padding: 0 10px 0 8px; background: linear-gradient(180deg, #E5372C, #C8211A); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 210, 94, .55); }
+.treasury-chip.treasury-chip-ny .treasury-chip-num { color: #fff; }
+.treasury-chip.treasury-chip-ny svg { color: #FFD25E; }
+
+/* «Мой год в RANGE» всплывающим окном с 25 декабря (YearTopModal): окно «Итогов недели» в новогодних цветах. */
+.unlock-modal-card.ny-year-top { background: linear-gradient(170deg, #B3171A 0%, #7A0E14 58%, #0E3A2C 100%); color: #fff; overflow: hidden; box-shadow: 0 18px 50px rgba(80, 0, 0, .45), inset 0 0 0 1.5px rgba(255, 210, 94, .35); }
+.ny-year-top .unlock-modal-confetti { overflow: hidden; border-radius: inherit; }
+.ny-year-top .unlock-modal-eyebrow { color: #FFD25E; }
+.ny-year-top .modal-title { color: #fff; }
+.ny-year-top .ny-year-top-body { color: rgba(255, 255, 255, .86); margin-bottom: 22px; }
+.ny-year-top .ny-year-top-watch { background: linear-gradient(180deg, #FFD25E, #F0A93E); color: #5A1206; }
+.ny-year-top .unlock-modal-close { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.ny-year-top .unlock-modal-close:active { background: rgba(255, 255, 255, .2); }
+.ny-year-top > :not(.ny-year-top-snow):not(.unlock-modal-confetti) { position: relative; z-index: 1; }
+/* Снег в окне и на карточке «Мой год» — тот же, что в шапке экрана (только transform/opacity). */
+.ny-year-top .ny-year-top-snow i { background: #fff; box-shadow: none; opacity: .75; }
+/* Большой «2026» вместо значка. */
+.ny-year-top-num { margin: 2px 0 10px; font-family: var(--font-display), var(--font-georgian), 'Oswald', sans-serif; font-size: 76px; line-height: .95; letter-spacing: .01em;
+  background: linear-gradient(180deg, #FFF2C2 0%, #FFD25E 45%, #E79A1E 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(90, 10, 10, .45)); }
+.ny-year-top-glow { position: absolute; left: 50%; top: 50%; width: 180px; height: 110px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 210, 94, .35), transparent); z-index: -1; pointer-events: none; }
+
+/* Стикер «Мой год в RANGE» на карте (YearSticker, с 25 декабря): того же размера, что остальные стикеры, новогодний. */
+.year-sticker-wrap { position: relative; align-self: flex-end; transform: rotate(-3deg); animation: recap-sticker-in .45s var(--ease-out) .2s both; }
+.year-sticker { width: 96px; height: 96px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border: 3px solid #fff; border-radius: 22px; background: linear-gradient(150deg, #E5372C 0%, #B3171A 55%, #0E5A3C 130%); box-shadow: 0 10px 20px rgba(120, 10, 10, .35), 0 2px 4px rgba(0, 0, 0, .15); color: #fff; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.year-sticker:active { transform: scale(.96); }
+.year-sticker-top { font-family: var(--font-display), var(--font-georgian), 'Oswald', sans-serif; font-size: 15px; line-height: 1.1; text-transform: uppercase; letter-spacing: .03em; color: #FFD25E; white-space: nowrap; }
+.year-sticker-num { font-family: var(--font-display), var(--font-georgian), 'Oswald', sans-serif; font-size: 30px; line-height: 1; letter-spacing: .01em; }
+.year-sticker-sub { font-size: 11px; font-weight: 800; color: rgba(255, 255, 255, .85); white-space: nowrap; margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .year-sticker-wrap { animation: none; } }
+/* Карточка «Мой год» на экране «Новый год» с 25 декабря (YearTopCard inline): та же, что окно, во всю ширину. */
+.unlock-modal-card.ny-year-top.inline { max-width: none; margin: 0 0 14px; padding: 26px 20px 20px; }
+.ny-year-top.inline .ny-year-top-body { margin-bottom: 18px; }

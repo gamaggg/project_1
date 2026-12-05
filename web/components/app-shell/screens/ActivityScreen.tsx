@@ -197,6 +197,7 @@ export function ActivityScreen({
   onOpenShop,
   onOpenMap,
   onOpenFaq,
+  onOpenNewYear,
 }: {
   // This screen stays mounted while other tabs are on top of it, so being
   // rendered says nothing about being looked at — and marking notifications
@@ -217,6 +218,8 @@ export function ActivityScreen({
   onOpenShop?: () => void
   onOpenMap?: () => void
   onOpenFaq?: (ticketId?: number | null) => void
+  // Новый год: экран события (календарь, «Мой год в RANGE»).
+  onOpenNewYear?: () => void
 }) {
   const tr = useT()
   const { data: activity = [], isLoading, isSuccess, refetch: refetchActivity } = useActivity()
@@ -493,6 +496,20 @@ export function ActivityScreen({
                 title = tn('activity.geoDone')
                 sub = tn('activity.geoDoneSub', { id: a.territoryId ?? '', coins: n('coins') || 50 })
                 if (a.territoryId) action = () => onOpenTerritory(a.territoryId!)
+              } else if (ev.kind === 'ny_greeting') {
+                // Новый год: поздравление 31 декабря с итогами года, ведёт на «Мой год в RANGE».
+                tone = 'red'
+                icon = FEED_ICONS.gift
+                title = tn('ny.feedGreeting')
+                sub = n('catches') > 0 ? tn('ny.feedGreetingSub', { catches: n('catches'), sectors: n('sectors') }) : tn('ny.feedGreetingSubNew')
+                action = onOpenNewYear
+              } else if (ev.kind === 'ny_advent_reminder') {
+                // Новый год: «дверца ждёт» вместо напоминания о ежедневной награде (по 31 декабря).
+                tone = 'red'
+                icon = FEED_ICONS.gift
+                title = tn('ny.feedDoor', { n: n('day') > 0 ? 4 + n('day') : '' })
+                sub = tn('ny.feedDoorSub')
+                action = onOpenNewYear
               } else if (ev.kind === 'catch_species_changed') {
                 // An admin corrected the species of this player's catch
                 // (admin_edit_catch): what it was, what it is, the coin change.

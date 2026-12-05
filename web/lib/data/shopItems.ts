@@ -15,7 +15,7 @@ export type AvatarFrame = {
   // Premium (800+) frames move: the ring turns, a soft copy of it glows
   // behind, and each has its own extra — see AvatarFrameRing.tsx and
   // .avatar-frame-fx in globals.css.
-  fx?: 'aurora' | 'flame' | 'comet' | 'holo' | 'royal' | 'katran' | 'som' | 'scales' | 'storm' | 'gl'
+  fx?: 'aurora' | 'flame' | 'comet' | 'holo' | 'royal' | 'katran' | 'som' | 'scales' | 'storm' | 'gl' | 'garland'
   // 25.11.2026, the paid live-background families' frames (glKits.ts): which family, how fast the ring turns, which
   // way, and how many sparkles ride its edge.
   gl?: { family: string; spin: number; reverse?: boolean; sparkles?: number }
@@ -25,6 +25,16 @@ export type AvatarFrame = {
 }
 
 export const AVATAR_FRAMES: AvatarFrame[] = [
+  {
+    // «Гирлянда» (Новый год, 1 100 монет, продаётся до 15 января): еловое кольцо, по нему горит гирлянда — 12 лампочек
+    // четырёх цветов, огонёк бежит по кругу (AvatarFrameRing.tsx, new-year.css).
+    id: 'frame_ny_garland',
+    get label() {
+      return tnd('shopFrame.frame_ny_garland')
+    },
+    ring: 'repeating-conic-gradient(from 0deg, #0F5132 0deg 6deg, #1C7A4A 6deg 11deg, #2E9A5E 11deg 14deg, #145C38 14deg 20deg)',
+    fx: 'garland',
+  },
   // Новинки 24.11.2026 (shop_items sort_order −4…−1): one cheap, two middle, one dear.
   {
     // «Леска» (300): a ring wound with orange-and-cream fishing line.

@@ -1,5 +1,6 @@
 'use client'
 
+import { useHideAllStickers } from '@/components/app-shell/StickerStack'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { RecapSlide, SLIDE_BG, SLIDE_H, SLIDE_W } from '@/components/recap/RecapSlide'
@@ -65,6 +66,15 @@ export function RecapBanner({ city, onFindFree }: { city: CityId; onFindFree: ()
     if (ui.ready && hidden && (!remoteHidden || hidden > remoteHidden)) setUi(uiKey, hidden)
   }, [ui.ready, hidden, remoteHidden, setUi, uiKey])
   const { data } = useCityWeekRecap(city, ready && ui.ready)
+  // «Скрыть все» в пачке стикеров (StickerStack) — как крестик: до итогов следующей недели.
+  useHideAllStickers(() => {
+    if (!data || data.catches === 0) return
+    try {
+      window.localStorage.setItem(hiddenKey(city), data.weekStart)
+    } catch {}
+    setHiddenFor({ city, week: data.weekStart })
+    ui.set(uiKey, data.weekStart)
+  })
   if (!data || data.catches === 0 || hiddenFor?.city !== city) return null
 
   // «28.09–4.10»: fits a sticker, reads the same in every language.
@@ -78,7 +88,7 @@ export function RecapBanner({ city, onFindFree }: { city: CityId; onFindFree: ()
     <>
       {hiddenWeek !== data.weekStart && (
         // A sticker slapped on the map: small, square, tilted, brand orange.
-        <div className="recap-sticker-wrap">
+        <div className="recap-sticker-wrap" data-sticker>
           <button
             type="button"
             data-tour="recap" className="recap-sticker"
