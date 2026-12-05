@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { CoinIcon } from '@/components/app-shell/CoinIcon'
 import { SkinPreview } from '@/components/app-shell/SkinPreview'
 import { SHIELD_PATH } from '@/components/app-shell/ShieldsChip'
@@ -261,7 +262,9 @@ export function AdventCalendar({
         {hint ?? tn('ny.advNote')}
       </p>
       {error && <p className="ny-adv-error">{error}</p>}
-      {opened && (
+      {/* Окно — в body: у блока календаря contain: paint (против мерцания), и внутри него fixed-окно обрезалось блоком
+          и уезжало под нижнее меню (прод, 05.12.2026). */}
+      {opened && createPortal(
         <div className="modal-overlay ny-adv-modal-wrap" onClick={() => setOpened(null)}>
           <div className="ny-adv-modal" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
             <span className="ny-adv-confetti" aria-hidden>
@@ -290,7 +293,8 @@ export function AdventCalendar({
               {tn('ny.advThanks')}
             </button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   )

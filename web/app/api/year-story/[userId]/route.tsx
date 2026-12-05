@@ -61,8 +61,37 @@ async function dataUrl(url: string | null): Promise<string | null> {
   }
 }
 
-// Снежинки на фоне: постоянные места, без случайных чисел.
-const FLAKES = Array.from({ length: 40 }, (_, i) => ({ x: (i * 271) % W, y: (i * 467) % H, r: 3 + ((i * 7) % 6), a: 0.25 + ((i * 13) % 50) / 100 }))
+// Фон как у финального слайда истории (StoryBg «rays», красный #C8211A + свет #FFD25E): тёмно-красная заливка сверху
+// вниз, 22 мягких светлых луча из точки на 44% высоты и свечение в центре. Сервер canvas не рисует, поэтому это
+// статичный SVG с теми же числами, что в components/app-shell/newyear/StoryBg.tsx (без вращения).
+const RAYS_BG = (() => {
+  const cx = W / 2
+  const cy = H * 0.44
+  const R = Math.hypot(W, H)
+  const N = 22
+  const rays: string[] = []
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2
+    const base = i % 3 === 0 ? 0.06 : 0.035
+    for (const [k, grad] of [[1.8, 'rw'], [1, 'rn']] as const) {
+      const wid = base * k
+      const p = (ang: number) => `${(cx + Math.cos(ang) * R).toFixed(1)},${(cy + Math.sin(ang) * R).toFixed(1)}`
+      rays.push(`<polygon points="${cx},${cy} ${p(a - wid)} ${p(a + wid)}" fill="url(#${grad})"/>`)
+    }
+  }
+  // tint = смесь #FFD25E с белым 70% ≈ #FFF6DF; glow = смесь с белым 60% ≈ #FFF2CF.
+  const ray = (id: string, alpha: number) =>
+    `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${(R * 0.65).toFixed(0)}"><stop offset="0" stop-color="#FFF6DF" stop-opacity="${(alpha * 2.2).toFixed(3)}"/><stop offset=".4" stop-color="#FFF6DF" stop-opacity="${alpha}"/><stop offset="1" stop-color="#FFF6DF" stop-opacity="0"/></radialGradient>`
+  const gr = Math.min(W, H) * 0.6
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E0504"/><stop offset="1" stop-color="#821611"/></linearGradient>
+${ray('rw', 0.022)}${ray('rn', 0.035)}
+<radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${gr}"><stop offset="0" stop-color="#FFF2CF" stop-opacity=".45"/><stop offset="1" stop-color="#FFF2CF" stop-opacity="0"/></radialGradient>
+</defs><rect width="${W}" height="${H}" fill="#000"/><rect width="${W}" height="${H}" fill="url(#bg)"/>${rays.join('')}<rect width="${W}" height="${H}" fill="url(#gl)"/></svg>`
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+})()
+
+const YELLOW = '#FFF35C'
 
 export async function GET(request: Request, { params }: { params: Promise<{ userId: string }> }) {
   const { userId } = await params
@@ -93,6 +122,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
       ...(georgian ? [{ name: 'Noto Sans Georgian', data: georgian, weight: 800 as const, style: 'normal' as const }] : []),
     ]
     const bodyFont = georgian ? 'Manrope, "Noto Sans Georgian"' : 'Manrope'
+    const displayFont = georgian ? 'Oswald, "Noto Sans Georgian"' : 'Oswald'
     const stats: [number, string][] = [
       [d.catches, t.catches],
       [d.species, t.species],
@@ -102,30 +132,31 @@ export async function GET(request: Request, { params }: { params: Promise<{ user
 
     return new ImageResponse(
       (
-        <div style={{ width: W, height: H, display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', color: '#fff', fontFamily: bodyFont, background: 'linear-gradient(160deg,#C8211A 0%,#8E140E 55%,#4E0906 100%)' }}>
-          {FLAKES.map((f, i) => (
-            <div key={i} style={{ position: 'absolute', left: f.x, top: f.y, width: f.r * 2, height: f.r * 2, borderRadius: f.r, background: '#fff', opacity: f.a }} />
-          ))}
+        <div style={{ width: W, height: H, display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', color: YELLOW, fontFamily: bodyFont, background: '#000' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain <img> */}
+          <img src={RAYS_BG} width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }} alt="" />
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain <img> */}
           <img src={logoSrc} width={280} height={80} style={{ marginTop: 130 }} alt="" />
-          <div style={{ display: 'flex', marginTop: 70, fontSize: 40, letterSpacing: 8, textTransform: 'uppercase', color: '#FFD25E' }}>{t.kicker}</div>
-          <div style={{ display: 'flex', marginTop: 60, width: 240, height: 240, borderRadius: 120, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', background: '#FC5200', border: '10px solid rgba(255,255,255,0.9)', fontSize: 96 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain <img> */}
-            {avatar ? <img src={avatar} width={240} height={240} style={{ objectFit: 'cover' }} alt="" /> : nameInitials(name, 2)}
+          <div style={{ display: 'flex', marginTop: 70, fontSize: 44, color: YELLOW, opacity: 0.92 }}>{t.kicker}</div>
+          <div style={{ display: 'flex', marginTop: 56, width: 260, height: 260, borderRadius: 130, alignItems: 'center', justifyContent: 'center', background: YELLOW, boxShadow: '0 30px 80px rgba(0,0,0,0.45)' }}>
+            <div style={{ display: 'flex', width: 240, height: 240, borderRadius: 120, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', background: '#FC5200', color: '#fff', fontSize: 96 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain <img> */}
+              {avatar ? <img src={avatar} width={240} height={240} style={{ objectFit: 'cover' }} alt="" /> : nameInitials(name, 2)}
+            </div>
           </div>
-          <div style={{ display: 'flex', marginTop: 34, fontSize: 64, maxWidth: 900, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{name}</div>
-          {d.days > 0 && <div style={{ display: 'flex', marginTop: 10, fontSize: 36, opacity: 0.85 }}>{t.days(d.days)}</div>}
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 28, marginTop: 70, width: 900 }}>
+          <div style={{ display: 'flex', marginTop: 36, fontFamily: displayFont, fontSize: 76, maxWidth: 900, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{name}</div>
+          {d.days > 0 && <div style={{ display: 'flex', marginTop: 8, fontSize: 36, opacity: 0.85 }}>{t.days(d.days)}</div>}
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 28, marginTop: 64, width: 900 }}>
             {stats.map(([n, label], i) => (
-              <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 430, padding: '36px 20px', borderRadius: 40, background: 'rgba(255,255,255,0.12)' }}>
+              <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 430, padding: '36px 20px', borderRadius: 40, background: 'rgba(0,0,0,0.28)', border: '2px solid rgba(255,243,92,0.28)' }}>
                 <span style={{ fontFamily: 'Oswald', fontSize: 120, lineHeight: 1 }}>{n.toLocaleString('ru-RU')}</span>
-                <span style={{ marginTop: 10, fontSize: 32, letterSpacing: 4, textTransform: 'uppercase', opacity: 0.8 }}>{label}</span>
+                <span style={{ marginTop: 10, fontSize: 34, opacity: 0.85 }}>{label}</span>
               </div>
             ))}
           </div>
-          {favName && <div style={{ display: 'flex', marginTop: 60, fontSize: 40, opacity: 0.9 }}>{t.fav(favName)}</div>}
-          {d.clan && <div style={{ display: 'flex', marginTop: 16, fontSize: 36, opacity: 0.8 }}>{t.clan(d.clan.name)}</div>}
-          <div style={{ display: 'flex', position: 'absolute', bottom: 170, fontSize: 52, color: '#FFD25E' }}>{t.wish}</div>
+          {favName && <div style={{ display: 'flex', marginTop: 56, fontSize: 40, opacity: 0.92 }}>{t.fav(favName)}</div>}
+          {d.clan && <div style={{ display: 'flex', marginTop: 16, fontSize: 36, opacity: 0.85 }}>{t.clan(d.clan.name)}</div>}
+          <div style={{ display: 'flex', position: 'absolute', bottom: 170, fontFamily: displayFont, fontSize: 58, color: YELLOW }}>{t.wish}</div>
           <div style={{ display: 'flex', position: 'absolute', bottom: 90, fontSize: 30, opacity: 0.6 }}>catchrange.com</div>
         </div>
       ),

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { BackButton } from '@/components/app-shell/BackButton'
 import { SkinPreview } from '@/components/app-shell/SkinPreview'
 import { NewYearSnowfall } from '@/components/app-shell/newyear/NewYearLoading'
@@ -167,12 +167,15 @@ export function NewYearScreen({
   onOpenShop,
   onOpenTopUp,
   openYear = false,
+  onYearConsumed,
 }: {
   onBack: () => void
   onOpenShop: () => void
   onOpenTopUp: () => void
   // ?year=1 (поздравление 31.12): сразу открыть «Мой год в RANGE».
   openYear?: boolean
+  // Флаг «открыть историю» одноразовый: после показа экран его снимает, иначе «Назад» из магазина снова откроет историю.
+  onYearConsumed?: () => void
 }) {
   const { user } = useAuth()
   const { data: profile } = useProfile(user?.id ?? null)
@@ -181,12 +184,14 @@ export function NewYearScreen({
   const { data: year } = useYearRecap()
   const { lang } = useI18n()
   const [autoYear, setAutoYear] = useState(openYear)
+  useEffect(() => {
+    if (openYear) onYearConsumed?.()
+  }, [openYear, onYearConsumed])
   return (
     <>
       <div className="header-row">
         <BackButton onClick={onBack} registerNative={false} />
-        <div style={{ fontWeight: 800, fontSize: 15 }}>{tn('ny.screenHeader')}</div>
-        <div style={{ width: 36 }} />
+        {/* Заголовок «Новый год» здесь не пишем: его дублирует шапка-блок ниже (05.12.2026). */}
       </div>
       <div className="screen-inner">
         <NewYearBody

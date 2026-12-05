@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Clan2LiveLazy as Clan2Live } from '@/components/clan2/live/lazy'
 import { useClan2Enabled } from '@/lib/clan2/live/flag'
 import { useClan2Access } from '@/lib/clan2/live/access'
@@ -800,6 +800,10 @@ export function FishZoneApp() {
     push({ screen: 'screen-secret-box' })
   }
   // Новый год: экран события (стикер на карте, поздравление 31.12, ?year=1).
+  // Снять одноразовый флаг «открыть историю» с записи экрана «Новый год» в стеке.
+  const clearNewYearOpenYear = useCallback(() => {
+    setStack((s) => (s.some((e) => e.screen === 'screen-newyear' && e.openYear) ? s.map((e) => (e.screen === 'screen-newyear' && e.openYear ? { ...e, openYear: false } : e)) : s))
+  }, [])
   function openNewYear(openYear = false) {
     push({ screen: 'screen-newyear', openYear })
   }
@@ -1973,6 +1977,7 @@ export function FishZoneApp() {
               onOpenShop={openShop}
               onOpenTopUp={openTopUp}
               openYear={topEntry.screen === 'screen-newyear' && !!topEntry.openYear}
+              onYearConsumed={clearNewYearOpenYear}
             />
           )}
         </Screen>
