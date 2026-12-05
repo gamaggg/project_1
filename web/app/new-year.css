@@ -61,10 +61,12 @@
 .frame-bulb.b1 { --bulb: #FFC531; }
 .frame-bulb.b2 { --bulb: #2BD47D; }
 .frame-bulb.b3 { --bulb: #3B8BFF; }
+/* Только opacity и transform: их телефон двигает без перерисовки. filter: brightness перерисовывал 12 лампочек
+   с тенью каждый кадр (05.12.2026). */
 @keyframes bulbChase {
-  0%, 100% { opacity: .45; filter: brightness(.75); transform: scale(.85); }
-  12% { opacity: 1; filter: brightness(1.35); transform: scale(1.12); }
-  30% { opacity: .55; filter: brightness(.85); transform: scale(.9); }
+  0%, 100% { opacity: .4; transform: scale(.85); }
+  12% { opacity: 1; transform: scale(1.14); }
+  30% { opacity: .5; transform: scale(.9); }
 }
 @media (prefers-reduced-motion: reduce) {
   .frame-bulb::before { animation: none; opacity: .95; }
@@ -567,7 +569,7 @@ button.ny-card { cursor: pointer; }
 /* Значок характера стоит ровно, без вращения; только мягко дышит свечение. */
 .ny-yr-v2 .ny-yr-persona-badge span { width: 100%; height: 100%; background: radial-gradient(circle, rgba(255, 243, 92, .22), transparent 68%); color: #FFF35C; animation: nyV2Breathe 3.2s ease-in-out 1.6s infinite; }
 .ny-yr-v2 .ny-yr-persona-badge svg { width: 72px; height: 72px; filter: drop-shadow(0 0 14px rgba(255, 243, 92, .45)); }
-@keyframes nyV2Breathe { 50% { transform: scale(1.06); filter: brightness(1.15); } }
+@keyframes nyV2Breathe { 50% { transform: scale(1.06); opacity: .85; } }
 .ny-yr-v2 .ny-yr-persona-name { font-size: 40px; text-transform: none; letter-spacing: -.02em; }
 .ny-yr-v2 .ny-yr-grid > div { background: rgba(0, 0, 0, .22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .ny-yr-v2 .ny-yr-grid span { color: #FFF35C; opacity: .85; }
