@@ -4,10 +4,10 @@
 Ничего не публикуется само: бот присылает превью, выходит только после «Принять». Не делать git commit/push (карточки лежат в хранилище Supabase, коммит не нужен). Миграций нет.
 
 ## Заявка (если запустил Mac-раннер)
-Раннер (`tools/social-runner/run.sh`) запускает этот runbook, когда в `social_tokens` есть строка `name='week-request'` с `token='pending'` (команда /неделя или пятничная автозаявка в 18:00, если на следующую неделю < 40 постов).
-- **В самом начале:** `update social_tokens set token='working', expires_at=now()+interval '3 hours' where name='week-request';` (иначе через 2 минуты раннер запустит второй проход).
-- **В конце, если всё вышло:** `update social_tokens set token='done:<сколько постов добавлено>' where name='week-request';`. Если неделя уже была готова: `token='done:0'`.
-- **Если не получилось** (не собрались карточки, ошибка базы и т. п.): `update social_tokens set token='failed:<коротко почему, до 200 знаков>' where name='week-request';`. Бот сам напишет владельцу.
+Раннер (`tools/social-runner/run.sh`) запускает этот runbook, когда в `social_requests` есть строка `name='week-request'` с `token='pending'` (команда /неделя или пятничная автозаявка в 18:00, если на следующую неделю < 40 постов).
+- **В самом начале:** `update social_requests set token='working', expires_at=now()+interval '3 hours' where name='week-request';` (иначе через 2 минуты раннер запустит второй проход).
+- **В конце, если всё вышло:** `update social_requests set token='done:<сколько постов добавлено>' where name='week-request';`. Если неделя уже была готова: `token='done:0'`.
+- **Если не получилось** (не собрались карточки, ошибка базы и т. п.): `update social_requests set token='failed:<коротко почему, до 200 знаков>' where name='week-request';`. Бот сам напишет владельцу.
 Если строки нет (запуск вручную), эти шаги пропусти.
 
 ## Что готовить

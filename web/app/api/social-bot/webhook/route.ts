@@ -2,7 +2,7 @@ import { NextResponse, after } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { withErrorReport } from '@/lib/serverErrors'
 import { newEditKey } from '@/lib/postRevision'
-import { requestWeek } from '@/lib/weekPlan'
+import { queueStatus, requestWeek } from '@/lib/weekPlan'
 import { sendWeeklyReport } from '@/lib/weeklyReport'
 import { connectLink, tiktokConfigured } from '@/lib/tiktokPublish'
 import { acceptVideo, incomingVideo, onJobButton, saveJobFeedback, videoFeedbackFor } from '@/lib/videoJobs'
@@ -144,8 +144,12 @@ async function onOwnerText(admin: ReturnType<typeof createAdminClient>, chatId: 
   if (text.startsWith('/start')) {
     await tg('sendMessage', {
       chat_id: chatId,
-      text: 'Привет! Сюда каждое утро в 10:00 (по Батуми) приходят все посты дня для соцсетей RANGE, а внизу кнопка «Принять всё».\n\n✅ Принять: пост выйдет.\n✏️ Изменить: напиши, что поменять, пришлю новый вариант.\n❌ Отменить: пост не выйдет.\n\nБез «Принять» ничего не публикуется.\n\n🎬 Ролики: пришли сюда видео (как «видео», до 20 МБ), в подписи можно написать рыбу, вес и место. Я смонтирую без звука, с оболочкой RANGE, и верну с описанием и кнопками «Всё ок / Изменить». Выкладываешь сам.\n\n⌨️ Команды:\n/неделя: подготовить посты на следующую неделю (в пятницу вечером, если постов мало, готовится сам)\n/report: отчёт за прошлую неделю (по понедельникам приходит сам)\n/tiktok: ссылка, чтобы подключить TikTok (действует 15 минут)\n/start: эта памятка',
+      text: 'Привет! Сюда каждое утро в 10:00 (по Батуми) приходят все посты дня для соцсетей RANGE, а внизу кнопка «Принять всё».\n\n✅ Принять: пост выйдет.\n✏️ Изменить: напиши, что поменять, пришлю новый вариант.\n❌ Отменить: пост не выйдет.\n\nБез «Принять» ничего не публикуется.\n\n🎬 Ролики: пришли сюда видео (как «видео», до 20 МБ), в подписи можно написать рыбу, вес и место. Я смонтирую без звука, с оболочкой RANGE, и верну с описанием и кнопками «Всё ок / Изменить». Выкладываешь сам.\n\n⌨️ Команды:\n/неделя: подготовить посты на следующую неделю (в пятницу вечером, если постов мало, готовится сам)\n/очередь: до какого числа готовы посты\n/report: отчёт за прошлую неделю (по понедельникам приходит сам)\n/tiktok: ссылка, чтобы подключить TikTok (действует 15 минут)\n/start: эта памятка',
     })
+    return
+  }
+  if (text.startsWith('/очередь') || text.startsWith('/queue')) {
+    await tg('sendMessage', { chat_id: chatId, text: await queueStatus(admin) })
     return
   }
   if (text.startsWith('/неделя') || text.startsWith('/week')) {

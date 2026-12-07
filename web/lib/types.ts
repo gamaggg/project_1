@@ -1237,6 +1237,27 @@ export type Database = {
         }
         Relationships: []
       }
+      social_requests: {
+        Row: {
+          name: string
+          token: string
+          expires_at: string
+          updated_at: string
+        }
+        Insert: {
+          name: string
+          token: string
+          expires_at: string
+          updated_at?: string
+        }
+        Update: {
+          name?: string
+          token?: string
+          expires_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       video_jobs: {
         Row: {
           id: number
