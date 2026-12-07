@@ -2478,7 +2478,10 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
    was made of left ragged edges at list size, and the orange shadow 3px down read as a second, slipped copy (26.11.2026). */
 /* The padding holds the outline (1.5px) and the shadow inside the name's own box: list rows clip a long name for its
    «…» (overflow:hidden), and they cut the outline off the top of the letters (26.11.2026). */
-.name-fx-sticker{color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:3px #17181B; paint-order:stroke fill; text-shadow:1px 2px 0 #FC5200; padding:2px 3px 3px 2px;}
+/* The orange drop is a filter, not text-shadow (07.12.2026): iOS WebKit casts text-shadow from the fill alone and hides
+   it under the outline, so on a phone it peeked out only past the last letter. drop-shadow is cast from the finished
+   letters (fill + outline), the same in every engine. */
+.name-fx-sticker{color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:3px #17181B; paint-order:stroke fill; filter:drop-shadow(1.5px 2px 0 #FC5200); padding:2px 4px 4px 2px;}
 .name-fx-neon{color:#FF2FA8; -webkit-text-fill-color:#FF2FA8; text-shadow:0 0 1px #FFE3F4, 0 0 6px rgba(255,47,168,.75), 0 0 14px rgba(255,47,168,.45); animation:neonFlicker 6s linear infinite;}
 @keyframes neonFlicker{0%,100%{opacity:1;} 61%{opacity:1;} 62%{opacity:.45;} 63.5%{opacity:1;} 65%{opacity:.6;} 66.5%{opacity:1;}}
 .name-fx-wave{display:inline-block; white-space:nowrap;}
