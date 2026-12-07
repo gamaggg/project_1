@@ -468,18 +468,21 @@ export function GiveawaySheet({
               </div>
             </>
           )}
+          {/* Подвал в конце прокрутки, не закреплён (владелец 07.12.2026): как выбирают победителей и правила. */}
+          <div className="ga-bottom">
+            {!results && <div className="ga-fair">{tn('ny.ga.fair')}</div>}
+            <button type="button" className="ga-rules" onClick={openRules}>
+              {tn('ny.ga.rules')}
+            </button>
+          </div>
         </div>
-        <div className="move-footer ga-foot">
-          {showCatch && (
+        {showCatch && (
+          <div className="move-footer ga-foot">
             <button type="button" className="btn-primary ga-catch" onClick={onCatch}>
               {tn('ny.ga.catchCta')}
             </button>
-          )}
-          {!results && <div className="ga-fair">{tn('ny.ga.fair')}</div>}
-          <button type="button" className="ga-rules" onClick={openRules}>
-            {tn('ny.ga.rules')}
-          </button>
-        </div>
+          </div>
+        )}
       </div>
     </div>,
     document.body,
