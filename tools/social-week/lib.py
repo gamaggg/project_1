@@ -86,6 +86,19 @@ def rare(name, num, line, fish, foot='Поймаешь свою редкую?'):
       f'<div class=h style="top:490px;font-size:66px">{line}</div>'
       f'<img class=fish src={f} style="width:780px;left:150px;top:690px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.4))">'
       f'<div style="position:absolute;left:72px;bottom:72px;font-weight:800;font-size:44px">{foot}</div>')
+def rare_photo(name, num, line, photo, foot='Поймаешь свою редкую?', pos='center'):
+    """РЕДКАЯ ДОБЫЧА с настоящим фото улова (catches.photo_url). photo: путь к скачанному JPG/PNG. pos: object-position (что оставить в кадре).
+    Владелец (07.12.2026): согласие игроков есть, не спрашивать. Перед этим проверь глазами, что на фото та самая рыба."""
+    import shutil
+    from PIL import ImageOps
+    dst = f'{OUT}/{name}_photo.jpg'
+    ImageOps.exif_transpose(Image.open(photo)).convert('RGB').save(dst, quality=92)
+    return card(name, 'linear-gradient(160deg,#2B1B5C 0%,#4B2A9A 60%,#7A4BE0 100%)', HEAD(pillc='#2B1B5C') +
+      '<div class=tag style="top:200px;background:#FFD23F;color:#2B1B5C">РЕДКАЯ ДОБЫЧА</div>'
+      f'<div style="position:absolute;left:72px;top:285px;display:flex;align-items:center;gap:36px"><div style="font-weight:800;font-size:170px;color:#FFD23F;line-height:1">{num}</div>'
+      f'<div style="font-weight:800;font-size:58px;line-height:1.08;letter-spacing:-.02em">{line}</div></div>'
+      f'<img src={name}_photo.jpg style="position:absolute;left:72px;right:72px;width:936px;top:510px;height:680px;object-fit:cover;object-position:{pos};border-radius:40px;box-shadow:0 20px 40px rgba(0,0,0,.35)">'
+      f'<div style="position:absolute;left:72px;bottom:60px;font-weight:800;font-size:44px">{foot}</div>')
 def choose(name, title, a, b, foot='Пиши свой вариант в комментариях', bg='linear-gradient(170deg,#FC5200 0%,#C7430B 100%)'):
     return card(name, bg, HEAD(pillc='#C7430B') +
       '<div class=tag style="top:200px;background:rgba(255,255,255,.22);color:#fff">ВЫБЕРИ ОДНО</div>'
