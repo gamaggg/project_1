@@ -1869,6 +1869,7 @@ export const en: Dict = {
     requesting: 'Requesting access…',
     askAgain: 'Ask for access again',
     allowCamera: 'Allow camera access',
+    openPhoneCamera: 'Open the phone camera',
     pickGallery: 'Choose a photo from the gallery',
     pickSpecies: 'Pick a fish species',
     oftenCatch: 'You often catch',

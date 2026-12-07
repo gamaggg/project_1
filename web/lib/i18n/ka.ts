@@ -1871,6 +1871,7 @@ export const ka: Dict = {
     requesting: 'წვდომას ვითხოვთ…',
     askAgain: 'წვდომის ხელახლა მოთხოვნა',
     allowCamera: 'კამერაზე წვდომის დაშვება',
+    openPhoneCamera: 'ტელეფონის კამერის გახსნა',
     pickGallery: 'აირჩიე ფოტო გალერეიდან',
     pickSpecies: 'აირჩიე თევზის სახეობა',
     oftenCatch: 'ხშირად იჭერ',

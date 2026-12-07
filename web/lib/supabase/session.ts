@@ -102,8 +102,9 @@ let pendingReport: string | null = null
 let pendingSince: number | null = null
 // A session back within this long was a hiccup, not a loss (21.11: Android Chrome woken after an hour in
 // the background, the token expired, the first refresh failed before the network was up and the next one,
-// seconds later, worked — the same session, nothing lost, yet an alarm each time).
-const HICCUP_MS = 60_000
+// seconds later, worked — the same session, nothing lost, yet an alarm each time). Raised from 1 to 5 min on
+// 07.12: the same wake-up case still alarmed at 73 s and 83 s; an absence of many minutes still reports.
+const HICCUP_MS = 5 * 60_000
 
 // Called once a player is signed in again.
 export function flushSessionReport() {

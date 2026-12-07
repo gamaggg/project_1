@@ -17,6 +17,13 @@ const CAMERA_GRANTED_KEY = 'fishzone:cameraGranted'
 
 type CameraState = 'intro' | 'requesting' | 'live' | 'denied'
 
+// iPhone / iPad, in Telegram or in a browser (iPadOS reports itself as a Mac with touch).
+function isIOS() {
+  if (typeof navigator === 'undefined') return false
+  if (window.Telegram?.WebApp?.platform === 'ios') return true
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+}
+
 // Torch (flashlight) and focus capabilities aren't in TS's DOM lib —
 // non-standard but real (Chrome/Android).
 type TorchCapabilities = { torch?: boolean; focusMode?: string[] }
@@ -83,6 +90,12 @@ export function CameraScreen({
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const galleryInputRef = useRef<HTMLInputElement>(null)
+  // Fallback for an iPhone whose Telegram keeps refusing the in-page camera even though the camera is on for
+  // Telegram in the phone's settings (07.12: one player, a refusal remembered by Telegram itself, no prompt).
+  // A file input with `capture` opens the phone's own camera, under its own permission; on iOS it goes straight
+  // to the camera, with no way to pick an old photo. Android may offer the gallery there, so it is iPhone only.
+  const phoneCameraInputRef = useRef<HTMLInputElement>(null)
+  const [phoneCameraFallback, setPhoneCameraFallback] = useState(false)
 
   function stopStream() {
     streamRef.current?.getTracks().forEach((t) => t.stop())
@@ -194,7 +207,10 @@ export function CameraScreen({
       const e = err as { name?: string; message?: string } | null
       // The player (or the phone's settings) said no: only they can switch it back on, so show
       // where, like for the location. No camera / camera busy is not theirs to fix here.
-      if (e?.name === 'NotAllowedError') showCameraHelp(() => void requestCamera())
+      if (e?.name === 'NotAllowedError') {
+        if (isIOS()) setPhoneCameraFallback(true)
+        showCameraHelp(() => void requestCamera())
+      }
       const where = window.Telegram?.WebApp?.platform ?? 'web'
       void createClient()
         .rpc('report_client_error', { p_context: 'camera', p_message: `${e?.name ?? 'Error'}: ${e?.message ?? ''} · ${where}`.slice(0, 300) })
@@ -383,6 +399,11 @@ export function CameraScreen({
             <button className="btn-primary" disabled={state === 'requesting'} onClick={requestCamera}>
               {state === 'requesting' ? tn('catch.requesting') : state === 'denied' ? tn('catch.askAgain') : tn('catch.allowCamera')}
             </button>
+            {state === 'denied' && phoneCameraFallback && (
+              <button className="btn-secondary" style={{ marginTop: 10 }} onClick={() => phoneCameraInputRef.current?.click()}>
+                {tn('catch.openPhoneCamera')}
+              </button>
+            )}
             {allowGallery && (
               <button className="btn-secondary" style={{ marginTop: 10 }} onClick={() => galleryInputRef.current?.click()}>
                 {tn('catch.pickGallery')}
@@ -391,6 +412,9 @@ export function CameraScreen({
           </div>
         )}
       </div>
+      {phoneCameraFallback && (
+        <input ref={phoneCameraInputRef} type="file" accept="image/*" capture="environment" onChange={handleGalleryPick} style={{ display: 'none' }} />
+      )}
       {allowGallery && <input ref={galleryInputRef} type="file" accept="image/*" onChange={handleGalleryPick} style={{ display: 'none' }} />}
     </div>
   )

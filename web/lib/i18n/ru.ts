@@ -1875,6 +1875,7 @@ export const ru = {
     requesting: 'Запрашиваем доступ…',
     askAgain: 'Запросить доступ снова',
     allowCamera: 'Разрешить доступ к камере',
+    openPhoneCamera: 'Открыть камеру телефона',
     pickGallery: 'Выбрать фото из галереи',
     pickSpecies: 'Выбери вид рыбы',
     oftenCatch: 'Часто ловишь',
