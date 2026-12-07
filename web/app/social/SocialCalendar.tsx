@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CalendarPost } from '@/lib/socialAdmin'
 
 // The owner's posts calendar: a month like the iPhone Calendar, the chosen day's posts below,
@@ -33,6 +33,15 @@ const STATUS: Record<string, string> = {
 const WAITING = ['draft', 'sent']
 const HIDDEN = ['cancelled', 'expired']
 
+const LEGEND: [string, string][] = [
+  ['draft', 'ждёт решения'],
+  ['approved', 'принят'],
+  ['published', 'вышел'],
+  ['changes', 'правится'],
+  ['failed', 'не вышел'],
+]
+type Request = { busy: boolean; until: string | null }
+
 const local = (iso: string) => new Date(new Date(iso).getTime() + TZ)
 const dayKey = (iso: string) => local(iso).toISOString().slice(0, 10)
 const hhmm = (iso: string) => local(iso).toISOString().slice(11, 16)
@@ -42,8 +51,16 @@ const dayTitle = (key: string) => {
   return `${d.getUTCDate()} ${MONTHS_OF[d.getUTCMonth()]}, ${WEEKDAY[d.getUTCDay()]}`
 }
 
-export function SocialCalendar({ initial }: { initial: CalendarPost[] }) {
+// Last day of a month 'YYYY-MM' as 'YYYY-MM-DD'.
+const monthEnd = (month: string) => {
+  const [y, m] = month.split('-').map(Number)
+  return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10)
+}
+const addDays = (key: string, n: number) => new Date(new Date(`${key}T12:00:00Z`).getTime() + n * 86_400_000).toISOString().slice(0, 10)
+
+export function SocialCalendar({ initial, initialRequest }: { initial: CalendarPost[]; initialRequest: Request }) {
   const [posts, setPosts] = useState(initial)
+  const [request, setRequest] = useState(initialRequest)
   const [selected, setSelected] = useState(todayKey())
   const [month, setMonth] = useState(() => todayKey().slice(0, 7))
   const [open, setOpen] = useState<CalendarPost | null>(null)
@@ -107,23 +124,77 @@ export function SocialCalendar({ initial }: { initial: CalendarPost[] }) {
     }
   }
 
+  // Pulls posts and the request again: what was decided in Telegram shows up here.
+  const load = useCallback(async () => {
+    const res = await fetch('/api/social-admin', { cache: 'no-store' })
+    const json = (await res.json().catch(() => ({}))) as { posts?: CalendarPost[]; request?: Request }
+    if (json.posts) setPosts(json.posts)
+    if (json.request) setRequest(json.request)
+    return Boolean(json.posts)
+  }, [])
+
   async function refresh() {
     setBusy(true)
     try {
-      const res = await fetch('/api/social-admin', { cache: 'no-store' })
-      const json = (await res.json().catch(() => ({}))) as { posts?: CalendarPost[] }
-      if (json.posts) {
-        setPosts(json.posts)
-        flash('Обновлено')
-      }
+      if (await load()) flash('Обновлено')
     } finally {
       setBusy(false)
     }
   }
 
+  // By itself: when the page comes back on screen, and every minute while it is open.
+  useEffect(() => {
+    const onShow = () => {
+      if (document.visibilityState === 'visible') load().catch(() => {})
+    }
+    document.addEventListener('visibilitychange', onShow)
+    const timer = setInterval(onShow, 60_000)
+    return () => {
+      document.removeEventListener('visibilitychange', onShow)
+      clearInterval(timer)
+    }
+  }, [load])
+
+  async function makePosts(until: string) {
+    if (!window.confirm(`Подготовить посты до ${dayTitle(until)}? Mac делает по неделе за проход (примерно раз в 2 часа), ничего не выйдет без «Принять».`)) return
+    setBusy(true)
+    try {
+      const res = await fetch('/api/social-admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'requestPosts', until }),
+      })
+      const json = (await res.json().catch(() => ({}))) as { error?: string; message?: string; request?: Request }
+      if (json.request) setRequest(json.request)
+      flash(res.ok ? (json.message ?? 'Принято') : (json.error ?? 'Не получилось'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Swipe left/right over the month to turn it.
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const t = touch.current
+    touch.current = null
+    if (!t) return
+    const dx = e.changedTouches[0].clientX - t.x
+    const dy = e.changedTouches[0].clientY - t.y
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) moveMonth(dx < 0 ? 1 : -1)
+  }
+
   const dayPosts = byDay.get(selected) ?? []
   const waitingToday = dayPosts.filter((p) => WAITING.includes(p.status)).length
   const [y, m] = month.split('-').map(Number)
+  const today = todayKey()
+  const waiting = posts.filter((p) => WAITING.includes(p.status) && p.at >= new Date().toISOString())
+  const firstWaiting = waiting.length ? dayKey(waiting[0].at) : null
+  // «Сделать посты»: the shown month has days after the last ready one, and it is not past or too far ahead.
+  const end = monthEnd(month)
+  const maxDay = addDays(today, 61)
+  const target = end > maxDay ? maxDay : end
+  const canMake = !request.busy && target >= today && (!lastDay || lastDay < target)
 
   return (
     <main className="sc">
@@ -149,17 +220,39 @@ export function SocialCalendar({ initial }: { initial: CalendarPost[] }) {
         </div>
       </header>
 
-      <p className="sc-summary">
-        {lastDay ? (
-          <>
-            Посты готовы до <b>{dayTitle(lastDay)}</b>
-          </>
-        ) : (
-          'Впереди постов нет'
+      <div className="sc-summary">
+        <p>
+          {lastDay ? (
+            <>
+              Посты готовы до <b>{dayTitle(lastDay)}</b>
+            </>
+          ) : (
+            'Впереди постов нет'
+          )}
+          {firstWaiting && (
+            <>
+              {' · '}
+              <button
+                className="sc-inline"
+                onClick={() => {
+                  setSelected(firstWaiting)
+                  setMonth(firstWaiting.slice(0, 7))
+                }}
+              >
+                ждут решения: {waiting.length}
+              </button>
+            </>
+          )}
+        </p>
+        {request.busy && <p className="sc-working">Mac готовит посты{request.until ? ` до ${dayTitle(request.until)}` : ' на неделю'}. Напишу в Telegram, когда закончит.</p>}
+        {canMake && (
+          <button className="sc-btn sc-btn-primary sc-make" disabled={busy} onClick={() => makePosts(target)}>
+            Сделать посты до {Number(target.slice(8))} {MONTHS_OF[Number(target.slice(5, 7)) - 1]}
+          </button>
         )}
-      </p>
+      </div>
 
-      <div className="sc-grid" role="grid">
+      <div className="sc-grid" role="grid" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {WEEK.map((w) => (
           <div key={w} className="sc-wd">
             {w}
@@ -168,7 +261,7 @@ export function SocialCalendar({ initial }: { initial: CalendarPost[] }) {
         {cells.map((k) => {
           const list = byDay.get(k) ?? []
           const other = k.slice(0, 7) !== month
-          const cls = ['sc-day', other && 'is-other', k === todayKey() && 'is-today', k === selected && 'is-sel'].filter(Boolean).join(' ')
+          const cls = ['sc-day', other && 'is-other', k === today && 'is-today', lastDay && k > lastDay && k >= today && !other && 'is-empty', k === selected && 'is-sel'].filter(Boolean).join(' ')
           return (
             <button
               key={k}
@@ -187,6 +280,13 @@ export function SocialCalendar({ initial }: { initial: CalendarPost[] }) {
             </button>
           )
         })}
+      </div>
+      <div className="sc-legend">
+        {LEGEND.map(([st, label]) => (
+          <span key={st}>
+            <i className={`sc-dot st-${st}`} /> {label}
+          </span>
+        ))}
       </div>
 
       <section className="sc-agenda">
@@ -223,9 +323,29 @@ export function SocialCalendar({ initial }: { initial: CalendarPost[] }) {
 
       {open && (
         <PostSheet
+          key={open.id}
           post={posts.find((x) => x.id === open.id) ?? open}
           busy={busy}
           onClose={() => setOpen(null)}
+          onStep={(d) => {
+            const list = byDay.get(dayKey(open.at)) ?? []
+            const i = list.findIndex((x) => x.id === open.id)
+            const next = list[i + d]
+            if (next) setOpen(next)
+          }}
+          onCopy={async (t) => {
+            try {
+              await navigator.clipboard.writeText(t)
+              flash('Текст скопирован')
+            } catch {
+              flash('Не получилось скопировать')
+            }
+          }}
+          step={(() => {
+            const list = byDay.get(dayKey(open.at)) ?? []
+            const i = list.findIndex((x) => x.id === open.id)
+            return { prev: i > 0, next: i >= 0 && i < list.length - 1, pos: `${i + 1} из ${list.length}` }
+          })()}
           onAct={async (body, done) => {
             const ok = await act({ ...body, id: open.id }, done)
             if (ok && body.action === 'move' && typeof body.at === 'string') {
@@ -246,11 +366,17 @@ function PostSheet({
   busy,
   onClose,
   onAct,
+  onStep,
+  onCopy,
+  step,
 }: {
   post: CalendarPost
   busy: boolean
   onClose: () => void
   onAct: (body: Record<string, unknown>, done: string) => Promise<boolean>
+  onStep: (d: number) => void
+  onCopy: (text: string) => void
+  step: { prev: boolean; next: boolean; pos: string }
 }) {
   const [mode, setMode] = useState<'view' | 'change' | 'move'>('view')
   const [text, setText] = useState('')
@@ -263,6 +389,18 @@ function PostSheet({
       change: [...WAITING, 'approved', 'changes'],
       move: [...WAITING, 'approved'],
     })[a]!.includes(post.status)
+
+  // Keyboard: Esc closes, ←/→ the neighbouring post of the day (not while typing).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (mode !== 'view') return
+      if (e.key === 'ArrowLeft') onStep(-1)
+      if (e.key === 'ArrowRight') onStep(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mode, onClose, onStep])
 
   return (
     <div className="sc-backdrop" onClick={onClose}>
@@ -281,6 +419,17 @@ function PostSheet({
             Готово
           </button>
         </div>
+        {(step.prev || step.next) && (
+          <div className="sc-step">
+            <button className="sc-link" disabled={!step.prev} onClick={() => onStep(-1)}>
+              ‹ Пред.
+            </button>
+            <span>{step.pos}</span>
+            <button className="sc-link" disabled={!step.next} onClick={() => onStep(1)}>
+              След. ›
+            </button>
+          </div>
+        )}
 
         {post.media &&
           (post.media.type === 'photo' ? (
@@ -291,11 +440,18 @@ function PostSheet({
           ))}
         <p className="sc-body">{post.body || '(без текста)'}</p>
         {post.feedback && post.status === 'changes' && <p className="sc-note">Просил поменять: {post.feedback}</p>}
-        {post.link && (
-          <a className="sc-link sc-out" href={post.link} target="_blank" rel="noreferrer">
-            Открыть пост
-          </a>
-        )}
+        <div className="sc-out">
+          {post.body && (
+            <button className="sc-link" onClick={() => onCopy(post.body)}>
+              Копировать текст
+            </button>
+          )}
+          {post.link && (
+            <a className="sc-link" href={post.link} target="_blank" rel="noreferrer">
+              Открыть пост
+            </a>
+          )}
+        </div>
 
         {mode === 'change' && (
           <div className="sc-form">

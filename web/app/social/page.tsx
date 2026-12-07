@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { loadCalendar, ownerAdmin } from '@/lib/socialAdmin'
+import { requestState } from '@/lib/weekPlan'
 import { SocialCalendar } from './SocialCalendar'
 import './social.css'
 
@@ -24,6 +25,6 @@ export default async function SocialPage() {
       </main>
     )
   }
-  const posts = await loadCalendar(admin)
-  return <SocialCalendar initial={posts} />
+  const [posts, request] = await Promise.all([loadCalendar(admin), requestState(admin)])
+  return <SocialCalendar initial={posts} initialRequest={request} />
 }

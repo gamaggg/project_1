@@ -3,6 +3,7 @@ import { withErrorReport } from '@/lib/serverErrors'
 import { newEditKey } from '@/lib/postRevision'
 import { escapeHtml, ownerChatId, previewHtml, readPost, tg, whenText } from '@/lib/socialBot'
 import { loadCalendar, ownerAdmin } from '@/lib/socialAdmin'
+import { requestState, requestUntil } from '@/lib/weekPlan'
 
 // The calendar's buttons (/social). Only a signed-in super admin. Same rules as the bot's buttons:
 //   approve: draft/sent → approved (goes out by itself at its time)
@@ -10,15 +11,17 @@ import { loadCalendar, ownerAdmin } from '@/lib/socialAdmin'
 //   change:  draft/sent/approved/changes → changes + feedback (the Mac rewrites it and sends a new preview, EDITS.md)
 //   move:    draft/sent/approved → new time (sent goes back to draft so the new time gets a fresh preview)
 //   approveDay: every draft/sent post of one Batumi day → approved
+//   requestPosts: ask the Mac for posts up to a Batumi day (lib/weekPlan.ts requestUntil, «Сделать посты»)
 // A post already previewed in Telegram gets its preview updated there too.
 const nowIso = () => new Date().toISOString()
 
-type Body = { action?: string; id?: number; text?: string; at?: string; day?: string }
+type Body = { action?: string; id?: number; text?: string; at?: string; day?: string; until?: string }
 
 async function handleGET() {
   const { admin } = await ownerAdmin()
   if (!admin) return NextResponse.json({ error: 'forbidden' }, { status: 403 })
-  return NextResponse.json({ posts: await loadCalendar(admin) }, { headers: { 'Cache-Control': 'no-store' } })
+  const [posts, request] = await Promise.all([loadCalendar(admin), requestState(admin)])
+  return NextResponse.json({ posts, request }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 async function handlePOST(req: Request) {
@@ -31,6 +34,12 @@ async function handlePOST(req: Request) {
     await tg('editMessageText', { chat_id: chatId, message_id: tgMessageId, text: html, parse_mode: 'HTML' }).catch(() => {})
   }
   const fail = (error: string, status = 400) => NextResponse.json({ error }, { status })
+
+  if (b.action === 'requestPosts') {
+    const r = await requestUntil(admin, b.until ?? '')
+    if (!r.ok) return fail(r.text, 409)
+    return NextResponse.json({ ok: true, message: r.text, request: await requestState(admin) })
+  }
 
   if (b.action === 'approveDay') {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(b.day ?? '')) return fail('Неверный день')

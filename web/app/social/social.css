@@ -90,6 +90,51 @@
   margin: 6px 0 12px;
   color: var(--sc-sub);
   font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sc-summary p {
+  margin: 0;
+}
+.sc .sc-inline {
+  color: var(--sc-orange);
+  font-weight: 600;
+  padding: 0;
+}
+.sc-working {
+  background: var(--sc-fill);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--sc-text);
+}
+.sc .sc-make {
+  width: 100%;
+}
+.sc-day.is-empty .sc-num {
+  color: var(--sc-sub);
+  opacity: 0.6;
+}
+.sc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 8px 0 4px;
+  color: var(--sc-sub);
+  font-size: 12px;
+}
+.sc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.sc-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  color: var(--sc-sub);
+  font-size: 14px;
 }
 .sc-summary b {
   color: var(--sc-text);
@@ -324,6 +369,8 @@
   color: var(--sc-red);
 }
 .sc .sc-btn-sm {
+  white-space: nowrap;
+  flex: none;
   min-height: 34px;
   padding: 0 12px;
   font-size: 14px;
@@ -392,7 +439,8 @@
   white-space: pre-wrap;
 }
 .sc-out {
-  display: inline-block;
+  display: flex;
+  gap: 18px;
   margin-bottom: 8px;
 }
 .sc-actions {

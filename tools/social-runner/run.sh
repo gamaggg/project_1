@@ -3,7 +3,7 @@
 # Запускается launchd раз в 2 минуты (ru.range.social-runner.plist). Пока работы нет, тратит 0 токенов:
 # одна curl-проверка /api/social-bot/pending → {"posts":N,"reels":N}.
 # posts > 0: правка поста (runbook tools/social-edits/EDITS.md); reels > 0: монтаж ролика (tools/reels-lab/QUEUE.md);
-# week > 0: посты на следующую неделю (tools/social-week/WEEK.md), заявка /неделя или пятничная автозаявка.
+# week > 0: посты по заявке (tools/social-week/WEEK.md): /неделя, пятничная автозаявка или кнопка «Сделать посты» в календаре /social.
 # Лог: ~/Library/Logs/range-social-runner.log. Описание: tools/social-runner/README.md
 
 PROJECT="/Users/mag/Workspace/Project 1"
@@ -74,13 +74,20 @@ fi
 if [ "$REELS" -gt 0 ]; then
   run_claude reels "Обработай очередь монтажа роликов RANGE. Прочитай и выполни runbook: $PROJECT/tools/reels-lab/QUEUE.md. Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz (таблица video_jobs). Ничего не публикуй, не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски."
 fi
-# неделя не чаще раза в 3 часа: если проход упал до того, как отметил заявку 'working', раннер не будет
-# перезапускать дорогой проход каждые 2 минуты (заявку через 3 часа бот сам объявит сорвавшейся)
+# неделя: один проход = одна неделя постов. Заявка «до даты» из календаря (/social) идёт несколькими проходами.
+# Защита лимитов: проход не чаще раза в 2 часа и не больше 6 проходов за сутки. Если проход упал, не отметив
+# заявку 'working', раннер не перезапускает дорогой проход каждые 2 минуты (зависшую 'working' бот снимет через 3 часа).
 WEEK_MARK="$WORKDIR/.week-started"
-if [ "$WEEK" -gt 0 ] && [ -n "$(find "$WEEK_MARK" -mmin -180 2>/dev/null)" ]; then
+WEEK_RUNS="$WORKDIR/.week-runs"
+if [ "$WEEK" -gt 0 ] && [ -n "$(find "$WEEK_MARK" -mmin -120 2>/dev/null)" ]; then
+  WEEK=0
+fi
+if [ "$WEEK" -gt 0 ] && [ "$(awk -v t=$(( $(date +%s) - 86400 )) '$1 ~ /^[0-9]+$/ && $1 > t' "$WEEK_RUNS" 2>/dev/null | wc -l)" -ge 6 ]; then
+  [ -z "$(find "$WEEK_MARK" -mmin -240 2>/dev/null)" ] && log "week paused: 6 passes in 24h" && touch "$WEEK_MARK"
   WEEK=0
 fi
 if [ "$WEEK" -gt 0 ]; then
   touch "$WEEK_MARK"
-  run_claude week "Подготовь посты RANGE на следующую неделю. Прочитай и выполни runbook: $PROJECT/tools/social-week/WEEK.md, включая шаги про заявку week-request (working в начале, done/failed в конце). Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz. Ничего не публикуй (посты остаются draft), не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски." "$WEEK_SECONDS" 250
+  date +%s >> "$WEEK_RUNS"; tail -n 20 "$WEEK_RUNS" > "$WEEK_RUNS.tmp" && mv "$WEEK_RUNS.tmp" "$WEEK_RUNS"
+  run_claude week "Подготовь посты RANGE по заявке (следующая неделя или до даты из заявки, одна неделя за проход). Прочитай и выполни runbook: $PROJECT/tools/social-week/WEEK.md, включая шаги про заявку week-request (working в начале, done/pending/failed в конце). Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz. Ничего не публикуй (посты остаются draft), не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски." "$WEEK_SECONDS" 250
 fi
