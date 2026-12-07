@@ -11,7 +11,7 @@
 - **В самом начале:** `update social_requests set token='working'||coalesce(':'||substring(token from '\d{4}-\d{2}-\d{2}$'),''), expires_at=now()+interval '3 hours' where name='week-request' returning token;` (иначе через 2 минуты раннер запустит второй проход). Запомни цель из ответа.
 - **Окно этого прохода:** 7 дней, начиная со дня после последнего живого поста (`select max(scheduled_at) from social_posts where status in ('draft','sent','approved','changes') and scheduled_at>now()`), но не раньше завтрашнего дня; не заходить за цель (кроме «ответного» дня загадки).
 - **В конце, если цель достигнута:** `update social_requests set token='done:<сколько постов добавлено за этот проход>' where name='week-request';` (если всё уже было готово: `done:0`).
-- **В конце, если до цели ещё есть дни:** `update social_requests set token='pending:<цель>' where name='week-request';` — следующий проход раннер запустит сам (не раньше чем через 2 часа). Владельцу в этом случае ничего не пишется.
+- **В конце, если до цели ещё есть дни:** `update social_requests set token='pending:<цель>', expires_at=expires_at-interval '1 hour' where name='week-request';` — следующий проход раннер запустит сам (через 2 часа после начала этого). expires_at в начале было «начало + 3 ч», минус час = время следующего прохода: календарь показывает «следующая неделя около …». Владельцу в этом случае ничего не пишется.
 - **Если не получилось** (не собрались карточки, ошибка базы и т. п.): `update social_requests set token='failed:<коротко почему, до 200 знаков>' where name='week-request';`. Бот сам напишет владельцу.
 Если строки нет (запуск вручную), эти шаги пропусти.
 

@@ -40,7 +40,7 @@ const LEGEND: [string, string][] = [
   ['changes', 'правится'],
   ['failed', 'не вышел'],
 ]
-type Request = { busy: boolean; until: string | null; working?: boolean; failed?: string | null }
+type Request = { busy: boolean; until: string | null; working?: boolean; failed?: string | null; next?: string | null }
 const SHORT: Record<string, string> = {
   facebook: 'FB',
   instagram: 'IG',
@@ -73,6 +73,14 @@ const dayTitle = (key: string) => {
 const monthEnd = (month: string) => {
   const [y, m] = month.split('-').map(Number)
   return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10)
+}
+// «Следующую неделю Mac возьмёт около 20:30» (Batumi). The runner checks every 2 minutes and works 7:00–24:00 by the Mac's clock.
+const nextPass = (iso: string) => {
+  const ms = Date.parse(iso) + 2 * 60_000
+  if (ms <= Date.now()) return 'Следующую неделю Mac возьмёт в ближайшие минуты (если он включён).'
+  const local = new Date(ms + TZ)
+  if (local.toISOString().slice(0, 10) !== todayKey() || local.getUTCHours() < 7) return 'Следующую неделю Mac возьмёт утром, после 7:00.'
+  return `Следующую неделю Mac возьмёт около ${local.toISOString().slice(11, 16)} (раз в 2 часа, если он включён).`
 }
 const addDays = (key: string, n: number) => new Date(new Date(`${key}T12:00:00Z`).getTime() + n * 86_400_000).toISOString().slice(0, 10)
 
@@ -302,7 +310,11 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
               </div>
             )}
             <p className="sc-sub">
-              {request.working ? 'Одна неделя за проход, проход идёт до часа.' : 'Mac берёт по неделе примерно раз в 2 часа, с 7:00 до 24:00, если он включён.'}{' '}
+              {request.working
+                ? 'Одна неделя за проход, проход идёт до часа.'
+                : request.next
+                  ? nextPass(request.next)
+                  : 'Mac берёт по неделе примерно раз в 2 часа, с 7:00 до 24:00, если он включён.'}{' '}
               Напишу в Telegram, когда закончит.
             </p>
           </div>

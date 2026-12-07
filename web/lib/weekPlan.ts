@@ -45,7 +45,9 @@ function busy(row: { token: string; expires_at: string } | null): boolean {
 // The calendar asks: what the request is now (for its button and progress). until: the date asked for, null for a plain /неделя.
 // working: a Mac pass runs right now (otherwise the request waits for the next pass, at most one in 2 hours).
 // failed: why the last request broke ('failed:<why>', or 'told:failed:<why>' kept a day after the Telegram message).
-export type RequestState = { busy: boolean; until: string | null; working: boolean; failed: string | null }
+// next: when the Mac takes the next week (ISO). Between passes WEEK.md puts expires_at = start of the pass + 2 h; a fresh request
+// keeps its 14-day expires_at, so only a time within 3 hours counts.
+export type RequestState = { busy: boolean; until: string | null; working: boolean; failed: string | null; next: string | null }
 export async function requestState(admin: Admin): Promise<RequestState> {
   const { data } = await admin.from('social_requests').select('token,expires_at').eq('name', ROW).maybeSingle()
   const live = Boolean(data) && new Date(data!.expires_at).getTime() >= Date.now()
@@ -58,7 +60,8 @@ export async function requestState(admin: Admin): Promise<RequestState> {
         ? STUCK
         : null
   const until = failed ? null : (token.match(/:(\d{4}-\d{2}-\d{2})$/)?.[1] ?? null)
-  return { busy: busy(data), until, working: token.startsWith('working') && live, failed }
+  const next = token.startsWith('pending:') && new Date(data!.expires_at).getTime() < Date.now() + 3 * 3_600_000 ? data!.expires_at : null
+  return { busy: busy(data), until, working: token.startsWith('working') && live, failed, next }
 }
 
 const STUCK = 'Mac не закончил за 3 часа'
