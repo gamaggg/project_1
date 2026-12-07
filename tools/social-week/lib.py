@@ -76,7 +76,7 @@ def answer(name, tag, h_lines, text, fish, light=False):
       f'<div class=tag style="top:200px;background:#B5E254;color:#17181B">{tag}</div>'
       f'<div class=h style="top:290px;font-size:104px">{h_lines}</div>'
       f'<div class=t style="top:620px;font-size:42px">{text}</div>'
-      f'<img class=fish src={f} style="width:936px;left:72px;top:900px;transform:rotate(-3deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))">')
+      f'<img class=fish src={f} style="width:936px;height:400px;object-fit:contain;left:72px;top:890px;transform:rotate(-3deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))">')
 def rare(name, num, line, fish, foot='Поймаешь свою редкую?'):
     f = use(fish)
     return card(name, 'linear-gradient(160deg,#2B1B5C 0%,#4B2A9A 60%,#7A4BE0 100%)', HEAD(pillc='#2B1B5C') +
@@ -168,7 +168,8 @@ def you_are(name, title, pairs, foot='Отметь друга, пусть узн
 # ---- сборка недели ----
 SLOTS = {  # (платформа, слот): время UTC (Батуми = UTC+4)
  ('facebook',1):'07:00', ('instagram',1):'08:00', ('threads',1):'08:30',
- ('telegram',1):'14:00', ('facebook',2):'14:00', ('instagram',2):'15:00', ('threads',2):'16:00'}
+ ('telegram',1):'14:00', ('facebook',2):'14:00', ('instagram',2):'15:00', ('threads',2):'16:00',
+ ('facebook','ny'):'20:00', ('instagram','ny'):'20:00', ('threads','ny'):'20:00', ('telegram','ny'):'20:00'}  # 'ny': 31.12 20:00 UTC = полночь в Батуми
 class Week:
     def __init__(s): s.rows = []; s.cards = {}
     def add_card(s, key, path): s.cards[key] = path
