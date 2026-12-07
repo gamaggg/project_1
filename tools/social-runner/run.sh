@@ -56,12 +56,31 @@ run_claude() { # $1 метка, $2 промпт, $3 лимит секунд (п�
   log "done $1 cost_usd=${cost:-?} is_error=${err:-?}"
 }
 
+# правки: если за последние 15 минут уже было 3 прохода (правка не закрывается и Mac видит её снова),
+# пауза 30 минут, чтобы не жечь лимит каждые 2 минуты; одна строка в лог на паузу
+EDITS_RUNS="$WORKDIR/.edits-runs"; NOW=$(date +%s)
+if [ "$POSTS" -gt 0 ] && [ -f "$EDITS_RUNS" ]; then
+  RECENT=$(awk -v t=$((NOW - 900)) '$1 ~ /^[0-9]+$/ && $1 > t' "$EDITS_RUNS" | wc -l | tr -d ' ')
+  LAST=$(tail -1 "$EDITS_RUNS")
+  if [ "$RECENT" -ge 3 ] || { [ "$LAST" = "pause" ] && [ -n "$(find "$EDITS_RUNS" -mmin -30)" ]; }; then
+    [ "$LAST" != "pause" ] && { echo pause >> "$EDITS_RUNS"; log "edits paused 30 min: 3 passes in 15 min, the change is not closing"; }
+    POSTS=0
+  fi
+fi
 if [ "$POSTS" -gt 0 ]; then
+  echo "$NOW" >> "$EDITS_RUNS"; tail -20 "$EDITS_RUNS" > "$EDITS_RUNS.tmp" && mv "$EDITS_RUNS.tmp" "$EDITS_RUNS"
   run_claude edits "Обработай правки постов RANGE. Прочитай и выполни runbook: $PROJECT/tools/social-edits/EDITS.md. Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz (таблица social_posts). Ничего не публикуй, не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски."
 fi
 if [ "$REELS" -gt 0 ]; then
   run_claude reels "Обработай очередь монтажа роликов RANGE. Прочитай и выполни runbook: $PROJECT/tools/reels-lab/QUEUE.md. Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz (таблица video_jobs). Ничего не публикуй, не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски."
 fi
+# неделя не чаще раза в 3 часа: если проход упал до того, как отметил заявку 'working', раннер не будет
+# перезапускать дорогой проход каждые 2 минуты (заявку через 3 часа бот сам объявит сорвавшейся)
+WEEK_MARK="$WORKDIR/.week-started"
+if [ "$WEEK" -gt 0 ] && [ -n "$(find "$WEEK_MARK" -mmin -180 2>/dev/null)" ]; then
+  WEEK=0
+fi
 if [ "$WEEK" -gt 0 ]; then
+  touch "$WEEK_MARK"
   run_claude week "Подготовь посты RANGE на следующую неделю. Прочитай и выполни runbook: $PROJECT/tools/social-week/WEEK.md, включая шаги про заявку week-request (working в начале, done/failed в конце). Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz. Ничего не публикуй (посты остаются draft), не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски." "$WEEK_SECONDS" 250
 fi
