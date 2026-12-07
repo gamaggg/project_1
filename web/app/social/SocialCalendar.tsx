@@ -380,7 +380,7 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
           busy={busy}
           onClose={() => setGroup(null)}
           onOpen={(p) => setOpen(p)}
-          onAct={(action, ids, done) => act({ action, ids }, done)}
+          onAct={(action, ids, done, text) => act({ action, ids, text }, done)}
         />
       )}
       {open && (
@@ -427,7 +427,8 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
   )
 }
 
-const nets = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'соцсеть' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'соцсети' : 'соцсетей'}`
+const nets = (n: number) =>
+  `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'соцсеть' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'соцсети' : 'соцсетей'}`
 
 // Groups a day's posts by their picture (posts without one stay alone), in time order.
 function groupByPicture(list: CalendarPost[]): CalendarPost[][] {
@@ -510,8 +511,11 @@ function GroupSheet({
   busy: boolean
   onClose: () => void
   onOpen: (p: CalendarPost) => void
-  onAct: (action: string, ids: number[], done: string) => Promise<boolean>
+  onAct: (action: string, ids: number[], done: string, text?: string) => Promise<boolean>
 }) {
+  const [changing, setChanging] = useState(false)
+  const [text, setText] = useState('')
+  const [err, setErr] = useState('')
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -560,43 +564,91 @@ function GroupSheet({
             </button>
           ))}
         </div>
-        <div className="sc-actions">
-          {waiting.length > 0 && (
-            <button
-              className="sc-btn sc-btn-primary"
-              disabled={busy}
-              onClick={() =>
-                onAct(
-                  'approveMany',
-                  waiting.map((p) => p.id),
-                  'Принято',
-                )
-              }
-            >
-              {waiting.length === list.length ? `Принять везде (${list.length})` : `Принять остальные (${waiting.length})`}
-            </button>
-          )}
-          {cancelable.length > 0 && (
-            <button
-              className="sc-btn sc-btn-danger"
-              disabled={busy}
-              onClick={async () => {
-                if (!window.confirm(`Отменить этот пост во всех соцсетях (${cancelable.length})? Он не выйдет.`)) return
-                if (
-                  await onAct(
-                    'cancelMany',
-                    cancelable.map((p) => p.id),
-                    'Отменено',
-                  )
-                )
-                  onClose()
+        {changing && (
+          <div className="sc-form">
+            <textarea
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value)
+                setErr('')
               }}
-            >
-              Отменить везде
-            </button>
-          )}
-          {!waiting.length && !cancelable.length && <p className="sc-hint">Этот пост уже решён, менять нечего.</p>}
-        </div>
+              placeholder="Например: другая рыба, числа на картинке крупнее, текст короче"
+              rows={3}
+              autoFocus
+            />
+            {err && <p className="sc-err">{err}</p>}
+            <div className="sc-row">
+              <button className="sc-btn" onClick={() => setChanging(false)}>
+                Назад
+              </button>
+              <button
+                className="sc-btn sc-btn-primary"
+                disabled={busy}
+                onClick={async () => {
+                  if (!text.trim()) return setErr('Напиши, что поменять')
+                  if (
+                    await onAct(
+                      'changeMany',
+                      cancelable.map((p) => p.id),
+                      'Отправлено на правку',
+                      text,
+                    )
+                  )
+                    onClose()
+                }}
+              >
+                Отправить правку
+              </button>
+            </div>
+            <p className="sc-hint">
+              Правка пойдёт во все соцсети этого поста. Mac поправит и текст, и картинку (если на ней то же самое) и пришлёт новый вариант в Telegram.
+            </p>
+          </div>
+        )}
+        {!changing && (
+          <div className="sc-actions">
+            {waiting.length > 0 && (
+              <button
+                className="sc-btn sc-btn-primary"
+                disabled={busy}
+                onClick={() =>
+                  onAct(
+                    'approveMany',
+                    waiting.map((p) => p.id),
+                    'Принято',
+                  )
+                }
+              >
+                {waiting.length === list.length ? `Принять везде (${list.length})` : `Принять остальные (${waiting.length})`}
+              </button>
+            )}
+            {cancelable.length > 0 && (
+              <button className="sc-btn" disabled={busy} onClick={() => setChanging(true)}>
+                Изменить везде
+              </button>
+            )}
+            {cancelable.length > 0 && (
+              <button
+                className="sc-btn sc-btn-danger"
+                disabled={busy}
+                onClick={async () => {
+                  if (!window.confirm(`Отменить этот пост во всех соцсетях (${cancelable.length})? Он не выйдет.`)) return
+                  if (
+                    await onAct(
+                      'cancelMany',
+                      cancelable.map((p) => p.id),
+                      'Отменено',
+                    )
+                  )
+                    onClose()
+                }}
+              >
+                Отменить везде
+              </button>
+            )}
+            {!waiting.length && !cancelable.length && <p className="sc-hint">Этот пост уже решён, менять нечего.</p>}
+          </div>
+        )}
       </div>
     </div>
   )

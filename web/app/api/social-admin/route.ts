@@ -12,6 +12,7 @@ import { requestState, requestUntil } from '@/lib/weekPlan'
 //   move:    draft/sent/approved → new time (sent goes back to draft so the new time gets a fresh preview)
 //   approveDay: every draft/sent post of one Batumi day → approved
 //   approveMany / cancelMany: the same picture going to several networks, decided once (ids, up to 30)
+//   changeMany: one change for all of them; captions._group ties them so the Mac redoes the picture once and every text (EDITS.md)
 //   requestPosts: ask the Mac for posts up to a Batumi day (lib/weekPlan.ts requestUntil, «Сделать посты»)
 // A post already previewed in Telegram gets its preview updated there too.
 const nowIso = () => new Date().toISOString()
@@ -74,6 +75,38 @@ async function handlePOST(req: Request) {
       .gte('scheduled_at', from.toISOString())
       .lt('scheduled_at', to.toISOString())
     const n = await decideRows(rows ?? [], 'approved')
+    return NextResponse.json({ ok: true, count: n, posts: await loadCalendar(admin) })
+  }
+
+  if (b.action === 'changeMany') {
+    const text = (b.text ?? '').trim()
+    if (!text) return fail('Напиши, что поменять')
+    const ids = Array.isArray(b.ids) ? b.ids.map(Number).filter(Number.isFinite).slice(0, 30) : []
+    if (!ids.length) return fail('Нет постов')
+    const { data: rows } = await admin.from('social_posts').select('*').in('id', ids)
+    const group = `g${ids[0]}-${Date.now()}`
+    let n = 0
+    for (const r of rows ?? []) {
+      const p = readPost(r)
+      if (!['draft', 'sent', 'approved', 'changes'].includes(p.status)) continue
+      const feedback = [p.feedback, text].filter(Boolean).join('\n— ')
+      const { data: changed } = await admin
+        .from('social_posts')
+        .update({
+          status: 'changes',
+          captions: { ...p.captions, _edit_key: newEditKey(), _group: group },
+          feedback: feedback.slice(0, 4000),
+          decided_at: nowIso(),
+          updated_at: nowIso(),
+        })
+        .eq('id', p.id)
+        .eq('status', p.status)
+        .select('id')
+      if (!changed?.length) continue
+      n++
+      if (p.status === 'sent') await note(p.tg_message_id, previewHtml(p, `✏️ <b>Правка с сайта (во всех соцсетях поста):</b> ${escapeHtml(text.slice(0, 500))}\nПришлю новый вариант.`))
+    }
+    if (!n) return fail('Эти посты уже нельзя поменять', 409)
     return NextResponse.json({ ok: true, count: n, posts: await loadCalendar(admin) })
   }
 
