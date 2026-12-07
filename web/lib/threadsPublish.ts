@@ -14,6 +14,8 @@ const TEXT_LIMIT = 500
 // The token in use: the one from the database (loaded by loadThreadsToken), else Vercel's.
 let dbToken: string | null = null
 const token = () => dbToken ?? process.env.THREADS_ACCESS_TOKEN ?? ''
+// For the weekly stats (lib/socialStats.ts): the same token.
+export const threadsToken = token
 
 export function threadsConfigured(): boolean {
   return !!token()
@@ -95,7 +97,12 @@ export async function ensureThreadsToken(admin: Admin): Promise<string | null> {
   const next = await refreshThreadsToken(token())
   const { error } = await admin
     .from('social_tokens')
-    .upsert({ name: 'threads', token: next.token, expires_at: new Date(Date.now() + next.expiresInDays * 86_400_000).toISOString(), refreshed_at: new Date().toISOString() })
+    .upsert({
+      name: 'threads',
+      token: next.token,
+      expires_at: new Date(Date.now() + next.expiresInDays * 86_400_000).toISOString(),
+      refreshed_at: new Date().toISOString(),
+    })
   if (error) throw new Error(`threads token save: ${error.message}`)
   dbToken = next.token
   return `Токен Threads обновлён, действует ещё ${next.expiresInDays} дн.`

@@ -1,8 +1,10 @@
 import { PLATFORM_LABELS_FALLBACK } from '@/lib/weeklyReportLabels'
 import { tg } from '@/lib/socialBot'
+import { socialWeek, socialWeekText } from '@/lib/socialStats'
 import type { createAdminClient } from '@/lib/supabase/admin'
 
-// Monday report for the owner: how many posts went out and how many did not, per channel, plus a few numbers of the game.
+// Monday report for the owner: how many posts went out and how many did not, per channel, a few numbers of the game,
+// and the social numbers (followers, likes, comments, reposts, views, sign-ups by link: lib/socialStats.ts).
 // The week is Monday 00:00 to Sunday 24:00 Batumi time (UTC+4). Posts planned before 28.11.2026 are not counted (test period).
 // Plan: docs/10 Продукт/Продвижение в соцсетях.md
 
@@ -43,8 +45,14 @@ export async function weeklyReportText(admin: Admin, now = Date.now()): Promise<
     count(admin.from('catches').select('id', { count: 'exact', head: true }).gte('caught_at', iso(from)).lt('caught_at', iso(to))),
     count(admin.from('profiles').select('id', { count: 'exact', head: true }).gte('created_at', iso(from)).lt('created_at', iso(to))),
   ])
-  const lines = Object.entries(per).map(([pl, c]) => `${PLATFORM_LABELS_FALLBACK[pl] ?? pl}: вышло ${c.ok}, не вышло ${c.no}${c.wait ? `, ждёт ${c.wait}` : ''}`)
+  const lines = Object.entries(per).map(
+    ([pl, c]) => `${PLATFORM_LABELS_FALLBACK[pl] ?? pl}: вышло ${c.ok}, не вышло ${c.no}${c.wait ? `, ждёт ${c.wait}` : ''}`,
+  )
   const sum = Object.values(per).reduce((a, c) => ({ ok: a.ok + c.ok, no: a.no + c.no }), { ok: 0, no: 0 })
+  // Likes, views, followers and sign-ups by link (lib/socialStats.ts); a failure there must not stop the report.
+  const social = await socialWeek(admin, from, to)
+    .then(socialWeekText)
+    .catch((e) => `📣 Соцсети: не получилось собрать (${String(e).slice(0, 150)})`)
   return [
     `📊 Неделя ${day(from)} – ${day(to - 86_400_000)}`,
     '',
@@ -52,7 +60,11 @@ export async function weeklyReportText(admin: Admin, now = Date.now()): Promise<
     lines.length ? `\nВсего: вышло ${sum.ok}, не вышло ${sum.no}` : '',
     '',
     `В игре: новых игроков ${players}, уловов ${catches}`,
-  ].join('\n').trim()
+    '',
+    social,
+  ]
+    .join('\n')
+    .trim()
 }
 
 export async function sendWeeklyReport(admin: Admin, chatId: number, now = Date.now()) {
