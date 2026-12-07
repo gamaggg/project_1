@@ -4,8 +4,9 @@ import type { createAdminClient } from '@/lib/supabase/admin'
 // Next week's posts: the /неделя request, and on Friday 18:00 Batumi the request is made by itself when the next week is short.
 // The request is a row of social_requests (name 'week-request', migration supabase-drafts/social-week-07-12): token 'pending' → /api/social-bot/pending reports week:1 →
 // the Mac runner (tools/social-runner/run.sh) starts Claude on tools/social-week/WEEK.md, which sets 'working'
-// (expires_at = now + 3 h), prepares the posts and sets 'done:<N>' (or 'failed:<why>') → the tick tells the owner and removes the row.
-// 'working' past its expires_at means the Mac run died: the tick says so and removes the row, so /неделя works again.
+// (expires_at = now + 3 h), prepares the posts and sets 'done:<N>' (or 'failed:<why>') → the tick tells the owner and removes the row
+// (a failed one stays a day as 'told:failed:<why>' for the calendar). Claude not starting at all: run.sh calls /api/social-bot/week-fail.
+// 'working' past its expires_at means the Mac run died: the tick says so the same way, so /неделя works again.
 // The calendar's «Сделать посты» button asks for posts up to a date: token 'pending:YYYY-MM-DD'. The Mac makes one week per pass,
 // sets 'working:<date>' while it runs and puts 'pending:<date>' back while the date is not reached yet (next pass ≥ 2 h later, run.sh).
 // Plan: docs/10 Продукт/Продвижение в соцсетях.md
@@ -41,11 +42,46 @@ function busy(row: { token: string; expires_at: string } | null): boolean {
   return row.token.startsWith('working') && new Date(row.expires_at).getTime() >= Date.now()
 }
 
-// The calendar asks: what the request is now (for its button). until: the date asked for, null for a plain /неделя.
-export async function requestState(admin: Admin): Promise<{ busy: boolean; until: string | null }> {
+// The calendar asks: what the request is now (for its button and progress). until: the date asked for, null for a plain /неделя.
+// working: a Mac pass runs right now (otherwise the request waits for the next pass, at most one in 2 hours).
+// failed: why the last request broke ('failed:<why>', or 'told:failed:<why>' kept a day after the Telegram message).
+export type RequestState = { busy: boolean; until: string | null; working: boolean; failed: string | null }
+export async function requestState(admin: Admin): Promise<RequestState> {
   const { data } = await admin.from('social_requests').select('token,expires_at').eq('name', ROW).maybeSingle()
-  const until = data?.token.match(/:(\d{4}-\d{2}-\d{2})$/)?.[1] ?? null
-  return { busy: busy(data), until }
+  const live = Boolean(data) && new Date(data!.expires_at).getTime() >= Date.now()
+  const token = data?.token ?? ''
+  const failed = token.startsWith('failed:')
+    ? token.slice(7)
+    : token.startsWith('told:failed:') && live
+      ? token.slice(12)
+      : token.startsWith('working') && !live
+        ? STUCK
+        : null
+  const until = failed ? null : (token.match(/:(\d{4}-\d{2}-\d{2})$/)?.[1] ?? null)
+  return { busy: busy(data), until, working: token.startsWith('working') && live, failed }
+}
+
+const STUCK = 'Mac не закончил за 3 часа'
+
+// The Mac runner (run.sh) says Claude did not even start the pass. Only fixed reasons: the call is not signed,
+// so no free text from it reaches the owner. Only a request that waits or runs can be failed.
+const RUNNER_FAIL: Record<string, string> = {
+  hold: 'Claude на Mac не запускается: его вход заблокирован (claude.ai/restricted). Нужно заново войти в Claude на Mac',
+  limit: 'у Claude на Mac закончился лимит, попробуй позже',
+  error: 'Claude на Mac сразу завершился с ошибкой (лог на Mac: ~/Library/Logs/range-social-runner.log)',
+}
+export async function runnerFailed(admin: Admin, code: string): Promise<boolean> {
+  const why = RUNNER_FAIL[code]
+  if (!why) return false
+  const { data } = await admin.from('social_requests').select('token').eq('name', ROW).maybeSingle()
+  if (!data || !(data.token.startsWith('pending') || data.token.startsWith('working'))) return false
+  const { error } = await admin
+    .from('social_requests')
+    .update({ token: `failed:${why}` })
+    .eq('name', ROW)
+    .eq('token', data.token)
+  if (error) throw new Error(`week fail not saved: ${error.message}`)
+  return true
 }
 
 // The calendar's «Сделать посты» button: posts up to the given Batumi day (YYYY-MM-DD), at most 62 days ahead.
@@ -137,13 +173,20 @@ export async function weekTick(admin: Admin, chatId: number, now = new Date()) {
     return
   }
   if (row?.token.startsWith('failed:') || (row?.token.startsWith('working') && new Date(row.expires_at).getTime() < now.getTime())) {
-    const why = row.token.startsWith('failed:') ? row.token.slice(7).slice(0, 300) : 'Mac не закончил за 3 часа'
-    await tg('sendMessage', { chat_id: chatId, text: `⚠️ Посты не подготовились: ${why}\nНапиши /неделя или нажми «Сделать посты» в календаре, чтобы попробовать ещё раз.` })
-    await admin.from('social_requests').delete().eq('name', ROW)
+    const why = row.token.startsWith('failed:') ? row.token.slice(7).slice(0, 300) : STUCK
+    await tg('sendMessage', {
+      chat_id: chatId,
+      text: `⚠️ Посты не подготовились: ${why}\nНапиши /неделя или нажми «Сделать посты» в календаре, чтобы попробовать ещё раз.`,
+    })
+    // Kept a day as 'told:failed:<why>': the calendar shows the reason too (not busy, so the button and /неделя work again).
+    await admin
+      .from('social_requests')
+      .update({ token: `told:failed:${why}`, expires_at: new Date(now.getTime() + 86_400_000).toISOString() })
+      .eq('name', ROW)
     return
   }
   // Friday 18:00 Batumi (14:00 UTC), once.
-  if (now.getUTCDay() !== 5 || now.getUTCHours() !== 14 || now.getUTCMinutes() >= 30 || row) return
+  if (now.getUTCDay() !== 5 || now.getUTCHours() !== 14 || now.getUTCMinutes() >= 30 || (row && !row.token.startsWith('told:'))) return
   const key = `weekremind-${now.toISOString().slice(0, 10)}`
   const { data: sent } = await admin.from('social_requests').select('name').eq('name', key).maybeSingle()
   if (sent) return
@@ -154,7 +197,9 @@ export async function weekTick(admin: Admin, chatId: number, now = new Date()) {
     .gte('scheduled_at', new Date(from).toISOString())
     .lt('scheduled_at', new Date(to).toISOString())
     .not('status', 'in', '(cancelled,expired,failed)')
-  const { error: markError } = await admin.from('social_requests').insert({ name: key, token: 'sent', expires_at: new Date(now.getTime() + 86_400_000).toISOString() })
+  const { error: markError } = await admin
+    .from('social_requests')
+    .insert({ name: key, token: 'sent', expires_at: new Date(now.getTime() + 86_400_000).toISOString() })
   if (markError) throw new Error(`friday mark not saved: ${markError.message}`)
   if ((count ?? 0) >= 40) return
   await putRequest(admin)

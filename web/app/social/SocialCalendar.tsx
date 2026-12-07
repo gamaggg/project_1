@@ -40,7 +40,7 @@ const LEGEND: [string, string][] = [
   ['changes', 'правится'],
   ['failed', 'не вышел'],
 ]
-type Request = { busy: boolean; until: string | null }
+type Request = { busy: boolean; until: string | null; working?: boolean; failed?: string | null }
 const SHORT: Record<string, string> = {
   facebook: 'FB',
   instagram: 'IG',
@@ -161,7 +161,7 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
     }
     // Same data as on screen → no re-render (the page asks every minute).
     if (json.posts) setPosts((old) => (JSON.stringify(old) === JSON.stringify(json.posts) ? old : json.posts!))
-    if (json.request) setRequest((old) => (old.busy === json.request!.busy && old.until === json.request!.until ? old : json.request!))
+    if (json.request) setRequest((old) => (JSON.stringify(old) === JSON.stringify(json.request) ? old : json.request!))
     return Boolean(json.posts)
   }, [])
 
@@ -234,6 +234,12 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
   const maxDay = addDays(today, 61)
   const target = end > maxDay ? maxDay : end
   const canMake = !request.busy && target >= today && (!lastDay || lastDay < target)
+  // Progress of a «до даты» request: ready days from today to the asked day (the Mac adds a week per pass).
+  const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000)
+  const progress =
+    request.busy && request.until && request.until > today
+      ? Math.max(0, Math.min(100, Math.round((100 * (lastDay && lastDay > today ? daysBetween(today, lastDay) : 0)) / daysBetween(today, request.until))))
+      : null
 
   return (
     <main className="sc">
@@ -284,9 +290,26 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
           )}
         </p>
         {request.busy && (
-          <p className="sc-working">
-            Mac готовит посты
-            {request.until ? ` до ${dayTitle(request.until)}` : ' на неделю'}. Напишу в Telegram, когда закончит.
+          <div className="sc-working">
+            <p>
+              {request.working ? 'Mac сейчас готовит посты' : 'Посты в очереди у Mac'}
+              {request.until ? ` до ${dayTitle(request.until)}` : ' на неделю'}
+              {progress !== null && <b className="sc-pct">{progress}%</b>}
+            </p>
+            {progress !== null && (
+              <div className="sc-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+                <span style={{ width: `${progress}%` }} />
+              </div>
+            )}
+            <p className="sc-sub">
+              {request.working ? 'Одна неделя за проход, проход идёт до часа.' : 'Mac берёт по неделе примерно раз в 2 часа, с 7:00 до 24:00, если он включён.'}{' '}
+              Напишу в Telegram, когда закончит.
+            </p>
+          </div>
+        )}
+        {!request.busy && request.failed && (
+          <p className="sc-failed">
+            <b>Посты не подготовились.</b> {request.failed}
           </p>
         )}
         {canMake && (

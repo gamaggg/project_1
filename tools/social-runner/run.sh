@@ -56,6 +56,19 @@ run_claude() { # $1 метка, $2 промпт, $3 лимит секунд (п�
   log "done $1 cost_usd=${cost:-?} is_error=${err:-?}"
 }
 
+# неделя не началась вовсе (Claude ответил ошибкой, ничего не потратив: вход заблокирован, лимит, падение):
+# сайт помечает заявку failed, бот пишет владельцу, календарь показывает причину, раннер больше не пробует каждые 2 часа.
+week_fail_check() {
+  local out="$WORKDIR/last-week.json" code=error
+  [ -s "$out" ] || return 0                                # пусто: снят по таймауту, зависшую заявку бот снимет сам через 3 часа
+  grep -q '"is_error":true' "$out" || return 0
+  grep -q '"total_cost_usd":0[,}]' "$out" || return 0     # проход что-то сделал: он сам отмечает заявку
+  grep -qiE 'on hold|restricted' "$out" && code=hold
+  grep -qiE 'usage limit|rate limit|limit reached|out of (extra )?usage' "$out" && code=limit
+  curl -fsS --max-time 15 "https://catchrange.com/api/social-bot/week-fail?code=$code" > /dev/null 2>&1
+  log "week did not start: $code"
+}
+
 # правки: если за последние 15 минут уже было 3 прохода (правка не закрывается и Mac видит её снова),
 # пауза 30 минут, чтобы не жечь лимит каждые 2 минуты; одна строка в лог на паузу
 EDITS_RUNS="$WORKDIR/.edits-runs"; NOW=$(date +%s)
@@ -90,4 +103,5 @@ if [ "$WEEK" -gt 0 ]; then
   touch "$WEEK_MARK"
   date +%s >> "$WEEK_RUNS"; tail -n 20 "$WEEK_RUNS" > "$WEEK_RUNS.tmp" && mv "$WEEK_RUNS.tmp" "$WEEK_RUNS"
   run_claude week "Подготовь посты RANGE по заявке (следующая неделя или до даты из заявки, одна неделя за проход). Прочитай и выполни runbook: $PROJECT/tools/social-week/WEEK.md, включая шаги про заявку week-request (working в начале, done/pending/failed в конце). Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz. Ничего не публикуй (посты остаются draft), не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски." "$WEEK_SECONDS" 250
+  week_fail_check
 fi

@@ -108,6 +108,41 @@
   padding: 10px 12px;
   color: var(--sc-text);
 }
+.sc-working p {
+  margin: 0;
+}
+.sc-working .sc-sub {
+  margin-top: 6px;
+  color: var(--sc-sub);
+  font-size: 13px;
+}
+.sc-pct {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.sc-progress {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--sc-text) 10%, transparent);
+  overflow: hidden;
+}
+.sc-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--sc-red);
+  transition: width 0.4s ease;
+}
+.sc-failed {
+  background: color-mix(in srgb, var(--sc-red) 10%, transparent);
+  color: var(--sc-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.sc-failed b {
+  color: var(--sc-red);
+}
 .sc .sc-make {
   width: 100%;
 }
