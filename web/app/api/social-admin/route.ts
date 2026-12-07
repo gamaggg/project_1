@@ -11,11 +11,12 @@ import { requestState, requestUntil } from '@/lib/weekPlan'
 //   change:  draft/sent/approved/changes → changes + feedback (the Mac rewrites it and sends a new preview, EDITS.md)
 //   move:    draft/sent/approved → new time (sent goes back to draft so the new time gets a fresh preview)
 //   approveDay: every draft/sent post of one Batumi day → approved
+//   approveMany / cancelMany: the same picture going to several networks, decided once (ids, up to 30)
 //   requestPosts: ask the Mac for posts up to a Batumi day (lib/weekPlan.ts requestUntil, «Сделать посты»)
 // A post already previewed in Telegram gets its preview updated there too.
 const nowIso = () => new Date().toISOString()
 
-type Body = { action?: string; id?: number; text?: string; at?: string; day?: string; until?: string }
+type Body = { action?: string; id?: number; ids?: number[]; text?: string; at?: string; day?: string; until?: string }
 
 async function handleGET() {
   const { admin } = await ownerAdmin()
@@ -41,6 +42,27 @@ async function handlePOST(req: Request) {
     return NextResponse.json({ ok: true, message: r.text, request: await requestState(admin) })
   }
 
+  // Several posts at once: only those still in a status that allows it; a sent preview in Telegram is updated too.
+  const decideRows = async (rows: Record<string, unknown>[], status: 'approved' | 'cancelled') => {
+    const from = status === 'approved' ? ['draft', 'sent'] : ['draft', 'sent', 'approved', 'changes']
+    let n = 0
+    for (const r of rows) {
+      const p = readPost(r)
+      if (!from.includes(p.status)) continue
+      const { data: changed } = await admin
+        .from('social_posts')
+        .update({ status, decided_at: nowIso(), updated_at: nowIso() })
+        .eq('id', p.id)
+        .eq('status', p.status)
+        .select('id')
+      if (!changed?.length) continue
+      n++
+      if (p.status === 'sent')
+        await note(p.tg_message_id, previewHtml(p, status === 'approved' ? `✅ <b>Принято на сайте.</b> Выйдет ${escapeHtml(whenText(p.scheduled_at))}.` : '❌ <b>Отменён на сайте.</b>'))
+    }
+    return n
+  }
+
   if (b.action === 'approveDay') {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(b.day ?? '')) return fail('Неверный день')
     const from = new Date(`${b.day}T00:00:00+04:00`)
@@ -51,19 +73,15 @@ async function handlePOST(req: Request) {
       .in('status', ['draft', 'sent'])
       .gte('scheduled_at', from.toISOString())
       .lt('scheduled_at', to.toISOString())
-    let n = 0
-    for (const r of rows ?? []) {
-      const p = readPost(r)
-      const { data: changed } = await admin
-        .from('social_posts')
-        .update({ status: 'approved', decided_at: nowIso(), updated_at: nowIso() })
-        .eq('id', p.id)
-        .in('status', ['draft', 'sent'])
-        .select('id')
-      if (!changed?.length) continue
-      n++
-      if (p.status === 'sent') await note(p.tg_message_id, previewHtml(p, `✅ <b>Принято на сайте.</b> Выйдет ${escapeHtml(whenText(p.scheduled_at))}.`))
-    }
+    const n = await decideRows(rows ?? [], 'approved')
+    return NextResponse.json({ ok: true, count: n, posts: await loadCalendar(admin) })
+  }
+
+  if (b.action === 'approveMany' || b.action === 'cancelMany') {
+    const ids = Array.isArray(b.ids) ? b.ids.map(Number).filter(Number.isFinite).slice(0, 30) : []
+    if (!ids.length) return fail('Нет постов')
+    const { data: rows } = await admin.from('social_posts').select('*').in('id', ids)
+    const n = await decideRows(rows ?? [], b.action === 'approveMany' ? 'approved' : 'cancelled')
     return NextResponse.json({ ok: true, count: n, posts: await loadCalendar(admin) })
   }
 

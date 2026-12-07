@@ -696,3 +696,41 @@
     color: var(--sc-orange);
   }
 }
+
+/* One picture in several networks (07.12.2026). */
+.sc-bar-multi {
+  background: linear-gradient(180deg, #1877f2 0%, #e1306c 40%, var(--sc-text) 70%, #2aabee 100%);
+}
+.sc-nets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--sc-text);
+}
+.sc-net {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-one {
+  -webkit-line-clamp: 1;
+}
+.sc-group-hint {
+  margin: 12px 0 4px;
+}
+.sc-group-list {
+  margin-bottom: 8px;
+}
+.sc-chev {
+  align-self: center;
+  color: var(--sc-sub);
+  font-size: 22px;
+  padding: 0 4px;
+}
+.sc-actions .sc-btn-danger:only-child,
+.sc-actions .sc-btn-primary + .sc-btn-danger:last-child {
+  grid-column: 1 / -1;
+}
