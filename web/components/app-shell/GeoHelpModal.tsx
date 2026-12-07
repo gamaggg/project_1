@@ -31,12 +31,14 @@ export function GeoHelpModal() {
   const [retry, setRetry] = useState<(() => void) | null>(null)
   const [open, setOpen] = useState(false)
   const [kind, setKind] = useState<HelpKind>('geo')
+  const [phoneCamera, setPhoneCamera] = useState<(() => void) | null>(null)
 
   useEffect(
     () =>
-      subscribeGeoHelp((k, r) => {
+      subscribeGeoHelp((k, r, pc) => {
         setKind(k)
         setRetry(() => r)
+        setPhoneCamera(() => pc ?? null)
         setOpen(true)
       }),
     []
@@ -73,6 +75,19 @@ export function GeoHelpModal() {
         >
           {t('retry')}
         </button>
+        {phoneCamera && (
+          <button
+            className="btn-secondary"
+            style={{ marginTop: 10 }}
+            onClick={() => {
+              // Called inside the tap itself: iOS opens the camera from a file input only on a user gesture.
+              phoneCamera()
+              close()
+            }}
+          >
+            {tn('catch.openPhoneCamera')}
+          </button>
+        )}
         <button
           className="tap-scale"
           style={{ marginTop: 8, width: '100%', minHeight: 44, border: 'none', background: 'transparent', color: 'var(--ink-soft)', fontSize: 14.5, fontWeight: 700, cursor: 'pointer' }}

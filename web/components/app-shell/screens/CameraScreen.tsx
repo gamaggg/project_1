@@ -208,8 +208,9 @@ export function CameraScreen({
       // The player (or the phone's settings) said no: only they can switch it back on, so show
       // where, like for the location. No camera / camera busy is not theirs to fix here.
       if (e?.name === 'NotAllowedError') {
-        if (isIOS()) setPhoneCameraFallback(true)
-        showCameraHelp(() => void requestCamera())
+        const ios = isIOS()
+        if (ios) setPhoneCameraFallback(true)
+        showCameraHelp(() => void requestCamera(), ios ? () => phoneCameraInputRef.current?.click() : null)
       }
       const where = window.Telegram?.WebApp?.platform ?? 'web'
       void createClient()
