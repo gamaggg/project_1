@@ -170,7 +170,7 @@ export async function weekTick(admin: Admin, chatId: number, now = new Date()) {
     const text =
       n === '0'
         ? `✅ Посты уже были в очереди, новых не добавлял.${until}`
-        : `✅ Посты готовы: добавлено ${n}.${until} Все посты дня придут в 10:00, без «Принять» ничего не выйдет. Посмотреть: catchrange.com/social`
+        : `✅ Посты готовы: добавлено ${n} новых.${until} Принять их можно сразу на catchrange.com/social, тогда они выйдут сами. Те, что не примешь, придут сюда на проверку в 10:00 своего дня. Уже принятые посты больше не придут.`
     await tg('sendMessage', { chat_id: chatId, text })
     await admin.from('social_requests').delete().eq('name', ROW)
     return
