@@ -23,6 +23,14 @@ export const FAQ_EN: FaqSection[] = [
         ],
       },
       {
+        q: 'What is the “First Catch 2027” giveaway?',
+        a: [
+          'From January 1 to 7 (your city’s time) every catch with a photo is a giveaway ticket. More catches, more tickets and better odds. Your ticket count is in your profile, next to your coins, until January 10.',
+          'On January 8 the program randomly picks 3 winning catches; one angler can win only once. Each winner gets the New Year set — the «Garland» frame, the «Frost» name style and the «Midnight Fireworks» live background — and 1000 coins.',
+          'Blocked accounts and the giveaway organiser don’t take part. A catch with no fish in the photo or someone else’s photo gets no ticket. The program picks winners at random, every ticket takes part. Rules: catchrange.com/giveaway.',
+        ],
+      },
+      {
         q: 'How does the New Year calendar work?',
         a: [
           'It is an advent calendar: 27 doors, one for each day from 5 to 31 December (your city time). What is behind a door is a secret until you open it. Only today’s door opens: miss a day and its gift is gone. Doors for days before the update are not shown.',

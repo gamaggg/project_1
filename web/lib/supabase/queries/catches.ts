@@ -351,6 +351,8 @@ export function useConfirmCatch() {
       // Every catch adds a free spin in the Shop's slots.
       queryClient.invalidateQueries({ queryKey: ['slot-state'] })
       queryClient.invalidateQueries({ queryKey: ['sector-insights'] })
+      // Розыгрыш «Первый улов 2027»: улов 1–7 января — новый билет.
+      queryClient.invalidateQueries({ queryKey: ['ny-giveaway'] })
     },
   })
 }

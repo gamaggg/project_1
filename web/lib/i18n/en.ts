@@ -572,6 +572,7 @@ export const en: Dict = {
     secretBox: { title: 'The secret box', text: 'Inside — a random shop item or coins, up to 2,500. Open as many as you like. Tap it and see what drops.' },
     nyBanner: { title: 'New Year in RANGE', text: 'Everything festive is here: a calendar with a gift every day until 31 December, «My year in RANGE» and the discounted New Year collection.' },
     nySnow: { title: 'Snow on the map', text: 'If the snow gets in the way or your phone heats up, turn it off here. You can switch it back on any time.' },
+    nyGiveaway: { title: '“First Catch 2027” giveaway', text: 'These are your tickets. From January 1 to 7 every catch with a photo is a ticket, and on January 8 the app picks 3 winners. Tap to see the prizes.' },
     speciesAlbum: { title: 'Fish species — now an album', text: 'Tap to open your collection: every fish is drawn, and you can see how many you have in each category, your records and who’s still to catch. You can share the collection to a story.' },
   },
   faq: {

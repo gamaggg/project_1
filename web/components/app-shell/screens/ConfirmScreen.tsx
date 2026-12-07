@@ -13,6 +13,7 @@ import { BackButton } from '@/components/app-shell/BackButton'
 import { CoinIcon } from '@/components/app-shell/CoinIcon'
 import { useDoubleCoinsUntil } from '@/components/app-shell/DoubleCoinsChip'
 import { StoryButton } from '@/components/app-shell/StoryButton'
+import { GiveawayCatchBadge } from '@/components/app-shell/newyear/Giveaway'
 import { BaitPicker, MethodPicker, SpeciesPicker } from '@/components/app-shell/SpeciesPicker'
 import { DefenseShields } from '@/components/app-shell/SectorDefense'
 import { FishDrawing } from '@/components/app-shell/FishDrawing'
@@ -300,6 +301,8 @@ export function ConfirmScreen({
             )}
           </div>
         )}
+        {/* Розыгрыш «Первый улов 2027»: 1–7 января каждый улов — билет (только участникам). */}
+        <GiveawayCatchBadge />
         <div className="catch-trophy-ctas" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <button className="btn-primary" onClick={onShare}>
             {tn('catch.shareCatch')}

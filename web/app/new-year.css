@@ -589,3 +589,155 @@ button.ny-card { cursor: pointer; }
   .ny-yr-player .ny-yr-final .ny-yr-grid b { font-size: 26px; }
   .ny-yr-player .ny-yr-final .ny-yr-line { line-height: 1.25; }
 }
+
+/* ─── Розыгрыш «Первый улов 2027» (07.12.2026, components/app-shell/newyear/Giveaway.tsx) ─── */
+/* Чип рядом с монетами: то же стекло, что у .coin-pill; значок билета на красном круге читается на любом фоне шапки. */
+.profile-hero-pills { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ga-chip { position: relative; gap: 7px; padding: 8px 13px 8px 8px; }
+.ga-chip-badge { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #E2261C; box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 2px 6px rgba(140, 16, 10, .35); }
+.ga-chip-num { font-variant-numeric: tabular-nums; }
+.ga-chip-text { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.ga-chip.won .ga-chip-badge { background: linear-gradient(140deg, #FFD45E, #E5A000); box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 2px 8px rgba(196, 138, 0, .45); }
+.ga-chip.won { box-shadow: 0 0 0 1.5px rgba(255, 196, 64, .85), 0 4px 14px rgba(196, 138, 0, .3); }
+.ga-chip-plus {
+  position: absolute; right: 6px; top: -4px; padding: 2px 7px; border-radius: 999px; background: #E2261C; color: #fff;
+  font-size: 12px; font-weight: 800; pointer-events: none; animation: ga-plus 1.3s cubic-bezier(.2, .8, .25, 1) both;
+}
+@keyframes ga-plus { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 18% { opacity: 1; transform: translateY(-4px) scale(1); } 70% { opacity: 1; transform: translateY(-10px); } 100% { opacity: 0; transform: translateY(-16px); } }
+
+/* Подложка без размытия, просто затемнение. Под шторкой бывает живой фон шапки (WebGL, рисуется каждый кадр):
+   размытие пересчитывалось на каждом кадре, а во время свайпа фон заметно мерцал. */
+.move-sheet-overlay.ga-overlay { background: rgba(10, 14, 18, 0.55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Шторка (07.12.2026, вторая версия): шапка как у экрана «Новый год» — гирлянда, снег, золотое свечение,
+   крупный заголовок и таймер ячейками, только в зимнем синем. Ниже светлая шторка: билет, шаги, карточка призов. */
+/* Сплошной фон вместо стекла: сквозь шторку не просвечивает страница, размытие не пересчитывается над живым фоном. */
+.move-sheet.ga-sheet { overflow: hidden; --ga-bg: #F6F8FC; background: var(--ga-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ga-head {
+  position: relative; flex: none; isolation: isolate; overflow: hidden; padding: 8px 20px 20px; color: #fff;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(120, 170, 255, .28), transparent 60%), radial-gradient(120% 90% at 50% 0%, #2A4F8F 0%, #142B57 55%, #0B1A38 100%);
+}
+.ga-head.won { background: radial-gradient(90% 70% at 50% 0%, rgba(255, 205, 90, .4), transparent 62%), radial-gradient(120% 90% at 50% 0%, #2A4F8F 0%, #142B57 55%, #0B1A38 100%); }
+.ga-head-glow { position: absolute; z-index: -1; right: -70px; top: -70px; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 225, 140, .32), transparent 65%); animation: nyGlow 5s ease-in-out infinite; }
+.ga-head .ny-snowfall { z-index: -1; }
+.ga-head .ny-snowfall i { background: #fff; box-shadow: none; opacity: .75; }
+.ga-garland::before { border-bottom-color: rgba(0, 0, 0, .45); }
+.ga-handle { position: relative; margin-top: 14px; background: rgba(255, 255, 255, .35); }
+.ga-close { position: absolute; z-index: 2; top: 24px; right: 12px; width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ga-kicker { margin-top: 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; color: #FFE7A0; }
+.ga-title { display: flex; flex-direction: column; margin-top: 4px; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 32px; font-weight: 800; line-height: .98; text-transform: uppercase; text-shadow: 0 2px 0 rgba(0, 10, 40, .35); }
+.ga-title-2 { margin-top: 6px; font-size: 44px; line-height: 1; background: linear-gradient(100deg, #FFE7A0 0%, #FFFFFF 30%, #FFD25E 50%, #FFFFFF 70%, #FFE7A0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.ga-cd-label { margin-top: 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; opacity: .7; }
+.ga-cd { display: flex; gap: 6px; margin-top: 6px; }
+.ga-cd-cell { min-width: 64px; padding: 8px 6px 6px; border-radius: 14px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); display: flex; flex-direction: column; align-items: center; }
+.ga-cd-cell b { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 26px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ga-cd-cell span { margin-top: 4px; font-size: 10.5px; font-weight: 700; opacity: .7; }
+.ga-pill { margin-top: 14px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); font-size: 14px; font-weight: 800; }
+.ga-pill.gold { background: linear-gradient(140deg, #FFD45E, #E5A000); color: #3A2200; box-shadow: 0 6px 16px rgba(229, 160, 0, .4); }
+.ga-sub { margin-top: 12px; max-width: 30ch; font-size: 13.5px; line-height: 1.4; font-weight: 600; opacity: .8; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .ga-head-glow { animation: none; } }
+
+.ga-body { padding-top: 16px; padding-bottom: 6px; }
+/* Билет: корешок и основная часть, между ними пунктир и полукруглые вырезы сверху и снизу. */
+.ga-ticket { --cut: 92px; position: relative; display: flex; min-height: 104px; border-radius: 18px; background: linear-gradient(135deg, #E6EEFB, #D6E2F6);
+  -webkit-mask: radial-gradient(circle 10px at var(--cut) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at var(--cut) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 10px at var(--cut) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at var(--cut) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
+.ga-ticket-stub { flex: none; width: var(--cut); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; border-radius: 18px 0 0 18px; background: radial-gradient(100% 80% at 30% 0%, #3C68B0, #142B57); }
+.ga-ticket-stub b { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ga-ticket-stub span { font-size: 12px; font-weight: 700; opacity: .8; }
+.ga-ticket.muted { background: linear-gradient(135deg, #EEF0F4, #E1E5EC); }
+.ga-ticket.muted .ga-ticket-stub { background: linear-gradient(160deg, #9AA6B8, #6B7689); }
+.ga-ticket-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 14px 16px 14px 18px; border-left: 2px dashed rgba(20, 43, 87, .28); }
+.ga-ticket-title { font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.ga-ticket-title.big { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 20px; color: #1D3F7A; }
+.ga-ticket-stats { font-size: 12.5px; line-height: 1.35; font-weight: 600; color: var(--ink-soft); }
+.ga-team { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #EEF3FA; font-size: 12.5px; line-height: 1.4; color: #1D3F7A; }
+
+.ga-section-title { margin: 22px 0 10px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+/* Шаги: значки на одной линии, связаны пунктиром. */
+.ga-steps { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ga-steps::before { content: ''; position: absolute; left: 19px; top: 22px; bottom: 22px; border-left: 2px dotted #AFC1DE; }
+.ga-steps li { position: relative; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.ga-step-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; background: radial-gradient(100% 100% at 30% 0%, #3C68B0, #142B57); box-shadow: 0 0 0 4px var(--ga-bg), 0 4px 10px rgba(20, 43, 87, .22); }
+.ga-step-icon svg { width: 20px; height: 20px; }
+/* Рыбка низкая по рисунку: крупнее, чтобы на глаз совпадала с фотоаппаратом и билетом. */
+.ga-step-icon svg.ga-i-fish { width: 24px; height: 24px; }
+.ga-step-icon.gold { background: linear-gradient(140deg, #FFD45E, #E5A000); color: #3A2200; box-shadow: 0 0 0 4px var(--ga-bg), 0 4px 10px rgba(196, 138, 0, .3); }
+/* Призы: тёмная карточка с искорками, как «Мой год в RANGE», только синяя. */
+.ga-prizes-card { position: relative; overflow: hidden; margin-top: 22px; padding: 16px; border-radius: 24px; color: #fff; background: radial-gradient(80% 70% at 100% 0%, rgba(255, 210, 94, .22), transparent 60%), linear-gradient(155deg, #1B3A72, #0B1A38); box-shadow: 0 12px 26px rgba(11, 26, 56, .28); }
+.ga-prizes-head { position: relative; margin-bottom: 12px; }
+.ga-prizes-title { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+.ga-prizes-sub { margin-top: 3px; font-size: 13px; font-weight: 600; opacity: .8; }
+.ga-sheet .kit-preview { position: relative; border-radius: 18px; }
+.ga-prizes { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ga-prize { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); font-size: 12.5px; font-weight: 700; }
+.ga-prize.coins { background: #FFD25E; color: #3A2200; box-shadow: none; }
+.ga-stars-only { position: relative; margin-top: 10px; font-size: 12px; font-weight: 600; opacity: .65; }
+.ga-foot { gap: 6px; }
+.ga-catch { width: 100%; }
+.ga-fair { font-size: 12px; line-height: 1.4; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.ga-rules { border: none; background: none; font: inherit; font-size: 14px; font-weight: 800; color: #1D3F7A; padding: 4px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(29, 63, 122, .35); }
+/* Итоги. */
+.ga-won { position: relative; text-align: center; padding: 4px 0 2px; }
+.ga-won-burst { position: absolute; inset: -16px -18px auto; height: 120px; background: radial-gradient(60% 70% at 50% 0%, rgba(255, 196, 64, .3), transparent 70%); pointer-events: none; }
+.ga-won-title { position: relative; font-family: var(--font-display), 'Manrope', sans-serif; font-size: 28px; font-weight: 800; text-transform: uppercase; color: #C27A00; animation: move-pop .5s var(--ease-out) both; }
+.ga-won-sub { position: relative; margin: 4px 0 14px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.ga-wear { width: 100%; margin-top: 12px; }
+.ga-lost { text-align: center; }
+.ga-lost-title { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); }
+.ga-lost-sub { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.ga-lost .ga-section-title, .ga-won .ga-section-title { margin-top: 18px; text-align: left; }
+.ga-winners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ga-winner { position: relative; display: block; padding: 0; border: none; border-radius: 16px; overflow: hidden; background: #E9E6DF; font: inherit; color: #fff; text-align: left; cursor: pointer; box-shadow: 0 6px 14px rgba(20, 43, 87, .16); }
+.ga-winner:disabled { cursor: default; }
+.ga-winner img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+/* Ник и билеты победителя поверх фото, на тёмном градиенте снизу. */
+.ga-winner-info { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 1px; padding: 22px 8px 7px; background: linear-gradient(180deg, transparent, rgba(8, 16, 36, .82)); }
+.ga-winner-info b { font-size: 12.5px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ga-winner-info span { font-size: 11px; font-weight: 700; opacity: .85; }
+.ga-winner-place { position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; color: #3A2200; background: linear-gradient(140deg, #FFD45E, #E5A000); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.ga-winner.p2 .ga-winner-place { background: linear-gradient(140deg, #F1F3F6, #AEB6C2); }
+.ga-winner.p3 .ga-winner-place { background: linear-gradient(140deg, #F2C29A, #B97A45); }
+/* Свой улов: золотая обводка и «Ты». */
+.ga-winner.mine { box-shadow: 0 0 0 3px #FFC83D, 0 8px 18px rgba(229, 160, 0, .35); }
+.ga-winner-you { position: absolute; right: 6px; top: 6px; padding: 3px 8px; border-radius: 999px; background: #FFC83D; color: #3A2200; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+/* Статистика розыгрыша: три ячейки. */
+.ga-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ga-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px; border-radius: 16px; background: #E6EEFB; color: #1D3F7A; }
+.ga-stat b { font-family: var(--font-display), 'Manrope', sans-serif; font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ga-stat span { font-size: 11.5px; font-weight: 700; line-height: 1.25; text-align: center; opacity: .8; }
+.ga-stat.mine { background: linear-gradient(140deg, #FFE7A0, #FFD25E); color: #3A2200; }
+@media (prefers-reduced-motion: reduce) { .ga-chip-plus, .ga-won-title { animation: none; } }
+
+/* Стикер розыгрыша на карте (с 1 января): размер и посадка как у «Мой год» и «Неделя» в пачке, синий как шапка шторки. */
+.ga-sticker-wrap { position: relative; align-self: flex-end; transform: rotate(4deg); animation: recap-sticker-in .45s var(--ease-out) .1s both; }
+.ga-sticker { width: 96px; height: 96px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 3px solid #fff; border-radius: 22px; color: #fff; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; background: radial-gradient(90% 70% at 100% 0%, rgba(255, 210, 94, .3), transparent 60%), radial-gradient(120% 90% at 50% 0%, #2F5CA6 0%, #142B57 60%, #0B1A38 100%); box-shadow: 0 10px 20px rgba(11, 26, 56, .4), 0 2px 4px rgba(0, 0, 0, .15); }
+.ga-sticker:active { transform: scale(.96); }
+/* Ни одна строка не шире стикера (замер на ru/en/ka): на всякий случай обрезаем многоточием, а не за край. */
+.ga-sticker > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ga-sticker.won { background: radial-gradient(90% 70% at 50% 0%, rgba(255, 225, 140, .55), transparent 65%), linear-gradient(150deg, #E5A000, #B36F00); box-shadow: 0 10px 20px rgba(150, 95, 0, .4), 0 2px 4px rgba(0, 0, 0, .15); }
+.ga-sticker-top { font-family: var(--font-display), var(--font-georgian), 'Oswald', sans-serif; font-size: 11.5px; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; color: #FFD25E; white-space: nowrap; }
+.ga-sticker.won .ga-sticker-top { color: #fff; }
+.ga-sticker-num { display: flex; align-items: center; gap: 4px; font-family: var(--font-display), var(--font-georgian), 'Oswald', sans-serif; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ga-sticker-num .ga-chip-badge { width: 18px; height: 18px; }
+.ga-sticker-word { font-family: var(--font-display), var(--font-georgian), 'Oswald', sans-serif; font-size: 18px; line-height: 1.05; text-transform: uppercase; }
+.ga-sticker-sub { font-size: 9.5px; font-weight: 800; color: rgba(255, 255, 255, .85); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ga-sticker-wrap { animation: none; } }
+
+/* «+1 билет в розыгрыш» на экране улова. */
+.ga-catch-badge { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 12px auto 4px; padding: 7px 14px 7px 7px; border-radius: 999px; background: #FFF1EF; color: #C21F17; font-size: 14px; font-weight: 800; box-shadow: 0 0 0 1px rgba(226, 38, 28, .2) inset; animation: move-pop .45s var(--ease-out) .2s both; }
+@media (prefers-reduced-motion: reduce) { .ga-catch-badge { animation: none; } }
+
+/* Страница правил /giveaway (app/giveaway): документ в стиле /terms с новогодней шапкой. */
+.gp-hero { margin: 4px 0 8px; padding: 26px 20px 22px; border-radius: 22px; text-align: center; color: #fff; background: radial-gradient(120% 90% at 50% 0%, #2A4F8F 0%, #142B57 55%, #0B1A38 100%); }
+.gp-hero-icon { width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #E2261C; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 8px 20px rgba(226, 38, 28, .45); }
+.gp-kicker { margin-top: 14px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.privacy-page .gp-hero h1 { margin: 6px 0 0; font-size: 32px; color: #fff; }
+.gp-lead { margin: 10px auto 0 !important; max-width: 460px; font-size: 16px; line-height: 1.5; opacity: .88; text-wrap: balance; }
+.gp-prizes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+.gp-prize { padding: 14px; border-radius: 14px; background: #F3F2EF; font-weight: 800; font-size: 15px; line-height: 1.3; }
+.gp-prize.coins { background: #FFF4D6; color: #8A5A00; }
+.gp-note { color: var(--ink-soft); font-size: 14.5px; }
+.privacy-page ol { margin: 0 0 12px; padding-left: 22px; }
+.privacy-page ol li { margin-bottom: 6px; }
+.gp-open { display: block; margin: 28px 0 0; padding: 15px 18px; border-radius: 16px; background: #FC5200; color: #fff; text-align: center; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset, 0 8px 18px rgba(252, 82, 0, .28); }

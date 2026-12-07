@@ -68,6 +68,7 @@ import { EconomyAdminLazy } from '@/components/clan2/live/lazy'
 import { nameInitials } from '@/lib/initials'
 import { useNewYearActive, useSnowEnabled } from '@/lib/useNewYear'
 import { NewYearBanner } from '@/components/app-shell/newyear/NewYearBanner'
+import { GiveawayChip } from '@/components/app-shell/newyear/Giveaway'
 
 // Telegram notifications, as one row rather than a screen of its own —
 // there's a single setting to make so far. Which control it shows depends on
@@ -455,6 +456,7 @@ export function ProfileScreen({
   onOpenShop,
   onOpenChallenges,
   onOpenNewYear,
+  onCatchFish,
   onOpenClans,
   onOpenClan,
   onOpenClanInCity,
@@ -504,6 +506,8 @@ export function ProfileScreen({
   onOpenChallenges: () => void
   // Новый год (до 15 января): плашка между статистикой и «Челленджами» ведёт на экран события.
   onOpenNewYear?: () => void
+  // Розыгрыш «Первый улов 2027»: «Поймать рыбу» в его шторке — тот же вход в улов, что «+» внизу.
+  onCatchFish?: () => void
   onOpenClans: () => void
   onOpenClan: (id: number) => void
   // The player's own clan in another city: the city switches to it first, so the clan opens with its management
@@ -621,10 +625,14 @@ export function ProfileScreen({
       >
         <HeroBgLive bg={resolveHeroBackground(profile?.heroBg)} variant="hero" />
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 }}>
-          <button className="coin-pill tap-scale" onClick={onOpenShop}>
-            <CoinIcon size={16} className="coin-pill-icon" />
-            <LiveCoinBalance value={profile?.coins ?? 0} />
-          </button>
+          <div className="profile-hero-pills">
+            <button className="coin-pill tap-scale" onClick={onOpenShop}>
+              <CoinIcon size={16} className="coin-pill-icon" />
+              <LiveCoinBalance value={profile?.coins ?? 0} />
+            </button>
+            {/* Розыгрыш «Первый улов 2027»: до 15 января, только в своём профиле и только со входом. */}
+            {user && onCatchFish && <GiveawayChip city={profile?.city ?? city} onCatch={onCatchFish} onOpenCatch={(id, ids) => onOpenPhoto(id, ids)} />}
+          </div>
           <div className="icon-btn tap-scale" onClick={handleShareProfile}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17181B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 15V4M12 4 8 8M12 4l4 4" />

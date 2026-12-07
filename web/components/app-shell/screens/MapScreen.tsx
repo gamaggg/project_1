@@ -28,6 +28,7 @@ import { SlotsSticker } from '@/components/app-shell/SlotsSticker'
 import { GeoSticker } from '@/components/app-shell/GeoSticker'
 import { StickerStack } from '@/components/app-shell/StickerStack'
 import { YearSticker } from '@/components/app-shell/newyear/YearSticker'
+import { GiveawaySticker } from '@/components/app-shell/newyear/Giveaway'
 import { GEO_PAUSED } from '@/lib/geo'
 import { HudBoosts } from '@/components/app-shell/HudBoosts'
 import { HOT_FLAME_SVG } from '@/lib/map/hotFlame'
@@ -116,6 +117,8 @@ export const MapScreen = forwardRef<
     onOpenNewYear?: () => void
     // «Мой год в RANGE» (стикер с 25 декабря): экран события и сразу история.
     onOpenYear?: () => void
+    // Розыгрыш «Первый улов 2027» (стикер с 1 января): «Поймать рыбу» и переход на выигравший улов из шторки.
+    giveaway?: { onCatch: () => void; onOpenCatch: (id: number, ids: number[]) => void }
     // No catches yet: the «Ближайший свободный сектор» button shows.
     newbie?: boolean
     // Catches saved without a connection, still waiting to go out.
@@ -146,6 +149,7 @@ export const MapScreen = forwardRef<
     onToast,
     onOpenNewYear,
     onOpenYear,
+    giveaway,
     onOpenSlots,
     onOpenGeo,
     newbie,
@@ -595,6 +599,8 @@ export const MapScreen = forwardRef<
               {/* Два и больше стикера — пачкой, тап раскрывает веер (StickerStack, 05.12.2026). */}
               <StickerStack>
                 {/* По важности: «Мой год» (с 25.12), «Неделя в городе», «Слоты», «Где это?». Первый — сверху стопки. */}
+                {/* Розыгрыш «Первый улов 2027» — с 1 января первым: в эти дни он важнее всего. */}
+                {!selectedIds?.size && !pendingAddDrafts?.length && giveaway && <GiveawaySticker onCatch={giveaway.onCatch} onOpenCatch={giveaway.onOpenCatch} />}
                 {!selectedIds?.size && !pendingAddDrafts?.length && onOpenYear && <YearSticker onOpen={onOpenYear} />}
                 {!selectedIds?.size && !pendingAddDrafts?.length && <RecapBanner city={city} onFindFree={() => void startNearestFree()} />}
                 {/* Newcomers have «Первые шаги» on this row instead — two

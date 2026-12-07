@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
+    // Розыгрыш «Первый улов 2027» (до 15.01.2027, потом убрать вместе со страницей).
+    ...['/giveaway', '/giveaway/en', '/giveaway/ka'].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    })),
     ...['/privacy', '/privacy/en', '/privacy/ka', '/terms', '/terms/en', '/terms/ka'].map((path) => ({
       url: `${SITE_URL}${path}`,
       changeFrequency: 'monthly' as const,

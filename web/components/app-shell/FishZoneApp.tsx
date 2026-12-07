@@ -644,6 +644,7 @@ export function FishZoneApp() {
       queryClient.invalidateQueries({ queryKey: ['territories'] })
       queryClient.invalidateQueries({ queryKey: ['catches'] })
       queryClient.invalidateQueries({ queryKey: ['profile', user?.id] })
+      queryClient.invalidateQueries({ queryKey: ['ny-giveaway'] })
     } else if (r.kind === 'expired') {
       showToast(tr('offline.expired'))
     } else {
@@ -1886,6 +1887,7 @@ export function FishZoneApp() {
             onOpenGeo={openGeo}
             onOpenNewYear={() => openNewYear()}
             onOpenYear={() => openNewYear(true)}
+            giveaway={{ onCatch: () => void handlePlus(), onOpenCatch: (id, ids) => openCatchPhoto(id, null, null, ids) }}
             newbie={isNewbie}
             offlinePending={offlineQueue}
             geo={
@@ -2210,6 +2212,7 @@ export function FishZoneApp() {
             onGrantSpins={setGrantingSpinsUserId}
             onOpenShop={openShop}
             onOpenNewYear={() => openNewYear()}
+            onCatchFish={() => void handlePlus()}
             onOpenChallenges={openChallenges}
             onOpenClans={openClans}
             onOpenClan={openClan}

@@ -52,11 +52,11 @@ function Countdown() {
   )
   return (
     <div className="ny-cd" aria-label={tn('ny.heroCountdown')}>
-      {cell(d, tn('ny.cdDays'))}
+      {cell(d, tn('ny.cdDays', { count: d }))}
       <i className="ny-cd-sep">:</i>
-      {cell(h, tn('ny.cdHours'))}
+      {cell(h, tn('ny.cdHours', { count: h }))}
       <i className="ny-cd-sep">:</i>
-      {cell(m, tn('ny.cdMin'))}
+      {cell(m, tn('ny.cdMin', { count: m }))}
     </div>
   )
 }

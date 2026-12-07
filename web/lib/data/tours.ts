@@ -72,6 +72,7 @@ export type TourKey =
   | 'secretBox'
   | 'nyBanner'
   | 'nySnow'
+  | 'nyGiveaway'
 export type TourStep = { target: string; key: TourKey }
 // `always`: shown even to a player who pressed «Пропустить» on the tours.
 // `unlessSeen`: not shown once the tour with that id has been seen.
@@ -278,9 +279,20 @@ const NEW_YEAR_TOUR: Tour = {
   always: true,
 }
 
+// 07.12.2026: розыгрыш «Первый улов 2027» — чип с билетами справа от монет в шапке своего профиля. Для всех, один раз
+// на аккаунт даже после «Пропустить», сразу с выкладки; после праздника чипа нет — и подсказки тоже.
+const GIVEAWAY_TOUR: Tour = {
+  id: 'u0712-giveaway',
+  screen: 'screen-profile',
+  requires: 'ny-giveaway',
+  steps: [{ target: 'ny-giveaway', key: 'nyGiveaway' }],
+  always: true,
+}
+
 export const TOURS: Record<TourAudience, Tour[]> = {
   whatsNew: [
     NEW_YEAR_TOUR,
+    GIVEAWAY_TOUR,
     SPECIES_ALBUM_TOUR,
     {
       id: 'map',
@@ -326,6 +338,7 @@ export const TOURS: Record<TourAudience, Tour[]> = {
   ],
   newcomer: [
     NEW_YEAR_TOUR,
+    GIVEAWAY_TOUR,
     SPECIES_ALBUM_TOUR,
     {
       id: 'map',
