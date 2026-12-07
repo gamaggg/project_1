@@ -8,7 +8,7 @@ import type { createAdminClient } from '@/lib/supabase/admin'
 // (a failed one stays a day as 'told:failed:<why>' for the calendar). Claude not starting at all: run.sh calls /api/social-bot/week-fail.
 // 'working' past its expires_at means the Mac run died: the tick says so the same way, so /неделя works again.
 // The calendar's «Сделать посты» button asks for posts up to a date: token 'pending:YYYY-MM-DD'. The Mac makes one week per pass,
-// sets 'working:<date>' while it runs and puts 'pending:<date>' back while the date is not reached yet (next pass ≥ 2 h later, run.sh).
+// sets 'working:<date>' while it runs and puts 'pending:<date>' back while the date is not reached yet (next pass about 10 min later, run.sh).
 // Plan: docs/10 Продукт/Продвижение в соцсетях.md
 
 type Admin = ReturnType<typeof createAdminClient>
@@ -43,9 +43,9 @@ function busy(row: { token: string; expires_at: string } | null): boolean {
 }
 
 // The calendar asks: what the request is now (for its button and progress). until: the date asked for, null for a plain /неделя.
-// working: a Mac pass runs right now (otherwise the request waits for the next pass, at most one in 2 hours).
+// working: a Mac pass runs right now (otherwise the request waits for the next pass, about 10 minutes apart).
 // failed: why the last request broke ('failed:<why>', or 'told:failed:<why>' kept a day after the Telegram message).
-// next: when the Mac takes the next week (ISO). Between passes WEEK.md puts expires_at = start of the pass + 2 h; a fresh request
+// next: when the Mac takes the next week (ISO). Between passes WEEK.md puts expires_at = end of the pass + 10 min; a fresh request
 // keeps its 14-day expires_at, so only a time within 3 hours counts.
 export type RequestState = { busy: boolean; until: string | null; working: boolean; failed: string | null; next: string | null }
 export async function requestState(admin: Admin): Promise<RequestState> {

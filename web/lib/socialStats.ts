@@ -41,14 +41,25 @@ const metric = (r: Insight, name: string): number | null => {
   if (!m) return null
   return m.total_value?.value ?? m.values?.[0]?.value ?? null
 }
-// Tries metric sets one after another (Meta renames metrics between versions); null when none is allowed.
-async function insights(base: string, path: string, sets: string[], token: string): Promise<Insight | null> {
+// Tries metric sets one after another (Meta renames metrics between versions); null when none is allowed, and the
+// last refusal goes to `notes` so the report says why views are missing instead of silently dropping them.
+async function insights(base: string, path: string, sets: string[], token: string, notes?: string[]): Promise<Insight | null> {
+  let last: unknown = null
   for (const s of sets) {
     try {
       return await get<Insight>(base, path, { metric: s }, token)
-    } catch {}
+    } catch (e) {
+      last = e
+    }
   }
+  if (last && notes) notes.push(`просмотры: ${short(last)}`)
   return null
+}
+// Meta's «requires the 'x' permission» → «нет права x»; the rest cut short.
+const short = (e: unknown) => {
+  const m = String(e instanceof Error ? e.message : e)
+  const perm = m.match(/requires? (?:the )?'([a-z_]+)' permission/i)?.[1] ?? m.match(/\(#10\)[^']*'([a-z_]+)'/)?.[1]
+  return perm ? `нет права ${perm}` : m.slice(0, 120)
 }
 
 const zero = (): Numbers => ({ likes: 0, comments: 0, reposts: 0, views: null })
@@ -56,10 +67,11 @@ const score = (n: Numbers) => n.likes + 2 * n.comments + 3 * n.reposts
 
 async function collect(
   ids: { id: string; link: string | null; body: string }[],
-  one: (id: string) => Promise<Numbers>,
+  one: (id: string, notes: string[]) => Promise<Numbers>,
   followers: () => Promise<number | null>,
 ): Promise<NetStats> {
   const out: NetStats = { followers: null, posts: ids.length, sum: zero(), top: null, error: null }
+  const notes: string[] = [] // a part that could not be read (no permission) while the rest still counts
   try {
     out.followers = await followers()
   } catch (e) {
@@ -67,7 +79,7 @@ async function collect(
   }
   for (const p of ids) {
     try {
-      const n = await one(p.id)
+      const n = await one(p.id, notes)
       out.sum.likes += n.likes
       out.sum.comments += n.comments
       out.sum.reposts += n.reposts
@@ -77,9 +89,9 @@ async function collect(
       out.error ??= short(e)
     }
   }
+  if (!out.error && notes.length) out.error = notes[0]
   return out
 }
-const short = (e: unknown) => String(e instanceof Error ? e.message : e).slice(0, 120)
 
 async function facebook(ids: { id: string; link: string | null; body: string }[]): Promise<NetStats> {
   const sys = process.env.FACEBOOK_ACCESS_TOKEN
@@ -88,17 +100,26 @@ async function facebook(ids: { id: string; link: string | null; body: string }[]
   const token = page.access_token ?? sys
   return collect(
     ids,
-    async (id) => {
-      const r = await get<{ reactions?: { summary?: { total_count: number } }; comments?: { summary?: { total_count: number } }; shares?: { count: number } }>(
+    async (id, notes) => {
+      // Comments need pages_read_user_content (07.12.2026 the token had no such right): read apart, so likes and shares
+      // still count without it.
+      const r = await get<{ reactions?: { summary?: { total_count: number } }; shares?: { count: number } }>(
         FB,
         `/${id}`,
-        { fields: 'reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares' },
+        { fields: 'reactions.summary(total_count).limit(0),shares' },
         token,
       )
-      const ins = await insights(FB, `/${id}/insights`, ['post_impressions_unique', 'post_impressions'], token)
+      let comments = 0
+      try {
+        const c = await get<{ comments?: { summary?: { total_count: number } } }>(FB, `/${id}`, { fields: 'comments.summary(total_count).limit(0)' }, token)
+        comments = c.comments?.summary?.total_count ?? 0
+      } catch (e) {
+        notes.push(`комментарии: ${short(e)}`)
+      }
+      const ins = await insights(FB, `/${id}/insights`, ['post_impressions_unique', 'post_impressions'], token, notes)
       return {
         likes: r.reactions?.summary?.total_count ?? 0,
-        comments: r.comments?.summary?.total_count ?? 0,
+        comments,
         reposts: r.shares?.count ?? 0,
         views: ins ? (metric(ins, 'post_impressions_unique') ?? metric(ins, 'post_impressions')) : null,
       }
@@ -115,9 +136,9 @@ async function instagram(ids: { id: string; link: string | null; body: string }[
   if (!token) return { followers: null, posts: ids.length, sum: zero(), top: null, error: 'не подключён' }
   return collect(
     ids,
-    async (id) => {
+    async (id, notes) => {
       const r = await get<{ like_count?: number; comments_count?: number }>(FB, `/${id}`, { fields: 'like_count,comments_count' }, token)
-      const ins = await insights(FB, `/${id}/insights`, ['views,shares,reach', 'reach,shares', 'reach'], token)
+      const ins = await insights(FB, `/${id}/insights`, ['views,shares,reach', 'reach,shares', 'reach'], token, notes)
       return {
         likes: r.like_count ?? 0,
         comments: r.comments_count ?? 0,
