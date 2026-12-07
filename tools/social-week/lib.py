@@ -103,40 +103,44 @@ def rows(name, tag, title, items, foot='', bg='linear-gradient(170deg,#0B1030 0%
       f'<div style="position:absolute;left:72px;bottom:72px;font-weight:600;font-size:38px;opacity:.85">{foot}</div>')
 
 # ---- викторины и игры (с 07.12.2026) ----
-def who(name, clues, options, fish=None):
+def who(name, clues, options):
     """КТО Я? Загадка от лица рыбы: 3 подсказки и 3 варианта (А/Б/В), ответ завтра карточкой answer.
-    fish: если дать, справа бледный силуэт — подсказка для тех, кто не угадал по тексту."""
-    cl = ''.join(f'<div style="margin-bottom:22px">«{c}»</div>' for c in clues)
+    Без силуэта и картинки рыбы (владелец: силуэт сразу выдаёт ответ)."""
+    cl = ''.join(f'<div style="margin-bottom:26px">«{c}»</div>' for c in clues)
     op = ''.join(f'<div style="flex:1;background:#fff;color:#0B2B45;border-radius:36px;padding:26px 0;text-align:center"><div style="font-size:34px;opacity:.55">{"АБВ"[i]}</div><div style="font-size:44px">{o}</div></div>' for i, o in enumerate(options))
-    sil = f'<img class=fish src={use(fish)} style="width:560px;right:60px;top:600px;filter:brightness(0);opacity:.25">' if fish else ''
-    return card(name, 'linear-gradient(170deg,#0E4466 0%,#0A6E8C 100%)', HEAD(pillc='#0E4466') + sil +
+    return card(name, 'linear-gradient(170deg,#0E4466 0%,#0A6E8C 100%)', HEAD(pillc='#0E4466') +
       '<div class=tag style="top:200px;background:#FFD23F;color:#0B2B45">КТО Я?</div>'
-      f'<div class=t style="top:330px;font-size:50px;font-weight:800;line-height:1.25">{cl}</div>'
+      f'<div class=t style="top:340px;font-size:58px;font-weight:800;line-height:1.22">{cl}</div>'
       f'<div style="position:absolute;left:72px;right:72px;top:930px;display:flex;gap:20px;font-weight:800">{op}</div>'
       '<div style="position:absolute;left:72px;bottom:72px;font-weight:800;font-size:44px">Пиши букву в комментариях. Ответ завтра</div>')
-def zoom(name, fish, x=50, y=50, scale=4.0, hint='Угадаешь по кусочку?'):
-    """ПО КУСОЧКУ: в круге сильно увеличенный фрагмент рыбы (глаз, плавник, узор). x/y — точка фрагмента в % картинки, scale — увеличение.
-    Ответ завтра карточкой answer. Проверь глазами, что в круге узнаваемая деталь, а не пустой фон."""
+def zoom(name, fish, x=50, y=50, scale=6.0, hint='Угадаешь по кадру?'):
+    """ПО КАДРУ: в круге сильно увеличенный фрагмент рыбы (чешуя, узор, край плавника). x/y — точка фрагмента в % картинки, scale — увеличение 5–7 (сильнее мыльно: картинки рыб ~900 px).
+    Ответ завтра карточкой answer. Проверь глазами: в круге только кусочек (без целой головы, глаза с мордой или целого плавника —
+    по ним рыбу видно сразу, владелец просил так не делать), но и не пустой фон."""
     f = use(fish)
     w, h = Image.open(f'{OUT}/{f}').size
-    W_ = 700 * scale
+    R = 560  # круг; по центру между заголовком и нижней строкой, с воздухом вокруг
+    W_ = R * scale
     return card(name, '#17181B', HEAD(pillc='#17181B') +
-      '<div class=tag style="top:200px;background:#B5E254;color:#17181B">ПО КУСОЧКУ</div>'
+      '<div class=tag style="top:200px;background:#B5E254;color:#17181B">ПО КАДРУ</div>'
       f'<div class=h style="top:290px;font-size:96px">{hint}</div>'
-      '<div style="position:absolute;left:190px;top:520px;width:700px;height:700px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 14px #B5E254">'
-      f'<img src={f} style="position:absolute;width:{W_:.0f}px;left:{350 - W_ * x / 100:.0f}px;top:{350 - W_ * h / w * y / 100:.0f}px"></div>'
-      '<div style="position:absolute;left:72px;bottom:60px;font-weight:800;font-size:40px">Пиши в комментариях. Ответ завтра</div>')
+      f'<div style="position:absolute;left:{(1080 - R) // 2}px;top:600px;width:{R}px;height:{R}px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 12px #B5E254">'
+      f'<img src={f} style="position:absolute;width:{W_:.0f}px;left:{R / 2 - W_ * x / 100:.0f}px;top:{R / 2 - W_ * h / w * y / 100:.0f}px"></div>'
+      '<div style="position:absolute;left:72px;bottom:72px;font-weight:800;font-size:40px">Пиши в комментариях. Ответ завтра</div>')
 def versus(name, title, a, b, foot='Как думаешь? Ответ завтра'):
-    """КТО КОГО: две рыбы друг против друга (кто тяжелее, кого ловят чаще). a, b: (подпись, рыба). Ответ с числами из базы завтра карточкой rows или answer."""
-    fa, fb = use(a[1]), use(b[1])
+    """КТО КОГО: две рыбы друг против друга (кто тяжелее, кого ловят чаще). a, b: (подпись, рыба). Ответ с числами из базы завтра карточкой rows или answer.
+    Рыбы одна под другой, VS ровно по центру между ними."""
+    def one(label, fish):
+        return (f'<div style="display:flex;flex-direction:column;align-items:center;gap:6px">'
+                f'<img src={use(fish)} style="height:210px;max-width:860px;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))">'
+                f'<div style="font-weight:800;font-size:56px">{label}</div></div>')
     return card(name, 'linear-gradient(170deg,#FC5200 0%,#C7430B 100%)', HEAD(pillc='#C7430B') +
       '<div class=tag style="top:200px;background:#17181B;color:#fff">КТО КОГО</div>'
       f'<div class=h style="top:290px;font-size:96px">{title}</div>'
-      f'<img class=fish src={fa} style="width:600px;left:50px;top:540px;transform:rotate(-6deg);filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))">'
-      f'<div style="position:absolute;left:72px;top:800px;font-weight:800;font-size:56px">{a[0]}</div>'
-      '<div style="position:absolute;left:470px;top:840px;width:140px;height:140px;border-radius:50%;background:#17181B;font-weight:800;font-size:56px;display:flex;align-items:center;justify-content:center">VS</div>'
-      f'<img class=fish src={fb} style="width:600px;right:50px;top:930px;transform:scaleX(-1) rotate(-6deg);filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))">'
-      f'<div style="position:absolute;right:72px;top:1150px;font-weight:800;font-size:56px;text-align:right">{b[0]}</div>'
+      '<div style="position:absolute;left:72px;right:72px;top:450px;bottom:150px;display:flex;flex-direction:column;align-items:center;justify-content:space-between">'
+      + one(*a) +
+      '<div style="width:120px;height:120px;flex:none;border-radius:50%;background:#17181B;font-weight:800;font-size:50px;display:flex;align-items:center;justify-content:center">VS</div>'
+      + one(*b) + '</div>'
       f'<div style="position:absolute;left:72px;bottom:60px;font-weight:800;font-size:40px">{foot}</div>')
 def you_are(name, title, pairs, foot='Отметь друга, пусть узнает свою'):
     """КАКАЯ ТЫ РЫБА: шуточная таблица (месяц рождения → рыба и черта характера). pairs: 12 пар (ключ, текст).

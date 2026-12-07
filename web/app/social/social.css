@@ -515,3 +515,184 @@
   max-width: 360px;
   margin: 0;
 }
+
+/* ---- layout and polish (07.12.2026) ---- */
+/* Phone: the month header stays on top while scrolling the day's posts. */
+.sc-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--sc-bg);
+  margin: 0 -16px;
+  padding: max(8px, env(safe-area-inset-top)) 16px 6px;
+}
+.sc {
+  padding-top: 0;
+}
+.sc-chips {
+  display: none;
+}
+.sc .sc-day,
+.sc .sc-event {
+  transition: background-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc .sc-day:active,
+.sc .sc-event:active {
+  background: var(--sc-fill);
+}
+.sc button:focus-visible,
+.sc a:focus-visible,
+.sc input:focus-visible,
+.sc textarea:focus-visible {
+  outline: 2px solid var(--sc-blue);
+  outline-offset: 2px;
+}
+.sc-thumb {
+  height: 65px;
+  background: var(--sc-fill);
+}
+.sc-media {
+  aspect-ratio: 4 / 5;
+}
+@media (hover: hover) {
+  .sc .sc-day:hover,
+  .sc .sc-event:hover {
+    background: var(--sc-fill);
+  }
+  .sc .sc-btn:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+}
+
+/* Computer: month on the left with the posts written in the days, the chosen day on the right. */
+@media (min-width: 960px) {
+  .sc {
+    max-width: 1240px;
+    padding: 0 32px 40px;
+  }
+  .sc-top {
+    margin: 0 -32px;
+    padding: 20px 32px 8px;
+  }
+  .sc-month {
+    font-size: 30px;
+  }
+  .sc-summary {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font-size: 15px;
+  }
+  .sc .sc-make {
+    width: auto;
+  }
+  .sc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+  .sc .sc-day {
+    align-items: stretch;
+    min-height: 112px;
+    padding: 6px 6px 8px;
+    gap: 3px;
+  }
+  .sc-num {
+    align-self: flex-end;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .sc-dots {
+    display: none;
+  }
+  .sc-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .sc-chip {
+    font-size: 11px;
+    line-height: 16px;
+    padding: 0 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    background: var(--sc-fill);
+    color: var(--sc-sub);
+  }
+  .sc-chip.st-approved {
+    background: color-mix(in srgb, var(--sc-blue) 16%, transparent);
+    color: var(--sc-blue);
+  }
+  .sc-chip.st-published {
+    background: color-mix(in srgb, var(--sc-green) 16%, transparent);
+    color: #248a3d;
+  }
+  .sc-chip.st-changes,
+  .sc-chip.st-reminded {
+    background: color-mix(in srgb, var(--sc-orange) 16%, transparent);
+    color: #c93400;
+  }
+  .sc-chip.st-cancelled,
+  .sc-chip.st-expired,
+  .sc-chip.st-failed {
+    color: var(--sc-red);
+    text-decoration: line-through;
+  }
+  .sc-more {
+    font-size: 11px;
+    color: var(--sc-sub);
+    text-align: left;
+    padding-left: 5px;
+  }
+  .sc-agenda {
+    position: sticky;
+    top: 76px;
+    margin-top: 0;
+    border-top: 0;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: var(--sc-fill);
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+  }
+  .sc-agenda .sc-event {
+    border-bottom-color: var(--sc-line);
+  }
+  @media (hover: hover) {
+    .sc-agenda .sc-event:hover {
+      background: var(--sc-bg);
+    }
+  }
+  /* The post opens as a window in the middle, not a sheet from the bottom. */
+  .sc-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .sc-sheet {
+    max-width: 560px;
+    border-radius: 18px;
+    padding: 20px 24px 24px;
+    max-height: calc(100dvh - 48px);
+  }
+  .sc-grab {
+    display: none;
+  }
+}
+@media (min-width: 960px) and (prefers-color-scheme: dark) {
+  .sc-chip.st-published {
+    color: var(--sc-green);
+  }
+  .sc-chip.st-changes,
+  .sc-chip.st-reminded {
+    color: var(--sc-orange);
+  }
+}

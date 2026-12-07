@@ -44,7 +44,7 @@ export async function loadCalendar(admin: Admin, now = new Date()): Promise<Cale
   const to = new Date(now.getTime() + 70 * 86_400_000).toISOString()
   const { data } = await admin
     .from('social_posts')
-    .select('*')
+    .select('id,platforms,kind,scheduled_at,status,body,captions,media,feedback,tg_message_id')
     .gte('scheduled_at', from)
     .lt('scheduled_at', to)
     .order('scheduled_at')
