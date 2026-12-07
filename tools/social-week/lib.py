@@ -107,10 +107,11 @@ def choose(name, title, a, b, foot='Пиши свой вариант в комм
       f'<div style="background:#fff;color:#17181B;border-radius:40px;padding:36px 44px"><div style="font-weight:800;font-size:80px">{a[0]}</div><div style="font-weight:600;font-size:40px;opacity:.7">{a[1]}</div></div>'
       f'<div style="background:#17181B;color:#fff;border-radius:40px;padding:36px 44px"><div style="font-weight:800;font-size:80px">{b[0]}</div><div style="font-weight:600;font-size:40px;opacity:.7">{b[1]}</div></div></div>'
       f'<div style="position:absolute;left:72px;bottom:72px;font-weight:800;font-size:44px">{foot}</div>')
-def rows(name, tag, title, items, foot='', bg='linear-gradient(170deg,#0B1030 0%,#1B2A6B 100%)'):
-    rh = ''.join(f'<div style="display:flex;align-items:baseline;gap:32px;height:150px"><div style="font-weight:800;font-size:104px;width:330px;flex:none;white-space:nowrap;color:{"#B5E254" if i==0 else "#fff"}">{n}</div><div style="font-weight:700;font-size:44px;flex:1">{l}</div></div>' for i,(n,l) in enumerate(items))
+def rows(name, tag, title, items, foot='', bg='linear-gradient(170deg,#0B1030 0%,#1B2A6B 100%)', accent='#4CC9F0'):
+    # Один акцент на карточку (владелец 07.12.2026): плашка и выделенные числа одного цвета, без третьего.
+    rh = ''.join(f'<div style="display:flex;align-items:baseline;gap:32px;height:150px"><div style="font-weight:800;font-size:104px;width:330px;flex:none;white-space:nowrap;color:{accent if i==0 else "#fff"}">{n}</div><div style="font-weight:700;font-size:44px;flex:1">{l}</div></div>' for i,(n,l) in enumerate(items))
     return card(name, bg, HEAD(pillc='#0B1030') +
-      f'<div class=tag style="top:200px;background:#4CC9F0;color:#0B1030">{tag}</div>'
+      f'<div class=tag style="top:200px;background:{accent};color:#0B1030">{tag}</div>'
       f'<div class=h style="top:290px;font-size:96px">{title}</div>'
       f'<div style="position:absolute;left:72px;right:72px;top:560px">{rh}</div>'
       f'<div style="position:absolute;left:72px;bottom:72px;font-weight:600;font-size:38px;opacity:.85">{foot}</div>')

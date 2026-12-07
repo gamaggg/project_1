@@ -199,7 +199,18 @@ async function handleGET(req: Request) {
     .lte('scheduled_at', new Date(previewUntil).toISOString())
     .order('scheduled_at')
     .limit(PREVIEW_BATCH)
-  for (const row of soon ?? []) {
+  // A post may ask for its preview earlier: captions._preview_at (ISO). The New Year post at 00:00 comes at 11:00 on
+  // 31.12, so the owner accepts it by day and its numbers are filled then (07.12.2026).
+  const { data: early } = await admin
+    .from('social_posts')
+    .select('*')
+    .eq('status', 'draft')
+    .gt('scheduled_at', now.toISOString())
+    .lte('captions->>_preview_at', now.toISOString())
+    .order('scheduled_at')
+    .limit(PREVIEW_BATCH)
+  const previews = [...(soon ?? []), ...(early ?? []).filter((e) => !(soon ?? []).some((s) => s.id === e.id))]
+  for (const row of previews) {
     let p = readPost(row)
     try {
       p = await fillLive(admin, p) // {catches_total}, {to_2000} … become the real numbers now
