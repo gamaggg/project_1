@@ -291,23 +291,43 @@ export function useClanChat(clanId: number | null) {
   })
 }
 
+async function fetchClanChatSummary(clanId: number): Promise<ClanChatSummary | null> {
+  const supabase = createClient()
+  const { data, error } = await supabase.rpc('get_clan_chat_summary', { p_clan_id: clanId })
+  if (error) throw error
+  if (!data) return null
+  const r = data as { unread?: number; last?: { id: number; body: string; created_at: string; author: string; mine: boolean } | null }
+  return {
+    unread: r.unread ?? 0,
+    last: r.last ? { id: r.last.id, body: r.last.body, createdAt: r.last.created_at, author: r.last.author, mine: !!r.last.mine } : null,
+  }
+}
+
 export function useClanChatSummary(clanId: number | null) {
   return useQuery({
     queryKey: ['clan-chat-summary', clanId],
     enabled: !!clanId,
     staleTime: 30_000,
-    queryFn: async (): Promise<ClanChatSummary | null> => {
-      const supabase = createClient()
-      const { data, error } = await supabase.rpc('get_clan_chat_summary', { p_clan_id: clanId! })
-      if (error) throw error
-      if (!data) return null
-      const r = data as { unread?: number; last?: { id: number; body: string; created_at: string; author: string; mine: boolean } | null }
-      return {
-        unread: r.unread ?? 0,
-        last: r.last ? { id: r.last.id, body: r.last.body, createdAt: r.last.created_at, author: r.last.author, mine: !!r.last.mine } : null,
-      }
-    },
+    queryFn: () => fetchClanChatSummary(clanId!),
   })
+}
+
+// The same summaries for several clans at once (a player is in one clan per
+// city): same cache keys, so opening any of those chats clears its badge here
+// too. Returns unread counts by clan id.
+export function useClanChatUnreadByClan(clanIds: number[]): Record<number, number> {
+  const results = useQueries({
+    queries: clanIds.map((clanId) => ({
+      queryKey: ['clan-chat-summary', clanId],
+      staleTime: 30_000,
+      queryFn: () => fetchClanChatSummary(clanId),
+    })),
+  })
+  const out: Record<number, number> = {}
+  clanIds.forEach((id, i) => {
+    out[id] = results[i]?.data?.unread ?? 0
+  })
+  return out
 }
 
 // post_clan_message never raises for a rejected text — like post_comment,
@@ -378,29 +398,32 @@ export function useMarkClanChatRead() {
   })
 }
 
-// One channel per clan the player is in, for the app's whole session: a new
-// message refreshes the open chat and the unread badges on the clan and
-// profile cards. Row-level security keeps it to that clan's members.
-// Deletions can't be filtered by clan (their payload carries only the id),
-// so any deletion refreshes — they're rare.
-export function useClanChatLive(clanId: number | null) {
+// One channel per clan the player is in (every city, not only the chosen
+// one), for the app's whole session: a new message refreshes the open chat and
+// the unread badges on the clan and profile cards. Row-level security keeps
+// each to that clan's members. Deletions can't be filtered by clan (their
+// payload carries only the id), so any deletion refreshes — they're rare.
+export function useClanChatLive(clanIds: number[]) {
   const queryClient = useQueryClient()
+  const key = [...new Set(clanIds)].sort((x, y) => x - y).join(',')
   useEffect(() => {
-    if (!clanId) return
+    if (!key) return
     const supabase = createClient()
-    const refresh = () => {
-      queryClient.invalidateQueries({ queryKey: ['clan-chat', clanId] })
-      queryClient.invalidateQueries({ queryKey: ['clan-chat-summary', clanId] })
-    }
-    const channel = supabase
-      .channel(`clan-chat:${clanId}`)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'clan_messages', filter: `clan_id=eq.${clanId}` }, refresh)
-      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'clan_messages' }, refresh)
-      .subscribe()
+    const channels = key.split(',').map(Number).map((clanId) => {
+      const refresh = () => {
+        queryClient.invalidateQueries({ queryKey: ['clan-chat', clanId] })
+        queryClient.invalidateQueries({ queryKey: ['clan-chat-summary', clanId] })
+      }
+      return supabase
+        .channel(`clan-chat:${clanId}`)
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'clan_messages', filter: `clan_id=eq.${clanId}` }, refresh)
+        .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'clan_messages' }, refresh)
+        .subscribe()
+    })
     return () => {
-      supabase.removeChannel(channel)
+      channels.forEach((c) => supabase.removeChannel(c))
     }
-  }, [clanId, queryClient])
+  }, [key, queryClient])
 }
 
 export function useMyClanInvites(enabled: boolean) {

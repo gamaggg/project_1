@@ -27,6 +27,7 @@ import {
   useSetTelegramNotifications,
   useCreateTelegramLink,
   useClanChatSummary,
+  useClanChatUnreadByClan,
   useMyClans,
   useGeoToday,
   useSharedPartnerPoints,
@@ -565,6 +566,9 @@ export function ProfileScreen({
   const otherClans = myClans
     .filter((c) => c.clanId !== profile?.clanId && c.city !== profile?.city)
     .sort((a, b) => cityOrder.indexOf(a.city) - cityOrder.indexOf(b.city))
+  // Unread chat in the other cities' clans too: someone in several clans sees a
+  // message next door without switching city.
+  const otherClansUnread = useClanChatUnreadByClan(otherClans.map((c) => c.clanId))
   const duoCount = 1 + otherClans.length + (geoCardShown || geoCardPending ? 1 : 0)
   const duoWide = (i: number) => duoCount % 2 === 1 && i === duoCount - 1
   const { data: reports = [] } = useReports()
@@ -812,6 +816,14 @@ export function ProfileScreen({
             <span className="profile-clan-name">{c.name}</span>
             <span className="profile-clan-role">{CLAN_ROLE_LABEL[c.role] ?? CLAN_ROLE_LABEL.member}</span>
           </span>
+          {(otherClansUnread[c.clanId] ?? 0) > 0 && (
+            <span className="profile-clan-unread" aria-label={tn('profile.unreadChat', { count: otherClansUnread[c.clanId] })}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z" />
+              </svg>
+              {otherClansUnread[c.clanId] > 99 ? '99+' : otherClansUnread[c.clanId]}
+            </span>
+          )}
           <span className="profile-cta-arrow" style={{ position: 'static' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 5l7 7-7 7" />

@@ -30,7 +30,8 @@ import {
   logChallengeEvent,
   useClan,
   useClanChatLive,
-  useClanChatSummary,
+  useClanChatUnreadByClan,
+  useMyClans,
   useClaimReferral,
   useSetSignupSource,
   useSubmitGeoGuess,
@@ -342,11 +343,15 @@ export function FishZoneApp() {
   useEffect(() => {
     track('app_open', { tg: insideTelegram() })
   }, [])
-  // Your clan's chat, live for the whole session — keeps the unread badges
-  // on the clan and profile cards (and an open chat) current.
-  useClanChatLive(myProfile?.clanId ?? null)
-  // Only clan members make this request — it feeds the profile tab's badge.
-  const { data: clanChatSummary } = useClanChatSummary(myProfile?.clanId ?? null)
+  // Your clans' chats (this city's and the other cities'), live for the whole
+  // session — keeps the unread badges on the clan and profile cards (and an
+  // open chat) current. The profile tab's badge counts all of them, so a
+  // message in another city's clan shows without switching city.
+  const { data: myClans = [] } = useMyClans(myProfile ? (user?.id ?? null) : null)
+  const myClanIds = [...new Set([...(myProfile?.clanId ? [myProfile.clanId] : []), ...myClans.map((c) => c.clanId)])]
+  useClanChatLive(myClanIds)
+  const clanUnreadByClan = useClanChatUnreadByClan(myClanIds)
+  const clanChatUnreadTotal = myClanIds.reduce((sum, id) => sum + (clanUnreadByClan[id] ?? 0), 0)
   const shopRewards = useShopRewardsCount()
 
   // Rare screens live in their own chunks (see lazyScreens) — fetched once
@@ -2714,7 +2719,7 @@ export function FishZoneApp() {
           onPlus={handlePlus}
           plusPending={locating}
           unreadCount={unreadCount}
-          clanChatUnread={clanChatSummary?.unread ?? 0}
+          clanChatUnread={clanChatUnreadTotal}
           shopRewards={myProfile?.onboardingCompleted ? shopRewards.total : 0}
         />
       )}
