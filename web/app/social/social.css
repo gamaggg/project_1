@@ -769,3 +769,30 @@
 .sc-actions .sc-btn-primary + .sc-btn-danger:last-child {
   grid-column: 1 / -1;
 }
+
+/* «Выбрать дни»: picked days and the bar with one «Принять» */
+.sc-day.is-picked .sc-num {
+  background: var(--sc-blue);
+  color: #fff;
+  font-weight: 600;
+}
+.sc .sc-link.is-on {
+  color: var(--sc-red);
+}
+.sc-pickbar {
+  position: sticky;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sc-fill);
+  font-size: 14px;
+}
+.sc-pickbar p {
+  margin: 0;
+}

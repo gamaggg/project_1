@@ -95,6 +95,9 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
   const [showHidden, setShowHidden] = useState(false)
   const [busy, setBusy] = useState(false)
   const [toast, setToast] = useState('')
+  // «Выбрать дни»: several days picked in the grid, accepted with one button.
+  const [picking, setPicking] = useState(false)
+  const [picked, setPicked] = useState<string[]>([])
 
   const visible = useMemo(() => (showHidden ? posts : posts.filter((p) => !HIDDEN.includes(p.status))), [posts, showHidden])
   const byDay = useMemo(() => {
@@ -239,6 +242,17 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
   const waitingToday = dayPosts.filter((p) => WAITING.includes(p.status)).length
   const [y, m] = month.split('-').map(Number)
   const today = todayKey()
+  const waitingIn = (k: string) => (byDay.get(k) ?? []).filter((p) => WAITING.includes(p.status)).length
+  const pickedWaiting = picked.reduce((n, k) => n + waitingIn(k), 0)
+  const stopPicking = () => {
+    setPicking(false)
+    setPicked([])
+  }
+  async function approvePicked() {
+    if (!pickedWaiting) return
+    if (!window.confirm(`Принять ${pickedWaiting} ${plural(pickedWaiting, 'пост', 'поста', 'постов')} за ${picked.length} ${plural(picked.length, 'день', 'дня', 'дней')}?`)) return
+    if (await act({ action: 'approveDays', days: picked }, 'Принято')) stopPicking()
+  }
   const waiting = posts.filter((p) => WAITING.includes(p.status) && p.at >= new Date().toISOString())
   const firstWaiting = waiting.length ? dayKey(waiting[0].at) : null
   // «Сделать посты»: the shown month has days after the last ready one, and it is not past or too far ahead.
@@ -268,6 +282,9 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
           </button>
         </div>
         <div className="sc-tools">
+          <button className={`sc-link${picking ? ' is-on' : ''}`} onClick={() => (picking ? stopPicking() : setPicking(true))}>
+            {picking ? 'Отмена' : 'Выбрать дни'}
+          </button>
           <button className="sc-link" onClick={goToday}>
             Сегодня
           </button>
@@ -351,7 +368,7 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
                 other && 'is-other',
                 k === today && 'is-today',
                 lastDay && k > lastDay && k >= today && !other && 'is-empty',
-                k === selected && 'is-sel',
+                picking ? picked.includes(k) && 'is-picked' : k === selected && 'is-sel',
               ]
                 .filter(Boolean)
                 .join(' ')
@@ -360,6 +377,10 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
                   key={k}
                   className={cls}
                   onClick={() => {
+                    if (picking) {
+                      setPicked((old) => (old.includes(k) ? old.filter((x) => x !== k) : [...old, k].sort()))
+                      return
+                    }
                     setSelected(k)
                     if (other) setMonth(k.slice(0, 7))
                   }}
@@ -382,6 +403,18 @@ export function SocialCalendar({ initial, initialRequest }: { initial: CalendarP
               )
             })}
           </div>
+          {picking && (
+            <div className="sc-pickbar">
+              <p>
+                {picked.length
+                  ? `Выбрано: ${picked.length} ${plural(picked.length, 'день', 'дня', 'дней')}, ждут решения: ${pickedWaiting}`
+                  : 'Нажимай на дни, которые хочешь принять'}
+              </p>
+              <button className="sc-btn sc-btn-primary sc-btn-sm" disabled={busy || !pickedWaiting} onClick={approvePicked}>
+                Принять ({pickedWaiting})
+              </button>
+            </div>
+          )}
           <div className="sc-legend">
             {LEGEND.map(([st, label]) => (
               <span key={st}>
@@ -883,4 +916,12 @@ function PostSheet({
       </div>
     </div>
   )
+}
+
+function plural(n: number, one: string, few: string, many: string) {
+  const a = n % 10
+  const b = n % 100
+  if (a === 1 && b !== 11) return one
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few
+  return many
 }

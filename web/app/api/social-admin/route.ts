@@ -11,13 +11,14 @@ import { requestState, requestUntil } from '@/lib/weekPlan'
 //   change:  draft/sent/approved/changes → changes + feedback (the Mac rewrites it and sends a new preview, EDITS.md)
 //   move:    draft/sent/approved → new time (sent goes back to draft so the new time gets a fresh preview)
 //   approveDay: every draft/sent post of one Batumi day → approved
+//   approveDays: the same for several picked days (days, up to 62)
 //   approveMany / cancelMany: the same picture going to several networks, decided once (ids, up to 30)
 //   changeMany: one change for all of them; captions._group ties them so the Mac redoes the picture once and every text (EDITS.md)
 //   requestPosts: ask the Mac for posts up to a Batumi day (lib/weekPlan.ts requestUntil, «Сделать посты»)
 // A post already previewed in Telegram gets its preview updated there too.
 const nowIso = () => new Date().toISOString()
 
-type Body = { action?: string; id?: number; ids?: number[]; text?: string; at?: string; day?: string; until?: string }
+type Body = { action?: string; id?: number; ids?: number[]; text?: string; at?: string; day?: string; days?: string[]; until?: string }
 
 async function handleGET() {
   const { admin } = await ownerAdmin()
@@ -75,6 +76,25 @@ async function handlePOST(req: Request) {
       .gte('scheduled_at', from.toISOString())
       .lt('scheduled_at', to.toISOString())
     const n = await decideRows(rows ?? [], 'approved')
+    return NextResponse.json({ ok: true, count: n, posts: await loadCalendar(admin) })
+  }
+
+  // Several Batumi days picked in the calendar («Выбрать дни»), up to two months.
+  if (b.action === 'approveDays') {
+    const days = Array.isArray(b.days) ? [...new Set(b.days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))))].slice(0, 62) : []
+    if (!days.length) return fail('Не выбраны дни')
+    let n = 0
+    for (const day of days) {
+      const from = new Date(`${day}T00:00:00+04:00`)
+      const to = new Date(from.getTime() + 86_400_000)
+      const { data: rows } = await admin
+        .from('social_posts')
+        .select('*')
+        .in('status', ['draft', 'sent'])
+        .gte('scheduled_at', from.toISOString())
+        .lt('scheduled_at', to.toISOString())
+      n += await decideRows(rows ?? [], 'approved')
+    }
     return NextResponse.json({ ok: true, count: n, posts: await loadCalendar(admin) })
   }
 
