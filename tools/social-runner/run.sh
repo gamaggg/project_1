@@ -88,15 +88,15 @@ if [ "$REELS" -gt 0 ]; then
   run_claude reels "Обработай очередь монтажа роликов RANGE. Прочитай и выполни runbook: $PROJECT/tools/reels-lab/QUEUE.md. Используй Supabase MCP, проект yhgdcdkfkerzuhnzjzrz (таблица video_jobs). Ничего не публикуй, не делай git commit/push, не создавай задач и расписаний, секреты не вводи. Отвечай по-русски."
 fi
 # неделя: один проход = одна неделя постов. Заявка «до даты» из календаря (/social) идёт несколькими проходами.
-# Защита лимитов: между проходами 10 минут (07.12.2026, было 2 часа: проход длится ~4 мин, месяц ждал 8–10 ч) и не больше 8 проходов за сутки. Если проход упал, не отметив
+# Защита лимитов: между проходами 10 минут (07.12.2026, было 2 часа: проход длится ~4 мин, месяц ждал 8–10 ч) и не больше 16 проходов за сутки (08.12.2026, было 8: месяц не влезал в сутки). Если проход упал, не отметив
 # заявку 'working', раннер не перезапускает дорогой проход каждые 2 минуты (зависшую 'working' бот снимет через 3 часа).
 WEEK_MARK="$WORKDIR/.week-started"
 WEEK_RUNS="$WORKDIR/.week-runs"
 if [ "$WEEK" -gt 0 ] && [ -n "$(find "$WEEK_MARK" -mmin -10 2>/dev/null)" ]; then
   WEEK=0
 fi
-if [ "$WEEK" -gt 0 ] && [ "$(awk -v t=$(( $(date +%s) - 86400 )) '$1 ~ /^[0-9]+$/ && $1 > t' "$WEEK_RUNS" 2>/dev/null | wc -l)" -ge 8 ]; then
-  [ -z "$(find "$WEEK_MARK" -mmin -240 2>/dev/null)" ] && log "week paused: 8 passes in 24h" && touch "$WEEK_MARK"
+if [ "$WEEK" -gt 0 ] && [ "$(awk -v t=$(( $(date +%s) - 86400 )) '$1 ~ /^[0-9]+$/ && $1 > t' "$WEEK_RUNS" 2>/dev/null | wc -l)" -ge 16 ]; then
+  [ -z "$(find "$WEEK_MARK" -mmin -240 2>/dev/null)" ] && log "week paused: 16 passes in 24h" && touch "$WEEK_MARK"
   WEEK=0
 fi
 if [ "$WEEK" -gt 0 ]; then
