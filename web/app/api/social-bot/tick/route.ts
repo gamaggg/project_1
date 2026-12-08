@@ -257,6 +257,18 @@ async function handleGET(req: Request) {
   // Friday reminder about the next week and the «done» message from the Mac.
   await weekTick(admin, chatId).catch((e) => report.errors.push(`week: ${String(e).slice(0, 200)}`))
 
+  // Reminders to the owner (08.12.2026): social_requests rows named 'remind:<anything>', token = the text, expires_at = when.
+  // Sent once and deleted; Claude puts them in when the owner asks «напомни мне в тг …».
+  try {
+    const { data: reminders } = await admin.from('social_requests').select('name,token').like('name', 'remind:%').lte('expires_at', now.toISOString()).limit(5)
+    for (const r of reminders ?? []) {
+      const { data: gone } = await admin.from('social_requests').delete().eq('name', r.name).select('name')
+      if (gone?.length) await tg('sendMessage', { chat_id: chatId, text: `⏰ ${r.token}` })
+    }
+  } catch (e) {
+    report.errors.push(`remind: ${String(e).slice(0, 200)}`)
+  }
+
   // 5. Finished videos from the owner's own footage (video_jobs) go back to him with the caption and the buttons.
   try {
     await sendReadyJobs(admin, chatId)
