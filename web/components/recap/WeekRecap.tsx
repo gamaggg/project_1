@@ -3,7 +3,7 @@
 import { useHideAllStickers } from '@/components/app-shell/StickerStack'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { RecapSlide, SLIDE_BG, SLIDE_H, SLIDE_W } from '@/components/recap/RecapSlide'
+import { ENTRANCE_MS, RecapSlide, SLIDE_BG, SLIDE_H, SLIDE_W } from '@/components/recap/RecapSlide'
 import { useAuth } from '@/components/providers/AuthProvider'
 import { useCityWeekRecap } from '@/lib/supabase/queries'
 import { recapSlides, sizedPhoto, type SlideId, type WeekRecap } from '@/lib/recap'
@@ -14,7 +14,8 @@ import { useI18n } from '@/lib/i18n'
 import type { TKey } from '@/lib/i18n/core'
 import type { CityId } from '@/lib/data/city'
 
-const SLIDE_MS = 6000
+// 6.5 s a slide: 2.4 s for it to come in (ENTRANCE_MS), the rest to read it.
+const SLIDE_MS = 6500
 // The hidden week is kept per city (since 02.11): hiding Batumi's week
 // leaves Moscow's. The old city-less keys (range:recap-hidden, recap_hidden)
 // are no longer read — someone who hid last week's sticker sees it once more.
@@ -159,7 +160,7 @@ export function RecapBanner({ city, onFindFree }: { city: CityId; onFindFree: ()
 
 // The story player: progress bars on top, a slide every six seconds, tap
 // the left third to go back and anywhere else to go on, hold to pause.
-function RecapPlayer({ city, data, onClose, onFindFree }: { city: CityId; data: WeekRecap; onClose: () => void; onFindFree: () => void }) {
+export function RecapPlayer({ city, data, onClose, onFindFree }: { city: CityId; data: WeekRecap; onClose: () => void; onFindFree: () => void }) {
   const { t, lang } = useI18n()
   const { user } = useAuth()
   const slides = recapSlides(data)
@@ -200,8 +201,8 @@ function RecapPlayer({ city, data, onClose, onFindFree }: { city: CityId; data: 
   // One clock for the whole player: the bar fills, numbers count up, and
   // at the end of a slide the next one starts (the last one just stays).
   // The bar is moved straight on its element — as state it re-rendered the
-  // whole slide every frame for the full 6 seconds; now the slide renders
-  // only while its numbers count up (the first ~1.1 s).
+  // whole slide every frame for the full slide; now the slide renders
+  // only while it comes in (the first ENTRANCE_MS).
   useEffect(() => {
     let raf = 0
     let last = performance.now()
@@ -212,7 +213,7 @@ function RecapPlayer({ city, data, onClose, onFindFree }: { city: CityId; data: 
         elapsed.current += dt
         const p = Math.min(1, elapsed.current / SLIDE_MS)
         if (barRef.current) barRef.current.style.transform = `scaleX(${p})`
-        setAnim(reduced ? 1 : Math.min(1, elapsed.current / 1100))
+        setAnim(reduced ? 1 : Math.min(1, elapsed.current / ENTRANCE_MS))
         if (p >= 1 && indexRef.current < slides.length - 1) {
           step(1)
           return

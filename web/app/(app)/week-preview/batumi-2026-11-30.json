@@ -1,0 +1,388 @@
+{
+ "me": {
+  "best": {
+   "species": "Морской бычок",
+   "length_cm": null,
+   "photo_url": "https://photos.catchrange.com/catch-photos/a44d3028-7f05-418e-82b8-84da341bd7ed/1796505151491.jpg",
+   "weight_kg": null
+  },
+  "name": "catchntravel",
+  "place": 2,
+  "catches": 12,
+  "species": 2,
+  "captures": 2,
+  "avatar_url": "https://photos.catchrange.com/avatars/a44d3028-7f05-418e-82b8-84da341bd7ed/1792245246577.jpg"
+ },
+ "prev": {
+  "anglers": 14,
+  "catches": 191,
+  "captures": 20
+ },
+ "hours": [
+  12,
+  6,
+  0,
+  0,
+  0,
+  0,
+  1,
+  2,
+  3,
+  2,
+  4,
+  1,
+  1,
+  9,
+  2,
+  7,
+  2,
+  9,
+  3,
+  0,
+  0,
+  8,
+  8,
+  4
+ ],
+ "angler": {
+  "name": "AxeLn",
+  "catches": 27,
+  "user_id": "57fd30c8-5dd3-4086-8ec1-04cbc76ae178",
+  "captures": 0,
+  "avatar_url": "https://photos.catchrange.com/avatars/57fd30c8-5dd3-4086-8ec1-04cbc76ae178/1791371995544.jpg"
+ },
+ "sector": {
+  "kind": "sea",
+  "catches": 39,
+  "territory_id": "B1173"
+ },
+ "trophy": {
+  "name": "istepkin630",
+  "species": "Сарган",
+  "user_id": "f7ffa327-7193-4081-81eb-0409c7463ab2",
+  "catch_id": 2599,
+  "length_cm": 40,
+  "photo_url": "https://photos.catchrange.com/catch-photos/f7ffa327-7193-4081-81eb-0409c7463ab2/1796538915833.jpg",
+  "weight_kg": null,
+  "avatar_url": "https://photos.catchrange.com/avatars/f7ffa327-7193-4081-81eb-0409c7463ab2/1794405933910.jpg",
+  "territory_id": "B1172"
+ },
+ "anglers": 9,
+ "catches": 84,
+ "captures": 8,
+ "week_end": "2026-12-06",
+ "weekdays": [
+  0,
+  0,
+  38,
+  22,
+  0,
+  0,
+  24
+ ],
+ "contested": {
+  "changes": 3,
+  "territory_id": "B1173"
+ },
+ "week_start": "2026-11-30",
+ "new_players": 4,
+ "top_species": [
+  {
+   "key": "barabulya",
+   "name": "Барабуля",
+   "count": 20,
+   "photo_url": "https://photos.catchrange.com/catch-photos/f7ffa327-7193-4081-81eb-0409c7463ab2/1796565305229.jpg"
+  },
+  {
+   "key": "morskoy_bychok",
+   "name": "Морской бычок",
+   "count": 20,
+   "photo_url": "https://photos.catchrange.com/catch-photos/57fd30c8-5dd3-4086-8ec1-04cbc76ae178/1796556849449.jpg"
+  },
+  {
+   "key": "morskoy_karas",
+   "name": "Морской карась",
+   "count": 13,
+   "photo_url": "https://photos.catchrange.com/catch-photos/57fd30c8-5dd3-4086-8ec1-04cbc76ae178/1796246627869.jpg"
+  }
+ ],
+ "more": {
+  "map": [
+   {
+    "n": 39,
+    "id": "B1173",
+    "lat": 41.651261,
+    "lng": 41.646875,
+    "claimed": true
+   },
+   {
+    "n": 14,
+    "id": "B0886",
+    "lat": 41.640469,
+    "lng": 41.609381,
+    "claimed": true
+   },
+   {
+    "n": 9,
+    "id": "B1079",
+    "lat": 41.656657,
+    "lng": 41.634377,
+    "claimed": false
+   },
+   {
+    "n": 8,
+    "id": "B1126",
+    "lat": 41.653959,
+    "lng": 41.640626,
+    "claimed": false
+   },
+   {
+    "n": 5,
+    "id": "B1172",
+    "lat": 41.645865,
+    "lng": 41.646875,
+    "claimed": true
+   },
+   {
+    "n": 3,
+    "id": "B1413",
+    "lat": 41.664751,
+    "lng": 41.678121,
+    "claimed": false
+   },
+   {
+    "n": 2,
+    "id": "B0838",
+    "lat": 41.637771,
+    "lng": 41.603132,
+    "claimed": true
+   },
+   {
+    "n": 2,
+    "id": "B0935",
+    "lat": 41.648563,
+    "lng": 41.61563,
+    "claimed": true
+   },
+   {
+    "n": 1,
+    "id": "B0885",
+    "lat": 41.635073,
+    "lng": 41.609381,
+    "claimed": true
+   },
+   {
+    "n": 1,
+    "id": "B0934",
+    "lat": 41.643167,
+    "lng": 41.61563,
+    "claimed": false
+   }
+  ],
+  "race": [
+   {
+    "days": [
+     0,
+     0,
+     9,
+     15,
+     0,
+     0,
+     3
+    ],
+    "name": "AxeLn",
+    "user_id": "57fd30c8-5dd3-4086-8ec1-04cbc76ae178",
+    "avatar_url": "https://photos.catchrange.com/avatars/57fd30c8-5dd3-4086-8ec1-04cbc76ae178/1791371995544.jpg"
+   },
+   {
+    "days": [
+     0,
+     0,
+     5,
+     5,
+     0,
+     0,
+     14
+    ],
+    "name": "istepkin630",
+    "user_id": "f7ffa327-7193-4081-81eb-0409c7463ab2",
+    "avatar_url": "https://photos.catchrange.com/avatars/f7ffa327-7193-4081-81eb-0409c7463ab2/1794405933910.jpg"
+   },
+   {
+    "days": [
+     0,
+     0,
+     8,
+     0,
+     0,
+     0,
+     4
+    ],
+    "name": "catchntravel",
+    "user_id": "a44d3028-7f05-418e-82b8-84da341bd7ed",
+    "avatar_url": "https://photos.catchrange.com/avatars/a44d3028-7f05-418e-82b8-84da341bd7ed/1792245246577.jpg"
+   }
+  ],
+  "board": [
+   {
+    "me": false,
+    "name": "istepkin630",
+    "place": 1,
+    "catches": 24,
+    "sectors": 3
+   },
+   {
+    "me": true,
+    "name": "catchntravel",
+    "place": 2,
+    "catches": 12,
+    "sectors": 2
+   },
+   {
+    "me": false,
+    "name": "MaZz",
+    "place": 3,
+    "catches": 11,
+    "sectors": 2
+   }
+  ],
+  "clans": [
+   {
+    "won": 4,
+    "lost": 2,
+    "name": "BFC",
+    "players": 11,
+    "sectors": 29
+   },
+   {
+    "won": 3,
+    "lost": 5,
+    "name": "Рыбнадзор",
+    "players": 4,
+    "sectors": 15
+   },
+   {
+    "won": 0,
+    "lost": 0,
+    "name": "Кобулети",
+    "players": 1,
+    "sectors": 4
+   },
+   {
+    "won": 0,
+    "lost": 0,
+    "name": "Рыбные - мафиози",
+    "players": 1,
+    "sectors": 3
+   }
+  ],
+  "sized": 3,
+  "battle": {
+   "lat": 41.651261,
+   "lng": 41.646875,
+   "events": [
+    {
+     "at": "2026-12-05T20:36:16.68493+00:00",
+     "clan": "Рыбнадзор",
+     "name": "catchntravel",
+     "species": "Морской бычок",
+     "length_cm": null,
+     "prev_clan": "BFC",
+     "prev_name": "gamag",
+     "avatar_url": "https://photos.catchrange.com/avatars/a44d3028-7f05-418e-82b8-84da341bd7ed/1792245246577.jpg",
+     "local": "2026-12-06T00:36"
+    },
+    {
+     "at": "2026-12-05T20:53:04.358753+00:00",
+     "clan": null,
+     "name": "buburuza",
+     "species": "Морской бычок",
+     "length_cm": null,
+     "prev_clan": "Рыбнадзор",
+     "prev_name": "catchntravel",
+     "avatar_url": "https://photos.catchrange.com/avatars/2c4736ee-01bd-4a32-b7c7-95fd71d16e35/1792098356580.jpg",
+     "local": "2026-12-06T00:53"
+    },
+    {
+     "at": "2026-12-05T21:15:04.260646+00:00",
+     "clan": "Рыбнадзор",
+     "name": "catchntravel",
+     "species": "Морской бычок",
+     "length_cm": null,
+     "prev_clan": null,
+     "prev_name": "buburuza",
+     "avatar_url": "https://photos.catchrange.com/avatars/a44d3028-7f05-418e-82b8-84da341bd7ed/1792245246577.jpg",
+     "local": "2026-12-06T01:15"
+    }
+   ],
+   "territory_id": "B1173"
+  },
+  "avg_len": 26,
+  "sector_more": {
+   "lat": 41.651261,
+   "lng": 41.646875,
+   "owner": {
+    "clan": "Рыбнадзор",
+    "name": "catchntravel",
+    "avatar_url": "https://photos.catchrange.com/avatars/a44d3028-7f05-418e-82b8-84da341bd7ed/1792245246577.jpg"
+   },
+   "anglers": 6,
+   "species": 10,
+   "top_angler": {
+    "n": 24,
+    "name": "AxeLn"
+   },
+   "top_species": {
+    "n": 13,
+    "name": "Морской карась"
+   }
+  },
+  "species_rest": [
+   {
+    "name": "Морская собачка",
+    "count": 11
+   },
+   {
+    "name": "Смарида",
+    "count": 4
+   },
+   {
+    "name": "Мармир",
+    "count": 3
+   },
+   {
+    "name": "Скорпена",
+    "count": 3
+   },
+   {
+    "name": "Ставрида",
+    "count": 3
+   },
+   {
+    "name": "Корейский окунь",
+    "count": 2
+   },
+   {
+    "name": "Горбыль",
+    "count": 1
+   },
+   {
+    "name": "Кефаль",
+    "count": 1
+   },
+   {
+    "name": "Мерланг",
+    "count": 1
+   },
+   {
+    "name": "Морской налим",
+    "count": 1
+   },
+   {
+    "name": "Сарган",
+    "count": 1
+   }
+  ],
+  "species_total": 14
+ }
+}

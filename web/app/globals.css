@@ -4538,8 +4538,9 @@ button.diary-stats-line:disabled{cursor:default;}
 .recap-player{position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; animation:recap-fade .25s var(--ease-out) both;}
 @keyframes recap-fade{from{opacity:0;}}
 .recap-stage{position:relative; overflow:hidden; border-radius:18px; touch-action:none; user-select:none; -webkit-user-select:none;}
-.recap-slide-in{animation:recap-slide-in .35s var(--ease-out) both;}
-@keyframes recap-slide-in{from{opacity:0; transform-origin:0 0;}}
+/* No fade of the whole slide: its colour is there at once and the blocks come in one by one (RecapSlide). A fade from
+   black read as a black screen before every slide. */
+.recap-slide-in{}
 .recap-top{position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:10px; padding:12px 12px 0;}
 .recap-bars{flex:1; display:flex; gap:4px;}
 .recap-bars span{flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.32); overflow:hidden;}

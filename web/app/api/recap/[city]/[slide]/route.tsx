@@ -57,7 +57,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ city
   const id = slide as SlideId
 
   try {
-    const wanted = slideImages(id, recap)
+    const wanted = slideImages(id, recap, city)
     const [display, body, georgian, logoSvg, ...images] = await Promise.all([
       googleFont('Oswald', 700),
       googleFont('Manrope', 800),

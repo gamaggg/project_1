@@ -30,6 +30,93 @@ export type WeekRecap = {
     name: string | null
     avatarUrl: string | null
   } | null
+  // The newer blocks (08.12.2026, _city_week_recap_more); null until the database has them.
+  more: RecapMore | null
+}
+
+export type RecapMore = {
+  map: { id: string; n: number; lat: number; lng: number; claimed: boolean }[]
+  race: { userId: string; name: string | null; avatarUrl: string | null; days: number[] }[]
+  sector: {
+    lat: number
+    lng: number
+    anglers: number
+    species: number
+    topSpecies: { name: string; n: number } | null
+    topAngler: { name: string | null; n: number } | null
+    owner: { name: string | null; avatarUrl: string | null; clan: string | null } | null
+  } | null
+  battle: {
+    territoryId: string
+    lat: number
+    lng: number
+    events: { at: string; local: string; name: string | null; avatarUrl: string | null; clan: string | null; prevName: string | null; prevClan: string | null; species: string | null; lengthCm: number | null }[]
+  } | null
+  clans: { name: string; sectors: number; players: number; won: number; lost: number }[]
+  speciesTotal: number
+  speciesRest: { name: string; count: number }[]
+  sized: number
+  avgLen: number | null
+  board: { place: number; name: string | null; sectors: number; catches: number; me: boolean }[]
+}
+
+type RawMore = {
+  map: { id: string; n: number; lat: number; lng: number; claimed: boolean }[]
+  race: { user_id: string; name: string | null; avatar_url: string | null; days: number[] }[]
+  sector_more: {
+    lat: number
+    lng: number
+    anglers: number
+    species: number
+    top_species: { name: string; n: number } | null
+    top_angler: { name: string | null; n: number } | null
+    owner: { name: string | null; avatar_url: string | null; clan: string | null } | null
+  } | null
+  battle: {
+    territory_id: string
+    lat: number
+    lng: number
+    events: { at: string; local: string; name: string | null; avatar_url: string | null; clan: string | null; prev_name: string | null; prev_clan: string | null; species: string | null; length_cm: number | null }[] | null
+  } | null
+  clans: { name: string; sectors: number; players: number; won: number; lost: number }[]
+  species_total: number
+  species_rest: { name: string; count: number }[]
+  sized: number
+  avg_len: number | null
+  board: { place: number; name: string | null; sectors: number; catches: number; me: boolean }[]
+}
+
+function mapMore(m: RawMore | null | undefined): RecapMore | null {
+  if (!m) return null
+  return {
+    map: m.map ?? [],
+    race: (m.race ?? []).map((r) => ({ userId: r.user_id, name: r.name, avatarUrl: r.avatar_url, days: r.days })),
+    sector: m.sector_more
+      ? {
+          lat: m.sector_more.lat,
+          lng: m.sector_more.lng,
+          anglers: m.sector_more.anglers,
+          species: m.sector_more.species,
+          topSpecies: m.sector_more.top_species,
+          topAngler: m.sector_more.top_angler,
+          owner: m.sector_more.owner ? { name: m.sector_more.owner.name, avatarUrl: m.sector_more.owner.avatar_url, clan: m.sector_more.owner.clan } : null,
+        }
+      : null,
+    battle: m.battle
+      ? {
+          territoryId: m.battle.territory_id,
+          lat: m.battle.lat,
+          lng: m.battle.lng,
+          events: (m.battle.events ?? []).map((e) => ({ at: e.at, local: e.local, name: e.name, avatarUrl: e.avatar_url, clan: e.clan, prevName: e.prev_name, prevClan: e.prev_clan, species: e.species, lengthCm: e.length_cm })),
+        }
+      : null,
+    clans: m.clans ?? [],
+    speciesTotal: m.species_total ?? 0,
+    speciesRest: m.species_rest ?? [],
+    sized: m.sized ?? 0,
+    avgLen: m.avg_len == null ? null : Number(m.avg_len),
+    board: m.board ?? [],
+  }
 }
 
 type Raw = {
@@ -56,7 +143,10 @@ type Raw = {
     name: string | null
     avatar_url: string | null
   } | null
+  more?: RawMore | null
 }
+
+export type RawRecap = Raw
 
 export function mapRecap(d: Raw): WeekRecap {
   return {
@@ -99,20 +189,27 @@ export function mapRecap(d: Raw): WeekRecap {
           avatarUrl: d.me.avatar_url,
         }
       : null,
+    more: mapMore(d.more),
   }
 }
 
-export type SlideId = 'intro' | 'numbers' | 'species' | 'trophy' | 'angler' | 'sector' | 'time' | 'you' | 'final'
+export type SlideId = 'intro' | 'map' | 'species' | 'trophy' | 'angler' | 'sector' | 'battle' | 'time' | 'clans' | 'you' | 'final'
 
 // Which slides this week has: a slide with nothing to show is skipped
-// (no sized catch → no trophy, and so on). «Ты за неделю» is always there.
+// (no sized catch → no trophy, no capture fight → no battle, and so on).
+// «Ты за неделю» is always there. Without the newer blocks (`more`) the map,
+// sector, battle and clans slides are left out and the angler slide is the simple one.
 export function recapSlides(r: WeekRecap): SlideId[] {
-  const out: SlideId[] = ['intro', 'numbers']
+  const m = r.more
+  const out: SlideId[] = ['intro']
+  if (m && m.map.length > 0) out.push('map')
   if (r.topSpecies.length) out.push('species')
   if (r.trophy) out.push('trophy')
   if (r.angler) out.push('angler')
-  if (r.sector) out.push('sector')
+  if (r.sector && m?.sector) out.push('sector')
+  if (m?.battle && m.battle.events.length >= 2) out.push('battle')
   if (r.hours.some((h) => h > 0)) out.push('time')
+  if (m && m.clans.length >= 2) out.push('clans')
   out.push('you', 'final')
   return out
 }
