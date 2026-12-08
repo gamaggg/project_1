@@ -4814,12 +4814,30 @@ button.standing-col{cursor:pointer;}
 .catch-trophy-attack .defense-shields svg.on{fill:#2BC4B0; stroke:#2BC4B0;}
 @media (prefers-reduced-motion: reduce){.catch-trophy-attack{animation:none;}}
 /* Defense rules sheet (SectorDefense.tsx): this sector now, then the rules. */
-.defense-sheet-now{display:flex; align-items:center; gap:14px; padding:14px; margin-top:4px; border-radius:16px; background:#EAF7F4; border:1px solid #CFE7E0;}
+.defense-sheet-now{padding:14px; margin-top:4px; border-radius:16px; background:#EAF7F4; border:1px solid #CFE7E0;}
 .defense-sheet-now.empty{background:var(--bg); border-color:var(--line);}
-.defense-sheet-now > div{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.defense-sheet-top{display:flex; align-items:center; gap:14px;}
+.defense-sheet-top > div{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.defense-sheet-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+.defense-sheet-head b{font-size:17px; font-weight:800; color:#0B6A60; font-variant-numeric:tabular-nums;}
+.defense-sheet-head span{font-size:13px; font-weight:600; color:var(--ink-soft);}
+.defense-sheet-now.empty .defense-sheet-head b{color:var(--ink-soft);}
+/* 08.12.2026: three bolts, each with the time it goes out; the next one drains from the top (--drain 1 → 0). */
+.defense-sheet-cells{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:12px 0 0;}
+.defense-sheet-cell{display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 4px 8px; border-radius:12px; background:rgba(255,255,255,.55);}
+.defense-sheet-cell svg{fill:#C9DDD8;}
+.defense-sheet-cell.on svg{fill:#12A190;}
+.defense-sheet-cell.next svg{-webkit-mask:linear-gradient(to top,#000 calc(var(--drain) * 100%),rgba(0,0,0,.3) 0); mask:linear-gradient(to top,#000 calc(var(--drain) * 100%),rgba(0,0,0,.3) 0);}
+.defense-sheet-cell span{font-size:12.5px; font-weight:700; color:var(--ink-faint); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.defense-sheet-cell.on span{color:var(--ink-soft);}
+.defense-sheet-cell.next{background:#fff; box-shadow:0 0 0 1.5px #12A190 inset;}
+.defense-sheet-cell.next span{color:#0B6A60; font-weight:800;}
+.defense-sheet-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin-top:10px; font-size:12.5px; line-height:1.35; font-weight:600; color:var(--ink-soft);}
+.defense-sheet-foot em{font-style:normal; margin-left:6px; padding:1px 7px; border-radius:999px; background:#D5EEE8; color:#0B6A60; font-weight:800; font-size:11.5px; white-space:nowrap;}
+.defense-sheet-shield{font-weight:800; color:var(--ink);}
 .defense-sheet-now b{font-size:17px; font-weight:800; color:#0B6A60; font-variant-numeric:tabular-nums;}
 .defense-sheet-now.empty b{color:var(--ink-soft);}
-.defense-sheet-now span{font-size:13px; line-height:1.35; font-weight:600; color:var(--ink-soft);}
+.defense-sheet-top span{font-size:13px; line-height:1.35; font-weight:600; color:var(--ink-soft);}
 .defense-sheet-rules{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
 .defense-sheet-rules li{position:relative; padding-left:18px; font-size:13.5px; line-height:1.45; color:var(--ink);}
 .defense-sheet-rules li::before{content:''; position:absolute; left:3px; top:7px; width:7px; height:7px; border-radius:2px; background:#12A190; transform:rotate(45deg);}

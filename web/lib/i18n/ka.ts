@@ -559,6 +559,16 @@ export const ka: Dict = {
     attackOpened: 'დაცვა მოხსნილია — შემდეგი დაჭერა სექტორს აიღებს',
     attackOpenedShield: 'დაცვა მოხსნილია — სექტორს ფარის შემდეგ პირველი დაჭერა აიღებს',
     captureOncePerDay: 'ამ სექტორის აღების მონეტები — დღეში ერთხელ',
+    paceDay: 'დაჭერის გარეშე დღეში 1 ელვა ქრება',
+    paceDays: {
+      one: 'დაჭერის გარეშე 1 ელვა ქრება {count} დღეში',
+      other: 'დაჭერის გარეშე 1 ელვა ქრება {count} დღეში',
+    },
+    paceFort: 'ციხესიმაგრე {level}',
+    shieldLeft: 'ფარი კიდევ {t}',
+    unitD: 'დ',
+    unitH: 'სთ',
+    unitM: 'წთ',
   },
   tour: {
     kicker: 'ახალი · {n} / {total}',

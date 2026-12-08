@@ -557,6 +557,16 @@ export const en: Dict = {
     attackOpened: 'Defense down — the next catch takes the sector',
     attackOpenedShield: 'Defense down — the first catch after the shield takes the sector',
     captureOncePerDay: 'Capture coins for this sector — once a day',
+    paceDay: 'With no catches, 1 bolt fades a day',
+    paceDays: {
+      one: 'With no catches, 1 bolt fades every {count} day',
+      other: 'With no catches, 1 bolt fades every {count} days',
+    },
+    paceFort: 'Fortress {level}',
+    shieldLeft: 'Shield {t} left',
+    unitD: 'd',
+    unitH: 'h',
+    unitM: 'min',
   },
   tour: {
     kicker: 'New · {n} of {total}',
