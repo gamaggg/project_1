@@ -4825,8 +4825,9 @@ button.standing-col{cursor:pointer;}
 /* 08.12.2026: three bolts, each with the time it goes out; the next one drains from the top (--drain 1 → 0). */
 .defense-sheet-cells{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:12px 0 0;}
 .defense-sheet-cell{display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 4px 8px; border-radius:12px; background:rgba(255,255,255,.55);}
-.defense-sheet-cell svg{fill:#C9DDD8;}
-.defense-sheet-cell.on svg{fill:#12A190;}
+/* Same bolt as on the sector screen (.defense-shields): rounded corners from the stroke, an empty one outlined. */
+.defense-sheet-cell svg{display:block; fill:none; stroke:#9BBDB8; stroke-width:2; stroke-linejoin:round;}
+.defense-sheet-cell.on svg{fill:#12A190; stroke:#12A190;}
 .defense-sheet-cell.next svg{-webkit-mask:linear-gradient(to top,#000 calc(var(--drain) * 100%),rgba(0,0,0,.3) 0); mask:linear-gradient(to top,#000 calc(var(--drain) * 100%),rgba(0,0,0,.3) 0);}
 .defense-sheet-cell span{font-size:12.5px; font-weight:700; color:var(--ink-faint); font-variant-numeric:tabular-nums; white-space:nowrap;}
 .defense-sheet-cell.on span{color:var(--ink-soft);}
