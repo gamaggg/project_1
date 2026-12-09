@@ -23,11 +23,14 @@ async function call<T>(path: string, params: Record<string, string>, method: 'GE
   const url = new URL(`${API}${path}`)
   const body = new URLSearchParams({ ...params, access_token: process.env.INSTAGRAM_ACCESS_TOKEN ?? '' })
   if (method === 'GET') body.forEach((v, k) => url.searchParams.set(k, v))
+  // A dropped connection says which step it was (the bare «fetch failed» did not).
   const res = await fetch(url, {
     method,
     headers: method === 'POST' ? { 'Content-Type': 'application/x-www-form-urlencoded' } : undefined,
     body: method === 'POST' ? body : undefined,
     signal: AbortSignal.timeout(30_000),
+  }).catch((e) => {
+    throw new Error(`instagram ${path}: нет связи (${e instanceof Error ? e.message : e})`)
   })
   const json = (await res.json().catch(() => ({}))) as T & { error?: { message?: string } }
   if (!res.ok || json.error) throw new Error(`instagram ${path}: ${json.error?.message ?? `HTTP ${res.status}`}`)

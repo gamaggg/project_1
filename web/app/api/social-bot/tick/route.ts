@@ -128,7 +128,8 @@ async function handleGET(req: Request) {
               .update({ captions: { ...p.captions, _threads_id: done.id, _threads_link: done.link ?? '' }, updated_at: new Date().toISOString() })
               .eq('id', p.id)
             report.published++
-            await tg('sendMessage', { chat_id: chatId, text: `✅ #${p.id} вышел в Threads.${link ? `\n${link}` : ''}`, link_preview_options: { is_disabled: true } })
+            // The note is apart from the publishing: a Telegram hiccup must not read as «не вышел» (#131, 09.12.2026).
+            await tg('sendMessage', { chat_id: chatId, text: `✅ #${p.id} вышел в Threads.${link ? `\n${link}` : ''}`, link_preview_options: { is_disabled: true } }).catch(() => {})
           } catch (err) {
             const msg = err instanceof Error ? err.message : String(err)
             report.errors.push(`threads #${p.id}: ${msg}`)
@@ -162,7 +163,8 @@ async function handleGET(req: Request) {
             await admin.from('social_posts').update({ captions, updated_at: new Date().toISOString() }).eq('id', p.id)
             report.published++
             done = true
-            await tg('sendMessage', { chat_id: chatId, text: `✅ #${p.id} вышел в ${label}.${res.link ? `\n${res.link}` : ''}`, link_preview_options: { is_disabled: true } })
+            // Apart from the publishing: a dropped Telegram note must not turn a post that is out into «не вышел» (#131, 09.12.2026).
+            await tg('sendMessage', { chat_id: chatId, text: `✅ #${p.id} вышел в ${label}.${res.link ? `\n${res.link}` : ''}`, link_preview_options: { is_disabled: true } }).catch(() => {})
           } catch (err) {
             const msg = err instanceof Error ? err.message : String(err)
             report.errors.push(`${platform} #${p.id}: ${msg}`)

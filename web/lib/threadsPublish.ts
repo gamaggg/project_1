@@ -25,11 +25,14 @@ async function call<T>(path: string, params: Record<string, string>, method: 'GE
   const url = new URL(`${API}${path}`)
   const body = new URLSearchParams({ ...params, access_token: token() })
   if (method === 'GET') body.forEach((v, k) => url.searchParams.set(k, v))
+  // A dropped connection says which step it was (the bare «fetch failed» did not).
   const res = await fetch(url, {
     method,
     headers: method === 'POST' ? { 'Content-Type': 'application/x-www-form-urlencoded' } : undefined,
     body: method === 'POST' ? body : undefined,
     signal: AbortSignal.timeout(30_000),
+  }).catch((e) => {
+    throw new Error(`threads ${path}: нет связи (${e instanceof Error ? e.message : e})`)
   })
   const json = (await res.json().catch(() => ({}))) as T & { error?: { message?: string } }
   if (!res.ok || json.error) throw new Error(`threads ${path}: ${json.error?.message ?? `HTTP ${res.status}`}`)
@@ -46,10 +49,10 @@ export function threadsText(p: SocialPost): string {
 // A video container takes time to process; publishing before FINISHED fails.
 async function waitFinished(id: string) {
   for (let i = 0; i < 12; i++) {
-    const s = await call<{ status?: string; error_message?: string }>(`/${id}`, { fields: 'status,error_message' }, 'GET')
+    await new Promise((r) => setTimeout(r, i === 0 ? 2000 : 5000))
+    const s = await call<{ status?: string; error_message?: string }>(`/${id}`, { fields: 'status,error_message' }, 'GET').catch(() => ({}) as { status?: string; error_message?: string })
     if (s.status === 'FINISHED') return
     if (s.status === 'ERROR' || s.status === 'EXPIRED') throw new Error(`threads media ${s.status}: ${s.error_message ?? ''}`)
-    await new Promise((r) => setTimeout(r, 5000))
   }
   throw new Error('threads media: processing timed out')
 }
@@ -64,8 +67,19 @@ export async function publishToThreads(p: SocialPost): Promise<{ id: string; lin
   else Object.assign(params, { media_type: 'VIDEO', video_url: media.url })
 
   const container = await call<{ id: string }>('/me/threads', params)
-  if (media?.type === 'video') await waitFinished(container.id)
-  const published = await call<{ id: string }>('/me/threads_publish', { creation_id: container.id })
+  // Every container (text and photo too) needs a moment before it can be published: right away Threads answers
+  // «The requested resource does not exist» (#134, 09.12.2026). Wait for FINISHED, then retry the publish a few times.
+  await waitFinished(container.id)
+  let published: { id: string } | null = null
+  for (let i = 0; i < 4 && !published; i++) {
+    try {
+      published = await call<{ id: string }>('/me/threads_publish', { creation_id: container.id })
+    } catch (e) {
+      if (i === 3 || !/does not exist|not available|not ready/i.test(String(e))) throw e
+      await new Promise((r) => setTimeout(r, 5000))
+    }
+  }
+  if (!published) throw new Error('threads: publish failed')
   const info = await call<{ permalink?: string }>(`/${published.id}`, { fields: 'permalink' }, 'GET').catch(() => ({ permalink: undefined }))
   return { id: published.id, link: info.permalink ?? null }
 }
