@@ -349,6 +349,7 @@ export const FAQ_EN: FaqSection[] = [
             'Three quarters of the loot go to the attacker\'s clan treasury, or to the attacker personally if they have no clan. The remaining quarter is lost.',
             'The buildings keep their levels when the HQ falls: they sleep while the clan has no HQ and work again as soon as the clan sets a new HQ on any of its sectors.',
             'The first rebuild of the HQ after a fall is free, once in the clan\'s life. The next ones cost 1 000 coins from the treasury, like an ordinary placing.',
+            'If the owner of the HQ sector leaves the clan (or is kicked), the HQ sector stays with the clan and goes to the leader; if the leader leaves, it goes to the new leader. The player keeps their other sectors.',
           ],
           'An attack on the HQ, a siege and a fall are sent to the whole clan in «Activity» and in Telegram: an attack at most once in 30 minutes, a siege at once, even at night (there are only 90 minutes to lift it). The attacking clan hears too: «our clanmate has put that clan’s HQ under siege», «the siege was broken» and «the HQ is taken, +N coins to the treasury».',
         ],
