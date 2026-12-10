@@ -27,6 +27,15 @@ export function Flag({ country, height = 18 }: { country: CountryId; height?: nu
             <rect y="6.67" width="30" height="6.67" fill="#0033A0" />
             <rect y="13.33" width="30" height="6.67" fill="#F2A800" />
           </>
+        ) : country === 'az' ? (
+          <>
+            <rect width="30" height="7" fill="#00B5E2" />
+            <rect y="6.67" width="30" height="6.67" fill="#EF3340" />
+            <rect y="13.33" width="30" height="6.67" fill="#509E2F" />
+            <circle cx="14.2" cy="10" r="2.6" fill="#FFFFFF" />
+            <circle cx="14.9" cy="10" r="2.1" fill="#EF3340" />
+            <path d="M17.6 8.4l.37 1.06 1.12.02-.9.68.33 1.07-.92-.64-.92.64.33-1.07-.9-.68 1.12-.02z" fill="#FFFFFF" />
+          </>
         ) : country === 'bg' ? (
           <>
             <rect width="30" height="7" fill="#FFFFFF" />

@@ -53,6 +53,18 @@ const IN_CITY: Record<CityId, string> = {
   get yerevan() {
     return tn('geoGame.inYerevan')
   },
+  get krasnodar() {
+    return tn('geoGame.inKrasnodar')
+  },
+  get baku() {
+    return tn('geoGame.inBaku')
+  },
+  get ganja() {
+    return tn('geoGame.inGanja')
+  },
+  get qusar() {
+    return tn('geoGame.inQusar')
+  },
 }
 const KIND: Record<string, string> = KIND_LABEL
 

@@ -43,6 +43,12 @@ const BBOXES: Record<CityId, { s: number; w: number; n: number; e: number }> = {
   kyiv: { s: 49.94, w: 29.81, n: 50.87, e: 31.25 },
   odesa: { s: 46.07, w: 30.21, n: 46.9, e: 31.23 },
   yerevan: { s: 39.8, w: 44.0, n: 40.66, e: 45.55 },
+  // Krasnodar, Baku and Ganja were later widened (owner, 09.12.2026): their cities.mjs bbox grew, the
+  // grid stays on the first box (gridFrom), which is what stands here.
+  krasnodar: { s: 44.69, w: 38.26, n: 45.49, e: 39.77 },
+  baku: { s: 40.02, w: 49.4, n: 40.72, e: 50.36 },
+  ganja: { s: 40.33, w: 45.89, n: 41.03, e: 46.87 },
+  qusar: { s: 41.13, w: 48.02, n: 41.72, e: 48.85 },
 }
 
 // Same haversine turf's own distance() uses, needed only to convert
@@ -170,10 +176,7 @@ export function draftHexAt(lat: number, lng: number, kind: TerritoryKind, city: 
 // THAT prefix, independent of grid position. Other cities' ids are ignored
 // (a mixed id list — the app has no per-city query for this — would
 // otherwise let Moscow's higher numbers push new Batumi ids way out, or vice
-// versa). Guarded to stay 4 digits like every other id rather than silently
-// drifting to "B10000": at current sector counts this is nowhere close, so a
-// hard error here means something's actually wrong (e.g. existingIds wasn't
-// the real current set) rather than genuine exhaustion.
+// versa). Four digits, five where a city ran out of them (Moscow, from M10001).
 export function nextSectorId(existingIds: Iterable<string>, offset: number, prefix: string): string {
   let max = 0
   for (const id of existingIds) {
@@ -182,6 +185,8 @@ export function nextSectorId(existingIds: Iterable<string>, offset: number, pref
     if (!Number.isNaN(n)) max = Math.max(max, n)
   }
   const next = max + offset
-  if (next > 9999) throw new Error(`sector id ${prefix}${next} would exceed 4 digits`)
+  // Moscow's sectors up to the A-108 (09.12.2026) are numbered from M10001: five digits are fine (a city's sectors
+  // are a key range, id >= 'M' and id < 'N'); more than that means existingIds was not the real set.
+  if (next > 99999) throw new Error(`sector id ${prefix}${next} would exceed 5 digits`)
   return prefix + String(next).padStart(4, '0')
 }

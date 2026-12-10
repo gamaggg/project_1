@@ -10,7 +10,7 @@ import { clanWeekDigestText, readClanWeekDigest } from '@/lib/telegram/clanDiges
 import { itemKindWord, itemName } from '@/lib/clan2/itemName'
 
 // «in the city» as the notification texts name it (tg.in…).
-const IN_CITY = { batumi: 'tg.inBatumi', moscow: 'tg.inMoscow', spb: 'tg.inSpb', sochi: 'tg.inSochi', tbilisi: 'tg.inTbilisi', kazan: 'tg.inKazan', nnov: 'tg.inNnov', varna: 'tg.inVarna', anapa: 'tg.inAnapa', kyiv: 'tg.inKyiv', odesa: 'tg.inOdesa', yerevan: 'tg.inYerevan' } as const satisfies Record<CityId, string>
+const IN_CITY = { batumi: 'tg.inBatumi', moscow: 'tg.inMoscow', spb: 'tg.inSpb', sochi: 'tg.inSochi', tbilisi: 'tg.inTbilisi', kazan: 'tg.inKazan', nnov: 'tg.inNnov', varna: 'tg.inVarna', anapa: 'tg.inAnapa', kyiv: 'tg.inKyiv', odesa: 'tg.inOdesa', yerevan: 'tg.inYerevan', krasnodar: 'tg.inKrasnodar', baku: 'tg.inBaku', ganja: 'tg.inGanja', qusar: 'tg.inQusar' } as const satisfies Record<CityId, string>
 
 export type ActorRef = { display_name: string | null; public_id: string | null }
 export type OwnerRef = { tg_auto_enabled_at: string | null; tg_auto_notice_at: string | null }

@@ -44,6 +44,28 @@ export const CATEGORIES_BY_CITY: Record<CityId, SpeciesCategory[]> = {
   kyiv: ['predator', 'peaceful'],
   odesa: ['marine', 'freshwater'],
   yerevan: ['freshwater'],
+  // Krasnodar like Moscow (plus its own *_krd rows), Baku like Batumi (the Caspian and its rivers),
+  // Ganja and Qusar like Tbilisi; the Azerbaijani cities pick their fish from OWN_SPECIES below.
+  krasnodar: ['predator', 'peaceful'],
+  baku: ['marine', 'freshwater'],
+  ganja: ['freshwater'],
+  qusar: ['freshwater'],
+}
+
+// Species rows that belong to one city only, told apart by the suffix of the key: *_spb (the Gulf of
+// Finland, Saint Petersburg), *_krd (the Kuban fish, Krasnodar), *_az (Azerbaijan's rivers) and *_csp
+// (the Caspian Sea). Another city's list never shows them.
+const LOCAL_SUFFIX = /_(spb|krd|az|csp)$/
+const OWN_SUFFIX: Partial<Record<CityId, string>> = { spb: '_spb', krasnodar: '_krd' }
+
+// Cities that play an exact list of rows instead of «every row of their categories»: the Azerbaijani
+// ones (09.12.2026). Fish there that the other cities also have (sazan, sudak, okun…) are the same
+// rows; the Caspian and Kura fish are their own *_az / *_csp rows. No sturgeon: banned in Azerbaijan.
+const AZ_RIVER = ['sazan', 'sudak', 'som', 'leshch_az', 'zherekh_az', 'chekhon_az', 'usach', 'golavl', 'khramulya_az', 'shemaya_az', 'karas', 'karp', 'amur', 'tolstolobik', 'shchuka', 'okun']
+const OWN_SPECIES: Partial<Record<CityId, string[]>> = {
+  baku: ['kefal', 'morskoy_bychok', 'kutum_csp', 'vobla_csp', 'kaspiyskaya_selyd_csp', ...AZ_RIVER],
+  ganja: [...AZ_RIVER, 'kutum_az', 'vobla_az'],
+  qusar: [...AZ_RIVER, 'kutum_az', 'vobla_az', 'rechnaya_forel'],
 }
 const cityIds = Object.keys(CITIES) as CityId[]
 
@@ -52,13 +74,16 @@ const cityIds = Object.keys(CITIES) as CityId[]
 // base row (okun, kumzha) — only their category pair differs. The player's
 // species statistics and the drawn pictures go by this key.
 export function speciesBaseKey(key: string): string {
-  return key.replace(/_(msk|spb)$/, '')
+  return key.replace(/_(msk|spb|krd|az|csp)$/, '')
 }
 
 // The species a city offers (the catch form, the diary, the collection).
 export function speciesOfCity<T extends { key: string; category: SpeciesCategory | string }>(all: readonly T[], city: CityId): T[] {
+  const own = OWN_SPECIES[city]
+  if (own) return all.filter((s) => own.includes(s.key))
   const categories = CATEGORIES_BY_CITY[city] as string[]
-  return all.filter((s) => categories.includes(s.category) && (city === 'spb' || !s.key.endsWith('_spb')))
+  const suffix = OWN_SUFFIX[city]
+  return all.filter((s) => categories.includes(s.category) && (!LOCAL_SUFFIX.test(s.key) || (suffix !== undefined && s.key.endsWith(suffix))))
 }
 
 // Starting category shown when the catch form opens — Batumi can infer it

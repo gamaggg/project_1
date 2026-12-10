@@ -69,6 +69,17 @@ const SCIENTIFIC_NAME_TO_BASE_KEY: Record<string, string> = {
   'scophthalmus maximus': 'kalkan',
   'scophthalmus maeoticus': 'kalkan',
   'psetta maeotica': 'kalkan',
+  // Krasnodar and Azerbaijan (09.12.2026): their rows are base + _krd / _az / _csp (matchFishialSpecies).
+  'pelecus cultratus': 'chekhon',
+  'rutilus kutum': 'kutum',
+  'rutilus frisii': 'kutum',
+  'rutilus caspicus': 'vobla',
+  'rutilus heckelii': 'taran',
+  'alosa caspia': 'kaspiyskaya_selyd',
+  'alosa braschnikowi': 'kaspiyskaya_selyd',
+  'capoeta capoeta': 'khramulya',
+  'alburnus chalcoides': 'shemaya',
+  'vimba vimba': 'rybets',
 }
 
 // The Gulf of Finland and Neva Bay species Saint Petersburg adds (keys *_spb). Checked first: they
@@ -101,6 +112,9 @@ export function matchFishialSpecies(candidates: { scientificName: string; confid
     const mskKey = `${baseKey}_msk`
     if (availableKeys.has(mskKey)) return mskKey
     if (availableKeys.has(baseKey)) return baseKey
+    // A city's own row of the same fish: leshch_msk → leshch_az in Ganja, chekhon → chekhon_krd in Krasnodar.
+    const bare = baseKey.replace(/_msk$/, '')
+    for (const suffix of ['_krd', '_az', '_csp']) if (availableKeys.has(bare + suffix)) return bare + suffix
   }
   return null
 }

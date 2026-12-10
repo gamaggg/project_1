@@ -150,6 +150,86 @@ export const CONFIG = {
     priority: ['river', 'lake', 'pond'],
     canalAsRiver: false,
   },
+  // Краснодар и окрестности (09.12.2026): городской округ (relation 269701) + 30 км
+  // (make_buffer.mjs krasnodar_city krasnodar 30). Кубань, Краснодарское водохранилище, старицы.
+  krasnodar: {
+    prefix: 'R',
+    bbox: { s: 44.69, w: 38.26, n: 45.6, e: 39.77 },
+    gridFrom: { s: 44.69, w: 38.26, n: 45.49, e: 39.77 },
+    boundaryFile: 'boundary_krasnodar.geojson',
+    coreFile: 'boundary_krasnodar_city.geojson', // пруды только в самом городе
+    // Водоёмы у станицы Калининской за краем 30 км (владелец 09.12.2026).
+    extraAreas: [{ s: 45.44, w: 38.4, n: 45.6, e: 38.72 }],
+    priority: ['river', 'lake', 'pond'],
+    canalAsRiver: false,
+  },
+  // Баку и окрестности (09.12.2026): город Баку (relation 2415335, весь Апшерон) + 30 км, обрезано
+  // по границе Азербайджана (make_buffer.mjs baku_city baku 30 azerbaijan). Каспий, Сумгайыт.
+  baku: {
+    prefix: 'U',
+    bbox: { s: 39.25, w: 48.83, n: 41.56, e: 50.6 },
+    gridFrom: { s: 40.02, w: 49.4, n: 40.72, e: 50.36 },
+    boundaryFile: 'boundary_baku.geojson',
+    coreFile: 'boundary_baku_city.geojson',
+    // Берег Каспия от Нефтчалы до Хачмаза полосой 4 км (решение владельца 09.12.2026, extend_wave3.mjs baku).
+    extraFiles: ['boundary_baku_coast.geojson'],
+    // Каспий в OSM нарисован «озером», а не береговой линией: по имени считаем морем.
+    seaWaterNames: /Xəzər dənizi|Каспийское море/,
+    // Шордере — сточная канава у Локбатана, а не река.
+    dropWaterNames: /Şordərə/,
+    // Озёра Апшерона солёные или залиты нефтью, Джейранбатан — питьевое водохранилище:
+    // озёра и пруды не берём, только Каспий и реки.
+    priority: ['sea', 'river'],
+    canalAsRiver: false,
+  },
+  // Гянджа и окрестности (09.12.2026): Гянджа (relation 3764556) + 30 км, по границе Азербайджана
+  // (make_buffer.mjs ganja_city ganja 30 azerbaijan). Гянджачай, Кура, Шамкирское и Еникендское
+  // водохранилища, край Мингечаурского.
+  ganja: {
+    prefix: 'G',
+    bbox: { s: 40.33, w: 45.89, n: 41.07, e: 47.19 },
+    gridFrom: { s: 40.33, w: 45.89, n: 41.03, e: 46.87 },
+    boundaryFile: 'boundary_ganja.geojson',
+    coreFile: 'boundary_ganja_city.geojson', // пруды только в самом городе
+    // Шамкирское, Еникендское и Мингечаурское водохранилища целиком (владелец 09.12.2026, extend_wave3.mjs ganja).
+    extraFiles: ['boundary_ganja_reservoirs.geojson'],
+    // Озёра нацпарка Гёйгёль (в OSM нет границы парка: убираем по имени) и «река» kanal.
+    dropWaterNames: /^(Göygöl|Maralgöl|Zarıgöl|Zəligöl|Ağgöl|Qaragöl|Ceyrangöl|Şamlıgöl|kanal)$/,
+    priority: ['river', 'lake', 'pond'],
+    canalAsRiver: false,
+  },
+  // Кусары и окрестности (09.12.2026): город Кусары (way 181056967) + 30 км, по границе
+  // Азербайджана (make_buffer.mjs qusar_city qusar 30 azerbaijan). Кусарчай, Кудиалчай, горные реки.
+  // «Кусары/Куба» (владелец 09.12.2026): один город на два, как «Сочи/Адлер». Граница — 30 км от обоих
+  // (make_buffer.mjs qusar_quba_city qusar 30 azerbaijan; Губа — way 181054323), сетка — от первой рамки Кусар.
+  qusar: {
+    prefix: 'Q',
+    bbox: { s: 41.07, w: 48.02, n: 41.72, e: 48.92 },
+    gridFrom: { s: 41.13, w: 48.02, n: 41.72, e: 48.85 },
+    boundaryFile: 'boundary_qusar.geojson',
+    // Кусары, Губа + озёра Fialka и Köhnə Xudat gölü (владелец 09.12.2026, extend_wave3.mjs qusar): пруды только тут.
+    coreFile: 'boundary_qusar_core.geojson',
+    // Самур — граница с Россией (пограничная зона): там рыбачить нельзя.
+    dropWaterNames: /Samur|Самур/, keepSeasonalNames: /^(Qusarçay|Qudyalçay)$/,
+    priority: ['river', 'lake', 'pond'],
+    canalAsRiver: false,
+  },
+  // Москва между ЦКАД и А-108 (09.12.2026): те же сектора M…, та же сетка, что у Москвы в МКАД.
+  // Граница — make_a108_ring.mjs (кольцо А-108 + 2 км наружу), внутри ЦКАД не строим (excludeFile).
+  // Пруды за ЦКАД не берём (как пруды в 30 км за новыми городами): только реки и озёра.
+  moscow_a108: {
+    prefix: 'M',
+    bbox: { s: 54.95, w: 36.17, n: 56.46, e: 39.01 },
+    gridFrom: { s: 55.5718, w: 37.3688, n: 55.9111, e: 37.8435 },
+    boundaryFile: 'a108_ring.geojson',
+    excludeFile: 'ckad_ring.geojson',
+    existingFile: 'existing_moscow.json', // что уже в базе (обновить dedupe-выгрузкой перед сборкой)
+    // В базе последний M8096, до 9999 места на ~1900 секторов: новые номера пятизначные, с M10001
+    // (база и приложение берут сектора города диапазоном id >= 'M' and id < 'N', ширина номера не важна).
+    idStart: 10001,
+    priority: ['river', 'lake'],
+    canalAsRiver: false,
+  },
   // Москва между МКАД и ЦКАД: те же сектора M…, та же сетка, что у Москвы в МКАД (gridFrom —
   // рамка, по которой считалась её сетка: фаза сот берётся от неё, а не от рамки ЦКАД).
   moscow_ckad: {

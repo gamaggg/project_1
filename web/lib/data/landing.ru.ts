@@ -18,6 +18,10 @@ const CITY_NAMES: Record<CityId, string> = {
   kyiv: 'Киев',
   odesa: 'Одесса',
   yerevan: 'Ереван/Севан',
+  krasnodar: 'Краснодар',
+  baku: 'Баку',
+  ganja: 'Гянджа',
+  qusar: 'Кусары/Куба',
 }
 const CITY_LIST = Object.values(CITY_NAMES)
 const N = CITY_LIST.length

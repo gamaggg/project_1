@@ -9,7 +9,7 @@ from PIL import Image
 SRC = 'fish_illustrations'
 OUT = 'web/public/fish/hd'
 W, H, MARGIN = 840, 600, 5
-RENAME = {'chernomorskaya_seld': 'chernomorskaya_selyd'}  # the drawing's file name vs the species key
+RENAME = {'chernomorskaya_seld': 'chernomorskaya_selyd', 'kaspiyskaya_seld': 'kaspiyskaya_selyd'}  # the drawing's file name vs the species key
 
 os.makedirs(OUT, exist_ok=True)
 total = 0

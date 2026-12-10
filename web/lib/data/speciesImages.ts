@@ -8,12 +8,13 @@ import { speciesBaseKey } from '@/lib/data/species'
 // the table later) returns null and keeps the coloured dot.
 const DRAWN = new Set([
   'amur', 'barabulya', 'beloglazka', 'bersh', 'bychok', 'chekhon', 'chernomorskaya_forel', 'chernomorskaya_selyd',
-  'elets', 'golavl', 'gorbyl', 'gustera', 'kalkan', 'kambala', 'kamenny_okun', 'karas', 'karp', 'katran', 'kefal',
-  'kolyushka', 'koreyskiy_okun', 'korjushka', 'krasnoperka', 'kumzha', 'leshch', 'lin', 'losos', 'lufar', 'maramoyka',
-  'marmir', 'merlang', 'morskaya_sobachka', 'morskoy_bychok', 'morskoy_drakon', 'morskoy_karas', 'morskoy_nalim', 'morskoy_petukh',
-  'nalim', 'okun', 'pelamida', 'peskar', 'plotva', 'raduzhnaya_forel', 'rechnaya_forel', 'rotan', 'ryapushka', 'salaka',
-  'sargan', 'sazan', 'shchuka', 'sibas', 'sig', 'sinets', 'skat', 'skorpena', 'smarida', 'som', 'stavrida', 'sudak',
-  'tolstolobik', 'ugor', 'uklejka', 'usach', 'yaz', 'yorsh', 'zelenushka', 'zherekh', 'zubar', 'zvezdochet',
+  'elets', 'golavl', 'gorbyl', 'gustera', 'kalkan', 'kambala', 'kamenny_okun', 'karas', 'karp', 'kaspiyskaya_selyd',
+  'katran', 'kefal', 'khramulya', 'kolyushka', 'koreyskiy_okun', 'korjushka', 'krasnoperka', 'kumzha', 'kutum',
+  'leshch', 'lin', 'losos', 'lufar', 'maramoyka', 'marmir', 'merlang', 'morskaya_sobachka', 'morskoy_bychok',
+  'morskoy_drakon', 'morskoy_karas', 'morskoy_nalim', 'morskoy_petukh', 'nalim', 'okun', 'pelamida', 'peskar',
+  'plotva', 'raduzhnaya_forel', 'rechnaya_forel', 'rotan', 'ryapushka', 'rybets', 'salaka', 'sargan', 'sazan',
+  'shchuka', 'shemaya', 'sibas', 'sig', 'sinets', 'skat', 'skorpena', 'smarida', 'som', 'stavrida', 'sudak', 'taran',
+  'tolstolobik', 'ugor', 'uklejka', 'usach', 'vobla', 'yaz', 'yorsh', 'zelenushka', 'zherekh', 'zubar', 'zvezdochet',
 ])
 
 // `hd`: the large copy (public/fish/hd, 840×600, scripts/fish-hero-images.py) for the «Виды рыб» hero,

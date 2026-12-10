@@ -17,8 +17,10 @@ const feats = JSON.parse(fs.readFileSync(`hex_${CITY}.geojson`, 'utf8')).feature
 const P = CFG.prefix;
 const FIRST = CFG.idStart ?? 1;
 const LAST = FIRST + feats.length - 1;
-if (LAST > 9999) throw new Error('more than 9999 sectors: ids do not fit 4 digits');
-if (feats.some((f, i) => f.properties.id !== P + String(FIRST + i).padStart(4, '0'))) throw new Error('ids are not sequential');
+// Номер — 4 цифры, а где их не хватает (Москва до А-108, 09.12.2026: с M10001) — 5; в одной пачке ширина одна.
+const W = Math.max(4, String(LAST).length);
+if (String(FIRST).length < W && W > 4) throw new Error(`ids ${FIRST}…${LAST} mix widths: start from ${10 ** (W - 1)}`);
+if (feats.some((f, i) => f.properties.id !== P + String(FIRST + i).padStart(W, '0'))) throw new Error('ids are not sequential');
 const letter = { sea: 's', river: 'r', lake: 'l', pond: 'p' };
 const packed = feats.map((f) => `${letter[f.properties.kind]}${f.properties.gx},${f.properties.gy}`);
 let sLat = 0, sLng = 0;
@@ -31,7 +33,7 @@ const cnt = (k) => feats.filter((f) => f.properties.kind === k).length;
 const n = (v) => v.toPrecision(17);
 const lines = [];
 for (let i = 0; i < packed.length; i += 12) lines.push('  ' + packed.slice(i, i + 12).join(';') + (i + 12 < packed.length ? ';' : ''));
-const id = (k) => P + String(k).padStart(4, '0');
+const id = (k) => P + String(k).padStart(W, '0');
 const name = `${NUM}_territories_${CITY}`;
 const sql = `-- Сектора города «${CITY}» (${feats.length} штук, id ${id(FIRST)}…${id(LAST)}), ${new Date().toLocaleDateString('ru-RU')}.
 -- Построены tools/fishing-hex (build_hex_city.mjs ${CITY}, предпросмотр map_${CITY}.html) по правилам городов:
@@ -49,7 +51,7 @@ select c.id, c.kind::public.territory_kind, c.lat, c.lng,
    from generate_series(0, 5) as i),
   false
 from (
-  select '${P}' || lpad((${FIRST - 1} + p.n)::text, 4, '0') as id,
+  select '${P}' || lpad((${FIRST - 1} + p.n)::text, ${W}, '0') as id,
     case p.k when 's' then 'sea' when 'r' then 'river' when 'l' then 'lake' else 'pond' end as kind,
     p.gy * ${n(g.yInterval)}::float8 + ${n(g.south)}::float8 + ${n(g.yAdjust)}::float8
       - case when ((p.gx % 2) + 2) % 2 = 1 then ${n(g.hexHeight / 2)}::float8 else 0 end as lat,
@@ -67,7 +69,7 @@ do $chk$
 declare v_n int; v_lat float8; v_lng float8;
 begin
   select count(*), sum(lat), sum(lng) into v_n, v_lat, v_lng from public.territories
-  where id >= '${id(FIRST)}' and id <= '${id(LAST)}' and length(id) = 5;
+  where id >= '${id(FIRST)}' and id <= '${id(LAST)}' and length(id) = ${W + 1};
   if v_n <> ${feats.length} or abs(v_lat - ${sLat.toFixed(6)}) > 0.001 or abs(v_lng - ${sLng.toFixed(6)}) > 0.001 then
     raise exception '${CITY}: сверка не сошлась: % шт., сумма lat %, lng %', v_n, v_lat, v_lng;
   end if;
@@ -77,7 +79,7 @@ end $chk$;
 `;
 fs.writeFileSync(`${DIR}/${name}.sql`, sql);
 fs.writeFileSync(`${DIR}/${name}_ROLLBACK.sql`, `-- Откат ${name}.sql: убрать сектора ${id(FIRST)}…${id(LAST)}, пока на них нет уловов и владельцев.
-delete from public.territories t where t.id >= '${id(FIRST)}' and t.id <= '${id(LAST)}' and length(t.id) = 5 and t.owner_id is null
+delete from public.territories t where t.id >= '${id(FIRST)}' and t.id <= '${id(LAST)}' and length(t.id) = ${W + 1} and t.owner_id is null
   and not exists (select 1 from public.catches c where c.territory_id = t.id);
 `);
 console.log(JSON.stringify({ city: CITY, n: feats.length, sea: cnt('sea'), river: cnt('river'), lake: cnt('lake'), pond: cnt('pond'), sLat: +sLat.toFixed(6), sLng: +sLng.toFixed(6), bytes: sql.length }));

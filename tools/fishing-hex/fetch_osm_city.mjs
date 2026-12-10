@@ -17,7 +17,10 @@ const cfg = CONFIG[city];
 if (!cfg) { console.error('city:', Object.keys(CONFIG).join(' | ')); process.exit(1); }
 
 const TILE_DEG = 0.25;
-const { s, w, n, e } = cfg.bbox;
+// --box=s,w,n,e — качать только этот кусок рамки и доклеить к уже скачанным файлам (расширение зоны города).
+const boxArg = (process.argv.find((a) => a.startsWith('--box=')) || '').slice(6);
+const merge = !!boxArg;
+const [s, w, n, e] = boxArg ? boxArg.split(',').map(Number) : [cfg.bbox.s, cfg.bbox.w, cfg.bbox.n, cfg.bbox.e];
 const tiles = [];
 for (let lat = s; lat < n; lat += TILE_DEG) {
   for (let lon = w; lon < e; lon += TILE_DEG) {
@@ -39,6 +42,15 @@ if (area.length) {
   tiles.length = 0;
   tiles.push(...keep);
   console.error(`плиток: ${tiles.length} из ${before}`);
+}
+// Плитки целиком внутри excludeFile (Москва до А-108: внутри ЦКАД всё уже построено) не качаем.
+if (cfg.excludeFile && fs.existsSync(cfg.excludeFile)) {
+  const ex = JSON.parse(fs.readFileSync(cfg.excludeFile, 'utf8')).features;
+  const before = tiles.length;
+  const keep = tiles.filter(([la1, lo1, la2, lo2]) => !ex.some((p) => turf.booleanContains(p, turf.bboxPolygon([lo1, la1, lo2, la2]))));
+  tiles.length = 0;
+  tiles.push(...keep);
+  console.error(`без плиток внутри ${cfg.excludeFile}: ${tiles.length} из ${before}`);
 }
 
 const waterQuery = (b) => `[out:json][timeout:240];
@@ -65,11 +77,20 @@ out body;
 out skel qt;`;
 };
 
+// --suffix=x — писать в osm_<город>_x.json (две половины рамки качаются параллельно, потом склеиваются).
+const suffix = (process.argv.find((a) => a.startsWith('--suffix=')) || '').slice(9);
 async function grab(file, makeQuery) {
+  if (suffix) file = file.replace('.json', `_${suffix}.json`);
   const seen = new Set();
-  const elements = [];
+  // Продолжение после обрыва: <файл>.done — плитки, что уже в файле (пишется вместе с ним).
+  const doneFile = file + '.done';
+  const done = new Set(fs.existsSync(doneFile) ? JSON.parse(fs.readFileSync(doneFile, 'utf8')) : []);
+  const elements = (merge || done.size) && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).elements : [];
+  for (const el of elements) seen.add(el.type + '/' + el.id);
+  const save = () => { fs.writeFileSync(file, JSON.stringify({ version: 0.6, elements })); fs.writeFileSync(doneFile, JSON.stringify([...done])); };
   for (const [i, t] of tiles.entries()) {
-    const data = await overpass(makeQuery(t.join(',')));
+    if (done.has(t.join(','))) continue;
+    const data = await overpass(makeQuery(t.join(',')), 40);
     let added = 0;
     for (const el of data.elements) {
       const key = el.type + '/' + el.id;
@@ -79,8 +100,10 @@ async function grab(file, makeQuery) {
       added++;
     }
     console.error(`${file}: плитка ${i + 1}/${tiles.length}, +${added}`);
+    done.add(t.join(','));
+    if (i % 5 === 4) save(); // не терять при остановке
   }
-  fs.writeFileSync(file, JSON.stringify({ version: 0.6, elements }));
+  save();
   console.log(file, elements.length, 'элементов');
 }
 

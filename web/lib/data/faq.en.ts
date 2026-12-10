@@ -1,5 +1,5 @@
 import type { FaqSection } from '@/lib/data/faq'
-import { BATUMI_ROWS, MOSCOW_ROWS, SPB_ROWS, TBILISI_ROWS } from '@/lib/data/faq.rows'
+import { BAKU_ROWS, BATUMI_ROWS, GANJA_ROWS, KRASNODAR_ROWS, MOSCOW_ROWS, QUSAR_ROWS, SPB_ROWS, TBILISI_ROWS } from '@/lib/data/faq.rows'
 
 // The English «Questions and answers». Mirrors faq.ts section by section —
 // every number here is the live rule, so a rule change updates both files.
@@ -63,10 +63,10 @@ export const FAQ_EN: FaqSection[] = [
       {
         q: 'Which cities can I play in?',
         a: [
-          'Twelve right now. Russia: Moscow & MO, Saint Petersburg, Sochi/Adler, Kazan, Nizhny Novgorod, Anapa. Georgia: Batumi, Tbilisi. Bulgaria: Varna/Burgas. Ukraine: Kyiv, Odesa. Armenia: Yerevan/Sevan. You pick the city when you sign up and can change it later: Profile → «City». Your city isn’t there? On the city step of sign-up tap «Your city isn’t here?» and type it in — we’ll try to add it.',
-          '«Moscow & MO» has sectors both in Moscow itself and in the Moscow Region up to the Central Ring Road (TsKAD). Kazan, Nizhny Novgorod, Kyiv, Odesa and Yerevan are the city and 30 km around it (ponds only in the city itself). «Varna/Burgas» is the whole Black Sea coast of Bulgaria with the Varna and Burgas lakes. Anapa is the coast of its district with the limans. «Yerevan/Sevan» is Yerevan and around plus the shore of Lake Sevan.',
+          'Sixteen right now. Russia: Moscow & MO, Saint Petersburg, Sochi/Adler, Kazan, Nizhny Novgorod, Anapa, Krasnodar. Georgia: Batumi, Tbilisi. Bulgaria: Varna/Burgas. Ukraine: Kyiv, Odesa. Armenia: Yerevan/Sevan. Azerbaijan: Baku, Ganja, Qusar/Quba. You pick the city when you sign up and can change it later: Profile → «City». Your city isn’t there? On the city step of sign-up tap «Your city isn’t here?» and type it in — we’ll try to add it.',
+          '«Moscow & MO» has sectors both in Moscow itself and in the Moscow Region up to the A-108 highway (the Big Ring; beyond the TsKAD — rivers and lakes, no ponds). Kazan, Nizhny Novgorod, Kyiv, Odesa, Yerevan, Krasnodar and Ganja are the city and 30 km around it (ponds only in the city itself); «Qusar/Quba» is both towns and 30 km around them; Ganja also has the Shamkir and Mingachevir reservoirs whole. «Varna/Burgas» is the whole Black Sea coast of Bulgaria with the Varna and Burgas lakes. Anapa is the coast of its district with the limans. «Yerevan/Sevan» is Yerevan and around plus the shore of Lake Sevan. Baku is the Caspian coast from Neftchala to Khachmaz and the rivers; the Absheron lakes aren’t in the game: they are salty or oil-polluted.',
           'Sectors run only along the water where you can actually fish: sea, rivers, lakes and ponds. There are none in reserves, ports, airports, military areas or other closed places. Every city has its own rating, clans and clan battle, and its local time zone.',
-          'Batumi, Sochi/Adler, Anapa, Varna/Burgas and Odesa play the marine and freshwater species of the Black Sea and its rivers. Tbilisi and Yerevan/Sevan play freshwater species (river, lake, pond). Moscow, Kazan, Nizhny Novgorod and Kyiv have the predator and peaceful fish of rivers and ponds. Saint Petersburg has the same as Moscow plus the Gulf of Finland and Neva Bay species: smelt, Baltic herring, eel, flounder, salmon and more.',
+          'Batumi, Sochi/Adler, Anapa, Varna/Burgas and Odesa play the marine and freshwater species of the Black Sea and its rivers. Tbilisi and Yerevan/Sevan play freshwater species (river, lake, pond). Moscow, Kazan, Nizhny Novgorod and Kyiv have the predator and peaceful fish of rivers and ponds. Saint Petersburg has the same as Moscow plus the Gulf of Finland and Neva Bay species: smelt, Baltic herring, eel, flounder, salmon and more. Krasnodar has Moscow’s plus the Kuban ones: wild carp, sabrefish, Azov roach, vimba, shemaya. Baku has the Caspian species (mullet, goby, Caspian kutum, Caspian roach, Caspian shad) and the freshwater fish of Azerbaijan’s rivers; Ganja and Qusar/Quba have freshwater ones (wild carp, zander, catfish, bream, asp, khramulya, shemaya, kutum and more), Qusar/Quba also the river trout. No sturgeon: fishing it is banned in Azerbaijan.',
         ],
       },
       {
@@ -210,6 +210,10 @@ export const FAQ_EN: FaqSection[] = [
           { title: 'Tbilisi and Yerevan/Sevan', rows: TBILISI_ROWS },
           { title: 'Moscow & MO, Kazan, Nizhny Novgorod, Kyiv', rows: MOSCOW_ROWS },
           { title: 'Saint Petersburg', rows: SPB_ROWS },
+          { title: 'Krasnodar', rows: KRASNODAR_ROWS },
+          { title: 'Baku', rows: BAKU_ROWS },
+          { title: 'Ganja', rows: GANJA_ROWS },
+          { title: 'Qusar/Quba', rows: QUSAR_ROWS },
           'On a hot sector the coins for a catch double; «Double coins» and a clan «Outing» are ×2 too. Any two of the three together are ×3, all three at once ×4. If the catch claimed the sector, there is another +25 on top (+50 with «Double coins»).',
         ],
       },

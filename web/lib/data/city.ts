@@ -9,9 +9,9 @@ import { tn } from '@/lib/i18n/runtime'
 // truth. Adding a city means one more entry here, a row in public.city_config (prefix,
 // time zone, theme, jackpot frame: every SQL function reads the city from there) and its
 // sectors in public.territories (tools/fishing-hex/build_hex_city.mjs).
-export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan' | 'nnov' | 'varna' | 'anapa' | 'kyiv' | 'odesa' | 'yerevan'
+export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan' | 'nnov' | 'varna' | 'anapa' | 'kyiv' | 'odesa' | 'yerevan' | 'krasnodar' | 'baku' | 'ganja' | 'qusar'
 // The country a city is in: the city pickers ask for the country first (flag, then its cities).
-export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am'
+export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az'
 
 export type CityInfo = {
   id: CityId
@@ -310,6 +310,90 @@ export const CITIES: Record<CityId, CityInfo> = {
     waterKinds: ['river', 'lake', 'pond'],
     zoomShift: 0.03,
   },
+  // Krasnodar and 30 km around it: the Kuban, the Krasnodar reservoir, lakes (09.12.2026).
+  krasnodar: {
+    id: 'krasnodar',
+    country: 'ru',
+    idPrefix: 'R',
+    get name() {
+      return tn('city.krasnodarName')
+    },
+    get boundaryLabel() {
+      return tn('city.krasnodarBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    // The Kuban by the city centre embankment.
+    center: [45.0105, 38.975],
+    zoom: 14.22,
+    colorPreviewCenter: [45.0105, 38.975],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.08,
+  },
+  // Baku: the Caspian coast from Neftchala to Khachmaz and Baku’s rivers; no lakes (salt or oil-polluted).
+  baku: {
+    id: 'baku',
+    country: 'az',
+    idPrefix: 'U',
+    get name() {
+      return tn('city.bakuName')
+    },
+    get boundaryLabel() {
+      return tn('city.bakuBoundary')
+    },
+    timezone: 'Asia/Baku',
+    // The Seaside Boulevard.
+    center: [40.366, 49.845],
+    zoom: 14.33,
+    colorPreviewCenter: [40.366, 49.845],
+    seaPoint: [40.3, 49.9],
+    theme: 'sea',
+    waterKinds: ['sea', 'river'],
+    zoomShift: 0.03,
+  },
+  // Ganja and 30 km around it, with the Shamkir, Yenikend and Mingachevir reservoirs whole.
+  ganja: {
+    id: 'ganja',
+    country: 'az',
+    idPrefix: 'G',
+    get name() {
+      return tn('city.ganjaName')
+    },
+    get boundaryLabel() {
+      return tn('city.ganjaBoundary')
+    },
+    timezone: 'Asia/Baku',
+    // The Ganjachay in the city centre.
+    center: [40.679, 46.364],
+    zoom: 14.32,
+    colorPreviewCenter: [40.679, 46.364],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.02,
+  },
+  // «Qusar/Quba» (owner 09.12.2026, like Sochi/Adler): both towns and 30 km around them; ponds only in the towns.
+  qusar: {
+    id: 'qusar',
+    country: 'az',
+    idPrefix: 'Q',
+    get name() {
+      return tn('city.qusarName')
+    },
+    get boundaryLabel() {
+      return tn('city.qusarBoundary')
+    },
+    timezone: 'Asia/Baku',
+    // The Qusarchay by the town.
+    center: [41.421, 48.431],
+    zoom: 14.31,
+    colorPreviewCenter: [41.421, 48.431],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.01,
+  },
 }
 
 // The cities a player can pick. A city is added here only once its rows are in the
@@ -317,12 +401,13 @@ export const CITIES: Record<CityId, CityInfo> = {
 // know would break the leaderboard, the clans and the weekly jobs.
 // Kazan, Nizhny Novgorod, «Варна/Бургас», Anapa, Kyiv, Odesa and «Ереван/Севан» since 22.11.2026
 // (web/supabase-drafts/cities-22-11, applied).
-const LAUNCHED_CITIES: CityId[] = ['batumi', 'moscow', 'spb', 'sochi', 'tbilisi', 'kazan', 'nnov', 'varna', 'anapa', 'kyiv', 'odesa', 'yerevan']
+// Krasnodar, Baku, Ganja and Qusar since <release> (web/supabase-drafts/cities-09-12).
+const LAUNCHED_CITIES: CityId[] = ['batumi', 'moscow', 'spb', 'sochi', 'tbilisi', 'kazan', 'nnov', 'varna', 'anapa', 'kyiv', 'odesa', 'yerevan', 'krasnodar', 'baku', 'ganja', 'qusar']
 export const CITY_LIST: CityInfo[] = LAUNCHED_CITIES.map((id) => CITIES[id])
 
 // Countries that have a launched city, in the order the picker shows them; each with its
 // launched cities.
-export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am']
+export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az']
 export function launchedCountries(): { id: CountryId; cities: CityInfo[] }[] {
   return COUNTRY_ORDER.map((id) => ({ id, cities: CITY_LIST.filter((c) => c.country === id) })).filter((c) => c.cities.length > 0)
 }

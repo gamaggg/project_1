@@ -126,7 +126,9 @@ function isHidden(t) {
 }
 // Пересыхающие, заброшенные и технические водотоки.
 function isNotFishable(t) {
-  if (t.intermittent === 'yes' || t.seasonal === 'yes') return true;
+  // Горная река, что в OSM помечена «пересыхающей» целиком (Кусарчай): владелец решил брать по имени.
+  const keepSeasonal = CFG.keepSeasonalNames && CFG.keepSeasonalNames.test(t.name || '');
+  if (!keepSeasonal && (t.intermittent === 'yes' || t.seasonal === 'yes')) return true;
   if (t.fishing === 'no') return true;
   if (t.access === 'no' || t.access === 'private') return true;
   if (['headrace', 'tailrace', 'spillway', 'penstock'].includes(t.usage)) return true;
@@ -190,6 +192,8 @@ function* polysFilter() {
     // Водохранилище на большой реке (Куйбышевское у Казани) — река, а не озеро (решение владельца).
     const isRiverPoly = w === 'river' || w === 'oxbow' || w === 'canal' || (CFG.riverWaterNames && CFG.riverWaterNames.test(tags.name || ''));
     let kind;
+    // Каспий в OSM — «озеро» (natural=water), а не береговая линия: по имени считаем его морем.
+    if (CFG.seaWaterNames && CFG.seaWaterNames.test(tags.name || '')) { yield { ring, tags, poly, area, kind: 'sea' }; continue; }
     if (isRiverPoly) {
       // Русло рекой считаем, если у него есть имя или оно большое; безымянная канавка — нет.
       if (!tags.name && area < 50000) continue;
@@ -297,6 +301,19 @@ if (fs.existsSync(restrictedFile)) {
   console.error('закрытых зон:', restricted.length);
 }
 const restrictedAt = (pt) => restricted.find((p) => pt[0] >= p.bb[0] && pt[0] <= p.bb[2] && pt[1] >= p.bb[1] && pt[1] <= p.bb[3] && turf.booleanPointInPolygon(pt, p.poly));
+// Военная часть, что заходит на соту хотя бы на 20% её площади, снимает соту, даже если центр снаружи
+// (Кусары 09.12.2026: сектор на четверть на территории части). Прежние города так не пересобирались.
+const MILITARY_SHARE = 0.2;
+const militaryOverlap = (f) => {
+  const bb = turf.bbox(f);
+  for (const p of restricted) {
+    if (p.reason !== 'военная территория' || !bboxHit(bb, p.bb) || !turf.booleanIntersects(f, p.poly)) continue;
+    let part = null;
+    try { part = turf.intersect(turf.featureCollection([f, p.poly])); } catch {}
+    if (part && turf.area(part) >= MILITARY_SHARE * turf.area(f)) return p;
+  }
+  return null;
+};
 
 // Автомагистраль на дамбе или мосту над заливом (КЗС): линии дорог в рамке damBox.
 const damLines = [];
@@ -404,7 +421,7 @@ grid.features.forEach((f, i) => {
   const kind = PRIORITY.find((k) => touches[k]) || null;
   if (!kind) return;
   if (kind === 'pond' && !insideCore(center)) { droppedRingPonds++; return; }
-  const zone = restrictedAt(center);
+  const zone = restrictedAt(center) || militaryOverlap(f);
   if (zone) { excluded.push({ f, kind, zone }); return; }
   // Дамба с автодорогой: только соты у моря/озера (вдоль берегов реки дорога — обычный мост).
   if ((kind === 'sea' || kind === 'lake') && nearDam(center)) { excluded.push({ f, kind, zone: { reason: 'дамба с автодорогой', name: 'КЗС' } }); return; }
