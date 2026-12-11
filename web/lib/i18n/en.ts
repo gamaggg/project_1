@@ -300,6 +300,13 @@ export const en: Dict = {
     lastNobody: 'Nobody fished last week, the prize was not played.',
     close: 'Close',
     photoOf: 'Photo {n} of {total}',
+    eventAlt: 'Jingle Baits meetup poster',
+    eventWhen: '20 December · 9:00–12:00 · Brateevsky Park',
+    eventText: 'A friendly spinning meetup with WTFish: we fish together, run contests and give away New Year gifts. Come even if you have never fished in winter.',
+    eventPromo: 'Promo code for everything at WTFish',
+    eventTap: 'Tap the code to copy it',
+    eventMore: 'About the meetup',
+    eventSite: 'Website',
   },
   conditions: {
     title: 'Weather at the catch',

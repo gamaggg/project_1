@@ -17,7 +17,7 @@ import { currentLocale, tn } from '@/lib/i18n/runtime'
 // opening hours, the promo code to copy and, in the «Партнёр» plan's weeks, the weekly prize.
 // `preview` is the admin's «как увидит игрок»: the same card over the editor.
 
-async function copyText(text: string): Promise<boolean> {
+export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text)
     return true

@@ -227,3 +227,26 @@
 .pps-pdf{margin:0 0 14px;}
 .pps-pdf-btn{width:100%; gap:8px;}
 .pps-pdf-btn:disabled{opacity:.6;}
+
+/* A partner's event, once on the map (components/app-shell/PartnerEventOffer.tsx): the poster cropped to its logo
+   on top, one line of when and where, one sentence, the promo code to copy, two links. */
+.pe-card{max-width:340px; padding:0; overflow:hidden; text-align:left; max-height:calc(100dvh - 48px); overflow-y:auto;}
+.pe-poster{display:block; width:100%; aspect-ratio:5/4; object-fit:cover; object-position:50% 49%; background:#F4F2EE;}
+.pe-close{background:rgba(255,255,255,0.92); box-shadow:var(--shadow-sm); border:0; padding:0;}
+.pe-body{padding:14px 18px 18px;}
+.pe-when{font-size:13px; font-weight:800; color:var(--accent);}
+.pe-text{margin:6px 0 0; font-size:14px; line-height:1.45; color:var(--ink);}
+/* The coupon: the discount as a red stub on the left, the code on the right, a dashed tear line between them. */
+.pe-coupon{position:relative; display:flex; align-items:stretch; width:100%; margin-top:14px; padding:0; border:1.5px solid #FFCDB1; border-radius:16px; background:#fff; font-family:inherit; color:var(--ink); text-align:left; cursor:pointer; overflow:hidden; transition:border-color .2s var(--ease), box-shadow .3s var(--ease-out), transform .15s var(--ease);}
+.pe-coupon:active{transform:scale(0.98);}
+.pe-coupon-off{flex:0 0 auto; display:flex; align-items:center; justify-content:center; min-width:92px; padding:0 12px; background:linear-gradient(160deg,#F0484B,#D42D30); color:#fff; font-family:var(--font-display),'Oswald',sans-serif; font-size:30px; font-weight:700; letter-spacing:0.01em; border-right:2px dashed rgba(255,255,255,0.75);}
+.pe-coupon-code{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:1px; padding:11px 0 11px 14px;}
+.pe-coupon-code small{font-size:11.5px; font-weight:700; color:var(--ink-soft); line-height:1.3;}
+.pe-coupon-code b{font-family:var(--font-display),'Oswald',sans-serif; font-size:24px; letter-spacing:0.07em; line-height:1.15;}
+.pe-coupon-icon{flex:0 0 auto; display:flex; align-items:center; padding:0 14px 0 8px; color:var(--accent);}
+.pe-coupon-on{border-color:var(--green); box-shadow:0 0 0 4px rgba(47,168,79,0.16);}
+.pe-coupon-on .pe-coupon-icon{color:var(--green);}
+.pe-hint{margin:7px 0 0; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-faint);}
+.pe-hint-on{color:var(--green);}
+.pe-actions{display:flex; gap:8px; margin-top:12px;}
+.pe-actions .pp-act{flex:1 1 0;}

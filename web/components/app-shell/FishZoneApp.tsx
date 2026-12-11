@@ -50,6 +50,7 @@ import { useWeekTopModal } from '@/lib/weekTopModal'
 import { useYearTopModal } from '@/lib/yearTopModal'
 import { InstallOffer } from '@/components/app-shell/InstallOffer'
 import { SocialOffer } from '@/components/app-shell/SocialOffer'
+import { PartnerEventOffer } from '@/components/app-shell/PartnerEventOffer'
 import { useClanBattleCeremony } from '@/lib/clanBattleCeremony'
 import { HotSectorsTour, useHotSectorsTour } from '@/components/app-shell/HotSectorsTour'
 import { PartnerIntroTour, usePartnerIntroTour } from '@/components/app-shell/PartnerIntroTour'
@@ -2615,6 +2616,22 @@ export function FishZoneApp() {
           away !== null
         }
         onToast={showToast}
+      />
+      {/* Once, for Moscow players: WTFish's meetup «Jingle Baits» with the promo code, after 3 s on the map. */}
+      <PartnerEventOffer
+        city={myProfile?.city ?? null}
+        blocked={
+          !myProfile?.onboardingCompleted ||
+          currentScreen !== 'screen-map' ||
+          !!geoPlay ||
+          showWeekTop ||
+          yearTopShown ||
+          clanCeremony.show ||
+          !!unlockedAchievement ||
+          showingTrophyScene ||
+          hotTour.show ||
+          away !== null
+        }
       />
       {/* Once, from the player's second day: our Telegram channel, chat and
           social networks (and where to find them in the profile). */}
