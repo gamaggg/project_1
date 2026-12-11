@@ -1,0 +1,24 @@
+{
+ "prefix": "LS",
+ "bbox": {
+  "s": 39.34,
+  "w": 66.46,
+  "n": 40,
+  "e": 67.42
+ },
+ "gridFrom": {
+  "s": 39.34,
+  "w": 66.46,
+  "n": 40,
+  "e": 67.42
+ },
+ "boundaryFile": "boundary_samarkand.geojson",
+ "coreFile": "boundary_samarkand_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": true,
+ "dropWaterNames": "арык|ariq|aryk|коллектор|kollektor|collector|zovur|зовур|дренаж"
+}

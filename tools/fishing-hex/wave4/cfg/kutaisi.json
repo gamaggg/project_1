@@ -1,0 +1,23 @@
+{
+ "prefix": "FK",
+ "bbox": {
+  "s": 41.92,
+  "w": 42.23,
+  "n": 42.6,
+  "e": 43.11
+ },
+ "gridFrom": {
+  "s": 41.92,
+  "w": 42.23,
+  "n": 42.6,
+  "e": 43.11
+ },
+ "boundaryFile": "boundary_kutaisi.geojson",
+ "coreFile": "boundary_kutaisi_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

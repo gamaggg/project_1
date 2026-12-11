@@ -1,4 +1,5 @@
 import { currentLocale, tnd } from '@/lib/i18n/runtime'
+import { W4_JACKPOT } from '@/lib/data/citiesW4'
 import { GL_FAMILY_IDS, GL_LOOKS, glFrameId } from '@/lib/data/glKits'
 // Visual catalog for avatar frames — the shop_items DB rows only carry
 // id/category/name/price, so the actual look (a conic-gradient ring drawn
@@ -190,7 +191,7 @@ export const AVATAR_FRAMES: AvatarFrame[] = [
 ]
 
 // Which jackpot frame a city's slots give (spin_slots on the server agrees).
-export const JACKPOT_FRAME = { batumi: 'frame_katran', moscow: 'frame_som', spb: 'frame_som', sochi: 'frame_katran', tbilisi: 'frame_som', kazan: 'frame_som', nnov: 'frame_som', varna: 'frame_katran', anapa: 'frame_katran', kyiv: 'frame_som', odesa: 'frame_katran', yerevan: 'frame_som', krasnodar: 'frame_som', baku: 'frame_katran', ganja: 'frame_som', qusar: 'frame_som' } as const
+export const JACKPOT_FRAME = { batumi: 'frame_katran', moscow: 'frame_som', spb: 'frame_som', sochi: 'frame_katran', tbilisi: 'frame_som', kazan: 'frame_som', nnov: 'frame_som', varna: 'frame_katran', anapa: 'frame_katran', kyiv: 'frame_som', odesa: 'frame_katran', yerevan: 'frame_som', krasnodar: 'frame_som', baku: 'frame_katran', ganja: 'frame_som', qusar: 'frame_som', ...W4_JACKPOT } as const
 
 // The slots' jackpot odds — the same threshold as spin_slots on the server
 // (supabase-drafts/slots_odds_free_spin.sql). The pay table and the shop's

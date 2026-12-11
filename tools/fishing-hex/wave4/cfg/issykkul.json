@@ -1,0 +1,21 @@
+{
+ "prefix": "LI",
+ "bbox": {
+  "s": 42.12,
+  "w": 76.14,
+  "n": 42.8,
+  "e": 78.37
+ },
+ "gridFrom": {
+  "s": 42.12,
+  "w": 76.14,
+  "n": 42.8,
+  "e": 78.37
+ },
+ "boundaryFile": "boundary_issykkul.geojson",
+ "priority": [
+  "lake",
+  "river"
+ ],
+ "canalAsRiver": false
+}

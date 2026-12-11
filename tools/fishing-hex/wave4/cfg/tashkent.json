@@ -1,0 +1,24 @@
+{
+ "prefix": "LT",
+ "bbox": {
+  "s": 40.88,
+  "w": 68.76,
+  "n": 41.7,
+  "e": 69.89
+ },
+ "gridFrom": {
+  "s": 40.88,
+  "w": 68.76,
+  "n": 41.7,
+  "e": 69.89
+ },
+ "boundaryFile": "boundary_tashkent.geojson",
+ "coreFile": "boundary_tashkent_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": true,
+ "dropWaterNames": "арык|ariq|aryk|коллектор|kollektor|collector|zovur|зовур|дренаж"
+}

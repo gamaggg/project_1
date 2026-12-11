@@ -256,3 +256,12 @@ export const CONFIG = {
     canalAsRiver: false,
   },
 };
+
+// Волна 4 (11.12.2026): настройки городов пишет wave4/prep.mjs в wave4/cfg/<город>.json.
+import fs from 'fs';
+for (const f of fs.existsSync(new URL('./wave4/cfg/', import.meta.url)) ? fs.readdirSync(new URL('./wave4/cfg/', import.meta.url)) : []) {
+  if (!f.endsWith('.json')) continue;
+  const c = JSON.parse(fs.readFileSync(new URL(`./wave4/cfg/${f}`, import.meta.url), 'utf8'));
+  for (const k of ['seaWaterNames', 'allowZoneNames', 'dropWaterNames', 'riverWaterNames']) if (c[k]) c[k] = new RegExp(c[k]);
+  CONFIG[f.replace(/\.json$/, '')] = c;
+}

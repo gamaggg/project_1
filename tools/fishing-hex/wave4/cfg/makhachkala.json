@@ -1,0 +1,25 @@
+{
+ "prefix": "CM",
+ "bbox": {
+  "s": 42.57,
+  "w": 46.9,
+  "n": 43.42,
+  "e": 47.99
+ },
+ "gridFrom": {
+  "s": 42.57,
+  "w": 46.9,
+  "n": 43.42,
+  "e": 47.99
+ },
+ "boundaryFile": "boundary_makhachkala.geojson",
+ "coreFile": "boundary_makhachkala_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false,
+ "seaWaterNames": "Каспийское море|Caspian Sea"
+}

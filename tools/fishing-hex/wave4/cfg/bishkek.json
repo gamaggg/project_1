@@ -1,0 +1,24 @@
+{
+ "prefix": "LB",
+ "bbox": {
+  "s": 42.44,
+  "w": 74.03,
+  "n": 43.36,
+  "e": 75.09
+ },
+ "gridFrom": {
+  "s": 42.44,
+  "w": 74.03,
+  "n": 43.36,
+  "e": 75.09
+ },
+ "boundaryFile": "boundary_bishkek.geojson",
+ "coreFile": "boundary_bishkek_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false,
+ "dropWaterNames": "^(Чу|Чүй|Chu|Шу)$"
+}

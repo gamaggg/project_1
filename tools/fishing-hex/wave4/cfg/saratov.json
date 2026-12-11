@@ -1,0 +1,23 @@
+{
+ "prefix": "CT",
+ "bbox": {
+  "s": 50.92,
+  "w": 44.87,
+  "n": 52.17,
+  "e": 46.74
+ },
+ "gridFrom": {
+  "s": 50.92,
+  "w": 44.87,
+  "n": 52.17,
+  "e": 46.74
+ },
+ "boundaryFile": "boundary_saratov.geojson",
+ "coreFile": "boundary_saratov_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

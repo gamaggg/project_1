@@ -1,0 +1,24 @@
+{
+ "prefix": "ZL",
+ "bbox": {
+  "s": 34.66,
+  "w": 33.36,
+  "n": 35.14,
+  "e": 33.88
+ },
+ "gridFrom": {
+  "s": 34.66,
+  "w": 33.36,
+  "n": 35.14,
+  "e": 33.88
+ },
+ "boundaryFile": "boundary_larnaca.geojson",
+ "coreFile": "boundary_larnaca_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

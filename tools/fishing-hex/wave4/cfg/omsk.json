@@ -1,0 +1,23 @@
+{
+ "prefix": "HO",
+ "bbox": {
+  "s": 54.55,
+  "w": 72.62,
+  "n": 55.7,
+  "e": 74.13
+ },
+ "gridFrom": {
+  "s": 54.55,
+  "w": 72.62,
+  "n": 55.7,
+  "e": 74.13
+ },
+ "boundaryFile": "boundary_omsk.geojson",
+ "coreFile": "boundary_omsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

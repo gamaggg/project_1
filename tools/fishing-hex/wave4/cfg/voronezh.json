@@ -1,0 +1,23 @@
+{
+ "prefix": "CW",
+ "bbox": {
+  "s": 51.21,
+  "w": 38.57,
+  "n": 52.18,
+  "e": 40.1
+ },
+ "gridFrom": {
+  "s": 51.21,
+  "w": 38.57,
+  "n": 52.18,
+  "e": 40.1
+ },
+ "boundaryFile": "boundary_voronezh.geojson",
+ "coreFile": "boundary_voronezh_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

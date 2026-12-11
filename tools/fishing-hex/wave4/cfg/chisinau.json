@@ -1,0 +1,23 @@
+{
+ "prefix": "WC",
+ "bbox": {
+  "s": 46.65,
+  "w": 28.34,
+  "n": 47.35,
+  "e": 29.37
+ },
+ "gridFrom": {
+  "s": 46.65,
+  "w": 28.34,
+  "n": 47.35,
+  "e": 29.37
+ },
+ "boundaryFile": "boundary_chisinau.geojson",
+ "coreFile": "boundary_chisinau_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

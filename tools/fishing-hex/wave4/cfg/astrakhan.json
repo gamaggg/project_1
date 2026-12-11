@@ -1,0 +1,23 @@
+{
+ "prefix": "CA",
+ "bbox": {
+  "s": 45.98,
+  "w": 47.48,
+  "n": 46.75,
+  "e": 48.6
+ },
+ "gridFrom": {
+  "s": 45.98,
+  "w": 47.48,
+  "n": 46.75,
+  "e": 48.6
+ },
+ "boundaryFile": "boundary_astrakhan.geojson",
+ "coreFile": "boundary_astrakhan_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

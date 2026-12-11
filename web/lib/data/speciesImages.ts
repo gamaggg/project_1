@@ -15,6 +15,9 @@ const DRAWN = new Set([
   'plotva', 'raduzhnaya_forel', 'rechnaya_forel', 'rotan', 'ryapushka', 'rybets', 'salaka', 'sargan', 'sazan',
   'shchuka', 'shemaya', 'sibas', 'sig', 'sinets', 'skat', 'skorpena', 'smarida', 'som', 'stavrida', 'sudak', 'taran',
   'tolstolobik', 'ugor', 'uklejka', 'usach', 'vobla', 'yaz', 'yorsh', 'zelenushka', 'zherekh', 'zubar', 'zvezdochet',
+  // Wave 4 cities (12.12.2026).
+  'pilengas', 'glossa', 'kharius', 'pelyad', 'ripus', 'treska', 'omul', 'lenok', 'marinka', 'zmeegolov', 'chebachok',
+  'dorada', 'sarg', 'barrakuda', 'skumbriya',
 ])
 
 // `hd`: the large copy (public/fish/hd, 840×600, scripts/fish-hero-images.py) for the «Виды рыб» hero,

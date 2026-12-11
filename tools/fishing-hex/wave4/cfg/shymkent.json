@@ -1,0 +1,23 @@
+{
+ "prefix": "JS",
+ "bbox": {
+  "s": 41.83,
+  "w": 68.93,
+  "n": 42.75,
+  "e": 70.31
+ },
+ "gridFrom": {
+  "s": 41.83,
+  "w": 68.93,
+  "n": 42.75,
+  "e": 70.31
+ },
+ "boundaryFile": "boundary_shymkent.geojson",
+ "coreFile": "boundary_shymkent_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

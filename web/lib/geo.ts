@@ -1,4 +1,5 @@
 import { tn, currentLanguage } from '@/lib/i18n/runtime'
+import { W4_IDS } from '@/lib/data/citiesW4'
 import { photosOnR2, r2PhotoUrl } from '@/lib/photoUrl'
 // «Где это?» — one 360° panorama of a shore a day per city; the player picks
 // on the map the sector it was taken in: the right one pays GEO_COINS, any
@@ -24,7 +25,9 @@ export const GEO_BONUS = 50
 // Where panoramas come from, north to south: Batumi's coast up to Kobuleti
 // (scripts/geo-import.mjs --max-lat, no Ureki / Grigoleti); all of Moscow.
 // The map opens on all of it for the pick — no part of the city singled out.
-export const GEO_AREA_MAX_LAT: Record<GeoCity, number> = { batumi: 41.9, moscow: 90, spb: 90, sochi: 90, tbilisi: 90, kazan: 90, nnov: 90, varna: 90, anapa: 90, kyiv: 90, odesa: 90, yerevan: 90, krasnodar: 90, baku: 90, ganja: 90, qusar: 90 }
+// Wave 4 cities: no limit (90), like every city but Batumi.
+const W4_GEO_MAX_LAT = Object.fromEntries(W4_IDS.map((id) => [id, 90])) as Record<(typeof W4_IDS)[number], number>
+export const GEO_AREA_MAX_LAT: Record<GeoCity, number> = { batumi: 41.9, moscow: 90, spb: 90, sochi: 90, tbilisi: 90, kazan: 90, nnov: 90, varna: 90, anapa: 90, kyiv: 90, odesa: 90, yerevan: 90, krasnodar: 90, baku: 90, ganja: 90, qusar: 90, ...W4_GEO_MAX_LAT }
 
 // The sector's record on the result screen is a real fish — from this
 // weight or this length (get_geo_sector); a 50 g goby isn't one.

@@ -13,7 +13,7 @@
 import { readFileSync } from 'node:fs'
 import { createClient } from '@supabase/supabase-js'
 // Only the cities players can pick: a city waiting for its migrations has no file and no rows yet.
-import { CITY_LIST } from '@/lib/data/city.ts'
+import { CITY_LIST, sectorIdRange } from '@/lib/data/city.ts'
 import { TERRITORY_COLUMNS, geometryCitiesNeeded, mergeTerritories, touchedRowsFilter, withCorners } from '@/lib/data/territoryMerge.ts'
 import { fetchTerritoryRows } from '@/lib/data/territoryRows.ts'
 import { SECTOR_GEOMETRY_VERSION } from '@/lib/data/sectorGeometryVersion.ts'
@@ -39,17 +39,23 @@ const legacy = Object.values(files).flatMap((f) => f.sectors)
 
 // Old load: every row, then what the old query would have returned for each scenario.
 const allRows = []
-for (let from = 0; ; from += 1000) {
-  const { data, error } = await supabase.from('territories_with_stats').select(TERRITORY_COLUMNS).order('id').range(from, from + 999)
-  if (error) throw error
-  allRows.push(...data)
-  if (data.length < 1000) break
+// City by city (its id range) and by key, not offsets over the whole view: with ~230k rows (cities wave 4,
+// 12.12.2026) a query over the whole view ran into the statement timeout.
+for (const c of CITY_LIST) {
+  const r = sectorIdRange(c.idPrefix)
+  for (let last = ''; ; ) {
+    const { data, error } = await supabase.from('territories_with_stats').select(TERRITORY_COLUMNS).gte('id', r.from).lt('id', r.to).gt('id', last).order('id').limit(1000)
+    if (error) throw error
+    allRows.push(...data)
+    if (data.length < 1000) break
+    last = data[data.length - 1].id
+  }
 }
 console.log(`database: ${allRows.length} rows, ${allRows.filter((r) => r.is_deleted).length} deleted`)
 
 // Players to check as: the biggest holders of each city, anyone holding in two cities, a co-holder, a player with nothing.
 const ownedBy = new Map()
-for (const r of allRows) if (r.owner_id && !r.is_deleted) ownedBy.set(r.owner_id, (ownedBy.get(r.owner_id) ?? new Set()).add(r.id.charAt(0)))
+for (const r of allRows) if (r.owner_id && !r.is_deleted) ownedBy.set(r.owner_id, (ownedBy.get(r.owner_id) ?? new Set()).add(/^[A-Z]*/.exec(r.id)[0]))
 const counts = new Map()
 for (const r of allRows) if (r.owner_id && !r.is_deleted) counts.set(r.owner_id, (counts.get(r.owner_id) ?? 0) + 1)
 const players = new Set([...counts].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id]) => id))

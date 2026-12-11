@@ -43,16 +43,21 @@ if (!base || !key) throw new Error('NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPAB
 const readStarted = new Date()
 
 async function fetchAllRows() {
+  // Keyset paging (id > last id), not offsets: with ~230k rows (cities wave 4, 12.12.2026) the far
+  // offset pages of the view ran past the statement timeout (HTTP 500).
   const rows = []
   const page = 1000
-  for (let from = 0; ; from += page) {
-    const res = await fetch(`${base}/rest/v1/territories_with_stats?select=id,kind,lat,lng,corners,is_deleted&order=id`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Range-Unit': 'items', Range: `${from}-${from + page - 1}` },
+  let last = ''
+  for (;;) {
+    const after = last ? `&id=gt.${encodeURIComponent(last)}` : ''
+    const res = await fetch(`${base}/rest/v1/territories_with_stats?select=id,kind,lat,lng,corners,is_deleted&order=id&limit=${page}${after}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
     })
-    if (!res.ok) throw new Error(`territories_with_stats: HTTP ${res.status}`)
+    if (!res.ok) throw new Error(`territories_with_stats: HTTP ${res.status} after ${last || 'start'}`)
     const part = await res.json()
     rows.push(...part)
     if (part.length < page) break
+    last = part[part.length - 1].id
   }
   return rows
 }
@@ -97,7 +102,7 @@ const builtAt = new Date(readStarted.getTime() - 10 * 60_000).toISOString()
 const version = builtAt.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
 const byPrefix = new Map()
 for (const s of [...sectors.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
-  const prefix = s.id.charAt(0)
+  const prefix = /^[A-Z]*/.exec(s.id)[0]
   if (!byPrefix.has(prefix)) byPrefix.set(prefix, [])
   byPrefix.get(prefix).push(s)
 }

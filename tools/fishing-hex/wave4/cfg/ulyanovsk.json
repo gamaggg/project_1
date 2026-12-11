@@ -1,0 +1,23 @@
+{
+ "prefix": "CU",
+ "bbox": {
+  "s": 53.86,
+  "w": 47.59,
+  "n": 54.7,
+  "e": 49.19
+ },
+ "gridFrom": {
+  "s": 53.86,
+  "w": 47.59,
+  "n": 54.7,
+  "e": 49.19
+ },
+ "boundaryFile": "boundary_ulyanovsk.geojson",
+ "coreFile": "boundary_ulyanovsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "CR",
+ "bbox": {
+  "s": 44.16,
+  "w": 32.17,
+  "n": 46.25,
+  "e": 36.71
+ },
+ "gridFrom": {
+  "s": 44.16,
+  "w": 32.17,
+  "n": 46.25,
+  "e": 36.71
+ },
+ "boundaryFile": "boundary_crimea.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake"
+ ],
+ "canalAsRiver": false,
+ "reservoirOnly": true
+}

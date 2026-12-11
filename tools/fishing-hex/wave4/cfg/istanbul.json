@@ -1,0 +1,24 @@
+{
+ "prefix": "ZI",
+ "bbox": {
+  "s": 40.73,
+  "w": 27.97,
+  "n": 41.68,
+  "e": 29.96
+ },
+ "gridFrom": {
+  "s": 40.73,
+  "w": 27.97,
+  "n": 41.68,
+  "e": 29.96
+ },
+ "boundaryFile": "boundary_istanbul.geojson",
+ "coreFile": "boundary_istanbul_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

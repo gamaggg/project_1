@@ -1,0 +1,23 @@
+{
+ "prefix": "CV",
+ "bbox": {
+  "s": 48.13,
+  "w": 43.7,
+  "n": 49.16,
+  "e": 45.1
+ },
+ "gridFrom": {
+  "s": 48.13,
+  "w": 43.7,
+  "n": 49.16,
+  "e": 45.1
+ },
+ "boundaryFile": "boundary_volgograd.geojson",
+ "coreFile": "boundary_volgograd_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

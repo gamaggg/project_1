@@ -1,0 +1,23 @@
+{
+ "prefix": "CY",
+ "bbox": {
+  "s": 52.82,
+  "w": 48.69,
+  "n": 53.87,
+  "e": 50.85
+ },
+ "gridFrom": {
+  "s": 52.82,
+  "w": 48.69,
+  "n": 53.87,
+  "e": 50.85
+ },
+ "boundaryFile": "boundary_samara.geojson",
+ "coreFile": "boundary_samara_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

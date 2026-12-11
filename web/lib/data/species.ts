@@ -2,6 +2,7 @@ import type { Database } from '@/lib/types'
 import { CITIES, type CityId } from '@/lib/data/city'
 import { currentLanguage, labels, tnd } from '@/lib/i18n/runtime'
 import { ru } from '@/lib/i18n/ru'
+import { W4_FISH, W4_IDS, type W4CityId, type W4Fish } from '@/lib/data/citiesW4'
 
 // Species (now 60 total across both cities) live in the `species` table
 // (public, read-only for clients) — not hardcoded here. See DECISIONS.md.
@@ -29,6 +30,18 @@ export const CATEGORY_GRADIENT: Record<SpeciesCategory, string> = {
 //  - Moscow: the predator / peaceful species of Moscow's rivers and ponds (keys *_msk);
 //  - Saint Petersburg: all of Moscow's, plus the Gulf of Finland and Neva Bay species (keys *_spb).
 // Moscow's own list must not show the Gulf species, so those keys are told apart by suffix.
+// Wave 4 (11.12.2026): each city plays one of the lists above, by W4_FISH (lib/data/citiesW4.ts).
+const W4_CATEGORIES: Record<W4Fish, SpeciesCategory[]> = {
+  moscow: ['predator', 'peaceful'],
+  krd: ['predator', 'peaceful'],
+  spb: ['predator', 'peaceful'],
+  blacksea: ['marine', 'freshwater'],
+  tbilisi: ['freshwater'],
+  caspian: ['marine', 'freshwater'],
+}
+function w4Categories() {
+  return Object.fromEntries(W4_IDS.map((id) => [id, W4_CATEGORIES[W4_FISH[id]]])) as Record<W4CityId, SpeciesCategory[]>
+}
 export const CATEGORIES_BY_CITY: Record<CityId, SpeciesCategory[]> = {
   batumi: ['marine', 'freshwater'],
   sochi: ['marine', 'freshwater'],
@@ -50,13 +63,18 @@ export const CATEGORIES_BY_CITY: Record<CityId, SpeciesCategory[]> = {
   baku: ['marine', 'freshwater'],
   ganja: ['freshwater'],
   qusar: ['freshwater'],
+  ...w4Categories(),
 }
 
 // Species rows that belong to one city only, told apart by the suffix of the key: *_spb (the Gulf of
 // Finland, Saint Petersburg), *_krd (the Kuban fish, Krasnodar), *_az (Azerbaijan's rivers) and *_csp
 // (the Caspian Sea). Another city's list never shows them.
-const LOCAL_SUFFIX = /_(spb|krd|az|csp)$/
-const OWN_SUFFIX: Partial<Record<CityId, string>> = { spb: '_spb', krasnodar: '_krd' }
+const LOCAL_SUFFIX = /_(spb|krd|az|csp|w4|w4b)$/
+const OWN_SUFFIX: Partial<Record<CityId, string>> = {
+  spb: '_spb',
+  krasnodar: '_krd',
+  ...Object.fromEntries(W4_IDS.filter((id) => W4_FISH[id] === 'krd' || W4_FISH[id] === 'spb').map((id) => [id, `_${W4_FISH[id]}`])),
+}
 
 // Cities that play an exact list of rows instead of «every row of their categories»: the Azerbaijani
 // ones (09.12.2026). Fish there that the other cities also have (sazan, sudak, okun…) are the same
@@ -67,6 +85,52 @@ const OWN_SPECIES: Partial<Record<CityId, string[]>> = {
   ganja: [...AZ_RIVER, 'kutum_az', 'vobla_az'],
   qusar: [...AZ_RIVER, 'kutum_az', 'vobla_az', 'rechnaya_forel'],
 }
+// Wave 4 cities on the Caspian play Baku's list.
+for (const id of W4_IDS) if (W4_FISH[id] === 'caspian') OWN_SPECIES[id] = OWN_SPECIES.baku
+
+// Wave 4 (12.12.2026): the local fish a new city adds on top of its list. Rows *_w4 (and *_w4b, the same
+// fish in the other category pair: the pilengas is marine in Crimea and peaceful in Rostov) are offered
+// only to the cities named here; a city may also take another city's row of the right category
+// (sazan_krd for the Volga, khramulya_az for Kutaisi). Pictures: fish_illustrations/fish_set_15 2.
+const SEA_MED = ['dorada_w4', 'sarg_w4', 'barrakuda_w4']
+const VOLGA = ['vobla_w4', 'sazan_krd', 'chekhon_krd']
+const EXTRA_SPECIES: Partial<Record<CityId, string[]>> = {
+  crimea: ['pilengas_w4', 'glossa_w4'],
+  novoross: ['glossa_w4'],
+  rostov: ['pilengas_w4b'],
+  astrakhan: VOLGA,
+  volgograd: VOLGA,
+  saratov: VOLGA,
+  atyrau: ['vobla_w4', 'sazan_krd'],
+  ufa: ['kharius_w4'],
+  perm: ['kharius_w4'],
+  ekb: ['kharius_w4', 'pelyad_w4', 'ripus_w4'],
+  chelyabinsk: ['pelyad_w4', 'ripus_w4'],
+  petrozavodsk: ['kharius_w4'],
+  kaliningrad: ['treska_w4', 'rybets_krd'],
+  riga: ['treska_w4'],
+  klaipeda: ['treska_w4'],
+  tallinn: ['treska_w4'],
+  krasnoyarsk: ['kharius_w4'],
+  irkutsk: ['omul_w4', 'lenok_w4', 'kharius_w4'],
+  ulaanbaatar: ['lenok_w4', 'kharius_w4'],
+  ustkam: ['kharius_w4'],
+  pavlodar: ['sazan_krd'],
+  chisinau: ['sazan_krd'],
+  belgrade: ['sazan_krd'],
+  kutaisi: ['khramulya_az'],
+  almaty: ['marinka_w4', 'zmeegolov_w4'],
+  bishkek: ['marinka_w4'],
+  issykkul: ['marinka_w4', 'chebachok_w4', 'sig_w4'],
+  tashkent: ['marinka_w4', 'zmeegolov_w4'],
+  samarkand: ['zmeegolov_w4'],
+  dushanbe: ['marinka_w4'],
+  antalya: SEA_MED,
+  larnaca: SEA_MED,
+  limassol: SEA_MED,
+  budva: [...SEA_MED, 'skumbriya_w4'],
+  istanbul: ['skumbriya_w4'],
+}
 const cityIds = Object.keys(CITIES) as CityId[]
 
 // One fish, whatever the city: Moscow's and Petersburg's rows of a fish the
@@ -74,7 +138,7 @@ const cityIds = Object.keys(CITIES) as CityId[]
 // base row (okun, kumzha) — only their category pair differs. The player's
 // species statistics and the drawn pictures go by this key.
 export function speciesBaseKey(key: string): string {
-  return key.replace(/_(msk|spb|krd|az|csp)$/, '')
+  return key.replace(/_(msk|spb|krd|az|csp|w4|w4b)$/, '')
 }
 
 // The species a city offers (the catch form, the diary, the collection).
@@ -83,7 +147,10 @@ export function speciesOfCity<T extends { key: string; category: SpeciesCategory
   if (own) return all.filter((s) => own.includes(s.key))
   const categories = CATEGORIES_BY_CITY[city] as string[]
   const suffix = OWN_SUFFIX[city]
-  return all.filter((s) => categories.includes(s.category) && (!LOCAL_SUFFIX.test(s.key) || (suffix !== undefined && s.key.endsWith(suffix))))
+  const extra = EXTRA_SPECIES[city] ?? []
+  return all.filter(
+    (s) => extra.includes(s.key) || (categories.includes(s.category) && (!LOCAL_SUFFIX.test(s.key) || (suffix !== undefined && s.key.endsWith(suffix)))),
+  )
 }
 
 // Starting category shown when the catch form opens — Batumi can infer it

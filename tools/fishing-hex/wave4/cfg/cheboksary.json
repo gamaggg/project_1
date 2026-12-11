@@ -1,0 +1,23 @@
+{
+ "prefix": "CC",
+ "bbox": {
+  "s": 55.78,
+  "w": 46.56,
+  "n": 56.57,
+  "e": 47.95
+ },
+ "gridFrom": {
+  "s": 55.78,
+  "w": 46.56,
+  "n": 56.57,
+  "e": 47.95
+ },
+ "boundaryFile": "boundary_cheboksary.geojson",
+ "coreFile": "boundary_cheboksary_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

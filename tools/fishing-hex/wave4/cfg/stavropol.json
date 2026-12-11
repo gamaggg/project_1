@@ -1,0 +1,23 @@
+{
+ "prefix": "CS",
+ "bbox": {
+  "s": 44.67,
+  "w": 41.31,
+  "n": 45.39,
+  "e": 42.53
+ },
+ "gridFrom": {
+  "s": 44.67,
+  "w": 41.31,
+  "n": 45.39,
+  "e": 42.53
+ },
+ "boundaryFile": "boundary_stavropol.geojson",
+ "coreFile": "boundary_stavropol_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

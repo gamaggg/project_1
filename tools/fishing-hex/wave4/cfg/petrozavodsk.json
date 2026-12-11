@@ -1,0 +1,23 @@
+{
+ "prefix": "DK",
+ "bbox": {
+  "s": 61.44,
+  "w": 33.61,
+  "n": 62.14,
+  "e": 35.23
+ },
+ "gridFrom": {
+  "s": 61.44,
+  "w": 33.61,
+  "n": 62.14,
+  "e": 35.23
+ },
+ "boundaryFile": "boundary_petrozavodsk.geojson",
+ "coreFile": "boundary_petrozavodsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

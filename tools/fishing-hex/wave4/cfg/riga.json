@@ -1,0 +1,24 @@
+{
+ "prefix": "XR",
+ "bbox": {
+  "s": 56.67,
+  "w": 23.14,
+  "n": 57.27,
+  "e": 24.66
+ },
+ "gridFrom": {
+  "s": 56.67,
+  "w": 23.14,
+  "n": 57.27,
+  "e": 24.66
+ },
+ "boundaryFile": "boundary_riga.geojson",
+ "coreFile": "boundary_riga_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "LA",
+ "bbox": {
+  "s": 37.49,
+  "w": 57.65,
+  "n": 38.38,
+  "e": 58.83
+ },
+ "gridFrom": {
+  "s": 37.49,
+  "w": 57.65,
+  "n": 38.38,
+  "e": 58.83
+ },
+ "boundaryFile": "boundary_ashgabat.geojson",
+ "coreFile": "boundary_ashgabat_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": true,
+ "dropWaterNames": "арык|ariq|aryk|коллектор|kollektor|collector|zovur|зовур|дренаж"
+}

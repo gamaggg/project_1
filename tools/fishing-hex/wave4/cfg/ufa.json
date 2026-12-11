@@ -1,0 +1,23 @@
+{
+ "prefix": "DU",
+ "bbox": {
+  "s": 54.23,
+  "w": 55.31,
+  "n": 55.23,
+  "e": 56.77
+ },
+ "gridFrom": {
+  "s": 54.23,
+  "w": 55.31,
+  "n": 55.23,
+  "e": 56.77
+ },
+ "boundaryFile": "boundary_ufa.geojson",
+ "coreFile": "boundary_ufa_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

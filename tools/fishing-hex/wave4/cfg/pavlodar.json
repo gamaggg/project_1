@@ -1,0 +1,23 @@
+{
+ "prefix": "JP",
+ "bbox": {
+  "s": 51.84,
+  "w": 76.17,
+  "n": 52.75,
+  "e": 77.67
+ },
+ "gridFrom": {
+  "s": 51.84,
+  "w": 76.17,
+  "n": 52.75,
+  "e": 77.67
+ },
+ "boundaryFile": "boundary_pavlodar.geojson",
+ "coreFile": "boundary_pavlodar_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -133,6 +133,9 @@ function isNotFishable(t) {
   if (t.access === 'no' || t.access === 'private') return true;
   if (['headrace', 'tailrace', 'spillway', 'penstock'].includes(t.usage)) return true;
   if (['irrigation', 'drainage', 'drain'].includes(t.canal)) return true;
+  // Волна 4 (11.12.2026, Крым): шламонакопители, технические резервуары, загрязнённые и заброшенные (не «солёные»: Иссык-Куль солоноватый, а рыба есть).
+  if (['tailings_pond', 'storage_tank', 'wastewater_plant', 'reservoir_covered', 'water_tower'].includes(t.man_made)) return true;
+  if (t.hazard === 'contamination' || t.abandoned === 'yes' || t.disused === 'yes') return true;
   return false;
 }
 // Реки, а у Петербурга и Тбилиси ещё и каналы: главные водотоки города.
@@ -200,6 +203,8 @@ function* polysFilter() {
       kind = 'river';
     } else {
       if (area < MIN_LAKE_AREA_M2 && !tags.name) continue; // дворовая лужа
+      // Крым (11.12.2026): только водохранилища — солёные озёра и Сиваш без рыбы.
+      if (CFG.reservoirOnly && w !== 'reservoir' && !/водохран/i.test(tags.name || '')) continue;
       kind = w === 'pond' || area < POND_MAX_AREA_M2 ? 'pond' : 'lake';
     }
     yield { ring, tags, poly, area, kind };
@@ -291,6 +296,11 @@ if (fs.existsSync(restrictedFile)) {
   for (const { ring, tags } of polygonsOf(r, wanted)) {
     // Заповедником считаем только строгие охранные зоны, остальные охранные границы пропускаем.
     if (tags.boundary === 'protected_area' && !['1', '1a', '1b', '2'].includes(tags.protect_class)) continue;
+    // Волна 4 (11.12.2026): природный парк, заказник, памятник природы, охраняемый ландшафт, помеченные в OSM
+    // заповедником (Волго-Ахтубинская пойма, Пермь, Рига): любительская рыбалка там разрешена — не снимаем.
+    if (tags.leisure === 'nature_reserve' && !['1', '1a', '1b'].includes(tags.protect_class) && /природн\S* парк|заказник|памятник природы|охраняем\S* ландшафт|nature park|natural park|natural monument|medību liegums|dabas piemineklis|dabas parks/i.test([tags.name, tags['name:ru'], tags['name:en'], tags.protection_title].filter(Boolean).join(' '))) continue;
+    // Пермь: «охраняемый ландшафт … местного значения» помечен в OSM классом 1b — класс тут не смотрим.
+    if (tags.leisure === 'nature_reserve' && /охраняем\S* ландшафт|памятник природы|местного значения/i.test([tags.name, tags.official_name, tags.protection_title].filter(Boolean).join(' '))) continue;
     // Исключения владельца: охранная зона, где рыбачить можно (национальный парк «Севан»).
     if (CFG.allowZoneNames && CFG.allowZoneNames.test([tags.name, tags['name:en'], tags['name:ru']].filter(Boolean).join(' '))) continue;
     try {
@@ -393,7 +403,8 @@ if (CFG.gridFrom) {
 console.error('сот в сетке:', grid.features.length);
 
 // Сектора, которые уже есть в игре (Москва в МКАД): новые соты внутри этого кольца не строим.
-const excludeRing = CFG.excludeFile ? JSON.parse(fs.readFileSync(CFG.excludeFile, 'utf8')).features : null;
+// excludeFiles (волна 4): зоны соседних городов.
+const excludeRing = CFG.excludeFile || CFG.excludeFiles ? [CFG.excludeFile, ...(CFG.excludeFiles || [])].filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).features) : null;
 // Сектора, что уже есть в базе (existing_<город>.json: id, lat, lng, is_deleted — их кладёт dedupe_ckad.mjs):
 // соту не строим, если её центр совпал с живым сектором или ближе 400 м к нему (наложение).
 const existing = CFG.existingFile && fs.existsSync(CFG.existingFile) ? JSON.parse(fs.readFileSync(CFG.existingFile, 'utf8')).filter((r) => !r.is_deleted) : [];

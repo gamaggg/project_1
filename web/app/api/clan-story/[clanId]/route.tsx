@@ -7,6 +7,7 @@ import { speciesImageUrl } from '@/lib/data/speciesImages'
 import { translate, type Lang } from '@/lib/i18n/core'
 import { ru } from '@/lib/i18n/ru'
 import type { CityId } from '@/lib/data/city'
+import { W4_CITIES, W4_NAMES } from '@/lib/data/citiesW4'
 
 // «Зал славы» → «Поделиться в истории»: a 1080×1920 card of a clan, drawn by
 // the server like the catch and the species stories: deep water in shades
@@ -21,12 +22,12 @@ import type { CityId } from '@/lib/data/city'
 
 const W = 1080
 const H = 1920
-const PREFIX: Record<CityId, string> = { batumi: 'B', moscow: 'M', spb: 'P', sochi: 'S', tbilisi: 'T', kazan: 'K', nnov: 'N', varna: 'V', anapa: 'A', kyiv: 'Y', odesa: 'O', yerevan: 'E', krasnodar: 'R', baku: 'U', ganja: 'G', qusar: 'Q' }
+const PREFIX: Record<CityId, string> = { batumi: 'B', moscow: 'M', spb: 'P', sochi: 'S', tbilisi: 'T', kazan: 'K', nnov: 'N', varna: 'V', anapa: 'A', kyiv: 'Y', odesa: 'O', yerevan: 'E', krasnodar: 'R', baku: 'U', ganja: 'G', qusar: 'Q', ...Object.fromEntries(Object.values(W4_CITIES).map((c) => [c.id, c.idPrefix])) as Record<keyof typeof W4_CITIES, string> }
 
 const T: Record<Lang, { clan: string; city: Record<string, string>; level: (n: number) => string; league: (s: string) => string; hq: (id: string) => string; noHq: string; members: (n: number) => string; records: string; join: string; cm: string; kg: string }> = {
   ru: {
     clan: 'Клан',
-    city: { batumi: 'Батуми', moscow: 'Москва и МО', spb: 'Санкт-Петербург', sochi: 'Сочи/Адлер', tbilisi: 'Тбилиси', kazan: 'Казань', nnov: 'Нижний Новгород', varna: 'Варна/Бургас', anapa: 'Анапа', kyiv: 'Киев', odesa: 'Одесса', yerevan: 'Ереван/Севан', krasnodar: 'Краснодар', baku: 'Баку', ganja: 'Гянджа', qusar: 'Кусары/Куба' },
+    city: { batumi: 'Батуми', moscow: 'Москва и МО', spb: 'Санкт-Петербург', sochi: 'Сочи/Адлер', tbilisi: 'Тбилиси', kazan: 'Казань', nnov: 'Нижний Новгород', varna: 'Варна/Бургас', anapa: 'Анапа', kyiv: 'Киев', odesa: 'Одесса', yerevan: 'Ереван/Севан', krasnodar: 'Краснодар', baku: 'Баку', ganja: 'Гянджа', qusar: 'Кусары/Куба', ...W4_NAMES.ru },
     level: (n) => `Уровень ${n}`,
     league: (s) => `Лига: ${s}`,
     hq: (id) => `Штаб: ${id}`,
@@ -39,7 +40,7 @@ const T: Record<Lang, { clan: string; city: Record<string, string>; level: (n: n
   },
   en: {
     clan: 'Clan',
-    city: { batumi: 'Batumi', moscow: 'Moscow & MO', spb: 'Saint Petersburg', sochi: 'Sochi/Adler', tbilisi: 'Tbilisi', kazan: 'Kazan', nnov: 'Nizhny Novgorod', varna: 'Varna/Burgas', anapa: 'Anapa', kyiv: 'Kyiv', odesa: 'Odesa', yerevan: 'Yerevan/Sevan', krasnodar: 'Krasnodar', baku: 'Baku', ganja: 'Ganja', qusar: 'Qusar/Quba' },
+    city: { batumi: 'Batumi', moscow: 'Moscow & MO', spb: 'Saint Petersburg', sochi: 'Sochi/Adler', tbilisi: 'Tbilisi', kazan: 'Kazan', nnov: 'Nizhny Novgorod', varna: 'Varna/Burgas', anapa: 'Anapa', kyiv: 'Kyiv', odesa: 'Odesa', yerevan: 'Yerevan/Sevan', krasnodar: 'Krasnodar', baku: 'Baku', ganja: 'Ganja', qusar: 'Qusar/Quba', ...W4_NAMES.en },
     level: (n) => `Level ${n}`,
     league: (s) => `League: ${s}`,
     hq: (id) => `HQ: ${id}`,
@@ -52,7 +53,7 @@ const T: Record<Lang, { clan: string; city: Record<string, string>; level: (n: n
   },
   ka: {
     clan: 'კლანი',
-    city: { batumi: 'ბათუმი', moscow: 'მოსკოვი და მოსკოვის ოლქი', spb: 'სანქტ-პეტერბურგი', sochi: 'სოჭი/ადლერი', tbilisi: 'თბილისი', kazan: 'ყაზანი', nnov: 'ნიჟნი ნოვგოროდი', varna: 'ვარნა/ბურგასი', anapa: 'ანაპა', kyiv: 'კიევი', odesa: 'ოდესა', yerevan: 'ერევანი/სევანი', krasnodar: 'კრასნოდარი', baku: 'ბაქო', ganja: 'განჯა', qusar: 'ყუსარი/ყუბა' },
+    city: { batumi: 'ბათუმი', moscow: 'მოსკოვი და მოსკოვის ოლქი', spb: 'სანქტ-პეტერბურგი', sochi: 'სოჭი/ადლერი', tbilisi: 'თბილისი', kazan: 'ყაზანი', nnov: 'ნიჟნი ნოვგოროდი', varna: 'ვარნა/ბურგასი', anapa: 'ანაპა', kyiv: 'კიევი', odesa: 'ოდესა', yerevan: 'ერევანი/სევანი', krasnodar: 'კრასნოდარი', baku: 'ბაქო', ganja: 'განჯა', qusar: 'ყუსარი/ყუბა', ...W4_NAMES.ka },
     level: (n) => `დონე ${n}`,
     league: (s) => `ლიგა: ${s}`,
     hq: (id) => `შტაბი: ${id}`,

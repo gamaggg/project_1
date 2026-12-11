@@ -1,3 +1,4 @@
+import { W4_NAMES } from '@/lib/data/citiesW4'
 import type { CityId } from '@/lib/data/city'
 import type { LandingDoc } from '@/lib/data/landing.shared'
 import { pluralRu } from '@/lib/format'
@@ -22,6 +23,7 @@ const CITY_NAMES: Record<CityId, string> = {
   baku: 'Баку',
   ganja: 'Гянджа',
   qusar: 'Кусары/Куба',
+  ...W4_NAMES.ru,
 }
 const CITY_LIST = Object.values(CITY_NAMES)
 const N = CITY_LIST.length

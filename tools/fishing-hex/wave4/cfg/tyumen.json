@@ -1,0 +1,23 @@
+{
+ "prefix": "DT",
+ "bbox": {
+  "s": 56.72,
+  "w": 64.76,
+  "n": 57.58,
+  "e": 66.36
+ },
+ "gridFrom": {
+  "s": 56.72,
+  "w": 64.76,
+  "n": 57.58,
+  "e": 66.36
+ },
+ "boundaryFile": "boundary_tyumen.geojson",
+ "coreFile": "boundary_tyumen_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

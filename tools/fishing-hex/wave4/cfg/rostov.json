@@ -1,0 +1,24 @@
+{
+ "prefix": "CD",
+ "bbox": {
+  "s": 46.88,
+  "w": 39,
+  "n": 47.64,
+  "e": 40.25
+ },
+ "gridFrom": {
+  "s": 46.88,
+  "w": 39,
+  "n": 47.64,
+  "e": 40.25
+ },
+ "boundaryFile": "boundary_rostov.geojson",
+ "coreFile": "boundary_rostov_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

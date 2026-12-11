@@ -80,6 +80,27 @@ const SCIENTIFIC_NAME_TO_BASE_KEY: Record<string, string> = {
   'capoeta capoeta': 'khramulya',
   'alburnus chalcoides': 'shemaya',
   'vimba vimba': 'rybets',
+  // Wave 4 cities (12.12.2026): rows base + _w4 / _w4b.
+  'planiliza haematocheilus': 'pilengas',
+  'liza haematocheila': 'pilengas',
+  'mugil soiuy': 'pilengas',
+  'platichthys luscus': 'glossa',
+  'thymallus arcticus': 'kharius',
+  'thymallus thymallus': 'kharius',
+  'thymallus baicalensis': 'kharius',
+  'coregonus peled': 'pelyad',
+  'gadus morhua': 'treska',
+  'coregonus migratorius': 'omul',
+  'brachymystax lenok': 'lenok',
+  'schizothorax intermedius': 'marinka',
+  'schizothorax eurystomus': 'marinka',
+  'channa argus': 'zmeegolov',
+  'leuciscus bergi': 'chebachok',
+  'sparus aurata': 'dorada',
+  'diplodus sargus': 'sarg',
+  'sphyraena sphyraena': 'barrakuda',
+  'scomber scombrus': 'skumbriya',
+  'coregonus lavaretus': 'sig',
 }
 
 // The Gulf of Finland and Neva Bay species Saint Petersburg adds (keys *_spb). Checked first: they
@@ -114,7 +135,7 @@ export function matchFishialSpecies(candidates: { scientificName: string; confid
     if (availableKeys.has(baseKey)) return baseKey
     // A city's own row of the same fish: leshch_msk → leshch_az in Ganja, chekhon → chekhon_krd in Krasnodar.
     const bare = baseKey.replace(/_msk$/, '')
-    for (const suffix of ['_krd', '_az', '_csp']) if (availableKeys.has(bare + suffix)) return bare + suffix
+    for (const suffix of ['_krd', '_az', '_csp', '_w4', '_w4b']) if (availableKeys.has(bare + suffix)) return bare + suffix
   }
   return null
 }

@@ -97,3 +97,14 @@ export const GANJA_ROWS: [number, string][] = [
   [150, 'сом'],
 ]
 export const QUSAR_ROWS: [number, string][] = GANJA_ROWS.map(([c, f]) => [c, c === 100 ? 'речная форель, сазан' : f])
+
+// Wave 4 (12.12.2026): the local fish the new cities play on top of their list (species *_w4, web/lib/data/species.ts EXTRA_SPECIES).
+export const W4_ROWS: [number, string][] = [
+  [5, 'чебачок иссык-кульский'],
+  [10, 'вобла'],
+  [25, 'рипус, скумбрия'],
+  [40, 'пиленгас'],
+  [50, 'глосса, маринка, пелядь, сарг'],
+  [75, 'омуль, сиг, треска'],
+  [100, 'барракуда, дорада, змееголов, ленок, хариус'],
+]

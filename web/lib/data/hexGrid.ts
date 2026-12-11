@@ -1,4 +1,5 @@
 import type { CityId } from '@/lib/data/city'
+import { W4_BBOX } from '@/lib/data/citiesW4'
 import type { TerritoryKind } from '@/lib/data/types'
 
 // Reproduces the exact hex grids tools/fishing-hex/build_hex.mjs (Batumi) and
@@ -49,6 +50,7 @@ const BBOXES: Record<CityId, { s: number; w: number; n: number; e: number }> = {
   baku: { s: 40.02, w: 49.4, n: 40.72, e: 50.36 },
   ganja: { s: 40.33, w: 45.89, n: 41.03, e: 46.87 },
   qusar: { s: 41.13, w: 48.02, n: 41.72, e: 48.85 },
+  ...W4_BBOX,
 }
 
 // Same haversine turf's own distance() uses, needed only to convert

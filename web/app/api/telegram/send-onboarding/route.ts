@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/site'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { pluralCatches } from '@/lib/format'
 import { withErrorReport } from '@/lib/serverErrors'
+import { W4_IN_RU } from '@/lib/data/citiesW4'
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN!
 const TELEGRAM_API = `https://api.telegram.org/bot${BOT_TOKEN}`
@@ -15,7 +16,7 @@ const TELEGRAM_API = `https://api.telegram.org/bot${BOT_TOKEN}`
 
 type Due = { chat_id: number; user_id: string | null; step: string; city: string | null; name: string | null; data: Record<string, unknown> | null }
 
-const CITY_IN: Record<string, string> = { batumi: 'Батуми', moscow: 'Москве и МО', spb: 'Петербурге', sochi: 'Сочи/Адлере', tbilisi: 'Тбилиси', kazan: 'Казани', nnov: 'Нижнем Новгороде', varna: 'Варне/Бургасе', anapa: 'Анапе', kyiv: 'Киеве', odesa: 'Одессе', yerevan: 'Ереване/Севане', krasnodar: 'Краснодаре', baku: 'Баку', ganja: 'Гяндже', qusar: 'Кусарах/Кубе' }
+const CITY_IN: Record<string, string> = { batumi: 'Батуми', moscow: 'Москве и МО', spb: 'Петербурге', sochi: 'Сочи/Адлере', tbilisi: 'Тбилиси', kazan: 'Казани', nnov: 'Нижнем Новгороде', varna: 'Варне/Бургасе', anapa: 'Анапе', kyiv: 'Киеве', odesa: 'Одессе', yerevan: 'Ереване/Севане', krasnodar: 'Краснодаре', baku: 'Баку', ganja: 'Гяндже', qusar: 'Кусарах/Кубе', ...W4_IN_RU }
 
 function text(d: Due): string {
   const city = CITY_IN[d.city ?? 'batumi'] ?? 'Батуми'

@@ -1,5 +1,6 @@
 import { clan2Ru } from '@/lib/i18n/clan2.ru'
 import { nyRu } from '@/lib/i18n/ny.ru'
+import { w4Ru } from '@/lib/i18n/w4.ru'
 // Source dictionary. en.ts and ka.ts must mirror every key here (enforced by
 // the Dict type in core.ts). Plural entries: { one, few, many, other } —
 // «1 улов / 2 улова / 5 уловов».
@@ -413,7 +414,7 @@ export const ru = {
     cancel: 'Отмена',
   },
   recap: {
-    cityIn: { batumi: 'в Батуми', moscow: 'в Москве и МО', spb: 'в Петербурге', sochi: 'в Сочи/Адлере', tbilisi: 'в Тбилиси', kazan: 'в Казани', nnov: 'в Нижнем Новгороде', varna: 'в Варне/Бургасе', anapa: 'в Анапе', kyiv: 'в Киеве', odesa: 'в Одессе', yerevan: 'в Ереване/Севане', krasnodar: 'в Краснодаре', baku: 'в Баку', ganja: 'в Гяндже', qusar: 'в Кусарах/Кубе' },
+    cityIn: { batumi: 'в Батуми', moscow: 'в Москве и МО', spb: 'в Петербурге', sochi: 'в Сочи/Адлере', tbilisi: 'в Тбилиси', kazan: 'в Казани', nnov: 'в Нижнем Новгороде', varna: 'в Варне/Бургасе', anapa: 'в Анапе', kyiv: 'в Киеве', odesa: 'в Одессе', yerevan: 'в Ереване/Севане', krasnodar: 'в Краснодаре', baku: 'в Баку', ganja: 'в Гяндже', qusar: 'в Кусарах/Кубе', ...w4Ru.cityIn },
     stickerWeek: 'Неделя',
     bannerTitle: 'Неделя {cityIn}',
     bannerSub: 'Итоги {from} – {to}',
@@ -979,6 +980,7 @@ export const ru = {
     ganjaBoundary: 'Кура, Гянджачай, Шамкирское и Мингечаурское водохранилища',
     qusarName: 'Кусары/Куба',
     qusarBoundary: 'Реки Кусар и Кубы, озёра Кусар',
+    ...w4Ru.city,
   },
   map: {
     // The moment after a catch, played over the sector on the map (LeafletMap playSectorMoment).
@@ -1021,7 +1023,7 @@ export const ru = {
     subRating: 'Лучшие рыбаки {city}',
     subClans: 'Кланы {city}',
     // The city «of»: «Лучшие рыбаки Москвы и МО», «Кланы Батуми».
-    cityOf: { batumi: 'Батуми', moscow: 'Москвы и МО', spb: 'Петербурга', sochi: 'Сочи/Адлера', tbilisi: 'Тбилиси', kazan: 'Казани', nnov: 'Нижнего Новгорода', varna: 'Варны/Бургаса', anapa: 'Анапы', kyiv: 'Киева', odesa: 'Одессы', yerevan: 'Еревана/Севана', krasnodar: 'Краснодара', baku: 'Баку', ganja: 'Гянджи', qusar: 'Кусар/Кубы' },
+    cityOf: { batumi: 'Батуми', moscow: 'Москвы и МО', spb: 'Петербурга', sochi: 'Сочи/Адлера', tbilisi: 'Тбилиси', kazan: 'Казани', nnov: 'Нижнего Новгорода', varna: 'Варны/Бургаса', anapa: 'Анапы', kyiv: 'Киева', odesa: 'Одессы', yerevan: 'Еревана/Севана', krasnodar: 'Краснодара', baku: 'Баку', ganja: 'Гянджи', qusar: 'Кусар/Кубы', ...w4Ru.cityOf },
     week: 'Неделя',
     allPlayers: 'Все игроки',
     filterAll: 'Все',
@@ -1799,6 +1801,24 @@ export const ru = {
     kutum_csp: 'Кутум',
     vobla_csp: 'Вобла',
     kaspiyskaya_selyd_csp: 'Каспийская сельдь',
+    pilengas_w4: 'Пиленгас',
+    pilengas_w4b: 'Пиленгас',
+    glossa_w4: 'Глосса',
+    kharius_w4: 'Хариус',
+    pelyad_w4: 'Пелядь',
+    ripus_w4: 'Рипус',
+    treska_w4: 'Треска',
+    omul_w4: 'Омуль',
+    lenok_w4: 'Ленок',
+    marinka_w4: 'Маринка',
+    zmeegolov_w4: 'Змееголов',
+    chebachok_w4: 'Чебачок иссык-кульский',
+    sig_w4: 'Сиг',
+    vobla_w4: 'Вобла',
+    dorada_w4: 'Дорада',
+    sarg_w4: 'Сарг',
+    barrakuda_w4: 'Барракуда',
+    skumbriya_w4: 'Скумбрия',
   },
   bait: {
     microjig: 'Микроджиг',
@@ -2712,6 +2732,7 @@ export const ru = {
     inBaku: 'Баку',
     inGanja: 'Гяндже',
     inQusar: 'Кусарах/Кубе',
+    ...w4Ru.inCity,
     hm: '{h} ч {m} мин',
     today: 'сегодня в {time}',
     yesterday: 'вчера в {time}',
@@ -3150,6 +3171,7 @@ export const ru = {
     inBaku: 'Баку',
     inGanja: 'Гяндже',
     inQusar: 'Кусарах/Кубе',
+    ...w4Ru.inCity,
     hotWeek: '🔥 Горячие сектора недели в {city}: {sectors}.\n\nДо конца воскресенья — ×2 монеты за улов (с «Двойными монетами» или «Сбором» клана — ×3) и втрое больше ренты в общак клана. Щиты на них не ставятся.\n\nКто удержит сектор до конца недели, получит +100 монет и медаль — если за неделю на нём поймают хоть одну рыбу.',
     and: ' и ',
     hotWon: '🔥 Ты удержал горячий сектор {id} до конца недели — +{coins} монет и медаль',
@@ -3255,6 +3277,21 @@ export const ru = {
     ua: 'Украина',
     am: 'Армения',
     az: 'Азербайджан',
+    kz: 'Казахстан',
+    kg: 'Киргизия',
+    uz: 'Узбекистан',
+    tj: 'Таджикистан',
+    tm: 'Туркменистан',
+    mn: 'Монголия',
+    by: 'Беларусь',
+    md: 'Молдова',
+    lv: 'Латвия',
+    lt: 'Литва',
+    ee: 'Эстония',
+    rs: 'Сербия',
+    me: 'Черногория',
+    tr: 'Турция',
+    cy: 'Кипр',
     pick: 'Выбери страну',
     back: 'Другая страна',
     cities: { one: '{count} город', few: '{count} города', many: '{count} городов', other: '{count} города' },

@@ -1,0 +1,24 @@
+{
+ "prefix": "HI",
+ "bbox": {
+  "s": 51.61,
+  "w": 103.69,
+  "n": 52.65,
+  "e": 105.26
+ },
+ "gridFrom": {
+  "s": 51.61,
+  "w": 103.69,
+  "n": 52.65,
+  "e": 105.26
+ },
+ "boundaryFile": "boundary_irkutsk.geojson",
+ "coreFile": "boundary_irkutsk_city.geojson",
+ "priority": [
+  "lake",
+  "river",
+  "pond"
+ ],
+ "canalAsRiver": false,
+ "allowZoneNames": "Прибайкальский"
+}

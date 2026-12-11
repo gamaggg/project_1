@@ -5404,6 +5404,15 @@ button.geo-fact{cursor:pointer;}
 .country-list--modal .country-card, .country-list--modal .country-city{width:100%;}
 @media (prefers-reduced-motion: reduce){.country-card, .country-city, .country-card-chevron, .country-drop{transition:none;}}
 
+/* Registration's country picker: search above the countries (11.12.2026). */
+.country-search{display:flex; align-items:center; gap:9px; height:44px; padding:0 12px; margin-bottom:4px; border-radius:14px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink-faint);}
+.country-search:focus-within{border-color:var(--accent); color:var(--accent);}
+.country-search input{flex:1; min-width:0; height:100%; border:0; outline:none; background:transparent; font-size:16px; color:var(--ink);}
+.country-search input::-webkit-search-cancel-button{display:none;}
+.country-found{padding:4px 0;}
+.country-found .country-city{display:flex; align-items:center; gap:10px;}
+.country-found-empty{padding:12px 4px; font-size:13.5px; color:var(--ink-soft); overflow-wrap:anywhere;}
+
 /* ---------- «Город» from the profile (CityScreen, 11.12.2026): search, the current city, every country open ---------- */
 .city-pick{padding-bottom:calc(28px + var(--nav-room, 0px));}
 .city-pick-search{

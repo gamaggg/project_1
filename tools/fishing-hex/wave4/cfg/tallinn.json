@@ -1,0 +1,24 @@
+{
+ "prefix": "XT",
+ "bbox": {
+  "s": 59.08,
+  "w": 24.01,
+  "n": 59.87,
+  "e": 25.46
+ },
+ "gridFrom": {
+  "s": 59.08,
+  "w": 24.01,
+  "n": 59.87,
+  "e": 25.46
+ },
+ "boundaryFile": "boundary_tallinn.geojson",
+ "coreFile": "boundary_tallinn_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

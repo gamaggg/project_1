@@ -1,0 +1,23 @@
+{
+ "prefix": "DC",
+ "bbox": {
+  "s": 54.72,
+  "w": 60.67,
+  "n": 55.6,
+  "e": 62.07
+ },
+ "gridFrom": {
+  "s": 54.72,
+  "w": 60.67,
+  "n": 55.6,
+  "e": 62.07
+ },
+ "boundaryFile": "boundary_chelyabinsk.geojson",
+ "coreFile": "boundary_chelyabinsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

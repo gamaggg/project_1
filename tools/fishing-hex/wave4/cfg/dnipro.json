@@ -1,0 +1,23 @@
+{
+ "prefix": "WD",
+ "bbox": {
+  "s": 48.07,
+  "w": 34.34,
+  "n": 48.85,
+  "e": 35.65
+ },
+ "gridFrom": {
+  "s": 48.07,
+  "w": 34.34,
+  "n": 48.85,
+  "e": 35.65
+ },
+ "boundaryFile": "boundary_dnipro.geojson",
+ "coreFile": "boundary_dnipro_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

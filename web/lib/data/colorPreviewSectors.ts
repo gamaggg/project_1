@@ -1,4 +1,5 @@
 import type { CityId } from '@/lib/data/city'
+import { W4_COLOR_PREVIEW } from '@/lib/data/citiesW4'
 
 export type ColorPreviewSector = {
   id: string
@@ -191,4 +192,5 @@ export const COLOR_PREVIEW_SECTORS: Record<CityId, { demo: ColorPreviewSector[];
       { id: 'Q0121', corners: [[41.414208,48.429807],[41.416906,48.427729],[41.416906,48.423574],[41.414208,48.421497],[41.41151,48.423574],[41.41151,48.427729]] },
     ],
   },
+  ...W4_COLOR_PREVIEW,
 }

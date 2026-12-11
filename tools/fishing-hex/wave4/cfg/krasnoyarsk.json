@@ -1,0 +1,23 @@
+{
+ "prefix": "HK",
+ "bbox": {
+  "s": 55.64,
+  "w": 91.63,
+  "n": 56.43,
+  "e": 93.74
+ },
+ "gridFrom": {
+  "s": 55.64,
+  "w": 91.63,
+  "n": 56.43,
+  "e": 93.74
+ },
+ "boundaryFile": "boundary_krasnoyarsk.geojson",
+ "coreFile": "boundary_krasnoyarsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

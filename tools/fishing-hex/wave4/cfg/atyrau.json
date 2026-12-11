@@ -1,0 +1,25 @@
+{
+ "prefix": "JT",
+ "bbox": {
+  "s": 46.45,
+  "w": 51.13,
+  "n": 47.74,
+  "e": 53.12
+ },
+ "gridFrom": {
+  "s": 46.45,
+  "w": 51.13,
+  "n": 47.74,
+  "e": 53.12
+ },
+ "boundaryFile": "boundary_atyrau.geojson",
+ "coreFile": "boundary_atyrau_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond",
+  "sea"
+ ],
+ "canalAsRiver": false,
+ "seaWaterNames": "Каспийское море|Caspian Sea|Каспий теңізі"
+}

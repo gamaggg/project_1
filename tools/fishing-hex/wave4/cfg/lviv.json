@@ -1,0 +1,23 @@
+{
+ "prefix": "WL",
+ "bbox": {
+  "s": 49.49,
+  "w": 23.43,
+  "n": 50.27,
+  "e": 24.62
+ },
+ "gridFrom": {
+  "s": 49.49,
+  "w": 23.43,
+  "n": 50.27,
+  "e": 24.62
+ },
+ "boundaryFile": "boundary_lviv.geojson",
+ "coreFile": "boundary_lviv_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

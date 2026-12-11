@@ -1,0 +1,23 @@
+{
+ "prefix": "DE",
+ "bbox": {
+  "s": 56.32,
+  "w": 59.51,
+  "n": 57.26,
+  "e": 61.44
+ },
+ "gridFrom": {
+  "s": 56.32,
+  "w": 59.51,
+  "n": 57.26,
+  "e": 61.44
+ },
+ "boundaryFile": "boundary_ekb.geojson",
+ "coreFile": "boundary_ekb_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

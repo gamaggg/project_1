@@ -1,0 +1,23 @@
+{
+ "prefix": "JN",
+ "bbox": {
+  "s": 50.58,
+  "w": 70.78,
+  "n": 51.63,
+  "e": 72.22
+ },
+ "gridFrom": {
+  "s": 50.58,
+  "w": 70.78,
+  "n": 51.63,
+  "e": 72.22
+ },
+ "boundaryFile": "boundary_astana.geojson",
+ "coreFile": "boundary_astana_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

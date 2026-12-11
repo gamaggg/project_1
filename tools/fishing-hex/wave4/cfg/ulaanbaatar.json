@@ -1,0 +1,22 @@
+{
+ "prefix": "HU",
+ "bbox": {
+  "s": 47.3,
+  "w": 106.36,
+  "n": 48.28,
+  "e": 108.51
+ },
+ "gridFrom": {
+  "s": 47.3,
+  "w": 106.36,
+  "n": 48.28,
+  "e": 108.51
+ },
+ "boundaryFile": "boundary_ulaanbaatar.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

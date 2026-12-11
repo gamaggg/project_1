@@ -1,0 +1,24 @@
+{
+ "prefix": "DB",
+ "bbox": {
+  "s": 54.36,
+  "w": 19.82,
+  "n": 55.05,
+  "e": 21.13
+ },
+ "gridFrom": {
+  "s": 54.36,
+  "w": 19.82,
+  "n": 55.05,
+  "e": 21.13
+ },
+ "boundaryFile": "boundary_kaliningrad.geojson",
+ "coreFile": "boundary_kaliningrad_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

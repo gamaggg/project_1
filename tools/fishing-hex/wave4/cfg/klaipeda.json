@@ -1,0 +1,24 @@
+{
+ "prefix": "XK",
+ "bbox": {
+  "s": 55.34,
+  "w": 20.59,
+  "n": 56.07,
+  "e": 21.72
+ },
+ "gridFrom": {
+  "s": 55.34,
+  "w": 20.59,
+  "n": 56.07,
+  "e": 21.72
+ },
+ "boundaryFile": "boundary_klaipeda.geojson",
+ "coreFile": "boundary_klaipeda_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

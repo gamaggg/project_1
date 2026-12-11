@@ -1,4 +1,5 @@
 import { tn } from '@/lib/i18n/runtime'
+import { W4_CITIES, W4_IDS, type W4CityId } from '@/lib/data/citiesW4'
 // A "city" is a lens over one shared sectors/territories world. Every sector
 // id already carries its city as a prefix (see tools/fishing-hex: Batumi =
 // "B", Moscow = "M"), so a city is just that prefix plus some display/map-
@@ -9,9 +10,11 @@ import { tn } from '@/lib/i18n/runtime'
 // truth. Adding a city means one more entry here, a row in public.city_config (prefix,
 // time zone, theme, jackpot frame: every SQL function reads the city from there) and its
 // sectors in public.territories (tools/fishing-hex/build_hex_city.mjs).
-export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan' | 'nnov' | 'varna' | 'anapa' | 'kyiv' | 'odesa' | 'yerevan' | 'krasnodar' | 'baku' | 'ganja' | 'qusar'
+// Wave 4 (11.12.2026) is generated into citiesW4.ts (tools/fishing-hex/wave4/gen_web.mjs).
+export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan' | 'nnov' | 'varna' | 'anapa' | 'kyiv' | 'odesa' | 'yerevan' | 'krasnodar' | 'baku' | 'ganja' | 'qusar' | W4CityId
 // The country a city is in: the city pickers ask for the country first (flag, then its cities).
-export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az'
+// Wave 4 (11.12.2026) adds Central Asia, Mongolia, Belarus, Moldova, the Baltics, Serbia, Montenegro, Turkey, Cyprus.
+export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy'
 
 export type CityInfo = {
   id: CityId
@@ -394,6 +397,7 @@ export const CITIES: Record<CityId, CityInfo> = {
     waterKinds: ['river', 'lake', 'pond'],
     zoomShift: 0.01,
   },
+  ...W4_CITIES,
 }
 
 // The cities a player can pick. A city is added here only once its rows are in the
@@ -402,12 +406,12 @@ export const CITIES: Record<CityId, CityInfo> = {
 // Kazan, Nizhny Novgorod, «Варна/Бургас», Anapa, Kyiv, Odesa and «Ереван/Севан» since 22.11.2026
 // (web/supabase-drafts/cities-22-11, applied).
 // Krasnodar, Baku, Ganja and Qusar since <release> (web/supabase-drafts/cities-09-12).
-const LAUNCHED_CITIES: CityId[] = ['batumi', 'moscow', 'spb', 'sochi', 'tbilisi', 'kazan', 'nnov', 'varna', 'anapa', 'kyiv', 'odesa', 'yerevan', 'krasnodar', 'baku', 'ganja', 'qusar']
+const LAUNCHED_CITIES: CityId[] = ['batumi', 'moscow', 'spb', 'sochi', 'tbilisi', 'kazan', 'nnov', 'varna', 'anapa', 'kyiv', 'odesa', 'yerevan', 'krasnodar', 'baku', 'ganja', 'qusar', ...W4_IDS]
 export const CITY_LIST: CityInfo[] = LAUNCHED_CITIES.map((id) => CITIES[id])
 
 // Countries that have a launched city, in the order the picker shows them; each with its
 // launched cities.
-export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az']
+export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy']
 export function launchedCountries(): { id: CountryId; cities: CityInfo[] }[] {
   return COUNTRY_ORDER.map((id) => ({ id, cities: CITY_LIST.filter((c) => c.country === id) })).filter((c) => c.cities.length > 0)
 }
@@ -418,12 +422,18 @@ const CITY_BY_PREFIX: Record<string, CityId> = Object.fromEntries(Object.values(
 // index over that city's rows only, where «id like 'K%'» reads every sector of every city (the database
 // sorts text by ICU rules, which a LIKE prefix cannot use; measured 3–7 times slower, and it grows with
 // each city added). Sector ids are one capital letter and digits, so the next letter closes the range.
+// A sector id is its city's prefix (one capital letter for the first 16 cities, two for the later ones,
+// e.g. CR0001, 11.12.2026) and then digits; no prefix is the start of another.
 export function sectorIdRange(prefix: string): { from: string; to: string } {
-  return { from: prefix, to: String.fromCharCode(prefix.charCodeAt(0) + 1) }
+  return { from: prefix, to: prefix.slice(0, -1) + String.fromCharCode(prefix.charCodeAt(prefix.length - 1) + 1) }
+}
+
+export function sectorIdPrefix(id: string): string {
+  return /^[A-Z]*/.exec(id)![0]
 }
 
 export function cityForSectorId(id: string): CityId {
-  return CITY_BY_PREFIX[id.charAt(0)] ?? 'batumi'
+  return CITY_BY_PREFIX[sectorIdPrefix(id)] ?? 'batumi'
 }
 
 // A value from the database or the URL that may name a city: a known id, else Batumi.

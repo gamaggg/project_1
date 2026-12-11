@@ -1,0 +1,23 @@
+{
+ "prefix": "WM",
+ "bbox": {
+  "s": 53.52,
+  "w": 26.91,
+  "n": 54.25,
+  "e": 28.54
+ },
+ "gridFrom": {
+  "s": 53.52,
+  "w": 26.91,
+  "n": 54.25,
+  "e": 28.54
+ },
+ "boundaryFile": "boundary_minsk.geojson",
+ "coreFile": "boundary_minsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

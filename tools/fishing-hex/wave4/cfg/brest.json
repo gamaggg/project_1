@@ -1,0 +1,24 @@
+{
+ "prefix": "WB",
+ "bbox": {
+  "s": 51.75,
+  "w": 23.12,
+  "n": 52.43,
+  "e": 24.3
+ },
+ "gridFrom": {
+  "s": 51.75,
+  "w": 23.12,
+  "n": 52.43,
+  "e": 24.3
+ },
+ "boundaryFile": "boundary_brest.geojson",
+ "coreFile": "boundary_brest_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false,
+ "dropWaterNames": "^(Западный Буг|Заходні Буг|Буг|Bug|Zachodni Bug|Western Bug)$"
+}

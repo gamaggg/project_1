@@ -6,7 +6,8 @@ import { Flag } from '@/components/app-shell/Flag'
 import { BackButton } from '@/components/app-shell/BackButton'
 import { CityRequestModal } from '@/components/app-shell/onboarding/CityRequestModal'
 import { tn } from '@/lib/i18n/runtime'
-import { hasDict, translate, type Lang, type TKey } from '@/lib/i18n/core'
+import type { TKey } from '@/lib/i18n/core'
+import { cityHaystack, normQuery } from '@/lib/data/citySearch'
 
 // «Город» from the profile (11.12.2026, in place of the old CityPickerModal, which in Telegram slid under the
 // top buttons and hid the cities behind one open country at a time). A full screen: search over every city at
@@ -16,33 +17,7 @@ import { hasDict, translate, type Lang, type TKey } from '@/lib/i18n/core'
 // «Баку»), plus English and Georgian when that dictionary is loaded. Tapping a city changes it straight away (FishZoneApp.changeCity
 // opens the map); tapping the current one just goes back.
 
-const LANGS: Lang[] = ['ru', 'en', 'ka']
 const KINDS = ['sea', 'river', 'lake', 'pond'] as const
-
-const LATIN: Record<string, string> = {
-  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o',
-  п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e',
-  ю: 'yu', я: 'ya',
-}
-
-function norm(s: string): string {
-  return s.toLowerCase().replace(/ё/g, 'е').replace(/[\s\-/.,«»"'’]+/g, ' ').trim()
-}
-
-function latin(s: string): string {
-  return s.replace(/[а-я]/g, (ch) => LATIN[ch] ?? ch)
-}
-
-// Everything a city can be found by, in every language, normalised once.
-function haystack(c: CityInfo): string {
-  const parts: string[] = []
-  for (const l of LANGS) {
-    if (!hasDict(l)) continue
-    parts.push(translate(l, `city.${c.id}Name` as TKey), translate(l, `country.${c.country}` as TKey))
-  }
-  const text = norm(parts.join(' | '))
-  return `${text} | ${latin(text)}`
-}
 
 function distanceKm(a: [number, number], b: [number, number]): number {
   const r = Math.PI / 180
@@ -95,9 +70,9 @@ export function CityScreen({ city, onPick, onBack }: { city: CityId; onPick: (id
   const [nearest, setNearest] = useState<null | { state: 'busy' } | { state: 'fail' } | { state: 'done'; city: CityId; km: number }>(null)
 
   const countries = useMemo(() => launchedCountries(), [])
-  const index = useMemo(() => new Map(countries.flatMap((c) => c.cities).map((c) => [c.id, haystack(c)])), [countries])
+  const index = useMemo(() => new Map(countries.flatMap((c) => c.cities).map((c) => [c.id, cityHaystack(c)])), [countries])
   const total = index.size
-  const q = norm(query)
+  const q = normQuery(query)
   const shown = useMemo(() => {
     if (!q) return countries
     const words = q.split(' ')

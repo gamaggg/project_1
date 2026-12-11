@@ -1,0 +1,26 @@
+{
+ "prefix": "CN",
+ "bbox": {
+  "s": 44.32,
+  "w": 37.42,
+  "n": 45.02,
+  "e": 38.71
+ },
+ "gridFrom": {
+  "s": 44.32,
+  "w": 37.42,
+  "n": 45.02,
+  "e": 38.71
+ },
+ "boundaryFile": "boundary_novoross.geojson",
+ "excludeFiles": [
+  "boundary_anapa.geojson"
+ ],
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

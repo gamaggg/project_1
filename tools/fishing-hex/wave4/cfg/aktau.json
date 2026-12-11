@@ -1,0 +1,25 @@
+{
+ "prefix": "JK",
+ "bbox": {
+  "s": 43.08,
+  "w": 50.65,
+  "n": 44.16,
+  "e": 51.8
+ },
+ "gridFrom": {
+  "s": 43.08,
+  "w": 50.65,
+  "n": 44.16,
+  "e": 51.8
+ },
+ "boundaryFile": "boundary_aktau.geojson",
+ "coreFile": "boundary_aktau_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false,
+ "seaWaterNames": "Каспийское море|Caspian Sea|Каспий теңізі"
+}

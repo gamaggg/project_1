@@ -6,6 +6,7 @@ import { translate, type Lang } from '@/lib/i18n/core'
 import { ru } from '@/lib/i18n/ru'
 import { nameInitials } from '@/lib/initials'
 import { cityForSectorId, type CityId } from '@/lib/data/city'
+import { W4_IDS } from '@/lib/data/citiesW4'
 
 // «Виды рыб» → «В историю»: a 1080×1920 card of one player's fish collection,
 // drawn by the server like the catch story (app/api/story): deep water, the
@@ -19,7 +20,7 @@ import { cityForSectorId, type CityId } from '@/lib/data/city'
 
 const W = 1080
 const H = 1920
-const CITIES: CityId[] = ['batumi', 'moscow', 'spb', 'sochi', 'tbilisi', 'kazan', 'nnov', 'varna', 'anapa', 'kyiv', 'odesa', 'yerevan', 'krasnodar', 'baku', 'ganja', 'qusar']
+const CITIES: CityId[] = ['batumi', 'moscow', 'spb', 'sochi', 'tbilisi', 'kazan', 'nnov', 'varna', 'anapa', 'kyiv', 'odesa', 'yerevan', 'krasnodar', 'baku', 'ganja', 'qusar', ...W4_IDS]
 const CATEGORY_COLOR: Record<string, string> = { marine: '#3FB4DB', freshwater: '#3DBE8B', predator: '#FF7A45', peaceful: '#7CC453' }
 
 const T: Record<Lang, { kicker: string; of: (n: number) => string; favourite: string; catches: string; record: string; newest: string; dare: string; more: (n: number) => string }> = {

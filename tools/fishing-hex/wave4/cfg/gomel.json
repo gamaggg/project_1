@@ -1,0 +1,23 @@
+{
+ "prefix": "WG",
+ "bbox": {
+  "s": 52.07,
+  "w": 30.3,
+  "n": 52.85,
+  "e": 31.62
+ },
+ "gridFrom": {
+  "s": 52.07,
+  "w": 30.3,
+  "n": 52.85,
+  "e": 31.62
+ },
+ "boundaryFile": "boundary_gomel.geojson",
+ "coreFile": "boundary_gomel_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

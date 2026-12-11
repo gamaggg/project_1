@@ -1,0 +1,23 @@
+{
+ "prefix": "JU",
+ "bbox": {
+  "s": 49.47,
+  "w": 81.97,
+  "n": 50.32,
+  "e": 83.4
+ },
+ "gridFrom": {
+  "s": 49.47,
+  "w": 81.97,
+  "n": 50.32,
+  "e": 83.4
+ },
+ "boundaryFile": "boundary_ustkam.geojson",
+ "coreFile": "boundary_ustkam_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

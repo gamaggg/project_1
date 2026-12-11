@@ -1,0 +1,23 @@
+{
+ "prefix": "HN",
+ "bbox": {
+  "s": 54.53,
+  "w": 82.28,
+  "n": 55.47,
+  "e": 83.64
+ },
+ "gridFrom": {
+  "s": 54.53,
+  "w": 82.28,
+  "n": 55.47,
+  "e": 83.64
+ },
+ "boundaryFile": "boundary_novosibirsk.geojson",
+ "coreFile": "boundary_novosibirsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

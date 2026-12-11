@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useAdminMoveCatch, useProfile, useTerritories } from '@/lib/supabase/queries'
 import { KIND_LABEL } from '@/lib/data/species'
-import { cityForSectorId } from '@/lib/data/city'
+import { cityForSectorId, sectorIdPrefix } from '@/lib/data/city'
 import type { Catch, Territory } from '@/lib/data/types'
 
 const NEIGHBOURS_ON_MAP = 18
@@ -46,7 +46,7 @@ export function MoveCatchSheet({ c, onClose }: { c: Catch; onClose: () => void }
   const [done, setDone] = useState<string | null>(null)
 
   const current = territories.find((t) => t.id === c.territoryId) ?? null
-  const cityPrefix = c.territoryId.slice(0, 1)
+  const cityPrefix = sectorIdPrefix(c.territoryId)
 
   const candidates = useMemo<Candidate[]>(() => {
     if (!current) return []

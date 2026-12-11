@@ -15,6 +15,7 @@ import { currentLocale, tn } from '@/lib/i18n/runtime'
 import { KIND_LABEL } from '@/lib/data/species'
 import { FishDrawing } from '@/components/app-shell/FishDrawing'
 import { nameInitials } from '@/lib/initials'
+import { W4_GEO_IN } from '@/lib/data/citiesW4'
 
 const IN_CITY: Record<CityId, string> = {
   get batumi() {
@@ -65,6 +66,7 @@ const IN_CITY: Record<CityId, string> = {
   get qusar() {
     return tn('geoGame.inQusar')
   },
+  ...W4_GEO_IN,
 }
 const KIND: Record<string, string> = KIND_LABEL
 

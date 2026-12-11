@@ -2,6 +2,8 @@ import { ImageResponse } from 'next/og'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { isR2Photo } from '@/lib/photoUrl'
 import { nameInitials } from '@/lib/initials'
+import { CITIES, cityForSectorId } from '@/lib/data/city'
+import { translate, type Lang, type TKey } from '@/lib/i18n/core'
 
 // «Улов в истории Telegram»: a 1080×1920 card the server draws for one
 // catch — the photo as its own framed card with nothing laid over it (the
@@ -25,12 +27,6 @@ const DARE: Record<string, string> = {
   en: 'Can you beat it?',
   ka: 'შეძლებ მეტის დაჭერას?',
 }
-const CITY: Record<string, Record<string, string>> = {
-  ru: { B: 'Батуми', M: 'Москва и МО' },
-  en: { B: 'Batumi', M: 'Moscow & MO' },
-  ka: { B: 'ბათუმი', M: 'მოსკოვი და მოსკოვის ოლქი' },
-}
-
 // Fonts and the logo are the same for every card: fetched once per server
 // instance. Google Fonts serves plain TTF to an old user agent, which is
 // what the image renderer reads.
@@ -121,8 +117,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ catc
     // line beside the size.
     const speciesName = sp?.name ?? c.species
     const speciesSize = speciesName.length > 12 ? 84 : speciesName.length > 8 ? 100 : 116
-    const prefix = c.territory_id.slice(0, 1)
-    const caughtOn = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', timeZone: prefix === 'M' ? 'Europe/Moscow' : 'Asia/Tbilisi' }).format(new Date(c.caught_at))
+    const city = cityForSectorId(c.territory_id)
+    const caughtOn = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', timeZone: CITIES[city].timezone }).format(new Date(c.caught_at))
     const fonts = [
       { name: 'Oswald', data: display, weight: 700 as const, style: 'normal' as const },
       { name: 'Manrope', data: body, weight: 800 as const, style: 'normal' as const },
@@ -175,7 +171,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ catc
                 <span style={{ color: '#fff', fontFamily: 'Oswald', fontSize: 24 }}>{c.territory_id}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', color: '#fff', fontSize: 32, flex: '0 0 auto' }}>
-                <span>{CITY[lang][prefix] ?? ''}</span>
+                <span>{translate(lang as Lang, `city.${city}Name` as TKey)}</span>
                 <span style={{ color: 'rgba(255,255,255,.55)', fontSize: 26 }}>{caughtOn}</span>
               </div>
               <div style={{ display: 'flex', flex: '1 1 auto' }} />

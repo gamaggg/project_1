@@ -1,0 +1,24 @@
+{
+ "prefix": "ZM",
+ "bbox": {
+  "s": 41.93,
+  "w": 18.75,
+  "n": 42.39,
+  "e": 19.43
+ },
+ "gridFrom": {
+  "s": 41.93,
+  "w": 18.75,
+  "n": 42.39,
+  "e": 19.43
+ },
+ "boundaryFile": "boundary_budva.geojson",
+ "coreFile": "boundary_budva_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

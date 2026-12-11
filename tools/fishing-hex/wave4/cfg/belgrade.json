@@ -1,0 +1,23 @@
+{
+ "prefix": "ZB",
+ "bbox": {
+  "s": 44.26,
+  "w": 19.97,
+  "n": 45.1,
+  "e": 20.86
+ },
+ "gridFrom": {
+  "s": 44.26,
+  "w": 19.97,
+  "n": 45.1,
+  "e": 20.86
+ },
+ "boundaryFile": "boundary_belgrade.geojson",
+ "coreFile": "boundary_belgrade_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

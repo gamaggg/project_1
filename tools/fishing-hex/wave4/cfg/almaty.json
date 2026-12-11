@@ -1,0 +1,23 @@
+{
+ "prefix": "JA",
+ "bbox": {
+  "s": 42.76,
+  "w": 76.37,
+  "n": 43.68,
+  "e": 77.54
+ },
+ "gridFrom": {
+  "s": 42.76,
+  "w": 76.37,
+  "n": 43.68,
+  "e": 77.54
+ },
+ "boundaryFile": "boundary_almaty.geojson",
+ "coreFile": "boundary_almaty_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

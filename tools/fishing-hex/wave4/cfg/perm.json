@@ -1,0 +1,23 @@
+{
+ "prefix": "DP",
+ "bbox": {
+  "s": 57.59,
+  "w": 55.29,
+  "n": 58.45,
+  "e": 57.17
+ },
+ "gridFrom": {
+  "s": 57.59,
+  "w": 55.29,
+  "n": 58.45,
+  "e": 57.17
+ },
+ "boundaryFile": "boundary_perm.geojson",
+ "coreFile": "boundary_perm_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

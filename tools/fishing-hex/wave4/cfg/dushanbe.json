@@ -1,0 +1,23 @@
+{
+ "prefix": "LD",
+ "bbox": {
+  "s": 38.19,
+  "w": 68.34,
+  "n": 38.98,
+  "e": 69.24
+ },
+ "gridFrom": {
+  "s": 38.19,
+  "w": 68.34,
+  "n": 38.98,
+  "e": 69.24
+ },
+ "boundaryFile": "boundary_dushanbe.geojson",
+ "coreFile": "boundary_dushanbe_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

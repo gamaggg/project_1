@@ -1,0 +1,23 @@
+{
+ "prefix": "WK",
+ "bbox": {
+  "s": 49.6,
+  "w": 35.68,
+  "n": 50.38,
+  "e": 36.88
+ },
+ "gridFrom": {
+  "s": 49.6,
+  "w": 35.68,
+  "n": 50.38,
+  "e": 36.88
+ },
+ "boundaryFile": "boundary_kharkiv.geojson",
+ "coreFile": "boundary_kharkiv_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

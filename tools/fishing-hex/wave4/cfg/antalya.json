@@ -1,0 +1,24 @@
+{
+ "prefix": "ZA",
+ "bbox": {
+  "s": 36.5,
+  "w": 30.07,
+  "n": 37.34,
+  "e": 31.1
+ },
+ "gridFrom": {
+  "s": 36.5,
+  "w": 30.07,
+  "n": 37.34,
+  "e": 31.1
+ },
+ "boundaryFile": "boundary_antalya.geojson",
+ "coreFile": "boundary_antalya_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}
