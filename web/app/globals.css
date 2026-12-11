@@ -5430,7 +5430,7 @@ button.geo-fact{cursor:pointer;}
 .city-pick-card{border:1px solid var(--line); border-radius:var(--radius-m); background:var(--surface); box-shadow:var(--shadow-sm); overflow:hidden;}
 .city-pick-card--near{margin-top:8px; border-color:color-mix(in srgb, var(--accent) 35%, var(--line));}
 .city-pick-row{
-  display:flex; align-items:center; gap:12px; width:100%; padding:13px 14px; text-align:left;
+  display:flex; align-items:center; gap:12px; width:100%; padding:11px 14px; text-align:left;
   border:0; background:transparent; color:var(--ink); cursor:pointer;
 }
 .city-pick-row + .city-pick-row{border-top:1px solid var(--line);}
@@ -5439,13 +5439,6 @@ button.geo-fact{cursor:pointer;}
 .city-pick-name{display:flex; align-items:center; gap:8px; font-size:16px; font-weight:800; line-height:1.25;}
 .city-pick-here{padding:2px 7px; border-radius:999px; background:var(--accent); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em;}
 .city-pick-sub{font-size:12.5px; line-height:1.35; color:var(--ink-soft);}
-.city-pick-kinds{display:flex; flex-wrap:wrap; gap:5px; margin-top:3px;}
-.city-pick-kind{padding:2px 8px 2px 18px; position:relative; border-radius:999px; background:#F4F2EE; font-size:11px; font-weight:700; color:var(--ink-soft);}
-.city-pick-kind::before{content:''; position:absolute; left:7px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%;}
-.city-pick-kind--sea::before{background:#2F6FDB;}
-.city-pick-kind--river::before{background:#2BA3B8;}
-.city-pick-kind--lake::before{background:#4E8F5B;}
-.city-pick-kind--pond::before{background:#9A8A5A;}
 .city-pick-chevron{flex:0 0 auto; color:var(--ink-faint);}
 .city-pick-check{flex:0 0 auto;}
 .city-pick-near{
@@ -5459,6 +5452,13 @@ button.geo-fact{cursor:pointer;}
 .city-pick-country-head{display:flex; align-items:center; gap:9px; margin:0 4px 8px;}
 .city-pick-country-name{flex:1; font-size:15px; font-weight:800;}
 .city-pick-country-count{font-size:12px; font-weight:700; color:var(--ink-faint);}
+.city-pick-country-row{
+  display:flex; align-items:center; gap:11px; width:100%; min-height:54px; padding:10px 14px; text-align:left;
+  border:0; background:transparent; color:var(--ink); cursor:pointer;
+}
+.city-pick-country-row + .city-pick-country-row{border-top:1px solid var(--line);}
+.city-pick-country-row .city-pick-country-name{font-size:15.5px;}
+.city-pick-country--open{margin-top:0;}
 .city-pick-empty{padding:28px 12px 8px; text-align:center;}
 .city-pick-empty-title{font-size:16px; font-weight:800; color:var(--ink); overflow-wrap:anywhere;}
 .city-pick-empty-sub{margin-top:6px; font-size:13.5px; line-height:1.45; color:var(--ink-soft);}

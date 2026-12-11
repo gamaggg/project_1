@@ -1447,6 +1447,8 @@ export function FishZoneApp() {
   // from «Активность»'s «Новое сообщение в чате с поддержкой» and from the
   // bot's «Перейти» (?support=<ticket>), straight into that request's chat.
   const [supportChatId, setSupportChatId] = useState<number | null>(null)
+  // «Город» closes an open country on back before the screen itself (CityScreen, 12.12.2026).
+  const cityBackRef = useRef<(() => boolean) | null>(null)
   function openSupportChat(ticketId?: number | null) {
     push({ screen: 'screen-faq' })
     setSupportChatId(ticketId ?? null)
@@ -2300,8 +2302,8 @@ export function FishZoneApp() {
         <Screen id="screen-faq" current={currentScreen} onBack={pop}>
           <FaqScreen onBack={pop} onToast={showToast} chatTicketId={supportChatId} onChatChange={setSupportChatId} />
         </Screen>
-        <Screen id="screen-city" current={currentScreen} onBack={pop}>
-          <CityScreen city={city} onPick={changeCity} onBack={pop} />
+        <Screen id="screen-city" current={currentScreen} onBack={() => cityBackRef.current?.() || pop()}>
+          <CityScreen city={city} onPick={changeCity} onBack={pop} backRef={cityBackRef} />
         </Screen>
         <Screen id="screen-admin-geo" current={currentScreen} onBack={pop}>
           {canReviewPanoramas && (

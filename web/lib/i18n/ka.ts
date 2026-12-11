@@ -3259,6 +3259,7 @@ export const ka: Dict = {
     nearFail: 'ვერ გავიგეთ, სად ხარ. დართე ლოკაციის ნება ან მოძებნე ქალაქი.',
     nearKm: '{km} კმ შენგან',
     all: { one: 'ყველა ქალაქი · {count}', other: 'ყველა ქალაქი · {count}' },
+    countries: { one: 'ქვეყნები · {count}', other: 'ქვეყნები · {count}' },
     found: { one: 'ნაპოვნია {count} ქალაქი', other: 'ნაპოვნია {count} ქალაქი' },
     nothing: '«{q}» ვერ მოიძებნა',
     nothingSub: 'სცადე სხვა სახელი ან მოგვწერე, რომელი ქალაქი დავამატოთ.',

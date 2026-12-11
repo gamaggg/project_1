@@ -3257,6 +3257,7 @@ export const en: Dict = {
     nearFail: 'Couldn’t tell where you are. Allow location or search for the city.',
     nearKm: '{km} km from you',
     all: { one: 'All cities · {count}', other: 'All cities · {count}' },
+    countries: { one: 'Countries · {count}', other: 'Countries · {count}' },
     found: { one: '{count} city found', other: '{count} cities found' },
     nothing: 'Nothing found for “{q}”',
     nothingSub: 'Try another name, or tell us which city to add.',

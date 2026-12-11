@@ -3265,6 +3265,7 @@ export const ru = {
     nearFail: 'Не получилось узнать, где ты. Разреши геопозицию или найди город поиском.',
     nearKm: '{km} км от тебя',
     all: { one: 'Все города · {count}', few: 'Все города · {count}', many: 'Все города · {count}', other: 'Все города · {count}' },
+    countries: { one: 'Страны · {count}', few: 'Страны · {count}', many: 'Страны · {count}', other: 'Страны · {count}' },
     found: { one: 'Нашёлся {count} город', few: 'Нашлось {count} города', many: 'Нашлось {count} городов', other: 'Нашлось {count} города' },
     nothing: 'Ничего не нашли по «{q}»',
     nothingSub: 'Попробуй другое название или напиши нам, какой город добавить.',

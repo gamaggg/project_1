@@ -1,13 +1,14 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { CITIES, launchedCountries, type CityId, type CityInfo } from '@/lib/data/city'
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
+import { CITIES, launchedCountries, type CityId, type CityInfo, type CountryId } from '@/lib/data/city'
 import { Flag } from '@/components/app-shell/Flag'
 import { BackButton } from '@/components/app-shell/BackButton'
 import { CityRequestModal } from '@/components/app-shell/onboarding/CityRequestModal'
 import { tn } from '@/lib/i18n/runtime'
 import type { TKey } from '@/lib/i18n/core'
 import { cityHaystack, normQuery } from '@/lib/data/citySearch'
+import { cityWaterNote } from '@/lib/data/cityWaterNote'
 
 // «Город» from the profile (11.12.2026, in place of the old CityPickerModal, which in Telegram slid under the
 // top buttons and hid the cities behind one open country at a time). A full screen: search over every city at
@@ -16,8 +17,9 @@ import { cityHaystack, normQuery } from '@/lib/data/citySearch'
 // and in Latin letters (a phone keeps only its own language's dictionary, so «baku» is found by transliterating
 // «Баку»), plus English and Georgian when that dictionary is loaded. Tapping a city changes it straight away (FishZoneApp.changeCity
 // opens the map); tapping the current one just goes back.
-
-const KINDS = ['sea', 'river', 'lake', 'pond'] as const
+// 12.12.2026, with 71 cities (Russia alone has 30): without a search the screen lists the countries, the
+// player's own first; a tap opens that country's cities on the same screen. Back (ours or Telegram's, via
+// `backRef`, which FishZoneApp's Screen calls first) closes the country before it closes the screen.
 
 function distanceKm(a: [number, number], b: [number, number]): number {
   const r = Math.PI / 180
@@ -25,18 +27,6 @@ function distanceKm(a: [number, number], b: [number, number]): number {
   const dLng = (b[1] - a[1]) * r
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLng / 2) ** 2
   return 2 * 6371 * Math.asin(Math.sqrt(h))
-}
-
-function WaterKinds({ city }: { city: CityInfo }) {
-  return (
-    <span className="city-pick-kinds">
-      {KINDS.filter((k) => city.waterKinds.includes(k)).map((k) => (
-        <span key={k} className={`city-pick-kind city-pick-kind--${k}`}>
-          {tn(`kind.${k}` as TKey)}
-        </span>
-      ))}
-    </span>
-  )
 }
 
 function CityRow({ city, current, onPick, note }: { city: CityInfo; current: boolean; onPick: (id: CityId) => void; note?: string }) {
@@ -47,8 +37,7 @@ function CityRow({ city, current, onPick, note }: { city: CityInfo; current: boo
           {city.name}
           {current && <span className="city-pick-here">{tn('cityPick.here')}</span>}
         </span>
-        <span className="city-pick-sub">{note ?? city.boundaryLabel}</span>
-        <WaterKinds city={city} />
+        <span className="city-pick-sub">{note ?? cityWaterNote(city)}</span>
       </span>
       {current ? (
         <svg className="city-pick-check" width="22" height="22" viewBox="0 0 24 24" aria-hidden>
@@ -64,12 +53,41 @@ function CityRow({ city, current, onPick, note }: { city: CityInfo; current: boo
   )
 }
 
-export function CityScreen({ city, onPick, onBack }: { city: CityId; onPick: (id: CityId) => void; onBack: () => void }) {
+// The screen's scroll container: back to its top when the list under it changes.
+function scrollToTop(el: HTMLElement | null) {
+  for (let p = el?.parentElement; p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY
+    if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) {
+      p.scrollTop = 0
+      return
+    }
+  }
+}
+
+export function CityScreen({
+  city,
+  onPick,
+  onBack,
+  backRef,
+}: {
+  city: CityId
+  onPick: (id: CityId) => void
+  onBack: () => void
+  // Set to «close the open country, true if there was one»; FishZoneApp's Screen asks it before popping.
+  backRef?: MutableRefObject<(() => boolean) | null>
+}) {
   const [query, setQuery] = useState('')
+  const [open, setOpen] = useState<CountryId | null>(null)
+  const topRef = useRef<HTMLDivElement>(null)
   const [requesting, setRequesting] = useState(false)
   const [nearest, setNearest] = useState<null | { state: 'busy' } | { state: 'fail' } | { state: 'done'; city: CityId; km: number }>(null)
 
-  const countries = useMemo(() => launchedCountries(), [])
+  // The player's country first, the rest in the usual order.
+  const countries = useMemo(() => {
+    const all = launchedCountries()
+    const mine = CITIES[city].country
+    return [...all.filter((c) => c.id === mine), ...all.filter((c) => c.id !== mine)]
+  }, [city])
   const index = useMemo(() => new Map(countries.flatMap((c) => c.cities).map((c) => [c.id, cityHaystack(c)])), [countries])
   const total = index.size
   const q = normQuery(query)
@@ -82,7 +100,32 @@ export function CityScreen({ city, onPick, onBack }: { city: CityId; onPick: (id
   }, [countries, index, q])
   const found = shown.reduce((n, c) => n + c.cities.length, 0)
 
-  const pick = (id: CityId) => (id === city ? onBack() : onPick(id))
+  const openCountry = open ? countries.find((c) => c.id === open) ?? null : null
+  const showCountry = !q && openCountry
+
+  const pick = (id: CityId) => {
+    setOpen(null)
+    setQuery('')
+    if (id === city) onBack()
+    else onPick(id)
+  }
+  const back = () => (open ? setOpen(null) : onBack())
+
+  useEffect(() => {
+    if (!backRef) return
+    backRef.current = () => {
+      if (!open) return false
+      setOpen(null)
+      return true
+    }
+    return () => {
+      backRef.current = null
+    }
+  }, [backRef, open])
+
+  useEffect(() => {
+    scrollToTop(topRef.current)
+  }, [open])
 
   function findNearest() {
     if (!('geolocation' in navigator)) return setNearest({ state: 'fail' })
@@ -105,11 +148,11 @@ export function CityScreen({ city, onPick, onBack }: { city: CityId; onPick: (id
   return (
     <>
       <div className="header-row">
-        <BackButton onClick={onBack} registerNative={false} />
-        <div style={{ fontWeight: 800, fontSize: 15 }}>{tn('nav.city')}</div>
+        <BackButton onClick={back} registerNative={false} />
+        <div style={{ fontWeight: 800, fontSize: 15 }}>{showCountry ? tn(`country.${showCountry.id}` as TKey) : tn('nav.city')}</div>
         <div style={{ width: 36 }} />
       </div>
-      <div className="screen-inner city-pick">
+      <div className="screen-inner city-pick" ref={topRef}>
         <div className="city-pick-search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
             <circle cx="11" cy="11" r="6.5" />
@@ -133,7 +176,7 @@ export function CityScreen({ city, onPick, onBack }: { city: CityId; onPick: (id
           )}
         </div>
 
-        {!q && (
+        {!q && !showCountry && (
           <>
             <div className="city-pick-label">{tn('cityPick.now')}</div>
             <div className="city-pick-card">
@@ -160,13 +203,41 @@ export function CityScreen({ city, onPick, onBack }: { city: CityId; onPick: (id
               </div>
             )}
 
-            <div className="city-pick-label">{tn('cityPick.all', { count: total })}</div>
+            <div className="city-pick-label">{tn('cityPick.countries', { count: countries.length, cities: total })}</div>
+            <div className="city-pick-card">
+              {countries.map((country) => (
+                <button key={country.id} type="button" className="city-pick-country-row tap-scale" onClick={() => setOpen(country.id)}>
+                  <Flag country={country.id} height={20} />
+                  <span className="city-pick-country-name">{tn(`country.${country.id}` as TKey)}</span>
+                  {country.id === CITIES[city].country && <span className="city-pick-here">{tn('cityPick.here')}</span>}
+                  <span className="city-pick-country-count">{tn('country.cities', { count: country.cities.length })}</span>
+                  <svg className="city-pick-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              ))}
+            </div>
           </>
+        )}
+
+        {showCountry && (
+          <section className="city-pick-country city-pick-country--open">
+            <div className="city-pick-country-head">
+              <Flag country={showCountry.id} height={18} />
+              <span className="city-pick-country-name">{tn(`country.${showCountry.id}` as TKey)}</span>
+              <span className="city-pick-country-count">{tn('country.cities', { count: showCountry.cities.length })}</span>
+            </div>
+            <div className="city-pick-card">
+              {showCountry.cities.map((c) => (
+                <CityRow key={c.id} city={c} current={c.id === city} onPick={pick} />
+              ))}
+            </div>
+          </section>
         )}
 
         {q && found > 0 && <div className="city-pick-label">{tn('cityPick.found', { count: found })}</div>}
 
-        {shown.map((country) => (
+        {q && shown.map((country) => (
           <section key={country.id} className="city-pick-country">
             <div className="city-pick-country-head">
               <Flag country={country.id} height={18} />
