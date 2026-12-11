@@ -3263,6 +3263,7 @@ export const ru = {
     near: 'Найти ближайший ко мне',
     nearBusy: 'Ищу, где ты…',
     nearFail: 'Не получилось узнать, где ты. Разреши геопозицию или найди город поиском.',
+    nearSame: 'Ты и так в ближайшем городе.',
     nearKm: '{km} км от тебя',
     all: { one: 'Все города · {count}', few: 'Все города · {count}', many: 'Все города · {count}', other: 'Все города · {count}' },
     countries: { one: 'Страны · {count}', few: 'Страны · {count}', many: 'Страны · {count}', other: 'Страны · {count}' },

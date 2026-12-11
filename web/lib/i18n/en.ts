@@ -3255,6 +3255,7 @@ export const en: Dict = {
     near: 'Find the nearest to me',
     nearBusy: 'Finding where you are…',
     nearFail: 'Couldn’t tell where you are. Allow location or search for the city.',
+    nearSame: 'You’re already in the nearest city.',
     nearKm: '{km} km from you',
     all: { one: 'All cities · {count}', other: 'All cities · {count}' },
     countries: { one: 'Countries · {count}', other: 'Countries · {count}' },

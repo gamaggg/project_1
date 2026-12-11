@@ -192,7 +192,8 @@ export function CityScreen({
               {nearest?.state === 'busy' ? tn('cityPick.nearBusy') : tn('cityPick.near')}
             </button>
             {nearest?.state === 'fail' && <div className="city-pick-note">{tn('cityPick.nearFail')}</div>}
-            {nearest?.state === 'done' && (
+            {nearest?.state === 'done' && nearest.city === city && <div className="city-pick-note">{tn('cityPick.nearSame')}</div>}
+            {nearest?.state === 'done' && nearest.city !== city && (
               <div className="city-pick-card city-pick-card--near">
                 <CityRow
                   city={CITIES[nearest.city]}

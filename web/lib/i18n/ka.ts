@@ -3257,6 +3257,7 @@ export const ka: Dict = {
     near: 'ჩემთან უახლოესის პოვნა',
     nearBusy: 'ვეძებ, სად ხარ…',
     nearFail: 'ვერ გავიგეთ, სად ხარ. დართე ლოკაციის ნება ან მოძებნე ქალაქი.',
+    nearSame: 'შენ უკვე უახლოეს ქალაქში ხარ.',
     nearKm: '{km} კმ შენგან',
     all: { one: 'ყველა ქალაქი · {count}', other: 'ყველა ქალაქი · {count}' },
     countries: { one: 'ქვეყნები · {count}', other: 'ქვეყნები · {count}' },

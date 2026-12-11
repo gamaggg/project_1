@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { storeCity, type CityId } from '@/lib/data/city'
+import { storeCity, type CityId, type CountryId } from '@/lib/data/city'
 import { CountryCityPicker } from '@/components/app-shell/CountryCityPicker'
 import { BackButton } from '@/components/app-shell/BackButton'
 import { tn } from '@/lib/i18n/runtime'
@@ -19,6 +19,8 @@ export function CityStep({ onBack, onDone, preview }: { onBack: () => void; onDo
   const [selected, setSelected] = useState<CityId | null>(null)
   // «Нет твоего города?» → the city the player is missing goes to the admins (CityRequestModal).
   const [requesting, setRequesting] = useState(false)
+  // The country whose cities are shown; back (ours and Telegram's) closes it before leaving the step.
+  const [open, setOpen] = useState<CountryId | null>(null)
 
   function handleSubmit() {
     if (!selected) return
@@ -28,7 +30,7 @@ export function CityStep({ onBack, onDone, preview }: { onBack: () => void; onDo
 
   return (
     <div className="intro-screen intro-screen--catch">
-      <BackButton onClick={onBack} variant="intro" />
+      <BackButton onClick={() => (open ? setOpen(null) : onBack())} variant="intro" />
       <div className="city-illustration">
         <div className="city-pin-wrap">
           <div className="city-pin-ring" />
@@ -37,7 +39,7 @@ export function CityStep({ onBack, onDone, preview }: { onBack: () => void; onDo
             <circle cx="12" cy="10" r="2.6" fill="#fff" />
           </svg>
         </div>
-        <CountryCityPicker selected={selected} onSelect={setSelected} variant="intro" />
+        <CountryCityPicker selected={selected} onSelect={setSelected} variant="intro" open={open} onOpenChange={setOpen} />
       </div>
       <div className="intro-copy">
         <div className="intro-title">{tn('onb.whereCatch')}</div>
