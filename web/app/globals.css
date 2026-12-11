@@ -5404,6 +5404,63 @@ button.geo-fact{cursor:pointer;}
 .country-list--modal .country-card, .country-list--modal .country-city{width:100%;}
 @media (prefers-reduced-motion: reduce){.country-card, .country-city, .country-card-chevron, .country-drop{transition:none;}}
 
+/* ---------- «Город» from the profile (CityScreen, 11.12.2026): search, the current city, every country open ---------- */
+.city-pick{padding-bottom:calc(28px + var(--nav-room, 0px));}
+.city-pick-search{
+  position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px;
+  margin:4px 0 16px; padding:0 12px 0 14px; height:48px;
+  border-radius:14px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink-faint);
+  box-shadow:0 6px 14px -8px rgba(23,24,27,.12); transition:border-color .2s var(--ease);
+}
+.city-pick-search:focus-within{border-color:var(--accent); color:var(--accent);}
+.city-pick-search input{flex:1; min-width:0; height:100%; border:0; outline:none; background:transparent; font-size:16px; color:var(--ink);}
+.city-pick-search input::-webkit-search-cancel-button{display:none;}
+.city-pick-clear{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border:0; border-radius:50%; background:#EFEDE8; color:var(--ink-soft); cursor:pointer;}
+.city-pick-label{margin:18px 4px 8px; font-size:12.5px; font-weight:800; color:var(--ink-soft);}
+.city-pick-label:first-of-type{margin-top:0;}
+.city-pick-card{border:1px solid var(--line); border-radius:var(--radius-m); background:var(--surface); box-shadow:var(--shadow-sm); overflow:hidden;}
+.city-pick-card--near{margin-top:8px; border-color:color-mix(in srgb, var(--accent) 35%, var(--line));}
+.city-pick-row{
+  display:flex; align-items:center; gap:12px; width:100%; padding:13px 14px; text-align:left;
+  border:0; background:transparent; color:var(--ink); cursor:pointer;
+}
+.city-pick-row + .city-pick-row{border-top:1px solid var(--line);}
+.city-pick-row.current{background:#FFF4EC;}
+.city-pick-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;}
+.city-pick-name{display:flex; align-items:center; gap:8px; font-size:16px; font-weight:800; line-height:1.25;}
+.city-pick-here{padding:2px 7px; border-radius:999px; background:var(--accent); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em;}
+.city-pick-sub{font-size:12.5px; line-height:1.35; color:var(--ink-soft);}
+.city-pick-kinds{display:flex; flex-wrap:wrap; gap:5px; margin-top:3px;}
+.city-pick-kind{padding:2px 8px 2px 18px; position:relative; border-radius:999px; background:#F4F2EE; font-size:11px; font-weight:700; color:var(--ink-soft);}
+.city-pick-kind::before{content:''; position:absolute; left:7px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%;}
+.city-pick-kind--sea::before{background:#2F6FDB;}
+.city-pick-kind--river::before{background:#2BA3B8;}
+.city-pick-kind--lake::before{background:#4E8F5B;}
+.city-pick-kind--pond::before{background:#9A8A5A;}
+.city-pick-chevron{flex:0 0 auto; color:var(--ink-faint);}
+.city-pick-check{flex:0 0 auto;}
+.city-pick-near{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:10px; height:46px;
+  border:1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius:14px;
+  background:#FFF8F3; color:var(--accent); font-size:14px; font-weight:800; cursor:pointer;
+}
+.city-pick-near:disabled{opacity:.7; cursor:default;}
+.city-pick-note{margin:8px 4px 0; font-size:12.5px; line-height:1.4; color:var(--ink-soft);}
+.city-pick-country{margin-top:16px;}
+.city-pick-country-head{display:flex; align-items:center; gap:9px; margin:0 4px 8px;}
+.city-pick-country-name{flex:1; font-size:15px; font-weight:800;}
+.city-pick-country-count{font-size:12px; font-weight:700; color:var(--ink-faint);}
+.city-pick-empty{padding:28px 12px 8px; text-align:center;}
+.city-pick-empty-title{font-size:16px; font-weight:800; color:var(--ink); overflow-wrap:anywhere;}
+.city-pick-empty-sub{margin-top:6px; font-size:13.5px; line-height:1.45; color:var(--ink-soft);}
+.city-pick-missing{
+  display:flex; flex-direction:column; align-items:center; gap:3px; width:100%; margin-top:22px; padding:14px;
+  border:0; border-radius:var(--radius-m); background:#F4F2EE; color:var(--ink); cursor:pointer;
+}
+.city-pick-missing-title{font-size:14.5px; font-weight:800; color:var(--accent);}
+.city-pick-missing-sub{font-size:12.5px; line-height:1.35; color:var(--ink-soft); text-align:center;}
+@media (prefers-reduced-motion: reduce){.city-pick-search{transition:none;}}
+
 /* The week's challenges belong to another city (ChallengesScreen): a note with the way back. */
 .challenges-other-city{
   position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; margin-top:6px; padding:26px 22px 22px;

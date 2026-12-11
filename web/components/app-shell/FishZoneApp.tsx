@@ -143,7 +143,7 @@ import { CameraScreen } from '@/components/app-shell/screens/CameraScreen'
 import { ConfirmScreen, type CatchFormData, type PhotoStatus } from '@/components/app-shell/screens/ConfirmScreen'
 import { ActivityScreen } from '@/components/app-shell/screens/ActivityScreen'
 import { ProfileScreen, EditProfileModal, ChangeColorModal } from '@/components/app-shell/screens/ProfileScreen'
-import { CityPickerModal } from '@/components/app-shell/CityPickerModal'
+import { CityScreen } from '@/components/app-shell/screens/CityScreen'
 import { UserProfileScreen, AvatarPreviewModal } from '@/components/app-shell/screens/UserProfileScreen'
 import { ReportPhotoModal } from '@/components/app-shell/screens/ReportPhotoModal'
 import { DeleteCatchModal } from '@/components/app-shell/screens/DeleteCatchModal'
@@ -180,6 +180,7 @@ export type ScreenId =
   | 'screen-admin-partners'
   | 'screen-partner-stats'
   | 'screen-faq'
+  | 'screen-city'
   | 'screen-achievements'
   | 'screen-achievement-detail'
   | 'screen-species'
@@ -227,6 +228,7 @@ type StackEntry =
   | { screen: 'screen-admin-partners' }
   | { screen: 'screen-partner-stats' }
   | { screen: 'screen-faq' }
+  | { screen: 'screen-city' }
   | { screen: 'screen-achievements'; userId: string }
   | { screen: 'screen-achievement-detail'; userId: string; icon: Achievement['icon'] }
   | { screen: 'screen-species'; userId: string }
@@ -434,7 +436,6 @@ export function FishZoneApp() {
     resetTo({ screen: 'screen-map' })
     setNavScreen('screen-map')
   }
-  const [changingCity, setChangingCity] = useState(false)
   const cityTerritories = useMemo(() => territories.filter((t) => cityForSectorId(t.id) === city), [territories, city])
   // «Где это?» is played in the player's own city, whichever one the map shows.
   const geoSectors = useMemo(() => territories.filter((t) => cityForSectorId(t.id) === (myProfile?.city ?? city)), [territories, myProfile?.city, city])
@@ -2190,7 +2191,7 @@ export function FishZoneApp() {
             onEditProfile={() => setEditingProfile(true)}
             onChangeColor={() => setChangingColor(true)}
             onLinkEmail={() => setLinkingEmail(true)}
-            onOpenCityPicker={() => setChangingCity(true)}
+            onOpenCityPicker={() => push({ screen: 'screen-city' })}
             onOpenPhoto={(id, feedIds) => openCatchPhoto(id, null, user?.id, feedIds)}
             onOpenReports={() => push({ screen: 'screen-admin-reports' })}
             onOpenAdminAccess={() => push({ screen: 'screen-admin-access' })}
@@ -2297,6 +2298,9 @@ export function FishZoneApp() {
         </Screen>
         <Screen id="screen-faq" current={currentScreen} onBack={pop}>
           <FaqScreen onBack={pop} onToast={showToast} chatTicketId={supportChatId} onChatChange={setSupportChatId} />
+        </Screen>
+        <Screen id="screen-city" current={currentScreen} onBack={pop}>
+          <CityScreen city={city} onPick={changeCity} onBack={pop} />
         </Screen>
         <Screen id="screen-admin-geo" current={currentScreen} onBack={pop}>
           {canReviewPanoramas && (
@@ -2418,7 +2422,6 @@ export function FishZoneApp() {
 
       {editingProfile && <EditProfileModal onClose={() => setEditingProfile(false)} />}
       {changingColor && <ChangeColorModal onClose={() => setChangingColor(false)} city={city} />}
-      {changingCity && <CityPickerModal city={city} onChange={changeCity} onClose={() => setChangingCity(false)} />}
       {editingAdminAccessId && <AdminPermissionsModal userId={editingAdminAccessId} onClose={() => setEditingAdminAccessId(null)} />}
       {reportingCatchId !== null && (
         <ReportPhotoModal

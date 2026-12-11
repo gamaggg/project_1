@@ -8,8 +8,8 @@ import type { TKey } from '@/lib/i18n/core'
 
 // The countries as cards with their flag; a tap opens that country's cities as a list
 // that drops down right under the card (one country open at a time). Registration's
-// CityStep and the profile's city modal both use it. `variant` only picks the look:
-// 'intro' goes on the cream sign-up screen, 'modal' in the profile's modal.
+// CityStep uses it; the profile has its own screen with search (CityScreen, 11.12.2026).
+// `variant` only picks the look: 'intro' goes on the cream sign-up screen.
 export function CountryCityPicker({
   selected,
   onSelect,
