@@ -3288,6 +3288,7 @@ export const ka: Dict = {
     me: 'მონტენეგრო',
     tr: 'თურქეთი',
     cy: 'კვიპროსი',
+    crimea: 'ყირიმი',
     pick: 'აირჩიე ქვეყანა',
     back: 'სხვა ქვეყანა',
     cities: { one: '{count} ქალაქი', other: '{count} ქალაქი' },

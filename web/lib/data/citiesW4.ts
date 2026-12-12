@@ -6,13 +6,13 @@ import type { ColorPreviewSector } from '@/lib/data/colorPreviewSectors'
 
 export const W4_IDS = ['crimea', 'novoross', 'rostov', 'stavropol', 'makhachkala', 'astrakhan', 'volgograd', 'saratov', 'samara', 'ulyanovsk', 'cheboksary', 'voronezh', 'ufa', 'perm', 'ekb', 'chelyabinsk', 'tyumen', 'petrozavodsk', 'kaliningrad', 'kutaisi', 'omsk', 'novosibirsk', 'krasnoyarsk', 'irkutsk', 'ulaanbaatar', 'almaty', 'astana', 'pavlodar', 'ustkam', 'shymkent', 'aktau', 'atyrau', 'bishkek', 'issykkul', 'tashkent', 'samarkand', 'dushanbe', 'ashgabat', 'minsk', 'gomel', 'brest', 'chisinau', 'lviv', 'dnipro', 'kharkiv', 'riga', 'klaipeda', 'tallinn', 'narva', 'belgrade', 'budva', 'istanbul', 'antalya', 'larnaca', 'limassol'] as const
 export type W4CityId = (typeof W4_IDS)[number]
-export type W4Country = 'ru' | 'ge' | 'mn' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'by' | 'md' | 'ua' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy'
+export type W4Country = 'ru' | 'ge' | 'mn' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'by' | 'md' | 'ua' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'crimea'
 
 export const W4_CITIES: Record<W4CityId, CityInfo> = {
   // Крым: море, реки и водохранилища крыма (Sevastopol, Artillery Bay). 5522 sectors.
   crimea: {
     id: 'crimea',
-    country: 'ru',
+    country: 'crimea',
     idPrefix: 'CR',
     get name() {
       return tn('city.crimeaName')

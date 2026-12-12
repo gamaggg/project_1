@@ -9,7 +9,7 @@ import { META23 } from './meta23.mjs';
 
 export const META = {
   crimea: {
-    country: 'ru', tz: 'Europe/Simferopol', theme: 'sea', fish: 'blacksea',
+    country: 'crimea', // нейтрально: отдельная строка без флага, не в России (12.12.2026) tz: 'Europe/Simferopol', theme: 'sea', fish: 'blacksea',
     center: [44.617, 33.524], sea: [44.55, 33.4], note: 'Sevastopol, Artillery Bay',
     ru: ['Крым', 'Крыму', 'Крыма'], en: 'Crimea', ka: ['ყირიმი', 'ყირიმში', 'ყირიმის'],
     b: ['Море, реки и водохранилища Крыма', 'The sea, rivers and reservoirs of Crimea', 'ყირიმის ზღვა, მდინარეები და წყალსაცავები'],

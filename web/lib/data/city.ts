@@ -14,7 +14,9 @@ import { W4_CITIES, W4_IDS, type W4CityId } from '@/lib/data/citiesW4'
 export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan' | 'nnov' | 'varna' | 'anapa' | 'kyiv' | 'odesa' | 'yerevan' | 'krasnodar' | 'baku' | 'ganja' | 'qusar' | W4CityId
 // The country a city is in: the city pickers ask for the country first (flag, then its cities).
 // Wave 4 (11.12.2026) adds Central Asia, Mongolia, Belarus, Moldova, the Baltics, Serbia, Montenegro, Turkey, Cyprus.
-export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy'
+// 'crimea' is not a country: Crimea is its own neutral row (no flag, under no country), last in the list,
+// and not counted among the countries (12.12.2026).
+export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'crimea'
 
 export type CityInfo = {
   id: CityId
@@ -411,7 +413,9 @@ export const CITY_LIST: CityInfo[] = LAUNCHED_CITIES.map((id) => CITIES[id])
 
 // Countries that have a launched city, in the order the picker shows them; each with its
 // launched cities.
-export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy']
+export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy', 'crimea']
+// Rows of the country list that are regions, not countries: shown, but not counted as countries.
+export const NOT_A_COUNTRY: CountryId[] = ['crimea']
 export function launchedCountries(): { id: CountryId; cities: CityInfo[] }[] {
   return COUNTRY_ORDER.map((id) => ({ id, cities: CITY_LIST.filter((c) => c.country === id) })).filter((c) => c.cities.length > 0)
 }

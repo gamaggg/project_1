@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
-import { CITIES, launchedCountries, type CityId, type CityInfo, type CountryId } from '@/lib/data/city'
+import { CITIES, NOT_A_COUNTRY, launchedCountries, type CityId, type CityInfo, type CountryId } from '@/lib/data/city'
 import { Flag } from '@/components/app-shell/Flag'
 import { BackButton } from '@/components/app-shell/BackButton'
 import { CityRequestModal } from '@/components/app-shell/onboarding/CityRequestModal'
@@ -204,7 +204,7 @@ export function CityScreen({
               </div>
             )}
 
-            <div className="city-pick-label">{tn('cityPick.countries', { count: countries.length, cities: total })}</div>
+            <div className="city-pick-label">{tn('cityPick.countries', { count: countries.filter((c) => !NOT_A_COUNTRY.includes(c.id)).length, cities: total })}</div>
             <div className="city-pick-card">
               {countries.map((country) => (
                 <button key={country.id} type="button" className="city-pick-country-row tap-scale" onClick={() => setOpen(country.id)}>

@@ -3294,6 +3294,7 @@ export const ru = {
     me: 'Черногория',
     tr: 'Турция',
     cy: 'Кипр',
+    crimea: 'Крым',
     pick: 'Выбери страну',
     back: 'Другая страна',
     cities: { one: '{count} город', few: '{count} города', many: '{count} городов', other: '{count} города' },

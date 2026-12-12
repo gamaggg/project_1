@@ -3286,6 +3286,7 @@ export const en: Dict = {
     me: 'Montenegro',
     tr: 'Turkey',
     cy: 'Cyprus',
+    crimea: 'Crimea',
     pick: 'Choose a country',
     back: 'Another country',
     cities: { one: '{count} city', other: '{count} cities' },

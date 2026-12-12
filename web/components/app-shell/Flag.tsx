@@ -28,6 +28,13 @@ const v3 = (a: string, b: string, c: string) => (
   </>
 )
 const MORE: Partial<Record<CountryId, React.ReactNode>> = {
+  // Crimea is not a country in the list (12.12.2026): no flag of anyone, a neutral grey badge with a wave.
+  crimea: (
+    <>
+      <rect width="30" height="20" fill="#E6E9ED" />
+      <path d="M4 12.5q2.75-3 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#8A94A3" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
   kz: (
     <>
       <rect width="30" height="20" fill="#00AFCA" />
