@@ -108,6 +108,10 @@ export type AppStats = {
     catches: number
     catchers: number
     playersTotal: number
+    // «Заходили за всё время»: everyone ever seen (app_visitors + the last days), since the first record.
+    everActive: number
+    everSignedIn: number
+    everSince: string | null
   }
   prev: { newUsers: number; active: number; catches: number; firstCatch: number }
   byCity: { city: string; n: number }[]
@@ -150,6 +154,9 @@ export function useAppStatsRange(from: string, to: string | null, bucket: 'auto'
           catches: number
           catchers: number
           players_total: number
+          ever_active: number
+          ever_signed_in: number
+          ever_since: string | null
         }
         prev: { new_users: number; active: number; catches: number; first_catch: number }
         by_city: { city: string; n: number }[]
@@ -184,6 +191,9 @@ export function useAppStatsRange(from: string, to: string | null, bucket: 'auto'
           catches: d.totals.catches,
           catchers: d.totals.catchers,
           playersTotal: d.totals.players_total,
+          everActive: d.totals.ever_active,
+          everSignedIn: d.totals.ever_signed_in,
+          everSince: d.totals.ever_since,
         },
         prev: { newUsers: d.prev.new_users, active: d.prev.active, catches: d.prev.catches, firstCatch: d.prev.first_catch },
         byCity: d.by_city,

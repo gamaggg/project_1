@@ -265,6 +265,12 @@ function StatsBody({ data, onBucket }: { data: AppStats; onBucket: (b: 'auto' | 
       </div>
       <div className="stats-sub" style={{ marginTop: 6 }}>
         Стрелка сравнивает с предыдущим таким же отрезком. Всего игроков в приложении: {t.playersTotal}.
+        {t.everSince && (
+          <>
+            {' '}Заходили за всё время (с {new Date(t.everSince).toLocaleDateString('ru-RU')}): {t.everActive}, с аккаунтом {t.everSignedIn}. Подробные заходы
+            хранятся 90 дней: за более ранние дни «Заходили» покажет 0.
+          </>
+        )}
       </div>
 
       <StatsChart data={data} canHourly={canHourly} onBucket={onBucket} />
