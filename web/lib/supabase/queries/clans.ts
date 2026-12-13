@@ -399,10 +399,10 @@ export function useMarkClanChatRead() {
 }
 
 // One channel per clan the player is in (every city, not only the chosen
-// one), for the app's whole session: a new message refreshes the open chat and
-// the unread badges on the clan and profile cards. Row-level security keeps
-// each to that clan's members. Deletions can't be filtered by clan (their
-// payload carries only the id), so any deletion refreshes — they're rare.
+// one), for the app's whole session: a new or deleted message refreshes the open
+// chat and the unread badges on the clan and profile cards. A private broadcast
+// channel `clan:<id>` (supabase-drafts/realtime-broadcast-13-12): the rule on
+// realtime.messages lets only the clan's members in, and the message carries no text.
 export function useClanChatLive(clanIds: number[]) {
   const queryClient = useQueryClient()
   const key = [...new Set(clanIds)].sort((x, y) => x - y).join(',')
@@ -415,9 +415,8 @@ export function useClanChatLive(clanIds: number[]) {
         queryClient.invalidateQueries({ queryKey: ['clan-chat-summary', clanId] })
       }
       return supabase
-        .channel(`clan-chat:${clanId}`)
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'clan_messages', filter: `clan_id=eq.${clanId}` }, refresh)
-        .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'clan_messages' }, refresh)
+        .channel(`clan:${clanId}`, { config: { private: true } })
+        .on('broadcast', { event: 'message' }, refresh)
         .subscribe()
     })
     return () => {

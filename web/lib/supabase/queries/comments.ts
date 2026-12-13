@@ -113,8 +113,9 @@ export function useCatchCommentsLive(catchId: number | null) {
     if (!catchId) return
     const supabase = createClient()
     const channel = supabase
-      .channel(`catch-comments:${catchId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'catch_comments', filter: `catch_id=eq.${catchId}` }, () => {
+      // Broadcast from the database (one short message per change, supabase-drafts/realtime-broadcast-13-12).
+      .channel(`catch:${catchId}`)
+      .on('broadcast', { event: 'comment' }, () => {
         queryClient.invalidateQueries({ queryKey: ['catch-comments', catchId] })
       })
       .subscribe()

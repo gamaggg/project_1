@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useQueryClient, type QueryKey } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/components/providers/AuthProvider'
@@ -20,35 +20,24 @@ const REALTIME_COALESCE_MS = 5000
 // its next poll.
 export const CLAN_NOTIFICATION_EVENT = 'range:clan-notification'
 
-type Row = Record<string, unknown> | null | undefined
-// The sector a row event is about: a territories row's own id, a catch's
-// territory_id; null when the event does not say (a DELETE carries only the
-// primary key).
-function sectorOf(key: 'id' | 'territory_id', p: { new?: Row; old?: Row }): string | null {
-  const v = p.new?.[key] ?? p.old?.[key]
-  return typeof v === 'string' ? v : null
-}
+// What a broadcast from the database carries (supabase-drafts/realtime-broadcast-13-12): only which sectors / which kinds
+// changed, never the rows themselves — a change just means "go refetch", as before.
+type NotificationMsg = { kinds?: string[]; sectors?: string[] }
 
 // Without this, territories/catches/activity only ever refresh from this
 // tab's own mutations (the invalidateQueries calls below), a window refocus,
 // or a reload — another user's capture never reaches an already-open tab on
-// its own (see DECISIONS.md). One shared channel for the session, mirroring
-// the same query keys those mutations already invalidate on success; the
-// payload itself is ignored; a change just means "go refetch" and the
-// existing queries re-apply their own filtering/sorting/RLS as normal.
+// its own (see DECISIONS.md). The queries re-apply their own filtering/sorting/RLS as normal.
 //
-// Coalesced: one catch lands as a burst of row events (the catch itself,
-// its sector's update, and more), and each event used to refetch on its
-// own — measured 5 requests on every online client for just a two-event
-// burst, four of them two full territory reloads (two pages each), each
-// also redrawing every polygon on the map. Keys are collected and each is
-// invalidated once per burst.
+// 13.12.2026: broadcast from the database instead of Postgres Changes. Postgres Changes made the Realtime service ask the
+// database "anything new?" about 1.4 times a second for as long as anyone was online (69 741 polls, 549 s of database time
+// in 14 h for 22 catches and 25 sector changes). Now triggers send one short message per statement and Realtime streams it:
+// - `city:<prefix>` (public): a sector or a catch of that city changed — only the city on screen is listened to, so another
+//   city's catch reaches nobody here. Rejoined when the city changes.
+// - `user:<uuid>` (private, RLS on realtime.messages lets only the player in): the player's notifications changed.
 //
-// Only the city on screen: an event about a sector of another city is
-// dropped (the sector id starts with its city's letter). The player's own
-// sectors elsewhere, which the territories list also carries, come back
-// through the player's own notification (it names the sector). While the app
-// is away nothing is refetched: the keys are only marked stale and refetch
+// Coalesced: one catch lands as a burst (the catch, its sector, notifications), so keys are collected and each is
+// invalidated once per burst. While the app is away nothing is refetched: the keys are only marked stale and refetch
 // when it is back in front (refetchOnWindowFocus).
 export function useRealtimeSync(city: CityId) {
   const { user } = useAuth()
@@ -58,56 +47,64 @@ export function useRealtimeSync(city: CityId) {
     cityRef.current = city
   }, [city])
 
-  useEffect(() => {
-    if (!user) return
-    const supabase = createClient()
-    const elsewhere = (sector: string | null) => sector !== null && !sector.startsWith(CITIES[cityRef.current].idPrefix)
-    const pending = new Map<string, QueryKey>()
-    let timer: ReturnType<typeof setTimeout> | null = null
-    function schedule(...keys: QueryKey[]) {
-      for (const key of keys) pending.set(JSON.stringify(key), key)
-      if (timer) return
-      timer = setTimeout(() => {
-        timer = null
-        const keysToRefetch = [...pending.values()]
-        pending.clear()
+  // Shared coalescing queue for both channels below.
+  const queueRef = useRef<{ pending: Map<string, QueryKey>; timer: ReturnType<typeof setTimeout> | null }>({ pending: new Map(), timer: null })
+  const schedule = useCallback(
+    (...keys: QueryKey[]) => {
+      const q = queueRef.current
+      for (const key of keys) q.pending.set(JSON.stringify(key), key)
+      if (q.timer) return
+      q.timer = setTimeout(() => {
+        q.timer = null
+        const keysToRefetch = [...q.pending.values()]
+        q.pending.clear()
         const refetchType = appInFront() ? 'active' : 'none'
         for (const queryKey of keysToRefetch) queryClient.invalidateQueries({ queryKey, refetchType })
       }, REALTIME_COALESCE_MS)
-    }
+    },
+    [queryClient]
+  )
+  useEffect(
+    () => () => {
+      const q = queueRef.current
+      if (q.timer) clearTimeout(q.timer)
+    },
+    []
+  )
 
+  // The city on screen.
+  const prefix = CITIES[city].idPrefix
+  const userId = user?.id ?? null
+  useEffect(() => {
+    if (!userId) return
+    const supabase = createClient()
     const channel = supabase
-      .channel('territory-sync')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'territories' }, (p) => {
-        if (!elsewhere(sectorOf('id', p))) schedule(['territories'])
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'catches' }, (p) => {
-        if (!elsewhere(sectorOf('territory_id', p))) schedule(['territories'], ['catches'])
-      })
-      // No activity_log listener: the feed is built from `notifications`
-      // (below, already scoped to this user) plus announcements, and nothing
-      // under the ['activity'] key reads activity_log. Listening to it made
-      // every action by anyone in the game refetch this user's feed.
-      //
-      // Own channel filter (not RLS) — a new row here fires for many users at
-      // once (e.g. a claim fans out to one notification per follower), and
-      // without user_id=eq scoping this client would get invalidation pings
-      // for everyone else's notifications too, not just its own. Covers the
-      // unread badge (useUnreadNotificationCount had no realtime source of
-      // its own before this) and also fixes new_follower, which activity_log
-      // alone never carried — follows never had a listener either.
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications', filter: `user_id=eq.${user.id}` }, (p) => {
-        schedule(['activity'], ['unread-notifications', user.id], ['support'])
-        // About one of the player's sectors in another city (taken from them, say).
-        if (elsewhere(sectorOf('territory_id', p))) schedule(['territories'])
-        const kind = (p.new as Row)?.kind
-        if (typeof kind === 'string' && kind.startsWith('clan_')) window.dispatchEvent(new Event(CLAN_NOTIFICATION_EVENT))
-      })
+      .channel(`city:${prefix}`)
+      .on('broadcast', { event: 'sector' }, () => schedule(['territories']))
+      .on('broadcast', { event: 'catch' }, () => schedule(['territories'], ['catches']))
       .subscribe()
-
     return () => {
-      if (timer) clearTimeout(timer)
       supabase.removeChannel(channel)
     }
-  }, [user, queryClient])
+  }, [userId, prefix, schedule])
+
+  // The player's own notifications: the feed, the unread badge, support; covers new_follower too.
+  useEffect(() => {
+    if (!userId) return
+    const supabase = createClient()
+    const elsewhere = (sector: string) => !sector.startsWith(CITIES[cityRef.current].idPrefix)
+    const channel = supabase
+      .channel(`user:${userId}`, { config: { private: true } })
+      .on('broadcast', { event: 'notification' }, (msg) => {
+        const p = (msg.payload ?? {}) as NotificationMsg
+        schedule(['activity'], ['unread-notifications', userId], ['support'])
+        // About one of the player's sectors in another city (taken from them, say).
+        if ((p.sectors ?? []).some(elsewhere)) schedule(['territories'])
+        if ((p.kinds ?? []).some((k) => typeof k === 'string' && k.startsWith('clan_'))) window.dispatchEvent(new Event(CLAN_NOTIFICATION_EVENT))
+      })
+      .subscribe()
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [userId, schedule])
 }
