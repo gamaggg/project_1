@@ -52,8 +52,37 @@ function activeScreen(): string {
 function openLayer(): string | undefined {
   if (document.querySelector('.comments-overlay')) return 'комментарии'
   if (document.querySelector('.photo-viewer, .lightbox-overlay')) return 'фото крупно'
-  if (document.querySelector('.modal-overlay, .move-sheet-overlay')) return 'окно'
+  const modals = document.querySelectorAll('.modal-overlay, .move-sheet-overlay')
+  if (modals.length) {
+    // 13.12.2026: «окно» alone did not say which one (14 reports of one player, 8 of them «profile, поверх: окно»).
+    const top = modals[modals.length - 1]
+    const title = (top.querySelector('[aria-label]')?.getAttribute('aria-label') || top.querySelector('h1, h2, h3, h4, .modal-title, strong')?.textContent || '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 40)
+    return title ? `окно «${title}»` : 'окно'
+  }
   return undefined
+}
+
+// Every running copy of the app holds a lock named after its start time. A copy that finds an unfinished
+// note checks whether that copy is still alive: two tabs share one note, and the second tab took the first,
+// alive, for one killed (13.12.2026: two such reports came from a laptop, 1728×907). Without Web Locks
+// (old browsers), it reports as before.
+const LOCK_PREFIX = 'range:page:'
+function holdPageLock(started: number) {
+  try {
+    navigator.locks?.request(LOCK_PREFIX + started, () => new Promise<void>(() => {})).catch(() => {})
+  } catch {}
+}
+async function stillAlive(started: number): Promise<boolean> {
+  try {
+    if (!navigator.locks?.query) return false
+    const { held } = await navigator.locks.query()
+    return !!held?.some((l) => l.name === LOCK_PREFIX + started)
+  } catch {
+    return false
+  }
 }
 
 // What the pictures and canvases on the page weigh once drawn — iOS gives no heap figure, and the count of
@@ -132,7 +161,8 @@ export function installCrashBeacon(report: (message: string) => void): () => voi
   // The page beats every 15 s while it is in front. A last beat minutes old means the page
   // was not running — the player had left (iOS freezes the page without a word, then
   // discards it) — so the relaunch is not a crash in front of them and is not reported.
-  if (prev && !prev.clean && now - prev.at < AWAY_AFTER_MS) {
+  if (prev && !prev.clean && now - prev.at < AWAY_AFTER_MS) void stillAlive(prev.started).then((alive) => {
+    if (alive) return
     // The system discarded the page in front of the player: this phone is short of memory,
     // so its map starts lighter from now on (lib/mapbox/lightMode.ts).
     markDeviceStrained()
@@ -150,9 +180,10 @@ export function installCrashBeacon(report: (message: string) => void): () => voi
           `узлов ${prev.nodes}, экранов ${prev.screens}, canvas ${prev.canvases}${prev.images !== undefined ? `, картинок ${prev.images}` : ''}${prev.heapMB !== null ? `, куча ${prev.heapMB} МБ` : ''}${weightText(prev.memory)}; открыта как ${prev.nav ?? '?'}; версия ${prev.ver ?? '?'}${prev.ver && prev.ver !== BUILD ? `, теперь ${BUILD}` : ''}; ${platform(prev.light)}${prev.trail ? `; путь: ${prev.trail}` : ''}`
       )
     }
-  }
+  })
 
   const started = now
+  holdPageLock(started)
   const navType = navigationType()
   // The last few screens and when (seconds since launch): how the player got here.
   const trail: string[] = []
@@ -199,13 +230,22 @@ export function installCrashBeacon(report: (message: string) => void): () => voi
   const observer = new MutationObserver(() => {
     window.clearTimeout(pending)
     pending = window.setTimeout(() => {
-      if (!away) beat(false)
+      // 13.12.2026: only while in front. A window that closes as the player leaves (the «open in Telegram»
+      // link closes its sheet 0.3 s after the tap) used to write «running» 0.4 s later, over the «left
+      // cleanly» mark: the page then died in the background and the next launch reported it as killed in front.
+      if (!away && document.visibilityState === 'visible') beat(false)
     }, 400)
   })
   observer.observe(root, { attributes: true, attributeFilter: ['class'], subtree: true })
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-  const onVisibility = () => beat(document.visibilityState === 'hidden')
-  const onHide = () => beat(true)
+  const onVisibility = () => {
+    if (document.visibilityState === 'hidden') window.clearTimeout(pending)
+    beat(document.visibilityState === 'hidden')
+  }
+  const onHide = () => {
+    window.clearTimeout(pending)
+    beat(true)
+  }
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('pagehide', onHide)
   document.addEventListener('freeze', onHide)
