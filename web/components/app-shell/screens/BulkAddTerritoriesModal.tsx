@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useAdminAddTerritory } from '@/lib/supabase/queries'
+import { useAdminAddTerritory, useAllTerritoryIds } from '@/lib/supabase/queries'
 import { nextSectorId } from '@/lib/data/hexGrid'
 import { KIND_LABEL, WATER_KINDS_BY_CITY } from '@/lib/data/species'
 import type { TerritoryKind } from '@/lib/data/types'
@@ -13,15 +13,14 @@ import { CITIES, type CityId } from '@/lib/data/city'
 // with its own admin_actions log entry. Ids are assigned here (not earlier,
 // at placement time) so two drafts placed in the same batch can't ever
 // collide even if existingIds hasn't refetched between them.
+// 13.12.2026: the id list is loaded here, only while this window is open, and «Создать» waits for a fresh one.
 export function BulkAddTerritoriesModal({
   drafts,
-  existingIds,
   city,
   onClose,
   onAdded,
 }: {
   drafts: { lat: number; lng: number; corners: [number, number][] }[]
-  existingIds: string[]
   city: CityId
   onClose: () => void
   onAdded: () => void
@@ -33,9 +32,12 @@ export function BulkAddTerritoriesModal({
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const ids = drafts.map((_, i) => nextSectorId(existingIds, i + 1, CITIES[city].idPrefix))
+  const allIds = useAllTerritoryIds(true)
+  const idsReady = allIds.isSuccess && !allIds.isFetching
+  const ids = idsReady ? drafts.map((_, i) => nextSectorId(allIds.data, i + 1, CITIES[city].idPrefix)) : []
 
   async function handleConfirm() {
+    if (!idsReady) return
     setIsPending(true)
     setError(null)
     try {
@@ -62,7 +64,7 @@ export function BulkAddTerritoriesModal({
           </svg>
         </div>
         <div className="modal-title">Создать {drafts.length} {drafts.length === 1 ? 'сектор' : 'сектора'}?</div>
-        <div className="modal-body">{ids.join(', ')}</div>
+        <div className="modal-body">{idsReady ? ids.join(', ') : allIds.isError ? 'Не удалось загрузить номера секторов' : 'Подбираем номера…'}</div>
         <div className="filter-row" style={{ margin: '14px 0' }}>
           {WATER_KINDS_BY_CITY[city].map((k) => (
             <div key={k} className={`filter-chip${kind === k ? ' active' : ''}`} onClick={() => setKind(k)}>
@@ -71,7 +73,7 @@ export function BulkAddTerritoriesModal({
           ))}
         </div>
         {error && <div style={{ color: '#D33', fontSize: 12.5, fontWeight: 600, marginBottom: 10 }}>{error}</div>}
-        <button className="btn-primary" disabled={isPending} onClick={handleConfirm}>
+        <button className="btn-primary" disabled={isPending || !idsReady} onClick={handleConfirm}>
           {isPending ? 'Создаём…' : `Создать ${drafts.length === 1 ? 'сектор' : 'сектора'}`}
         </button>
         <button className="btn-secondary" style={{ marginTop: 8 }} disabled={isPending} onClick={onClose}>

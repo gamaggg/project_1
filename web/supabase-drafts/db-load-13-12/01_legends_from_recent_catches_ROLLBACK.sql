@@ -1,0 +1,51 @@
+-- Rollback of 01_legends_from_recent_catches.sql: the function as live before 13.12.2026 (scans every sector).
+set local lock_timeout = '3s';
+
+CREATE OR REPLACE FUNCTION public.refresh_sector_legends(p_recent_minutes integer DEFAULT 15)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  r record;
+  v_old uuid;
+  v_changed int := 0;
+  v_notify boolean := p_recent_minutes is not null;
+begin
+  for r in
+    select t.id as territory_id, l.user_id, l.catches
+    from public.territories t
+    left join lateral public._sector_legend(t.id) l on true
+    where not t.is_deleted
+      and (p_recent_minutes is null
+           or exists (select 1 from public.catches c where c.territory_id = t.id and c.caught_at > now() - make_interval(mins => p_recent_minutes)))
+  loop
+    select user_id into v_old from public.sector_legends where territory_id = r.territory_id;
+    if r.user_id is null then
+      if v_old is not null then
+        delete from public.sector_legends where territory_id = r.territory_id;
+        v_changed := v_changed + 1;
+      end if;
+      continue;
+    end if;
+    if v_old is distinct from r.user_id then
+      insert into public.sector_legends (territory_id, user_id, catches, since)
+      values (r.territory_id, r.user_id, r.catches, now())
+      on conflict (territory_id) do update set user_id = excluded.user_id, catches = excluded.catches, since = now();
+      v_changed := v_changed + 1;
+      if v_notify then
+        insert into public.notifications (user_id, kind, territory_id, payload)
+        values (r.user_id, 'legend_gained', r.territory_id, jsonb_build_object('catches', r.catches));
+        if v_old is not null then
+          insert into public.notifications (user_id, kind, actor_id, territory_id, payload)
+          values (v_old, 'legend_lost', r.user_id, r.territory_id, jsonb_build_object('catches', r.catches));
+        end if;
+      end if;
+    else
+      update public.sector_legends set catches = r.catches where territory_id = r.territory_id;
+    end if;
+  end loop;
+  return v_changed;
+end;
+$function$;

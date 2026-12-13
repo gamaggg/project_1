@@ -119,25 +119,34 @@ export function useTerritories(city: CityId | null) {
 // id (see lib/data/hexGrid.ts's nextSectorId) needs the unfiltered set or it
 // can re-offer an id that's just soft-deleted, not actually free. Admin-only:
 // nothing outside the bulk-add flow needs this.
-export function useAllTerritoryIds() {
+// 13.12.2026: loaded only while the bulk-add window is open (`enabled`), always fresh, paged by key. Before, every
+// super admin app open (and every refocus after 2 min) pulled all ~148k ids in 149 OFFSET pages — part of the
+// load that took the database down on 13.12 (docs/70 Журнал).
+export function useAllTerritoryIds(enabled: boolean) {
   const isSuperAdmin = useIsSuperAdmin()
   return useQuery({
     queryKey: ['all-territory-ids'],
-    enabled: isSuperAdmin,
+    enabled: isSuperAdmin && enabled,
+    staleTime: 0,
+    gcTime: 0,
     queryFn: async (): Promise<string[]> => {
       const supabase = createClient()
       // Same PostgREST 1000-row cap as useTerritories() above — this list
       // decides the next free sector id (see hexGrid.ts's nextSectorId), so
       // a silent truncation here doesn't just hide rows, it makes the admin
       // bulk-add flow think already-used ids are free and collide with them.
+      // Keyset pages (id > last), not OFFSET: each page is one index seek.
       const pageSize = 1000
       const ids: string[] = []
-      let lastPageLength = 0
-      for (let from = 0; from === 0 || lastPageLength === pageSize; from += pageSize) {
-        const { data, error } = await supabase.from('territories').select('id').order('id').range(from, from + pageSize - 1)
+      let last: string | null = null
+      for (;;) {
+        let q = supabase.from('territories').select('id').order('id').limit(pageSize)
+        if (last !== null) q = q.gt('id', last)
+        const { data, error } = await q
         if (error) throw error
         ids.push(...data.map((row) => row.id))
-        lastPageLength = data.length
+        if (data.length < pageSize) break
+        last = data[data.length - 1].id
       }
       return ids
     },

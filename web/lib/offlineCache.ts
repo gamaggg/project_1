@@ -35,7 +35,6 @@ const WRITE_CHUNK_CHARS = 250_000
 const PERSISTED = new Set([
   'territories',
   'sectors-geometry',
-  'all-territory-ids',
   'profile',
   'catches',
   'diary',

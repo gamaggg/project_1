@@ -21,7 +21,6 @@ import {
   useCanReviewPanoramas,
   useCanViewLimits,
   useCanViewStats,
-  useAllTerritoryIds,
   useExtraSectors,
   extraSectorsKey,
   fetchSectorsById,
@@ -268,7 +267,6 @@ export function FishZoneApp() {
   const canReviewPanoramas = useCanReviewPanoramas()
   const canViewStats = useCanViewStats()
   const canViewLimits = useCanViewLimits()
-  const { data: allTerritoryIds = [] } = useAllTerritoryIds()
   const confirmCatchMutation = useConfirmCatch()
   const findUserByPublicId = useFindUserByPublicId()
   const mapHandleRef = useRef<MapScreenHandle>(null)
@@ -2464,7 +2462,6 @@ export function FishZoneApp() {
       {confirmingBulkAdd && (
         <BulkAddTerritoriesModal
           drafts={pendingAddDrafts}
-          existingIds={allTerritoryIds}
           city={city}
           onClose={() => setConfirmingBulkAdd(false)}
           onAdded={() => {
