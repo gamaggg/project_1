@@ -275,6 +275,7 @@ export const FAQ_EN: FaqSection[] = [
           'Every week — 3 tasks of different difficulty: an easy one, a light one and a medium or hard one. Each pays from 10 to 150 coins. New tasks on Monday.',
           'The tasks are not only about fish: leave comments, collect likes and followers, write in the clan chat, spin the slots, collect the daily reward, claim a sector, catch a fish in a hot sector. Clan tasks only go to players who are in a clan.',
           'Tap a task to unfold it: you see how much is left and how many coins are already counted. If the week runs out, you still get part of the coins for the progress.',
+          'Capture tasks («Flag on the map», «Expansion») count different sectors of the week, as in the rating: the ones you captured and clan-mates\' sectors you joined as a co-owner this week.',
         ],
       },
       {
