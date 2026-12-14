@@ -1,0 +1,24 @@
+{
+ "prefix": "HY",
+ "bbox": {
+  "s": 39.96,
+  "w": 18.9,
+  "n": 40.9,
+  "e": 19.97
+ },
+ "gridFrom": {
+  "s": 39.96,
+  "w": 18.9,
+  "n": 40.9,
+  "e": 19.97
+ },
+ "boundaryFile": "boundary_vlore.geojson",
+ "coreFile": "boundary_vlore_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

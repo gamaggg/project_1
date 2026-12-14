@@ -131,12 +131,12 @@ export function beamsUniforms(p: BeamsProps) {
   }
 }
 
-export const BEAMS_PRESETS: { id: string; ru: string; en: string; props: BeamsProps }[] = [
-  { id: 'sheaf', ru: 'Сноп', en: 'Sheaf', props: {} },
-  { id: 'comets', ru: 'Кометы', en: 'Comets', props: { count: 8, frequency: 1.4, glow: 2, length: 0.7, tracks: 0.3, width: 3 } },
-  { id: 'fiber', ru: 'Оптоволокно', en: 'Fiber', props: { colors: ['#a7f3d0', '#34d399', '#0ea5e9'], count: 48, curve: 0.6, frequency: 1.5, length: 0.22, width: 0.75 } },
-  { id: 'fountain', ru: 'Фонтан', en: 'Fountain', props: { angle: 90, colors: ['#fdba74', '#f97316', '#e11d48'], curve: 0.3, fan: 1 } },
-  { id: 'laser', ru: 'Лазер', en: 'Laser', props: { angle: 0, colors: ['#fda4af', '#f43f5e', '#7c3aed'], count: 16, curve: 0, fan: 1, length: 0.6, width: 1.5 } },
-  { id: 'mono', ru: 'Серебро', en: 'Mono', props: { colors: ['#f5f5f5', '#8a8f98'], glow: 0.3, tracks: 0.9 } },
-  { id: 'parallel', ru: 'Параллель', en: 'Parallel', props: { angle: -32, count: 40, curve: 0.4, fan: 0, spread: 0.6 } },
+export const BEAMS_PRESETS: { id: string; ru: string; en: string; ka: string; props: BeamsProps }[] = [
+  { id: 'sheaf', ru: 'Сноп', en: 'Sheaf', ka: 'კონა', props: {} },
+  { id: 'comets', ru: 'Кометы', en: 'Comets', ka: 'კომეტები', props: { count: 8, frequency: 1.4, glow: 2, length: 0.7, tracks: 0.3, width: 3 } },
+  { id: 'fiber', ru: 'Оптоволокно', en: 'Fiber', ka: 'ოპტიკური ბოჭკო', props: { colors: ['#a7f3d0', '#34d399', '#0ea5e9'], count: 48, curve: 0.6, frequency: 1.5, length: 0.22, width: 0.75 } },
+  { id: 'fountain', ru: 'Фонтан', en: 'Fountain', ka: 'შადრევანი', props: { angle: 90, colors: ['#fdba74', '#f97316', '#e11d48'], curve: 0.3, fan: 1 } },
+  { id: 'laser', ru: 'Лазер', en: 'Laser', ka: 'ლაზერი', props: { angle: 0, colors: ['#fda4af', '#f43f5e', '#7c3aed'], count: 16, curve: 0, fan: 1, length: 0.6, width: 1.5 } },
+  { id: 'mono', ru: 'Серебро', en: 'Mono', ka: 'ვერცხლი', props: { colors: ['#f5f5f5', '#8a8f98'], glow: 0.3, tracks: 0.9 } },
+  { id: 'parallel', ru: 'Параллель', en: 'Parallel', ka: 'პარალელი', props: { angle: -32, count: 40, curve: 0.4, fan: 0, spread: 0.6 } },
 ]

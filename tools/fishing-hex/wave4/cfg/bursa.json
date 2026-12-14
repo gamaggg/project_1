@@ -1,0 +1,23 @@
+{
+ "prefix": "CK",
+ "bbox": {
+  "s": 39.83,
+  "w": 28.6,
+  "n": 40.55,
+  "e": 29.52
+ },
+ "gridFrom": {
+  "s": 39.83,
+  "w": 28.6,
+  "n": 40.55,
+  "e": 29.52
+ },
+ "boundaryFile": "boundary_bursa.geojson",
+ "coreFile": "boundary_bursa_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

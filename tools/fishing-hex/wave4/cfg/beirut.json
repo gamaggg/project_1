@@ -1,0 +1,24 @@
+{
+ "prefix": "XL",
+ "bbox": {
+  "s": 33.59,
+  "w": 35.14,
+  "n": 34.19,
+  "e": 35.87
+ },
+ "gridFrom": {
+  "s": 33.59,
+  "w": 35.14,
+  "n": 34.19,
+  "e": 35.87
+ },
+ "boundaryFile": "boundary_beirut.geojson",
+ "coreFile": "boundary_beirut_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "WV",
+ "bbox": {
+  "s": 45.11,
+  "w": 8.65,
+  "n": 45.79,
+  "e": 9.67
+ },
+ "gridFrom": {
+  "s": 45.11,
+  "w": 8.65,
+  "n": 45.79,
+  "e": 9.67
+ },
+ "boundaryFile": "boundary_milan.geojson",
+ "coreFile": "boundary_milan_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

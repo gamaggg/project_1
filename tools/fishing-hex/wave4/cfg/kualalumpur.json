@@ -1,0 +1,23 @@
+{
+ "prefix": "XQ",
+ "bbox": {
+  "s": 2.76,
+  "w": 101.34,
+  "n": 3.52,
+  "e": 102.03
+ },
+ "gridFrom": {
+  "s": 2.76,
+  "w": 101.34,
+  "n": 3.52,
+  "e": 102.03
+ },
+ "boundaryFile": "boundary_kualalumpur.geojson",
+ "coreFile": "boundary_kualalumpur_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "FD",
+ "bbox": {
+  "s": 41.82,
+  "w": 24.29,
+  "n": 42.47,
+  "e": 25.19
+ },
+ "gridFrom": {
+  "s": 41.82,
+  "w": 24.29,
+  "n": 42.47,
+  "e": 25.19
+ },
+ "boundaryFile": "boundary_plovdiv.geojson",
+ "coreFile": "boundary_plovdiv_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

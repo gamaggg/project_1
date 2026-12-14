@@ -1,0 +1,23 @@
+{
+ "prefix": "FL",
+ "bbox": {
+  "s": 20.67,
+  "w": 105.46,
+  "n": 21.39,
+  "e": 106.24
+ },
+ "gridFrom": {
+  "s": 20.67,
+  "w": 105.46,
+  "n": 21.39,
+  "e": 106.24
+ },
+ "boundaryFile": "boundary_hanoi.geojson",
+ "coreFile": "boundary_hanoi_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

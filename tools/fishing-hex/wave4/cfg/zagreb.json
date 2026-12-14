@@ -1,0 +1,23 @@
+{
+ "prefix": "JX",
+ "bbox": {
+  "s": 45.34,
+  "w": 15.38,
+  "n": 46.24,
+  "e": 16.63
+ },
+ "gridFrom": {
+  "s": 45.34,
+  "w": 15.38,
+  "n": 46.24,
+  "e": 16.63
+ },
+ "boundaryFile": "boundary_zagreb.geojson",
+ "coreFile": "boundary_zagreb_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

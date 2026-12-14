@@ -141,12 +141,12 @@ export function matrixUniforms(p: MatrixProps) {
   }
 }
 
-export const MATRIX_PRESETS: { id: string; ru: string; en: string; props: MatrixProps }[] = [
-  { id: 'rain', ru: 'Дождь', en: 'Rain', props: {} },
-  { id: 'amber', ru: 'Янтарь', en: 'Amber', props: { color: '#ffb224', density: 0.6, glow: 0.8, glyphs: '0123456789ABCDEF', headColor: '#fff4d6', size: 20, speed: 0.7, trail: 1.5 } },
-  { id: 'binary', ru: 'Двоичный', en: 'Binary', props: { color: '#5cc8ff', glow: 0.8, glyphs: '01', headColor: '#f0f9ff', shuffle: 0.8, size: 14, trail: 0.7 } },
-  { id: 'cipher', ru: 'Шифр', en: 'Cipher', props: { color: '#c084fc', density: 0.9, depth: 0.8, glyphs: '<>/{}[]()=+-*#$%&!?;:', headColor: '#fdf4ff', intensity: 1.3, shuffle: 1, size: 15, trail: 0.6 } },
-  { id: 'classic', ru: 'Классика', en: 'Classic', props: { clearing: 0, color: '#00ff41', density: 1, depth: 0.3, glow: 1, glyphs: 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789', headColor: '#ffffff', size: 14, trail: 1.4 } },
-  { id: 'drizzle', ru: 'Морось', en: 'Drizzle', props: { clearing: 0.3, density: 0.3, depth: 1, size: 22, speed: 0.6, trail: 1.8 } },
-  { id: 'mono', ru: 'Серебро', en: 'Mono', props: { color: '#8a8f98', depth: 0.4, glow: 0, headColor: '#f5f5f5' } },
+export const MATRIX_PRESETS: { id: string; ru: string; en: string; ka: string; props: MatrixProps }[] = [
+  { id: 'rain', ru: 'Дождь', en: 'Rain', ka: 'წვიმა', props: {} },
+  { id: 'amber', ru: 'Янтарь', en: 'Amber', ka: 'ქარვა', props: { color: '#ffb224', density: 0.6, glow: 0.8, glyphs: '0123456789ABCDEF', headColor: '#fff4d6', size: 20, speed: 0.7, trail: 1.5 } },
+  { id: 'binary', ru: 'Двоичный', en: 'Binary', ka: 'ორობითი', props: { color: '#5cc8ff', glow: 0.8, glyphs: '01', headColor: '#f0f9ff', shuffle: 0.8, size: 14, trail: 0.7 } },
+  { id: 'cipher', ru: 'Шифр', en: 'Cipher', ka: 'შიფრი', props: { color: '#c084fc', density: 0.9, depth: 0.8, glyphs: '<>/{}[]()=+-*#$%&!?;:', headColor: '#fdf4ff', intensity: 1.3, shuffle: 1, size: 15, trail: 0.6 } },
+  { id: 'classic', ru: 'Классика', en: 'Classic', ka: 'კლასიკა', props: { clearing: 0, color: '#00ff41', density: 1, depth: 0.3, glow: 1, glyphs: 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789', headColor: '#ffffff', size: 14, trail: 1.4 } },
+  { id: 'drizzle', ru: 'Морось', en: 'Drizzle', ka: 'ჟინჟღილი', props: { clearing: 0.3, density: 0.3, depth: 1, size: 22, speed: 0.6, trail: 1.8 } },
+  { id: 'mono', ru: 'Серебро', en: 'Mono', ka: 'ვერცხლი', props: { color: '#8a8f98', depth: 0.4, glow: 0, headColor: '#f5f5f5' } },
 ]

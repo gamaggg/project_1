@@ -1,0 +1,23 @@
+{
+ "prefix": "WS",
+ "bbox": {
+  "s": 37.03,
+  "w": -6.38,
+  "n": 37.73,
+  "e": -5.47
+ },
+ "gridFrom": {
+  "s": 37.03,
+  "w": -6.38,
+  "n": 37.73,
+  "e": -5.47
+ },
+ "boundaryFile": "boundary_seville.geojson",
+ "coreFile": "boundary_seville_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

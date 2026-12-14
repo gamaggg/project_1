@@ -1,0 +1,24 @@
+{
+ "prefix": "FY",
+ "bbox": {
+  "s": 36.12,
+  "w": 27.85,
+  "n": 36.67,
+  "e": 28.58
+ },
+ "gridFrom": {
+  "s": 36.12,
+  "w": 27.85,
+  "n": 36.67,
+  "e": 28.58
+ },
+ "boundaryFile": "boundary_rhodes.geojson",
+ "coreFile": "boundary_rhodes_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "FF",
+ "bbox": {
+  "s": 43.55,
+  "w": 17.87,
+  "n": 44.24,
+  "e": 18.9
+ },
+ "gridFrom": {
+  "s": 43.55,
+  "w": 17.87,
+  "n": 44.24,
+  "e": 18.9
+ },
+ "boundaryFile": "boundary_sarajevo.geojson",
+ "coreFile": "boundary_sarajevo_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

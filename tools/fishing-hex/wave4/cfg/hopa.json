@@ -1,0 +1,24 @@
+{
+ "prefix": "LO",
+ "bbox": {
+  "s": 41.04,
+  "w": 40.97,
+  "n": 41.73,
+  "e": 41.91
+ },
+ "gridFrom": {
+  "s": 41.04,
+  "w": 40.97,
+  "n": 41.73,
+  "e": 41.91
+ },
+ "boundaryFile": "boundary_hopa.geojson",
+ "coreFile": "boundary_hopa_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "DJ",
+ "bbox": {
+  "s": 13.37,
+  "w": 100.11,
+  "n": 14.13,
+  "e": 100.89
+ },
+ "gridFrom": {
+  "s": 13.37,
+  "w": 100.11,
+  "n": 14.13,
+  "e": 100.89
+ },
+ "boundaryFile": "boundary_bangkok.geojson",
+ "coreFile": "boundary_bangkok_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

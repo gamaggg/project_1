@@ -5,6 +5,7 @@
 // scripts/verify-sector-load.mjs. A verbatim copy of the old useTerritories queryFn after its fetch.
 import { CITIES, cityForSectorId } from '@/lib/data/city.ts'
 import { compareSectors } from '@/lib/data/sectorOrder.ts'
+import { hexCorners } from '@/lib/data/hexGrid.ts'
 import { territoryFromRow } from '@/lib/data/territoryMerge.ts'
 
 function hotRank(t) {
@@ -21,8 +22,9 @@ export function oldMerge({ city, userId, geometry, rows }) {
     .filter((g) => !byId.get(g.id)?.is_deleted)
     .map((g) => toTerritory(g.id, byId.get(g.id)?.kind ?? g.kind, g.lat, g.lng, g.corners))
   const fromDb = rows
-    .filter((row) => !staticIds.has(row.id) && !row.is_deleted && !!row.corners)
-    .map((row) => toTerritory(row.id, row.kind, row.lat, row.lng, row.corners))
+    // Wave 6 (14.12.2026): rows without corners get the grid hexagon, as the app does.
+    .filter((row) => !staticIds.has(row.id) && !row.is_deleted && row.kind && row.lat != null && row.lng != null)
+    .map((row) => toTerritory(row.id, row.kind, row.lat, row.lng, row.corners ?? hexCorners(row.lat, row.lng, cityForSectorId(row.id))))
   const all = [...fromStatic, ...fromDb]
   const near = city && all.every((t) => t.catchCount === 0 || cityForSectorId(t.id) !== city) ? CITIES[city].center : undefined
   return all.sort((a, b) => hotRank(b) - hotRank(a) || compareSectors('lastCatch', near)(a, b))

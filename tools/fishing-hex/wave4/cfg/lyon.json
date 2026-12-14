@@ -1,0 +1,23 @@
+{
+ "prefix": "JI",
+ "bbox": {
+  "s": 45.43,
+  "w": 4.38,
+  "n": 46.08,
+  "e": 5.29
+ },
+ "gridFrom": {
+  "s": 45.43,
+  "w": 4.38,
+  "n": 46.08,
+  "e": 5.29
+ },
+ "boundaryFile": "boundary_lyon.geojson",
+ "coreFile": "boundary_lyon_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

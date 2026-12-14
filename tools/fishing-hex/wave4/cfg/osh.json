@@ -1,0 +1,23 @@
+{
+ "prefix": "XI",
+ "bbox": {
+  "s": 40.12,
+  "w": 72.32,
+  "n": 40.86,
+  "e": 73.24
+ },
+ "gridFrom": {
+  "s": 40.12,
+  "w": 72.32,
+  "n": 40.86,
+  "e": 73.24
+ },
+ "boundaryFile": "boundary_osh.geojson",
+ "coreFile": "boundary_osh_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

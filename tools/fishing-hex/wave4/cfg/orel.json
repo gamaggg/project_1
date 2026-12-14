@@ -1,0 +1,23 @@
+{
+ "prefix": "LY",
+ "bbox": {
+  "s": 52.62,
+  "w": 35.52,
+  "n": 53.32,
+  "e": 36.67
+ },
+ "gridFrom": {
+  "s": 52.62,
+  "w": 35.52,
+  "n": 53.32,
+  "e": 36.67
+ },
+ "boundaryFile": "boundary_orel.geojson",
+ "coreFile": "boundary_orel_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

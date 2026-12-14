@@ -1,0 +1,23 @@
+{
+ "prefix": "XJ",
+ "bbox": {
+  "s": 55.56,
+  "w": 25.95,
+  "n": 56.23,
+  "e": 27.12
+ },
+ "gridFrom": {
+  "s": 55.56,
+  "w": 25.95,
+  "n": 56.23,
+  "e": 27.12
+ },
+ "boundaryFile": "boundary_daugavpils.geojson",
+ "coreFile": "boundary_daugavpils_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "IU",
+ "bbox": {
+  "s": 61.25,
+  "w": 49.87,
+  "n": 62.16,
+  "e": 51.83
+ },
+ "gridFrom": {
+  "s": 61.25,
+  "w": 49.87,
+  "n": 62.16,
+  "e": 51.83
+ },
+ "boundaryFile": "boundary_syktyvkar.geojson",
+ "coreFile": "boundary_syktyvkar_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

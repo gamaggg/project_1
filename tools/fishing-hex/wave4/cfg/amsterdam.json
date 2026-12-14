@@ -1,0 +1,24 @@
+{
+ "prefix": "XV",
+ "bbox": {
+  "s": 52,
+  "w": 4.28,
+  "n": 52.71,
+  "e": 5.55
+ },
+ "gridFrom": {
+  "s": 52,
+  "w": 4.28,
+  "n": 52.71,
+  "e": 5.55
+ },
+ "boundaryFile": "boundary_amsterdam.geojson",
+ "coreFile": "boundary_amsterdam_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "JB",
+ "bbox": {
+  "s": 39.44,
+  "w": 64.02,
+  "n": 40.12,
+  "e": 64.88
+ },
+ "gridFrom": {
+  "s": 39.44,
+  "w": 64.02,
+  "n": 40.12,
+  "e": 64.88
+ },
+ "boundaryFile": "boundary_bukhara.geojson",
+ "coreFile": "boundary_bukhara_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

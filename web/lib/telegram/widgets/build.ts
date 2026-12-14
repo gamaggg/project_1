@@ -9,7 +9,7 @@
 //                       chats get widgets (a trial on the owner's phone first)
 
 import { createAdminClient } from '@/lib/supabase/admin'
-import { CITIES, asCityId, cityForSectorId, type CityId } from '@/lib/data/city'
+import { CITIES, asCityId, cityForSectorId, sectorIdPrefix, sectorIdRange, type CityId } from '@/lib/data/city'
 import { fetchRawForecast, nowInZone, scoreForecast, type ForecastDay } from '@/lib/forecast/bite'
 import { translate, type Lang, type TKey } from '@/lib/i18n/core'
 import type { AroundHex, BuiltWidget, WidgetKind } from './core'
@@ -213,10 +213,16 @@ async function mapAround(
   if (!mids.length) return empty
   const lat0 = mids.reduce((a, c) => a + c.lat, 0) / mids.length
   const lng0 = mids.reduce((a, c) => a + c.lng, 0) / mids.length
+  const range = sectorIdRange(sectorIdPrefix(mids[0].id))
   const { data: near } = await admin
     .from('territories')
     .select('id, lat, lng, owner_id')
     .eq('is_deleted', false)
+    // Within the city's key range (the centre sector's code letters): without it the box was a pass over every
+    // sector of every city, there being no index on lat/lng (3.9 s with a cold cache on 14.12.2026, more with
+    // the 5–6 waves); with it 3 ms. Sectors are never shared across cities, so nothing nearby is lost.
+    .gte('id', range.from)
+    .lt('id', range.to)
     .gte('lat', lat0 - 0.02)
     .lte('lat', lat0 + 0.02)
     .gte('lng', lng0 - 0.026)

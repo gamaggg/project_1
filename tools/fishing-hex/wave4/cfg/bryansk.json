@@ -1,0 +1,23 @@
+{
+ "prefix": "HA",
+ "bbox": {
+  "s": 52.91,
+  "w": 33.73,
+  "n": 53.65,
+  "e": 35.16
+ },
+ "gridFrom": {
+  "s": 52.91,
+  "w": 33.73,
+  "n": 53.65,
+  "e": 35.16
+ },
+ "boundaryFile": "boundary_bryansk.geojson",
+ "coreFile": "boundary_bryansk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

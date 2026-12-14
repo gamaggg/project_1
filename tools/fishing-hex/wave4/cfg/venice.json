@@ -1,0 +1,24 @@
+{
+ "prefix": "DF",
+ "bbox": {
+  "s": 44.96,
+  "w": 11.78,
+  "n": 45.85,
+  "e": 12.96
+ },
+ "gridFrom": {
+  "s": 44.96,
+  "w": 11.78,
+  "n": 45.85,
+  "e": 12.96
+ },
+ "boundaryFile": "boundary_venice.geojson",
+ "coreFile": "boundary_venice_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

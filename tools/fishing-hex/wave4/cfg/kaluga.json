@@ -1,0 +1,26 @@
+{
+ "prefix": "DG",
+ "bbox": {
+  "s": 54.08,
+  "w": 35.5,
+  "n": 55,
+  "e": 36.9
+ },
+ "gridFrom": {
+  "s": 54.08,
+  "w": 35.5,
+  "n": 55,
+  "e": 36.9
+ },
+ "boundaryFile": "boundary_kaluga.geojson",
+ "coreFile": "boundary_kaluga_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

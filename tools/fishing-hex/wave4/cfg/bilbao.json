@@ -1,0 +1,24 @@
+{
+ "prefix": "WN",
+ "bbox": {
+  "s": 42.94,
+  "w": -3.36,
+  "n": 43.56,
+  "e": -2.5
+ },
+ "gridFrom": {
+  "s": 42.94,
+  "w": -3.36,
+  "n": 43.56,
+  "e": -2.5
+ },
+ "boundaryFile": "boundary_bilbao.geojson",
+ "coreFile": "boundary_bilbao_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "JG",
+ "bbox": {
+  "s": 48.16,
+  "w": 7.12,
+  "n": 48.98,
+  "e": 8.31
+ },
+ "gridFrom": {
+  "s": 48.16,
+  "w": 7.12,
+  "n": 48.98,
+  "e": 8.31
+ },
+ "boundaryFile": "boundary_strasbourg.geojson",
+ "coreFile": "boundary_strasbourg_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

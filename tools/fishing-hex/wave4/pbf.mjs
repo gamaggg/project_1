@@ -4,6 +4,7 @@
 // с id, tags, nodes и members, так что build_hex_city.mjs не меняется.
 import fs from 'fs';
 import { execFileSync } from 'child_process';
+import { REGION6 } from '../wave6/w6.mjs';
 
 const DIR = decodeURIComponent(new URL('../pbf/', import.meta.url).pathname);
 const OSMIUM = fs.existsSync('/opt/homebrew/bin/osmium') ? '/opt/homebrew/bin/osmium' : 'osmium';
@@ -28,6 +29,9 @@ export const REGION = {
   riga: 'latvia', klaipeda: 'lithuania', tallinn: 'estonia', narva: 'estonia',
   belgrade: 'serbia', budva: 'montenegro', istanbul: 'turkey', antalya: 'turkey',
   larnaca: 'cyprus', limassol: 'cyprus',
+  tula: 'central-fed-district', kaluga: 'central-fed-district', tver: 'central-fed-district', yaroslavl: 'central-fed-district',
+  ivanovo: 'central-fed-district', vladimir: 'central-fed-district', ryazan: 'central-fed-district',
+  ...REGION6, // волна 6
 };
 
 export function regionFile(id) {

@@ -1,0 +1,23 @@
+{
+ "prefix": "HH",
+ "bbox": {
+  "s": 43.16,
+  "w": 43.16,
+  "n": 43.82,
+  "e": 44.07
+ },
+ "gridFrom": {
+  "s": 43.16,
+  "w": 43.16,
+  "n": 43.82,
+  "e": 44.07
+ },
+ "boundaryFile": "boundary_nalchik.geojson",
+ "coreFile": "boundary_nalchik_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

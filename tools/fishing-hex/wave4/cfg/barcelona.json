@@ -1,0 +1,24 @@
+{
+ "prefix": "WO",
+ "bbox": {
+  "s": 41.04,
+  "w": 1.69,
+  "n": 41.74,
+  "e": 2.59
+ },
+ "gridFrom": {
+  "s": 41.04,
+  "w": 1.69,
+  "n": 41.74,
+  "e": 2.59
+ },
+ "boundaryFile": "boundary_barcelona.geojson",
+ "coreFile": "boundary_barcelona_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

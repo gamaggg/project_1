@@ -1,0 +1,23 @@
+{
+ "prefix": "IL",
+ "bbox": {
+  "s": 52.82,
+  "w": 82.89,
+  "n": 53.78,
+  "e": 84.36
+ },
+ "gridFrom": {
+  "s": 52.82,
+  "w": 82.89,
+  "n": 53.78,
+  "e": 84.36
+ },
+ "boundaryFile": "boundary_barnaul.geojson",
+ "coreFile": "boundary_barnaul_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

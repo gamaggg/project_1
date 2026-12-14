@@ -1,0 +1,23 @@
+{
+ "prefix": "HP",
+ "bbox": {
+  "s": 47.48,
+  "w": 12.58,
+  "n": 48.13,
+  "e": 13.53
+ },
+ "gridFrom": {
+  "s": 47.48,
+  "w": 12.58,
+  "n": 48.13,
+  "e": 13.53
+ },
+ "boundaryFile": "boundary_salzburg.geojson",
+ "coreFile": "boundary_salzburg_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

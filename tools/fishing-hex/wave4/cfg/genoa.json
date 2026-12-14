@@ -1,0 +1,24 @@
+{
+ "prefix": "WX",
+ "bbox": {
+  "s": 44.1,
+  "w": 8.28,
+  "n": 44.79,
+  "e": 9.48
+ },
+ "gridFrom": {
+  "s": 44.1,
+  "w": 8.28,
+  "n": 44.79,
+  "e": 9.48
+ },
+ "boundaryFile": "boundary_genoa.geojson",
+ "coreFile": "boundary_genoa_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "IJ",
+ "bbox": {
+  "s": 51.44,
+  "w": 106.97,
+  "n": 52.3,
+  "e": 108.4
+ },
+ "gridFrom": {
+  "s": 51.44,
+  "w": 106.97,
+  "n": 52.3,
+  "e": 108.4
+ },
+ "boundaryFile": "boundary_ulanude.geojson",
+ "coreFile": "boundary_ulanude_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

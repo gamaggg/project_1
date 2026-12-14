@@ -32,7 +32,7 @@ export function BulkAddTerritoriesModal({
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const allIds = useAllTerritoryIds(true)
+  const allIds = useAllTerritoryIds(true, CITIES[city].idPrefix)
   const idsReady = allIds.isSuccess && !allIds.isFetching
   const ids = idsReady ? drafts.map((_, i) => nextSectorId(allIds.data, i + 1, CITIES[city].idPrefix)) : []
 

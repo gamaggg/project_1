@@ -140,12 +140,12 @@ export function starfieldUniforms(p: StarfieldProps) {
   }
 }
 
-export const STARFIELD_PRESETS: { id: string; ru: string; en: string; props: StarfieldProps }[] = [
-  { id: 'night', ru: 'Ночь', en: 'Night', props: {} },
-  { id: 'deep', ru: 'Глубина', en: 'Deep', props: { density: 2.4, depth: 1, glow: 0.25, haze: 0.8, hazeColors: ['#7a3dff', '#d43d9b', '#2f6bff'], size: 0.8, twinkle: 0.3 } },
-  { id: 'dusk', ru: 'Сумерки', en: 'Dusk', props: { direction: 90, haze: 0.7, hazeColors: ['#d857ff', '#5a5cff'], warmth: 1 } },
-  { id: 'dust', ru: 'Пыль', en: 'Dust', props: { density: 3, glow: 0, haze: 0.5, hazeColors: ['#19b8d8', '#2f6bff'], intensity: 1.4, size: 0.6, twinkle: 0.9 } },
-  { id: 'giants', ru: 'Гиганты', en: 'Giants', props: { density: 0.4, glow: 0.8, haze: 0.2, size: 1.8, twinkle: 0.3 } },
-  { id: 'mono', ru: 'Серебро', en: 'Mono', props: { density: 1.6, glow: 0, haze: 0, twinkle: 0.2, warmth: 0 } },
-  { id: 'warp', ru: 'Прыжок', en: 'Warp', props: { density: 1.3, glow: 0.9, haze: 0.25, warp: 1 } },
+export const STARFIELD_PRESETS: { id: string; ru: string; en: string; ka: string; props: StarfieldProps }[] = [
+  { id: 'night', ru: 'Ночь', en: 'Night', ka: 'ღამე', props: {} },
+  { id: 'deep', ru: 'Глубина', en: 'Deep', ka: 'სიღრმე', props: { density: 2.4, depth: 1, glow: 0.25, haze: 0.8, hazeColors: ['#7a3dff', '#d43d9b', '#2f6bff'], size: 0.8, twinkle: 0.3 } },
+  { id: 'dusk', ru: 'Сумерки', en: 'Dusk', ka: 'ბინდი', props: { direction: 90, haze: 0.7, hazeColors: ['#d857ff', '#5a5cff'], warmth: 1 } },
+  { id: 'dust', ru: 'Пыль', en: 'Dust', ka: 'მტვერი', props: { density: 3, glow: 0, haze: 0.5, hazeColors: ['#19b8d8', '#2f6bff'], intensity: 1.4, size: 0.6, twinkle: 0.9 } },
+  { id: 'giants', ru: 'Гиганты', en: 'Giants', ka: 'გიგანტები', props: { density: 0.4, glow: 0.8, haze: 0.2, size: 1.8, twinkle: 0.3 } },
+  { id: 'mono', ru: 'Серебро', en: 'Mono', ka: 'ვერცხლი', props: { density: 1.6, glow: 0, haze: 0, twinkle: 0.2, warmth: 0 } },
+  { id: 'warp', ru: 'Прыжок', en: 'Warp', ka: 'ნახტომი', props: { density: 1.3, glow: 0.9, haze: 0.25, warp: 1 } },
 ]

@@ -69,7 +69,7 @@ export const CATEGORIES_BY_CITY: Record<CityId, SpeciesCategory[]> = {
 // Species rows that belong to one city only, told apart by the suffix of the key: *_spb (the Gulf of
 // Finland, Saint Petersburg), *_krd (the Kuban fish, Krasnodar), *_az (Azerbaijan's rivers) and *_csp
 // (the Caspian Sea). Another city's list never shows them.
-const LOCAL_SUFFIX = /_(spb|krd|az|csp|w4|w4b)$/
+const LOCAL_SUFFIX = /_(spb|krd|az|csp|w4|w4b|w6|w6b)$/
 const OWN_SUFFIX: Partial<Record<CityId, string>> = {
   spb: '_spb',
   krasnodar: '_krd',
@@ -87,6 +87,23 @@ const OWN_SPECIES: Partial<Record<CityId, string[]>> = {
 }
 // Wave 4 cities on the Caspian play Baku's list.
 for (const id of W4_IDS) if (W4_FISH[id] === 'caspian') OWN_SPECIES[id] = OWN_SPECIES.baku
+
+// Waves 5–6 (14.12.2026): South-East Asia and the Pacific coast of Russia play their own lists, not the
+// Black Sea / Petersburg ones they had (there is no katran in Thailand, no salaka on Kamchatka). Pictures:
+// fish_illustrations/fish_set_43 2. Rows *_w6 (and *_w6b, the same fish in the other category pair).
+const TROPIC_SEA = ['gigantskiy_karanks_w6', 'gruper_w6', 'krasny_lutsian_w6', 'korolevskaya_makrel_w6', 'zheltopery_tunets_w6', 'korifena_w6', 'parusnik_w6', 'barrakuda_w4']
+const TROPIC_FRESH = ['barramundi_w6', 'tilapiya_w6', 'pangasius_w6', 'siamskiy_karp_w6', 'klariyevy_som_w6', 'zmeegolov_w4']
+for (const id of ['danang', 'nhatrang', 'hcmc', 'phuquoc', 'sihanoukville', 'penang', 'langkawi', 'singapore', 'pattaya', 'bangkok', 'samui', 'phuket', 'krabi'] as CityId[]) OWN_SPECIES[id] = [...TROPIC_SEA, ...TROPIC_FRESH]
+// Inland: rivers and lakes only (their category pair is narrowed to freshwater below).
+const TROPIC_INLAND = ['hanoi', 'chiangmai', 'kualalumpur'] as CityId[]
+for (const id of TROPIC_INLAND) OWN_SPECIES[id] = TROPIC_FRESH
+const PACIFIC = ['kizhuch_w6', 'nerka_w6', 'gorbusha_w6', 'keta_w6', 'malma_w6', 'mikizha_w6', 'navaga_w6', 'terpug_w6', 'paltus_w6', 'treska_w4', 'kharius_w4', 'kambala_spb', 'korjushka_spb', 'nalim_msk']
+for (const id of ['kamchatka', 'magadan', 'sakhalin'] as CityId[]) OWN_SPECIES[id] = PACIFIC
+for (const id of TROPIC_INLAND) CATEGORIES_BY_CITY[id] = ['freshwater']
+
+// Rows a city's list has but its sea or rivers do not (waves 5–6): the Black Sea trout and herring in the
+// Mediterranean and the Atlantic, the rotan (an Amur fish) in Western Europe.
+const EXCLUDED_SPECIES: Partial<Record<CityId, string[]>> = {}
 
 // Wave 4 (12.12.2026): the local fish a new city adds on top of its list. Rows *_w4 (and *_w4b, the same
 // fish in the other category pair: the pilengas is marine in Crimea and peaceful in Rostov) are offered
@@ -131,6 +148,69 @@ const EXTRA_SPECIES: Partial<Record<CityId, string[]>> = {
   budva: [...SEA_MED, 'skumbriya_w4'],
   istanbul: ['skumbriya_w4'],
 }
+
+// Waves 5–6 (14.12.2026): the local fish of the new cities (and the khamsa and the new Mediterranean fish for
+// the Black Sea and Mediterranean cities already in the game). Same rules as above.
+const MED_NEW = ['zuban_w6', 'seriola_w6', 'goluboy_tunets_w6', 'merluza_w6', 'konger_w6', 'ryba_mech_w6', 'sardina_w6', 'pagr_w6', 'khamsa_w6']
+const MED = [...SEA_MED, 'skumbriya_w4', ...MED_NEW]
+const ATLANTIC = ['dorada_w4', 'sarg_w4', 'skumbriya_w4', 'sardina_w6', 'merluza_w6', 'konger_w6', 'pagr_w6']
+const NORTH_SEA = ['treska_w4', 'sayda_w6', 'piksha_w6', 'paltus_w6', 'zubatka_w6', 'morskoy_okun_sev_w6']
+const SIBERIA = ['kharius_w4', 'lenok_w4', 'taymen_w6']
+const OB_LENA = [...SIBERIA, 'nelma_w6', 'muksun_w6', 'chir_w6', 'pelyad_w4']
+const AMUR = ['lenok_w4', 'kharius_w4', 'taymen_w6', 'verkhoglyad_w6', 'kosatka_skripun_w6', 'amursky_som_w6', 'zmeegolov_w6']
+const ALPS = ['kharius_w4', 'ozernaya_forel_w6']
+const DANUBE_ALPS = [...ALPS, 'khuchen_w6']
+const WEST_FRESH = ['blek_bass_w6', 'usach_w6']
+const W6_EXTRA: Partial<Record<CityId, string[]>> = {
+  // The Mediterranean (and the four Mediterranean cities of wave 4 get the new fish too).
+  ...Object.fromEntries(
+    (['rhodes', 'corfu', 'thessaloniki', 'athens', 'patras', 'heraklion', 'genoa', 'venice', 'rome', 'naples', 'bari', 'catania', 'palermo', 'cagliari', 'rimini',
+      'barcelona', 'valencia', 'alicante', 'malaga', 'palma', 'nice', 'dubrovnik', 'split', 'zadar', 'rijeka', 'pula', 'ulcinj', 'durres', 'sarande', 'vlore', 'piran',
+      'beirut', 'izmir', 'bodrum', 'fethiye', 'alanya', 'mersin', 'kemer', 'finike', 'demre', 'kas', 'marmaris', 'antalya', 'larnaca', 'limassol', 'budva'] as CityId[]).map((id) => [id, MED]),
+  ),
+  ...Object.fromEntries((['lisbon', 'porto', 'faro', 'bilbao'] as CityId[]).map((id) => [id, ATLANTIC])),
+  // The Black Sea: the khamsa everywhere, the mackerel for Turkey's coast and Constanța as for Istanbul.
+  ...Object.fromEntries((['trabzon', 'samsun', 'sinop', 'hopa', 'rize', 'ordu', 'constanta'] as CityId[]).map((id) => [id, ['skumbriya_w4', 'khamsa_w6']])),
+  ...Object.fromEntries((['batumi', 'sochi', 'anapa', 'varna', 'odesa', 'novoross'] as CityId[]).map((id) => [id, ['khamsa_w6']])),
+  crimea: ['khamsa_w6'],
+  istanbul: ['khamsa_w6'],
+  // Norway and the North Sea, the Russian North; the Baltic takes the cod as Riga does.
+  ...Object.fromEntries((['oslo', 'trondheim', 'bergen', 'stavanger', 'bodo', 'tromso'] as CityId[]).map((id) => [id, NORTH_SEA])),
+  murmansk: [...NORTH_SEA, 'kharius_w4'],
+  arkhangelsk: [...NORTH_SEA, 'kharius_w4'],
+  ...Object.fromEntries((['copenhagen', 'aarhus', 'amsterdam', 'rotterdam', 'gothenburg'] as CityId[]).map((id) => [id, ['treska_w4', 'sayda_w6', 'piksha_w6']])),
+  ...Object.fromEntries((['kiel', 'rostock', 'gdansk', 'szczecin', 'stockholm', 'malmo', 'helsinki', 'turku', 'oulu', 'narva'] as CityId[]).map((id) => [id, ['treska_w4']])),
+  // Siberia, the Urals' north, Yakutia; the Amur.
+  ...Object.fromEntries((['tomsk', 'surgut', 'nizhnevartovsk', 'khmansiysk', 'salekhard', 'yakutsk'] as CityId[]).map((id) => [id, OB_LENA])),
+  barnaul: SIBERIA,
+  novokuznetsk: SIBERIA,
+  chita: SIBERIA,
+  ulanude: [...SIBERIA, 'omul_w4'],
+  khabarovsk: AMUR,
+  blagoveshchensk: AMUR,
+  // The Alps (the huchen lives in the Danube's basin: Inn, Salzach, Isar, Sava).
+  ...Object.fromEntries((['innsbruck', 'salzburg', 'munich', 'ljubljana'] as CityId[]).map((id) => [id, DANUBE_ALPS])),
+  ...Object.fromEntries((['bern', 'zurich', 'geneva', 'lugano'] as CityId[]).map((id) => [id, ALPS])),
+  // Western Europe's rivers: the black bass and the barbel.
+  ...Object.fromEntries((['madrid', 'seville', 'milan', 'turin', 'florence', 'paris', 'lyon', 'bordeaux', 'nantes', 'strasbourg'] as CityId[]).map((id) => [id, WEST_FRESH])),
+  // The Danube and the far north.
+  ...Object.fromEntries((['vienna', 'budapest', 'bratislava', 'bucharest'] as CityId[]).map((id) => [id, ['sazan_krd']])),
+  rovaniemi: ['kharius_w4', 'sig_spb'],
+  kiruna: ['kharius_w4', 'sig_spb'],
+  // The Caucasus and Central Asia (Tbilisi's list).
+  ...Object.fromEntries((['pyatigorsk', 'nalchik', 'vladikavkaz', 'grozny'] as CityId[]).map((id) => [id, ['khramulya_az']])),
+  osh: ['marinka_w4'],
+  bukhara: ['zmeegolov_w4'],
+  sarajevo: ['kharius_w6b'],
+}
+for (const [id, keys] of Object.entries(W6_EXTRA) as [CityId, string[]][]) EXTRA_SPECIES[id] = [...(EXTRA_SPECIES[id] ?? []), ...keys.filter((k) => !(EXTRA_SPECIES[id] ?? []).includes(k))]
+// The new Mediterranean and Atlantic cities drop the Black Sea trout and herring (the wave 4 ones keep them:
+// players there have caught them); Western Europe drops the rotan.
+for (const id of Object.keys(W6_EXTRA) as CityId[]) {
+  if ((W6_EXTRA[id] === MED || W6_EXTRA[id] === ATLANTIC) && !['antalya', 'larnaca', 'limassol', 'budva'].includes(id)) EXCLUDED_SPECIES[id] = ['chernomorskaya_forel', 'chernomorskaya_selyd']
+  if (W6_EXTRA[id] === WEST_FRESH) EXCLUDED_SPECIES[id] = ['rotan_msk']
+}
+
 const cityIds = Object.keys(CITIES) as CityId[]
 
 // One fish, whatever the city: Moscow's and Petersburg's rows of a fish the
@@ -138,7 +218,7 @@ const cityIds = Object.keys(CITIES) as CityId[]
 // base row (okun, kumzha) — only their category pair differs. The player's
 // species statistics and the drawn pictures go by this key.
 export function speciesBaseKey(key: string): string {
-  return key.replace(/_(msk|spb|krd|az|csp|w4|w4b)$/, '')
+  return key.replace(/_(msk|spb|krd|az|csp|w4|w4b|w6|w6b)$/, '')
 }
 
 // The species a city offers (the catch form, the diary, the collection).
@@ -148,8 +228,11 @@ export function speciesOfCity<T extends { key: string; category: SpeciesCategory
   const categories = CATEGORIES_BY_CITY[city] as string[]
   const suffix = OWN_SUFFIX[city]
   const extra = EXTRA_SPECIES[city] ?? []
+  const excluded = EXCLUDED_SPECIES[city] ?? []
   return all.filter(
-    (s) => extra.includes(s.key) || (categories.includes(s.category) && (!LOCAL_SUFFIX.test(s.key) || (suffix !== undefined && s.key.endsWith(suffix)))),
+    (s) =>
+      !excluded.includes(s.key) &&
+      (extra.includes(s.key) || (categories.includes(s.category) && (!LOCAL_SUFFIX.test(s.key) || (suffix !== undefined && s.key.endsWith(suffix))))),
   )
 }
 

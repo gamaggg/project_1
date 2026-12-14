@@ -1,0 +1,24 @@
+{
+ "prefix": "CP",
+ "bbox": {
+  "s": 36.17,
+  "w": 28.64,
+  "n": 37.14,
+  "e": 29.65
+ },
+ "gridFrom": {
+  "s": 36.17,
+  "w": 28.64,
+  "n": 37.14,
+  "e": 29.65
+ },
+ "boundaryFile": "boundary_fethiye.geojson",
+ "coreFile": "boundary_fethiye_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "WW",
+ "bbox": {
+  "s": 44.73,
+  "w": 7.19,
+  "n": 45.42,
+  "e": 8.16
+ },
+ "gridFrom": {
+  "s": 44.73,
+  "w": 7.19,
+  "n": 45.42,
+  "e": 8.16
+ },
+ "boundaryFile": "boundary_turin.geojson",
+ "coreFile": "boundary_turin_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

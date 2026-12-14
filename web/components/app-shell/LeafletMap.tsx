@@ -44,6 +44,8 @@ export type LeafletMapHandle = {
   showUserLocation: (lat: number, lng: number) => void
   flyToLocation: (lat: number, lng: number) => void
   flyToCity: (center: [number, number], zoom: number) => void
+  // Straight to the city, no flight: the city picker's dive has just shown the way there.
+  jumpToCity: (center: [number, number], zoom: number) => void
   // A plain, quick flight to a view in the same city («Где это?»'s start).
   flyToView: (center: [number, number], zoom: number) => void
   zoomIn: () => void
@@ -375,6 +377,8 @@ export const LeafletMap = forwardRef<
     // Last set `draw` was given, so the viewport-driven label rebuild below
     // can run from a map event without re-running the whole polygon pass.
     const territoriesRef = useRef<Territory[]>([])
+    // Which city's sectors are on the map now (letters of the code): a new city's sectors come in softly, not at once.
+    const drawnCityRef = useRef('')
     // SVG-rendered (not the map's own Canvas renderer — see preferCanvas
     // below) so the highlight polygon is a real DOM element CSS can animate.
     // Only ever holds the single currently-tapped sector, so the usual
@@ -406,6 +410,15 @@ export const LeafletMap = forwardRef<
     // release right after a long-press already handled it.
     const emptyMapLongPressFiredRef = useRef(false)
 
+    // The sectors' canvas and their markers (avatars, labels) fade in over the already-drawn base map.
+    function fadeInSectors() {
+      const map = mapRef.current
+      if (!map || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      for (const name of ['overlayPane', 'markerPane']) {
+        map.getPane(name)?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.25,.1,.25,1)' })
+      }
+    }
+
     function draw(territories: Territory[]) {
       const L = leafletRef.current
       const map = mapRef.current
@@ -413,6 +426,9 @@ export const LeafletMap = forwardRef<
       const labelsLayer = labelsLayerRef.current
       if (!L || !markersLayer || !labelsLayer) return
       territoriesRef.current = territories
+      const cityKey = territories.length ? territories[0].id.replace(/\d+$/, '') : ''
+      if (cityKey && cityKey !== drawnCityRef.current) fadeInSectors()
+      drawnCityRef.current = cityKey
       markersLayer.clearLayers()
       labelsLayer.clearLayers()
       sectorLayersRef.current = new Map()
@@ -923,6 +939,9 @@ export const LeafletMap = forwardRef<
         // anyway.
         if (labelsLayer && map.hasLayer(labelsLayer)) map.removeLayer(labelsLayer)
         map.flyTo(center, zoom, { duration: 3.4 })
+      },
+      jumpToCity(center: [number, number], zoom: number) {
+        mapRef.current?.setView(center, zoom, { animate: false })
       },
       zoomIn() {
         mapRef.current?.zoomIn()

@@ -1,0 +1,23 @@
+{
+ "prefix": "FT",
+ "bbox": {
+  "s": 48.42,
+  "w": 8.62,
+  "n": 49.14,
+  "e": 9.73
+ },
+ "gridFrom": {
+  "s": 48.42,
+  "w": 8.62,
+  "n": 49.14,
+  "e": 9.73
+ },
+ "boundaryFile": "boundary_stuttgart.geojson",
+ "coreFile": "boundary_stuttgart_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

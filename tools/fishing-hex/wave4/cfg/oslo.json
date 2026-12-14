@@ -1,0 +1,24 @@
+{
+ "prefix": "XX",
+ "bbox": {
+  "s": 59.53,
+  "w": 9.94,
+  "n": 60.41,
+  "e": 11.5
+ },
+ "gridFrom": {
+  "s": 59.53,
+  "w": 9.94,
+  "n": 60.41,
+  "e": 11.5
+ },
+ "boundaryFile": "boundary_oslo.geojson",
+ "coreFile": "boundary_oslo_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

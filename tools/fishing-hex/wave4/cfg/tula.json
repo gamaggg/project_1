@@ -1,0 +1,27 @@
+{
+ "prefix": "DL",
+ "bbox": {
+  "s": 53.74,
+  "w": 36.69,
+  "n": 54.72,
+  "e": 38.5
+ },
+ "gridFrom": {
+  "s": 53.74,
+  "w": 36.69,
+  "n": 54.72,
+  "e": 38.5
+ },
+ "boundaryFile": "boundary_tula.geojson",
+ "coreFile": "boundary_tula_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson",
+  "boundary_kaluga.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

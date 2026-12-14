@@ -1,0 +1,23 @@
+{
+ "prefix": "LG",
+ "bbox": {
+  "s": 46.64,
+  "w": 6.89,
+  "n": 47.26,
+  "e": 7.9
+ },
+ "gridFrom": {
+  "s": 46.64,
+  "w": 6.89,
+  "n": 47.26,
+  "e": 7.9
+ },
+ "boundaryFile": "boundary_bern.geojson",
+ "coreFile": "boundary_bern_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

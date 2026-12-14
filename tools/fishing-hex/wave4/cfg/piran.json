@@ -1,0 +1,24 @@
+{
+ "prefix": "ZW",
+ "bbox": {
+  "s": 45.17,
+  "w": 12.99,
+  "n": 45.88,
+  "e": 14.08
+ },
+ "gridFrom": {
+  "s": 45.17,
+  "w": 12.99,
+  "n": 45.88,
+  "e": 14.08
+ },
+ "boundaryFile": "boundary_piran.geojson",
+ "coreFile": "boundary_piran_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

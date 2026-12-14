@@ -1,0 +1,23 @@
+{
+ "prefix": "WT",
+ "bbox": {
+  "s": 40.04,
+  "w": -4.25,
+  "n": 40.92,
+  "e": -3.16
+ },
+ "gridFrom": {
+  "s": 40.04,
+  "w": -4.25,
+  "n": 40.92,
+  "e": -3.16
+ },
+ "boundaryFile": "boundary_madrid.geojson",
+ "coreFile": "boundary_madrid_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

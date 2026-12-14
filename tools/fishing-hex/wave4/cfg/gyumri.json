@@ -1,0 +1,23 @@
+{
+ "prefix": "DA",
+ "bbox": {
+  "s": 40.45,
+  "w": 43.42,
+  "n": 41.12,
+  "e": 44.25
+ },
+ "gridFrom": {
+  "s": 40.45,
+  "w": 43.42,
+  "n": 41.12,
+  "e": 44.25
+ },
+ "boundaryFile": "boundary_gyumri.geojson",
+ "coreFile": "boundary_gyumri_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

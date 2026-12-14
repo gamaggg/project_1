@@ -1,0 +1,24 @@
+{
+ "prefix": "IG",
+ "bbox": {
+  "s": 64.12,
+  "w": 39.65,
+  "n": 65.05,
+  "e": 41.47
+ },
+ "gridFrom": {
+  "s": 64.12,
+  "w": 39.65,
+  "n": 65.05,
+  "e": 41.47
+ },
+ "boundaryFile": "boundary_arkhangelsk.geojson",
+ "coreFile": "boundary_arkhangelsk_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

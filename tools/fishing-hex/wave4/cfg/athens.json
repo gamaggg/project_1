@@ -1,0 +1,24 @@
+{
+ "prefix": "WE",
+ "bbox": {
+  "s": 37.67,
+  "w": 23.34,
+  "n": 38.31,
+  "e": 24.14
+ },
+ "gridFrom": {
+  "s": 37.67,
+  "w": 23.34,
+  "n": 38.31,
+  "e": 24.14
+ },
+ "boundaryFile": "boundary_athens.geojson",
+ "coreFile": "boundary_athens_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

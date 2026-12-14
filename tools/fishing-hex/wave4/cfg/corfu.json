@@ -1,0 +1,24 @@
+{
+ "prefix": "DD",
+ "bbox": {
+  "s": 39.28,
+  "w": 19.48,
+  "n": 39.83,
+  "e": 20.36
+ },
+ "gridFrom": {
+  "s": 39.28,
+  "w": 19.48,
+  "n": 39.83,
+  "e": 20.36
+ },
+ "boundaryFile": "boundary_corfu.geojson",
+ "coreFile": "boundary_corfu_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

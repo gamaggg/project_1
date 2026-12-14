@@ -1,0 +1,24 @@
+{
+ "prefix": "JD",
+ "bbox": {
+  "s": 64.67,
+  "w": 24.68,
+  "n": 65.35,
+  "e": 26.26
+ },
+ "gridFrom": {
+  "s": 64.67,
+  "w": 24.68,
+  "n": 65.35,
+  "e": 26.26
+ },
+ "boundaryFile": "boundary_oulu.geojson",
+ "coreFile": "boundary_oulu_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

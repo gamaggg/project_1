@@ -1,0 +1,23 @@
+{
+ "prefix": "IN",
+ "bbox": {
+  "s": 60.95,
+  "w": 72.65,
+  "n": 61.66,
+  "e": 74.35
+ },
+ "gridFrom": {
+  "s": 60.95,
+  "w": 72.65,
+  "n": 61.66,
+  "e": 74.35
+ },
+ "boundaryFile": "boundary_surgut.geojson",
+ "coreFile": "boundary_surgut_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

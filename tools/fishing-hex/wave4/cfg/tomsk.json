@@ -1,0 +1,23 @@
+{
+ "prefix": "IK",
+ "bbox": {
+  "s": 56.08,
+  "w": 84.32,
+  "n": 56.97,
+  "e": 85.64
+ },
+ "gridFrom": {
+  "s": 56.08,
+  "w": 84.32,
+  "n": 56.97,
+  "e": 85.64
+ },
+ "boundaryFile": "boundary_tomsk.geojson",
+ "coreFile": "boundary_tomsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

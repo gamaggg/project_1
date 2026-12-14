@@ -1,0 +1,24 @@
+{
+ "prefix": "ZH",
+ "bbox": {
+  "s": 54,
+  "w": 17.96,
+  "n": 54.86,
+  "e": 19.54
+ },
+ "gridFrom": {
+  "s": 54,
+  "w": 17.96,
+  "n": 54.86,
+  "e": 19.54
+ },
+ "boundaryFile": "boundary_gdansk.geojson",
+ "coreFile": "boundary_gdansk_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

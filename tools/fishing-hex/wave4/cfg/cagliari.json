@@ -1,0 +1,24 @@
+{
+ "prefix": "XF",
+ "bbox": {
+  "s": 38.88,
+  "w": 8.65,
+  "n": 39.56,
+  "e": 9.54
+ },
+ "gridFrom": {
+  "s": 38.88,
+  "w": 8.65,
+  "n": 39.56,
+  "e": 9.54
+ },
+ "boundaryFile": "boundary_cagliari.geojson",
+ "coreFile": "boundary_cagliari_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

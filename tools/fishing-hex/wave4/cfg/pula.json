@@ -1,0 +1,24 @@
+{
+ "prefix": "JW",
+ "bbox": {
+  "s": 44.55,
+  "w": 13.34,
+  "n": 45.22,
+  "e": 14.3
+ },
+ "gridFrom": {
+  "s": 44.55,
+  "w": 13.34,
+  "n": 45.22,
+  "e": 14.3
+ },
+ "boundaryFile": "boundary_pula.geojson",
+ "coreFile": "boundary_pula_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

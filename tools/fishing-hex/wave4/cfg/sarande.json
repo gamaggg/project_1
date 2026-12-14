@@ -1,0 +1,24 @@
+{
+ "prefix": "HX",
+ "bbox": {
+  "s": 39.66,
+  "w": 19.62,
+  "n": 40.17,
+  "e": 20.42
+ },
+ "gridFrom": {
+  "s": 39.66,
+  "w": 19.62,
+  "n": 40.17,
+  "e": 20.42
+ },
+ "boundaryFile": "boundary_sarande.geojson",
+ "coreFile": "boundary_sarande_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

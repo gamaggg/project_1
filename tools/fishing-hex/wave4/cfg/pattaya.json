@@ -1,0 +1,24 @@
+{
+ "prefix": "ZY",
+ "bbox": {
+  "s": 12.58,
+  "w": 100.48,
+  "n": 13.29,
+  "e": 101.22
+ },
+ "gridFrom": {
+  "s": 12.58,
+  "w": 100.48,
+  "n": 13.29,
+  "e": 101.22
+ },
+ "boundaryFile": "boundary_pattaya.geojson",
+ "coreFile": "boundary_pattaya_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

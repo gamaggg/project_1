@@ -1,0 +1,26 @@
+{
+ "prefix": "DI",
+ "bbox": {
+  "s": 56.67,
+  "w": 40.37,
+  "n": 57.35,
+  "e": 41.63
+ },
+ "gridFrom": {
+  "s": 56.67,
+  "w": 40.37,
+  "n": 57.35,
+  "e": 41.63
+ },
+ "boundaryFile": "boundary_ivanovo.geojson",
+ "coreFile": "boundary_ivanovo_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

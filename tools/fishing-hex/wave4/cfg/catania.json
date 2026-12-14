@@ -1,0 +1,24 @@
+{
+ "prefix": "XD",
+ "bbox": {
+  "s": 37.08,
+  "w": 14.59,
+  "n": 37.84,
+  "e": 15.47
+ },
+ "gridFrom": {
+  "s": 37.08,
+  "w": 14.59,
+  "n": 37.84,
+  "e": 15.47
+ },
+ "boundaryFile": "boundary_catania.geojson",
+ "coreFile": "boundary_catania_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

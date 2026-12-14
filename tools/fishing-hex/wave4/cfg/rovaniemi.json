@@ -1,0 +1,23 @@
+{
+ "prefix": "JC",
+ "bbox": {
+  "s": 66.17,
+  "w": 24.91,
+  "n": 66.83,
+  "e": 26.55
+ },
+ "gridFrom": {
+  "s": 66.17,
+  "w": 24.91,
+  "n": 66.83,
+  "e": 26.55
+ },
+ "boundaryFile": "boundary_rovaniemi.geojson",
+ "coreFile": "boundary_rovaniemi_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

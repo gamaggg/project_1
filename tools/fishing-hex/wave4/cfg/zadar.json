@@ -1,0 +1,24 @@
+{
+ "prefix": "JR",
+ "bbox": {
+  "s": 43.72,
+  "w": 14.25,
+  "n": 44.71,
+  "e": 15.72
+ },
+ "gridFrom": {
+  "s": 43.72,
+  "w": 14.25,
+  "n": 44.71,
+  "e": 15.72
+ },
+ "boundaryFile": "boundary_zadar.geojson",
+ "coreFile": "boundary_zadar_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

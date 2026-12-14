@@ -1,0 +1,26 @@
+{
+ "prefix": "DR",
+ "bbox": {
+  "s": 54.25,
+  "w": 39.07,
+  "n": 55.09,
+  "e": 40.37
+ },
+ "gridFrom": {
+  "s": 54.25,
+  "w": 39.07,
+  "n": 55.09,
+  "e": 40.37
+ },
+ "boundaryFile": "boundary_ryazan.geojson",
+ "coreFile": "boundary_ryazan_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

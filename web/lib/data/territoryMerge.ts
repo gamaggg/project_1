@@ -168,13 +168,15 @@ export function mergeTerritories(args: { city: CityId | null; userId: string | u
     .map((g) => toTerritory(g.id, byId.get(g.id)?.kind ?? g.kind, g.lat, g.lng, g.corners))
 
   // Sectors a super admin placed on the map (admin_add_territory) after the file was built live
-  // only in the DB: their geometry is stored on the row itself (see lib/data/hexGrid.ts).
+  // only in the DB: their geometry is stored on the row itself (see lib/data/hexGrid.ts). Since
+  // wave 6 (14.12.2026) new cities' rows carry no corners (the database stays small): the hexagon
+  // comes from the centre by the city grid, the same formula the files use (withCorners).
   const fromDb = rows
     // territories_with_stats' columns are typed nullable because it's a view (PostgREST can't
     // see the base table's NOT NULL constraints through the join) — id/kind/lat/lng are never
     // actually null here.
-    .filter((row): row is typeof row & { corners: NonNullable<typeof row.corners> } => !staticIds.has(row.id!) && !row.is_deleted && !!row.corners)
-    .map((row) => toTerritory(row.id!, row.kind!, row.lat!, row.lng!, row.corners as unknown as [number, number][]))
+    .filter((row) => !staticIds.has(row.id!) && !row.is_deleted && row.kind != null && row.lat != null && row.lng != null)
+    .map((row) => toTerritory(row.id!, row.kind!, row.lat!, row.lng!, (row.corners as unknown as [number, number][] | null) ?? hexCorners(row.lat!, row.lng!, cityForSectorId(row.id!))))
 
   const all = [...fromStatic, ...fromDb]
   // Nobody has caught anything in this city yet: never-fished sectors go nearest the

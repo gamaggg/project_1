@@ -234,7 +234,7 @@ export function ChallengesScreen({ onBack, active, onSwitchCity }: { onBack: () 
           ordered.map((ch, i) => {
             const done = !!ch.completedAt
             const pct = Math.min(1, ch.progress / ch.target)
-            const canSwap = !done && (ch.tier === 'medium' || ch.tier === 'hard')
+            const canSwap = !done // any level since 14.12.2026 (the database checks it too)
             const isOpen = !done || openId === ch.id
             const partial = Math.floor(pct * ch.coinReward)
             return (

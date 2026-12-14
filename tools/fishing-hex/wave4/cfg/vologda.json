@@ -1,0 +1,23 @@
+{
+ "prefix": "IV",
+ "bbox": {
+  "s": 58.89,
+  "w": 39.13,
+  "n": 59.57,
+  "e": 40.55
+ },
+ "gridFrom": {
+  "s": 58.89,
+  "w": 39.13,
+  "n": 59.57,
+  "e": 40.55
+ },
+ "boundaryFile": "boundary_vologda.geojson",
+ "coreFile": "boundary_vologda_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

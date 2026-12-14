@@ -1,0 +1,24 @@
+{
+ "prefix": "CJ",
+ "bbox": {
+  "s": 41.39,
+  "w": 34.44,
+  "n": 42.37,
+  "e": 35.58
+ },
+ "gridFrom": {
+  "s": 41.39,
+  "w": 34.44,
+  "n": 42.37,
+  "e": 35.58
+ },
+ "boundaryFile": "boundary_sinop.geojson",
+ "coreFile": "boundary_sinop_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

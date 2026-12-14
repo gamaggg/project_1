@@ -155,7 +155,7 @@ async function handlePOST(req: Request) {
     return NextResponse.json({ ok: true })
   }
   if (update.message?.successful_payment) {
-    await fulfillStarsPayment(update.message.chat.id, update.message.from?.id, update.message.successful_payment)
+    await fulfillStarsPayment(update.message.chat.id, update.message.from?.id, update.message.successful_payment, update.message.from?.language_code)
     return NextResponse.json({ ok: true })
   }
 

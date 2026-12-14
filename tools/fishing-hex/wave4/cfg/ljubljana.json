@@ -1,0 +1,23 @@
+{
+ "prefix": "ZX",
+ "bbox": {
+  "s": 45.7,
+  "w": 14.01,
+  "n": 46.42,
+  "e": 15.15
+ },
+ "gridFrom": {
+  "s": 45.7,
+  "w": 14.01,
+  "n": 46.42,
+  "e": 15.15
+ },
+ "boundaryFile": "boundary_ljubljana.geojson",
+ "coreFile": "boundary_ljubljana_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

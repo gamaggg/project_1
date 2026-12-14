@@ -1,0 +1,23 @@
+{
+ "prefix": "HF",
+ "bbox": {
+  "s": 53.72,
+  "w": 44.56,
+  "n": 54.54,
+  "e": 45.94
+ },
+ "gridFrom": {
+  "s": 53.72,
+  "w": 44.56,
+  "n": 54.54,
+  "e": 45.94
+ },
+ "boundaryFile": "boundary_saransk.geojson",
+ "coreFile": "boundary_saransk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

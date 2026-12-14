@@ -1,0 +1,24 @@
+{
+ "prefix": "ZQ",
+ "bbox": {
+  "s": 43.81,
+  "w": 28.13,
+  "n": 44.55,
+  "e": 29.09
+ },
+ "gridFrom": {
+  "s": 43.81,
+  "w": 28.13,
+  "n": 44.55,
+  "e": 29.09
+ },
+ "boundaryFile": "boundary_constanta.geojson",
+ "coreFile": "boundary_constanta_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

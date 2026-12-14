@@ -1,0 +1,24 @@
+{
+ "prefix": "XA",
+ "bbox": {
+  "s": 41.38,
+  "w": 11.87,
+  "n": 42.42,
+  "e": 13.22
+ },
+ "gridFrom": {
+  "s": 41.38,
+  "w": 11.87,
+  "n": 42.42,
+  "e": 13.22
+ },
+ "boundaryFile": "boundary_rome.geojson",
+ "coreFile": "boundary_rome_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "LU",
+ "bbox": {
+  "s": 35.98,
+  "w": 29.79,
+  "n": 36.83,
+  "e": 30.58
+ },
+ "gridFrom": {
+  "s": 35.98,
+  "w": 29.79,
+  "n": 36.83,
+  "e": 30.58
+ },
+ "boundaryFile": "boundary_finike.geojson",
+ "coreFile": "boundary_finike_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

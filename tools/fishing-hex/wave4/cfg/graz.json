@@ -1,0 +1,23 @@
+{
+ "prefix": "HR",
+ "bbox": {
+  "s": 46.74,
+  "w": 14.95,
+  "n": 47.41,
+  "e": 15.94
+ },
+ "gridFrom": {
+  "s": 46.74,
+  "w": 14.95,
+  "n": 47.41,
+  "e": 15.94
+ },
+ "boundaryFile": "boundary_graz.geojson",
+ "coreFile": "boundary_graz_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "LJ",
+ "bbox": {
+  "s": 45.66,
+  "w": 8.39,
+  "n": 46.42,
+  "e": 9.48
+ },
+ "gridFrom": {
+  "s": 45.66,
+  "w": 8.39,
+  "n": 46.42,
+  "e": 9.48
+ },
+ "boundaryFile": "boundary_lugano.geojson",
+ "coreFile": "boundary_lugano_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

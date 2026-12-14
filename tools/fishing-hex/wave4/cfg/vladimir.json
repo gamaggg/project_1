@@ -1,0 +1,26 @@
+{
+ "prefix": "DW",
+ "bbox": {
+  "s": 55.77,
+  "w": 39.68,
+  "n": 56.5,
+  "e": 41.17
+ },
+ "gridFrom": {
+  "s": 55.77,
+  "w": 39.68,
+  "n": 56.5,
+  "e": 41.17
+ },
+ "boundaryFile": "boundary_vladimir.geojson",
+ "coreFile": "boundary_vladimir_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

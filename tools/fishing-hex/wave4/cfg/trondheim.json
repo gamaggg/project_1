@@ -1,0 +1,24 @@
+{
+ "prefix": "XY",
+ "bbox": {
+  "s": 62.89,
+  "w": 9.4,
+  "n": 63.79,
+  "e": 11.33
+ },
+ "gridFrom": {
+  "s": 62.89,
+  "w": 9.4,
+  "n": 63.79,
+  "e": 11.33
+ },
+ "boundaryFile": "boundary_trondheim.geojson",
+ "coreFile": "boundary_trondheim_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

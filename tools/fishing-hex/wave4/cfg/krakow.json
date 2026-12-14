@@ -1,0 +1,23 @@
+{
+ "prefix": "ZG",
+ "bbox": {
+  "s": 49.69,
+  "w": 19.37,
+  "n": 50.4,
+  "e": 20.64
+ },
+ "gridFrom": {
+  "s": 49.69,
+  "w": 19.37,
+  "n": 50.4,
+  "e": 20.64
+ },
+ "boundaryFile": "boundary_krakow.geojson",
+ "coreFile": "boundary_krakow_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

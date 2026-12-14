@@ -1,0 +1,24 @@
+{
+ "prefix": "CF",
+ "bbox": {
+  "s": 7.74,
+  "w": 98.58,
+  "n": 8.42,
+  "e": 99.25
+ },
+ "gridFrom": {
+  "s": 7.74,
+  "w": 98.58,
+  "n": 8.42,
+  "e": 99.25
+ },
+ "boundaryFile": "boundary_krabi.geojson",
+ "coreFile": "boundary_krabi_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

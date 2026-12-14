@@ -1,0 +1,24 @@
+{
+ "prefix": "XH",
+ "bbox": {
+  "s": 10.28,
+  "w": 103.13,
+  "n": 10.97,
+  "e": 103.87
+ },
+ "gridFrom": {
+  "s": 10.28,
+  "w": 103.13,
+  "n": 10.97,
+  "e": 103.87
+ },
+ "boundaryFile": "boundary_sihanoukville.geojson",
+ "coreFile": "boundary_sihanoukville_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

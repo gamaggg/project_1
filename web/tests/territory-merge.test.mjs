@@ -95,3 +95,13 @@ test('the filter names every field a row can differ in', () => {
     assert.ok(f.split(',').includes(part), part)
   }
 })
+
+// Wave 6 (14.12.2026): new cities' rows carry no corners in the database. A row that is not in a file yet
+// is still drawn: its hexagon comes from the centre by the city grid, exactly as the files' sectors.
+test('a row without corners that is not in the file is drawn from its centre', async () => {
+  const { hexCorners } = await import('@/lib/data/hexGrid.ts')
+  const r = row('B0200', { kind: 'river', lat: 41.71, lng: 41.71, created_at: '2026-12-14T11:00:00Z' })
+  const t = mergeTerritories({ city: 'batumi', userId: undefined, geometry: fileB, rows: [r] }).find((x) => x.id === 'B0200')
+  assert.ok(t, 'drawn')
+  assert.deepEqual(t.corners, hexCorners(41.71, 41.71, 'batumi'))
+})

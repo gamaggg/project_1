@@ -131,13 +131,13 @@ export function gradientUniforms(p: GradientProps) {
 }
 
 const SURFACE = '#05070d'
-export const GRADIENT_PRESETS: { id: string; ru: string; en: string; props: GradientProps }[] = [
-  { id: 'stream', ru: 'Поток', en: 'Stream', props: {} },
-  { id: 'fan', ru: 'Веер', en: 'Fan', props: { colors: ['#22d3ee', '#6366f1', '#a855f7', '#ec4899'], origin: 'top', scale: 2, type: 'conic' } },
-  { id: 'grainy', ru: 'Зерно', en: 'Grainy', props: { colors: ['#fb923c', '#f472b6', '#6366f1'], grain: 0.55, warp: 1.6 } },
-  { id: 'halo', ru: 'Ореол', en: 'Halo', props: { colors: [SURFACE, '#818cf8', '#f472b6'], flow: 0, scale: 0.9, type: 'radial', warp: 1.2 } },
-  { id: 'layers', ru: 'Слои', en: 'Layers', props: { scale: 2, softness: 0, warp: 1.4 } },
-  { id: 'mono', ru: 'Серебро', en: 'Mono', props: { colors: ['#f5f5f5', '#8a8f98', SURFACE], contrast: 0.6 } },
-  { id: 'ocean', ru: 'Океан', en: 'Ocean', props: { angle: 180, colors: ['#5eead4', '#38bdf8', '#6366f1', '#1e3a8a'], flow: 0.5, warp: 0.8 } },
-  { id: 'sunrise', ru: 'Рассвет', en: 'Sunrise', props: { colors: ['#fde68a', '#fb923c', '#f43f5e', '#7c3aed'], flow: 0, origin: 'bottom', scale: 0.9, type: 'radial', warp: 0.6 } },
+export const GRADIENT_PRESETS: { id: string; ru: string; en: string; ka: string; props: GradientProps }[] = [
+  { id: 'stream', ru: 'Поток', en: 'Stream', ka: 'ნაკადი', props: {} },
+  { id: 'fan', ru: 'Веер', en: 'Fan', ka: 'მარაო', props: { colors: ['#22d3ee', '#6366f1', '#a855f7', '#ec4899'], origin: 'top', scale: 2, type: 'conic' } },
+  { id: 'grainy', ru: 'Зерно', en: 'Grainy', ka: 'მარცვალი', props: { colors: ['#fb923c', '#f472b6', '#6366f1'], grain: 0.55, warp: 1.6 } },
+  { id: 'halo', ru: 'Ореол', en: 'Halo', ka: 'შარავანდი', props: { colors: [SURFACE, '#818cf8', '#f472b6'], flow: 0, scale: 0.9, type: 'radial', warp: 1.2 } },
+  { id: 'layers', ru: 'Слои', en: 'Layers', ka: 'ფენები', props: { scale: 2, softness: 0, warp: 1.4 } },
+  { id: 'mono', ru: 'Серебро', en: 'Mono', ka: 'ვერცხლი', props: { colors: ['#f5f5f5', '#8a8f98', SURFACE], contrast: 0.6 } },
+  { id: 'ocean', ru: 'Океан', en: 'Ocean', ka: 'ოკეანე', props: { angle: 180, colors: ['#5eead4', '#38bdf8', '#6366f1', '#1e3a8a'], flow: 0.5, warp: 0.8 } },
+  { id: 'sunrise', ru: 'Рассвет', en: 'Sunrise', ka: 'მზის ამოსვლა', props: { colors: ['#fde68a', '#fb923c', '#f43f5e', '#7c3aed'], flow: 0, origin: 'bottom', scale: 0.9, type: 'radial', warp: 0.6 } },
 ]

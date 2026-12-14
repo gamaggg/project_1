@@ -1,0 +1,24 @@
+{
+ "prefix": "JO",
+ "bbox": {
+  "s": 42.35,
+  "w": 17.39,
+  "n": 43.05,
+  "e": 18.53
+ },
+ "gridFrom": {
+  "s": 42.35,
+  "w": 17.39,
+  "n": 43.05,
+  "e": 18.53
+ },
+ "boundaryFile": "boundary_dubrovnik.geojson",
+ "coreFile": "boundary_dubrovnik_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

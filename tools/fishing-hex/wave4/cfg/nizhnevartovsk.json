@@ -1,0 +1,23 @@
+{
+ "prefix": "IO",
+ "bbox": {
+  "s": 60.56,
+  "w": 75.78,
+  "n": 61.34,
+  "e": 77.52
+ },
+ "gridFrom": {
+  "s": 60.56,
+  "w": 75.78,
+  "n": 61.34,
+  "e": 77.52
+ },
+ "boundaryFile": "boundary_nizhnevartovsk.geojson",
+ "coreFile": "boundary_nizhnevartovsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -10,7 +10,7 @@ import { PARTICLES_PRESETS, PARTICLES_SCENE, particlesUniforms } from '@/lib/dat
 import { BEAMS_PRESETS, BEAMS_SCENE, beamsUniforms } from '@/lib/data/glScenes/beams'
 import { MATRIX_PRESETS, MATRIX_SCENE, matrixUniforms } from '@/lib/data/glScenes/matrix'
 import { FOG_PRESETS, FOG_SCENE, fogUniforms } from '@/lib/data/glScenes/fog'
-import { currentLocale } from '@/lib/i18n/runtime'
+import { currentLanguage } from '@/lib/i18n/runtime'
 import { SALUTE_PRESETS, SaluteBackground } from '@/components/app-shell/newyear/SaluteBackground'
 
 // The paid live profile backgrounds (25.11.2026), each a family with its ready presets: the player buys the family and
@@ -20,18 +20,23 @@ export type GlFamily = {
   id: string
   ru: string
   en: string
+  ka: string
   presets: { id: string; label: string }[]
   // The picture for a preset id (an unknown id falls back to the first preset).
   render: (presetId: string, frozen?: boolean) => ReactNode
 }
 
-const label = (x: { ru: string; en: string }) => (currentLocale().startsWith('ru') ? x.ru : x.en)
+const label = (x: { ru: string; en: string; ka: string }) => {
+  const lang = currentLanguage()
+  return lang === 'ru' ? x.ru : lang === 'ka' ? x.ka : x.en
+}
 
 export const GL_FAMILIES: GlFamily[] = [
   {
     id: 'aurora',
     ru: 'Северное сияние',
     en: 'Northern lights',
+    ka: 'ჩრდილოეთის ციალი',
     get presets() {
       return AURORA_PRESETS.map((p) => ({ id: p.id, label: p.label }))
     },
@@ -41,6 +46,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'gradient',
     ru: 'Градиент',
     en: 'Gradient',
+    ka: 'გრადიენტი',
     get presets() {
       return GRADIENT_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },
@@ -53,6 +59,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'starfield',
     ru: 'Звёзды',
     en: 'Starfield',
+    ka: 'ვარსკვლავური ცა',
     get presets() {
       return STARFIELD_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },
@@ -65,6 +72,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'particles',
     ru: 'Частицы',
     en: 'Particles',
+    ka: 'ნაწილაკები',
     get presets() {
       return PARTICLES_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },
@@ -77,6 +85,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'beams',
     ru: 'Лучи',
     en: 'Beams',
+    ka: 'სხივები',
     get presets() {
       return BEAMS_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },
@@ -89,6 +98,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'matrix',
     ru: 'Матрица',
     en: 'Matrix',
+    ka: 'მატრიცა',
     get presets() {
       return MATRIX_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },
@@ -101,6 +111,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'fog',
     ru: 'Туман',
     en: 'Fog',
+    ka: 'ნისლი',
     get presets() {
       return FOG_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },
@@ -114,6 +125,7 @@ export const GL_FAMILIES: GlFamily[] = [
     id: 'salute',
     ru: 'Салют в полночь',
     en: 'Midnight fireworks',
+    ka: 'შუაღამის ფეიერვერკი',
     get presets() {
       return SALUTE_PRESETS.map((p) => ({ id: p.id, label: label(p) }))
     },

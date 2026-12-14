@@ -1,0 +1,23 @@
+{
+ "prefix": "XO",
+ "bbox": {
+  "s": 54.55,
+  "w": 23.28,
+  "n": 55.23,
+  "e": 24.57
+ },
+ "gridFrom": {
+  "s": 54.55,
+  "w": 23.28,
+  "n": 55.23,
+  "e": 24.57
+ },
+ "boundaryFile": "boundary_kaunas.geojson",
+ "coreFile": "boundary_kaunas_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

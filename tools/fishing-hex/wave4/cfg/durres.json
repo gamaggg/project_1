@@ -1,0 +1,24 @@
+{
+ "prefix": "HT",
+ "bbox": {
+  "s": 40.98,
+  "w": 19.03,
+  "n": 41.69,
+  "e": 19.66
+ },
+ "gridFrom": {
+  "s": 40.98,
+  "w": 19.03,
+  "n": 41.69,
+  "e": 19.66
+ },
+ "boundaryFile": "boundary_durres.geojson",
+ "coreFile": "boundary_durres_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

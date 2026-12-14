@@ -1,0 +1,24 @@
+{
+ "prefix": "FN",
+ "bbox": {
+  "s": 10.41,
+  "w": 106.32,
+  "n": 11.15,
+  "e": 107.08
+ },
+ "gridFrom": {
+  "s": 10.41,
+  "w": 106.32,
+  "n": 11.15,
+  "e": 107.08
+ },
+ "boundaryFile": "boundary_hcmc.geojson",
+ "coreFile": "boundary_hcmc_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

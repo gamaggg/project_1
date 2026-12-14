@@ -1,0 +1,24 @@
+{
+ "prefix": "WR",
+ "bbox": {
+  "s": 36.36,
+  "w": -4.93,
+  "n": 37.17,
+  "e": -3.92
+ },
+ "gridFrom": {
+  "s": 36.36,
+  "w": -4.93,
+  "n": 37.17,
+  "e": -3.92
+ },
+ "boundaryFile": "boundary_malaga.geojson",
+ "coreFile": "boundary_malaga_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

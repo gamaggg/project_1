@@ -1,0 +1,26 @@
+{
+ "prefix": "DV",
+ "bbox": {
+  "s": 56.51,
+  "w": 35.22,
+  "n": 57.21,
+  "e": 36.57
+ },
+ "gridFrom": {
+  "s": 56.51,
+  "w": 35.22,
+  "n": 57.21,
+  "e": 36.57
+ },
+ "boundaryFile": "boundary_tver.geojson",
+ "coreFile": "boundary_tver_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "JY",
+ "bbox": {
+  "s": 42.19,
+  "w": 18.81,
+  "n": 42.77,
+  "e": 19.7
+ },
+ "gridFrom": {
+  "s": 42.19,
+  "w": 18.81,
+  "n": 42.77,
+  "e": 19.7
+ },
+ "boundaryFile": "boundary_podgorica.geojson",
+ "coreFile": "boundary_podgorica_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

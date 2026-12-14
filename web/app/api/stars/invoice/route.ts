@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { withErrorReport } from '@/lib/serverErrors'
 import { createStarsInvoice, type StarsOrder } from '@/lib/telegram/stars'
+import { isLang } from '@/lib/i18n/core'
 
 // A purchase for Telegram Stars (lib/telegram/stars.ts): the order is made under the player's own session
 // (stars_order_create checks the product, that a skin isn't owned yet and that Stars are open to them), then the
@@ -27,7 +28,11 @@ async function handlePOST(req: Request) {
     return NextResponse.json({ error: code }, { status: 400 })
   }
 
-  const url = await createStarsInvoice(data as StarsOrder)
+  // The payment sheet speaks the player's language (profiles.language; empty = Russian).
+  const { data: me } = await supabase.from('profiles').select('language').eq('id', user.id).maybeSingle()
+  const picked = (me as unknown as { language?: string | null } | null)?.language
+  const lang = isLang(picked) ? picked : 'ru'
+  const url = await createStarsInvoice(data as StarsOrder, lang)
   return NextResponse.json({ url })
 }
 

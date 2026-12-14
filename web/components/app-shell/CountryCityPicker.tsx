@@ -7,6 +7,7 @@ import { tn } from '@/lib/i18n/runtime'
 import type { TKey } from '@/lib/i18n/core'
 import { cityHaystack, cityMatches, normQuery } from '@/lib/data/citySearch'
 import { cityWaterNote } from '@/lib/data/cityWaterNote'
+import { CityMap } from '@/components/app-shell/CityMap'
 
 // The countries as cards with their flag; a tap shows that country's cities in their place, each with the line
 // about its water (cityWaterNote), like the profile's «Город» screen (CityScreen). Since 12.12.2026: before, the
@@ -27,15 +28,18 @@ export function CountryCityPicker({
   open?: CountryId | null
   onOpenChange?: (country: CountryId | null) => void
 }) {
-  const countries = launchedCountries()
+  const countries = useMemo(() => launchedCountries(), [])
   const [openOwn, setOpenOwn] = useState<CountryId | null>(null)
   const open = openProp === undefined ? openOwn : openProp
   const setOpen = onOpenChange ?? setOpenOwn
   const selectedCountry = selected ? CITIES[selected].country : null
   const [query, setQuery] = useState('')
+  // The dot tapped on the map: its card shows above it until chosen or closed.
+  const [onMap, setOnMap] = useState<CityId | null>(null)
   const q = normQuery(query)
   const index = useMemo(() => countries.flatMap((c) => c.cities).map((c) => ({ c, h: cityHaystack(c) })), [countries])
-  const found = q ? index.filter((x) => cityMatches(x.h, q)).map((x) => x.c) : []
+  const found = useMemo(() => (q ? index.filter((x) => cityMatches(x.h, q)).map((x) => x.c) : []), [index, q])
+  const foundIds = useMemo(() => (q ? found.map((c) => c.id) : null), [q, found])
   const openCountry = !q && open ? countries.find((c) => c.id === open) ?? null : null
   const topRef = useRef<HTMLDivElement>(null)
 
@@ -71,6 +75,27 @@ export function CountryCityPicker({
           aria-label={tn('cityPick.search')}
         />
       </div>
+      <CityMap
+        countries={countries}
+        current={selected}
+        picked={onMap}
+        focus={openCountry ? openCountry.id : null}
+        only={foundIds}
+        onCountry={(id) => {
+          setOnMap(null)
+          setQuery('')
+          setOpen(id)
+        }}
+        onCity={(id) => setOnMap(id === onMap ? null : id)}
+        onClose={() => setOnMap(null)}
+        chooseLabel={tn('cityPick.choose')}
+        hereLabel={tn('cityPick.chosen')}
+        onChoose={(id) => {
+          // Chosen on the map: the card says so, and its country opens below with the city marked.
+          onSelect(id)
+          if (!q) setOpen(CITIES[id].country)
+        }}
+      />
       {q && (
         <div className="country-drop-list country-found">
           {found.map((c) => cityButton(c, true))}

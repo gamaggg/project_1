@@ -1,0 +1,24 @@
+{
+ "prefix": "JQ",
+ "bbox": {
+  "s": 43.2,
+  "w": 15.93,
+  "n": 43.83,
+  "e": 17.02
+ },
+ "gridFrom": {
+  "s": 43.2,
+  "w": 15.93,
+  "n": 43.83,
+  "e": 17.02
+ },
+ "boundaryFile": "boundary_split.geojson",
+ "coreFile": "boundary_split_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

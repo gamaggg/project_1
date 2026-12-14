@@ -1,0 +1,24 @@
+{
+ "prefix": "WU",
+ "bbox": {
+  "s": 38.85,
+  "w": 2.21,
+  "n": 39.93,
+  "e": 3.33
+ },
+ "gridFrom": {
+  "s": 38.85,
+  "w": 2.21,
+  "n": 39.93,
+  "e": 3.33
+ },
+ "boundaryFile": "boundary_palma.geojson",
+ "coreFile": "boundary_palma_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "ZD",
+ "bbox": {
+  "s": 66.94,
+  "w": 13.53,
+  "n": 67.62,
+  "e": 15.27
+ },
+ "gridFrom": {
+  "s": 66.94,
+  "w": 13.53,
+  "n": 67.62,
+  "e": 15.27
+ },
+ "boundaryFile": "boundary_bodo.geojson",
+ "coreFile": "boundary_bodo_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "DN",
+ "bbox": {
+  "s": 41.63,
+  "w": 18.82,
+  "n": 42.15,
+  "e": 19.56
+ },
+ "gridFrom": {
+  "s": 41.63,
+  "w": 18.82,
+  "n": 42.15,
+  "e": 19.56
+ },
+ "boundaryFile": "boundary_ulcinj.geojson",
+ "coreFile": "boundary_ulcinj_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

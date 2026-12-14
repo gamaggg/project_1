@@ -1,0 +1,24 @@
+{
+ "prefix": "CO",
+ "bbox": {
+  "s": 36.68,
+  "w": 26.86,
+  "n": 37.45,
+  "e": 27.98
+ },
+ "gridFrom": {
+  "s": 36.68,
+  "w": 26.86,
+  "n": 37.45,
+  "e": 27.98
+ },
+ "boundaryFile": "boundary_bodrum.geojson",
+ "coreFile": "boundary_bodrum_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

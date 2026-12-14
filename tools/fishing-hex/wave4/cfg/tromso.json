@@ -1,0 +1,24 @@
+{
+ "prefix": "ZE",
+ "bbox": {
+  "s": 69.31,
+  "w": 18,
+  "n": 69.99,
+  "e": 19.92
+ },
+ "gridFrom": {
+  "s": 69.31,
+  "w": 18,
+  "n": 69.99,
+  "e": 19.92
+ },
+ "boundaryFile": "boundary_tromso.geojson",
+ "coreFile": "boundary_tromso_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "FE",
+ "bbox": {
+  "s": 42.28,
+  "w": 22.8,
+  "n": 43.14,
+  "e": 23.99
+ },
+ "gridFrom": {
+  "s": 42.28,
+  "w": 22.8,
+  "n": 43.14,
+  "e": 23.99
+ },
+ "boundaryFile": "boundary_sofia.geojson",
+ "coreFile": "boundary_sofia_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "XB",
+ "bbox": {
+  "s": 40.26,
+  "w": 13.49,
+  "n": 41.29,
+  "e": 15.03
+ },
+ "gridFrom": {
+  "s": 40.26,
+  "w": 13.49,
+  "n": 41.29,
+  "e": 15.03
+ },
+ "boundaryFile": "boundary_naples.geojson",
+ "coreFile": "boundary_naples_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

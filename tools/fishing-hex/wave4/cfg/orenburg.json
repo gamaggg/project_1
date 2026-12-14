@@ -1,0 +1,23 @@
+{
+ "prefix": "IR",
+ "bbox": {
+  "s": 51.14,
+  "w": 53.62,
+  "n": 52.22,
+  "e": 56.04
+ },
+ "gridFrom": {
+  "s": 51.14,
+  "w": 53.62,
+  "n": 52.22,
+  "e": 56.04
+ },
+ "boundaryFile": "boundary_orenburg.geojson",
+ "coreFile": "boundary_orenburg_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

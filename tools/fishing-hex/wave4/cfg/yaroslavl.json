@@ -1,0 +1,26 @@
+{
+ "prefix": "DY",
+ "bbox": {
+  "s": 57.25,
+  "w": 39.22,
+  "n": 58.05,
+  "e": 40.51
+ },
+ "gridFrom": {
+  "s": 57.25,
+  "w": 39.22,
+  "n": 58.05,
+  "e": 40.51
+ },
+ "boundaryFile": "boundary_yaroslavl.geojson",
+ "coreFile": "boundary_yaroslavl_city.geojson",
+ "excludeFiles": [
+  "a108_ring.geojson"
+ ],
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

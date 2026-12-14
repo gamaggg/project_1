@@ -7,7 +7,10 @@
 import fs from 'fs';
 import { CONFIG } from './cities.mjs';
 
-const [CITY, DIR, NUM] = process.argv.slice(2);
+// --no-corners (волна 6, 14.12.2026): углы в базу не пишем (corners = null) — 248 из 324 байт строки.
+// Приложение считает их по центру той же формулой сетки (hexCorners), как для файлов секторов.
+const NO_CORNERS = process.argv.includes('--no-corners');
+const [CITY, DIR, NUM] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const CFG = CONFIG[CITY];
 if (!CFG || !DIR || !NUM || !CFG.gridFrom) { console.error('usage: node gen_city_sql.mjs <city with gridFrom> <dir> <num>'); process.exit(1); }
 const src = fs.readFileSync('build_hex_city.mjs', 'utf8');
@@ -38,17 +41,17 @@ const name = `${NUM}_territories_${CITY}`;
 const sql = `-- Сектора города «${CITY}» (${feats.length} штук, id ${id(FIRST)}…${id(LAST)}), ${new Date().toLocaleDateString('ru-RU')}.
 -- Построены tools/fishing-hex (build_hex_city.mjs ${CITY}, предпросмотр map_${CITY}.html) по правилам городов:
 -- только берег, настоящие реки, без мелких ручьёв, без заповедников, военных зон, аэродромов и портов.
--- Каждая запись: вид воды (s — море, r — река, l — озеро, p — пруд) и узел сетки gx,gy. Центр и углы считаются
+-- ${NO_CORNERS ? 'Углы в базу не пишутся (corners = null): приложение строит шестиугольник по центру (hexGrid.ts).\n-- ' : ''}Каждая запись: вид воды (s — море, r — река, l — озеро, p — пруд) и узел сетки gx,gy. Центр и углы считаются
 -- здесь по формулам сетки приложения (web/lib/data/hexGrid.ts, рамка ${JSON.stringify(CFG.gridFrom)}):
 -- ${n(g.cellWidth / 2)}° по долготе, ${n(g.cellHeight / 2)}° по широте, шаг ${n(g.xInterval)} / ${n(g.yInterval)}.
 -- В конце — сверка: число секторов и сумма координат должны совпасть с посчитанными в tools/fishing-hex.
 -- Откат: ${name}_ROLLBACK.sql (пока на секторах нет уловов и владельцев).
 insert into public.territories (id, kind, lat, lng, corners, is_deleted)
 select c.id, c.kind::public.territory_kind, c.lat, c.lng,
-  (select jsonb_agg(jsonb_build_array(
+  ${NO_CORNERS ? 'null::jsonb' : `(select jsonb_agg(jsonb_build_array(
             round((c.lat + ${n(g.cellHeight / 2)} * sin(radians(60 * i)))::numeric, 6),
             round((c.lng + ${n(g.cellWidth / 2)} * cos(radians(60 * i)))::numeric, 6)) order by i)
-   from generate_series(0, 5) as i),
+   from generate_series(0, 5) as i)`},
   false
 from (
   select '${P}' || lpad((${FIRST - 1} + p.n)::text, ${W}, '0') as id,

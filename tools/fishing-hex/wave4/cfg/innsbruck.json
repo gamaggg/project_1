@@ -1,0 +1,23 @@
+{
+ "prefix": "HQ",
+ "bbox": {
+  "s": 46.94,
+  "w": 10.9,
+  "n": 47.63,
+  "e": 11.86
+ },
+ "gridFrom": {
+  "s": 46.94,
+  "w": 10.9,
+  "n": 47.63,
+  "e": 11.86
+ },
+ "boundaryFile": "boundary_innsbruck.geojson",
+ "coreFile": "boundary_innsbruck_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

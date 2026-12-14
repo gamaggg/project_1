@@ -1,0 +1,23 @@
+{
+ "prefix": "ZR",
+ "bbox": {
+  "s": 44.06,
+  "w": 25.58,
+  "n": 44.82,
+  "e": 26.61
+ },
+ "gridFrom": {
+  "s": 44.06,
+  "w": 25.58,
+  "n": 44.82,
+  "e": 26.61
+ },
+ "boundaryFile": "boundary_bucharest.geojson",
+ "coreFile": "boundary_bucharest_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

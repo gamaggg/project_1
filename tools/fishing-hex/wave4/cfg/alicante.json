@@ -1,0 +1,24 @@
+{
+ "prefix": "WQ",
+ "bbox": {
+  "s": 37.89,
+  "w": -1.01,
+  "n": 38.81,
+  "e": -0.03
+ },
+ "gridFrom": {
+  "s": 37.89,
+  "w": -1.01,
+  "n": 38.81,
+  "e": -0.03
+ },
+ "boundaryFile": "boundary_alicante.geojson",
+ "coreFile": "boundary_alicante_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

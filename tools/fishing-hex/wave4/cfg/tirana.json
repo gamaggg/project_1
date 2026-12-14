@@ -1,0 +1,23 @@
+{
+ "prefix": "HV",
+ "bbox": {
+  "s": 40.85,
+  "w": 19.61,
+  "n": 41.78,
+  "e": 20.6
+ },
+ "gridFrom": {
+  "s": 40.85,
+  "w": 19.61,
+  "n": 41.78,
+  "e": 20.6
+ },
+ "boundaryFile": "boundary_tirana.geojson",
+ "coreFile": "boundary_tirana_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

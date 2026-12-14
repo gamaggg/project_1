@@ -1,0 +1,23 @@
+{
+ "prefix": "LC",
+ "bbox": {
+  "s": 48.84,
+  "w": 16.01,
+  "n": 49.57,
+  "e": 17.15
+ },
+ "gridFrom": {
+  "s": 48.84,
+  "w": 16.01,
+  "n": 49.57,
+  "e": 17.15
+ },
+ "boundaryFile": "boundary_brno.geojson",
+ "coreFile": "boundary_brno_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

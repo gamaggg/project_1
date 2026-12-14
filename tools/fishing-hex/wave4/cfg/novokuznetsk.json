@@ -1,0 +1,23 @@
+{
+ "prefix": "IM",
+ "bbox": {
+  "s": 53.37,
+  "w": 86.4,
+  "n": 54.22,
+  "e": 87.91
+ },
+ "gridFrom": {
+  "s": 53.37,
+  "w": 86.4,
+  "n": 54.22,
+  "e": 87.91
+ },
+ "boundaryFile": "boundary_novokuznetsk.geojson",
+ "coreFile": "boundary_novokuznetsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

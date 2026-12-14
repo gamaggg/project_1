@@ -1,0 +1,23 @@
+{
+ "prefix": "IX",
+ "bbox": {
+  "s": 57.73,
+  "w": 38.13,
+  "n": 58.4,
+  "e": 39.49
+ },
+ "gridFrom": {
+  "s": 57.73,
+  "w": 38.13,
+  "n": 58.4,
+  "e": 39.49
+ },
+ "boundaryFile": "boundary_rybinsk.geojson",
+ "coreFile": "boundary_rybinsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

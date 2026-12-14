@@ -1,0 +1,23 @@
+{
+ "prefix": "LN",
+ "bbox": {
+  "s": 67.55,
+  "w": 19.42,
+  "n": 68.17,
+  "e": 21.04
+ },
+ "gridFrom": {
+  "s": 67.55,
+  "w": 19.42,
+  "n": 68.17,
+  "e": 21.04
+ },
+ "boundaryFile": "boundary_kiruna.geojson",
+ "coreFile": "boundary_kiruna_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

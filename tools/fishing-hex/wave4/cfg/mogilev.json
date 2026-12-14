@@ -1,0 +1,23 @@
+{
+ "prefix": "FA",
+ "bbox": {
+  "s": 53.52,
+  "w": 29.76,
+  "n": 54.25,
+  "e": 30.94
+ },
+ "gridFrom": {
+  "s": 53.52,
+  "w": 29.76,
+  "n": 54.25,
+  "e": 30.94
+ },
+ "boundaryFile": "boundary_mogilev.geojson",
+ "coreFile": "boundary_mogilev_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

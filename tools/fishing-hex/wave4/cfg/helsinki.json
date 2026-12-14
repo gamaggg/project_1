@@ -1,0 +1,24 @@
+{
+ "prefix": "JF",
+ "bbox": {
+  "s": 59.68,
+  "w": 24.24,
+  "n": 60.57,
+  "e": 25.8
+ },
+ "gridFrom": {
+  "s": 59.68,
+  "w": 24.24,
+  "n": 60.57,
+  "e": 25.8
+ },
+ "boundaryFile": "boundary_helsinki.geojson",
+ "coreFile": "boundary_helsinki_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

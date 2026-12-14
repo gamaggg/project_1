@@ -1,0 +1,23 @@
+{
+ "prefix": "II",
+ "bbox": {
+  "s": 51.61,
+  "w": 112.69,
+  "n": 52.45,
+  "e": 114.11
+ },
+ "gridFrom": {
+  "s": 51.61,
+  "w": 112.69,
+  "n": 52.45,
+  "e": 114.11
+ },
+ "boundaryFile": "boundary_chita.geojson",
+ "coreFile": "boundary_chita_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

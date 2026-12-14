@@ -9,6 +9,7 @@ import { tn } from '@/lib/i18n/runtime'
 import type { TKey } from '@/lib/i18n/core'
 import { cityHaystack, normQuery } from '@/lib/data/citySearch'
 import { cityWaterNote } from '@/lib/data/cityWaterNote'
+import { CityMap } from '@/components/app-shell/CityMap'
 
 // «Город» from the profile (11.12.2026, in place of the old CityPickerModal, which in Telegram slid under the
 // top buttons and hid the cities behind one open country at a time). A full screen: search over every city at
@@ -80,6 +81,8 @@ export function CityScreen({
   const [open, setOpen] = useState<CountryId | null>(null)
   const topRef = useRef<HTMLDivElement>(null)
   const [requesting, setRequesting] = useState(false)
+  // A city tapped on the map: shown under it as a row to confirm (CityMap, 14.12.2026).
+  const [onMap, setOnMap] = useState<CityId | null>(null)
   const [nearest, setNearest] = useState<null | { state: 'busy' } | { state: 'fail' } | { state: 'done'; city: CityId; km: number }>(null)
 
   // The player's country first, the rest in the usual order.
@@ -100,11 +103,13 @@ export function CityScreen({
   }, [countries, index, q])
   const found = shown.reduce((n, c) => n + c.cities.length, 0)
 
+  const foundIds = useMemo(() => (q ? shown.flatMap((c) => c.cities.map((x) => x.id)) : null), [q, shown])
   const openCountry = open ? countries.find((c) => c.id === open) ?? null : null
   const showCountry = !q && openCountry
 
   const pick = (id: CityId) => {
     setOpen(null)
+    setOnMap(null)
     setQuery('')
     if (id === city) onBack()
     else onPick(id)
@@ -139,6 +144,7 @@ export function CityScreen({
           if (!best || km < best.km) best = { city: id, km }
         }
         setNearest(best ? { state: 'done', ...best } : { state: 'fail' })
+        if (best) setOnMap(best.city)
       },
       () => setNearest({ state: 'fail' }),
       { enableHighAccuracy: false, timeout: 10_000, maximumAge: 600_000 },
@@ -176,34 +182,52 @@ export function CityScreen({
           )}
         </div>
 
+        <CityMap
+          countries={countries}
+          current={city}
+          picked={onMap}
+          focus={showCountry ? showCountry.id : null}
+          only={foundIds}
+          onCountry={(id) => {
+            setOnMap(null)
+            setQuery('')
+            setOpen(id)
+          }}
+          onCity={(id) => setOnMap(id === onMap ? null : id)}
+          onClose={() => setOnMap(null)}
+          chooseLabel={tn('cityPick.playHere')}
+          hereLabel={tn('cityPick.youHere')}
+          pickedNote={nearest?.state === 'done' && nearest.city === onMap && nearest.city !== city ? tn('cityPick.nearKm', { km: Math.max(1, Math.round(nearest.km)) }) : undefined}
+          dive
+          onChoose={pick}
+          overlay={
+            <>
+              <button type="button" className="city-map-now tap-scale" onClick={() => setOnMap(city)}>
+                <span className="city-map-now-dot" />
+                <span className="city-map-now-text">{CITIES[city].name}</span>
+              </button>
+              <button
+                type="button"
+                className="city-map-locate tap-scale"
+                onClick={findNearest}
+                disabled={nearest?.state === 'busy'}
+                aria-label={tn('cityPick.near')}
+                title={tn('cityPick.near')}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={nearest?.state === 'busy' ? 'spin' : undefined}>
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" fill="currentColor" />
+                </svg>
+              </button>
+            </>
+          }
+        />
+        {nearest?.state === 'fail' && <div className="city-pick-note city-pick-note--map">{tn('cityPick.nearFail')}</div>}
+        {nearest?.state === 'done' && nearest.city === city && <div className="city-pick-note city-pick-note--map">{tn('cityPick.nearSame')}</div>}
+
         {!q && !showCountry && (
           <>
-            <div className="city-pick-label">{tn('cityPick.now')}</div>
-            <div className="city-pick-card">
-              <CityRow city={CITIES[city]} current onPick={pick} />
-            </div>
-
-            <button type="button" className="city-pick-near tap-scale" onClick={findNearest} disabled={nearest?.state === 'busy'}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                <circle cx="12" cy="12" r="6" />
-                <circle cx="12" cy="12" r="2" fill="currentColor" />
-              </svg>
-              {nearest?.state === 'busy' ? tn('cityPick.nearBusy') : tn('cityPick.near')}
-            </button>
-            {nearest?.state === 'fail' && <div className="city-pick-note">{tn('cityPick.nearFail')}</div>}
-            {nearest?.state === 'done' && nearest.city === city && <div className="city-pick-note">{tn('cityPick.nearSame')}</div>}
-            {nearest?.state === 'done' && nearest.city !== city && (
-              <div className="city-pick-card city-pick-card--near">
-                <CityRow
-                  city={CITIES[nearest.city]}
-                  current={nearest.city === city}
-                  onPick={pick}
-                  note={tn('cityPick.nearKm', { km: Math.max(1, Math.round(nearest.km)) })}
-                />
-              </div>
-            )}
-
             <div className="city-pick-label">{tn('cityPick.countries', { count: countries.filter((c) => !NOT_A_COUNTRY.includes(c.id)).length, cities: total })}</div>
             <div className="city-pick-card">
               {countries.map((country) => (

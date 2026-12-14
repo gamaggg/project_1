@@ -1,0 +1,23 @@
+{
+ "prefix": "FH",
+ "bbox": {
+  "s": 47.15,
+  "w": 21.03,
+  "n": 47.91,
+  "e": 22.29
+ },
+ "gridFrom": {
+  "s": 47.15,
+  "w": 21.03,
+  "n": 47.91,
+  "e": 22.29
+ },
+ "boundaryFile": "boundary_debrecen.geojson",
+ "coreFile": "boundary_debrecen_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "HS",
+ "bbox": {
+  "s": 38.46,
+  "w": 48.44,
+  "n": 39.07,
+  "e": 49.22
+ },
+ "gridFrom": {
+  "s": 38.46,
+  "w": 48.44,
+  "n": 39.07,
+  "e": 49.22
+ },
+ "boundaryFile": "boundary_lankaran.geojson",
+ "coreFile": "boundary_lankaran_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

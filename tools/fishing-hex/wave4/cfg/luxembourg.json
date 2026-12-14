@@ -1,0 +1,23 @@
+{
+ "prefix": "XP",
+ "bbox": {
+  "s": 49.29,
+  "w": 5.65,
+  "n": 49.93,
+  "e": 6.63
+ },
+ "gridFrom": {
+  "s": 49.29,
+  "w": 5.65,
+  "n": 49.93,
+  "e": 6.63
+ },
+ "boundaryFile": "boundary_luxembourg.geojson",
+ "coreFile": "boundary_luxembourg_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

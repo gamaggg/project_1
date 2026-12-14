@@ -1,0 +1,24 @@
+{
+ "prefix": "FM",
+ "bbox": {
+  "s": 11.9,
+  "w": 108.85,
+  "n": 12.58,
+  "e": 109.53
+ },
+ "gridFrom": {
+  "s": 11.9,
+  "w": 108.85,
+  "n": 12.58,
+  "e": 109.53
+ },
+ "boundaryFile": "boundary_nhatrang.geojson",
+ "coreFile": "boundary_nhatrang_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

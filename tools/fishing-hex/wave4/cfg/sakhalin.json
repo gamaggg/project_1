@@ -1,0 +1,24 @@
+{
+ "prefix": "IE",
+ "bbox": {
+  "s": 46.52,
+  "w": 142.04,
+  "n": 47.49,
+  "e": 143.38
+ },
+ "gridFrom": {
+  "s": 46.52,
+  "w": 142.04,
+  "n": 47.49,
+  "e": 143.38
+ },
+ "boundaryFile": "boundary_sakhalin.geojson",
+ "coreFile": "boundary_sakhalin_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

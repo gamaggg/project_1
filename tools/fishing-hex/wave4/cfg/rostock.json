@@ -1,0 +1,24 @@
+{
+ "prefix": "FX",
+ "bbox": {
+  "s": 53.78,
+  "w": 11.53,
+  "n": 54.52,
+  "e": 12.76
+ },
+ "gridFrom": {
+  "s": 53.78,
+  "w": 11.53,
+  "n": 54.52,
+  "e": 12.76
+ },
+ "boundaryFile": "boundary_rostock.geojson",
+ "coreFile": "boundary_rostock_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

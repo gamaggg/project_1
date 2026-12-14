@@ -6,7 +6,7 @@ import { useSharePreview, useSectorsGeometry } from '@/lib/supabase/queries'
 import type { GuestShare } from '@/lib/guestShare'
 import type { AchievementPreview, CatchPreview, ClanPreview, PreviewCatch, TerritoryPreview, UserPreview } from '@/lib/data/sharePreview'
 import type { Territory, TerritoryKind } from '@/lib/data/types'
-import { KIND_LABEL, CATEGORY_GRADIENT, type SpeciesCategory } from '@/lib/data/species'
+import { KIND_LABEL, CATEGORY_GRADIENT, localSpeciesNameLoose, type SpeciesCategory } from '@/lib/data/species'
 import { formatCatchMeta, formatWhen } from '@/lib/format'
 import { thumbUrl } from '@/lib/supabase/imageUrl'
 import { TerritoryThumbnailMapView } from '@/components/app-shell/TerritoryThumbnailMapView'
@@ -43,7 +43,7 @@ function CatchRow({ c, onLocked }: { c: PreviewCatch; onLocked: () => void }) {
         {c.photo_url ? <img src={thumbUrl(c.photo_url, 160)} alt="" loading="lazy" decoding="async" /> : <FishIcon size={18} />}
       </span>
       <span className="guest-catch-text">
-        <b>{c.species ?? tn('guest.fish')}</b>
+        <b>{(c.species ? localSpeciesNameLoose(c.species) : null) ?? tn('guest.fish')}</b>
         <span>
           {c.user.display_name ?? tn('common.angler')}
           {meta ? ` · ${meta}` : ''}
@@ -295,11 +295,11 @@ function UserBody({ u, onLocked }: { u: UserPreview; onLocked: (what: string) =>
               <button key={c.id} className="guest-grid-item tap-scale" onClick={onLocked(tn('guest.fullCatchAfter'))}>
                 {c.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element -- same thumb pipeline as the rest of the app
-                  <img src={thumbUrl(c.photo_url, 240)} alt={c.species ?? ''} loading="lazy" decoding="async" />
+                  <img src={thumbUrl(c.photo_url, 240)} alt={c.species ? localSpeciesNameLoose(c.species) : ''} loading="lazy" decoding="async" />
                 ) : (
                   <FishIcon size={20} />
                 )}
-                <span>{c.species ?? tn('guest.fish')}</span>
+                <span>{(c.species ? localSpeciesNameLoose(c.species) : null) ?? tn('guest.fish')}</span>
               </button>
             ))}
           </div>
@@ -316,14 +316,14 @@ function CatchBody({ c, onLocked }: { c: CatchPreview; onLocked: (what: string) 
       <div className="guest-photo">
         {c.photo_url ? (
           // eslint-disable-next-line @next/next/no-img-element -- same thumb pipeline as the rest of the app
-          <img src={thumbUrl(c.photo_url, 960)} alt={c.species ?? ''} decoding="async" />
+          <img src={thumbUrl(c.photo_url, 960)} alt={c.species ? localSpeciesNameLoose(c.species) : ''} decoding="async" />
         ) : (
           <FishIcon size={40} />
         )}
       </div>
       <div className="guest-card">
         <div className="page-title" style={{ marginTop: 2 }}>
-          {c.species ?? tn('guest.catchTitle')}
+          {(c.species ? localSpeciesNameLoose(c.species) : null) ?? tn('guest.catchTitle')}
         </div>
         {meta && <div className="page-sub" style={{ marginBottom: 0 }}>{meta}</div>}
         <button className="guest-owner tap-scale" onClick={onLocked(tn('guest.profileAfter'))}>

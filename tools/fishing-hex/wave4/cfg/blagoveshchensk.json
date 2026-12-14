@@ -1,0 +1,23 @@
+{
+ "prefix": "IH",
+ "bbox": {
+  "s": 49.93,
+  "w": 126.95,
+  "n": 50.85,
+  "e": 128.17
+ },
+ "gridFrom": {
+  "s": 49.93,
+  "w": 126.95,
+  "n": 50.85,
+  "e": 128.17
+ },
+ "boundaryFile": "boundary_blagoveshchensk.geojson",
+ "coreFile": "boundary_blagoveshchensk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "LX",
+ "bbox": {
+  "s": 36.61,
+  "w": 27.76,
+  "n": 37.3,
+  "e": 28.79
+ },
+ "gridFrom": {
+  "s": 36.61,
+  "w": 27.76,
+  "n": 37.3,
+  "e": 28.79
+ },
+ "boundaryFile": "boundary_marmaris.geojson",
+ "coreFile": "boundary_marmaris_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "JE",
+ "bbox": {
+  "s": 60.06,
+  "w": 21.52,
+  "n": 61.01,
+  "e": 23.01
+ },
+ "gridFrom": {
+  "s": 60.06,
+  "w": 21.52,
+  "n": 61.01,
+  "e": 23.01
+ },
+ "boundaryFile": "boundary_turku.geojson",
+ "coreFile": "boundary_turku_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

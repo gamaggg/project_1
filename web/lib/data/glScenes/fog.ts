@@ -134,12 +134,12 @@ export function fogUniforms(p: FogProps) {
   }
 }
 
-export const FOG_PRESETS: { id: string; ru: string; en: string; props: FogProps }[] = [
-  { id: 'morning', ru: 'Утро', en: 'Morning', props: {} },
-  { id: 'ceiling', ru: 'Потолок', en: 'Ceiling', props: { detail: 0.8, height: 0.5, placement: 'top' } },
-  { id: 'dusk', ru: 'Сумерки', en: 'Dusk', props: { colors: ['#f3c9b5', '#c69ab8', '#7b6aa3'], light: 1, lightColor: '#ffb27a' } },
-  { id: 'mono', ru: 'Серебро', en: 'Mono', props: { colors: ['#3a3d45', '#8a8f98'], density: 0.8, holes: 0.7, light: 0 } },
-  { id: 'orchid', ru: 'Орхидея', en: 'Orchid', props: { colors: ['#d8ccff', '#b49cf5', '#8463e0'], light: 0.9, lightColor: '#ffb3d1' } },
-  { id: 'valley', ru: 'Долина', en: 'Valley', props: { density: 1.4, height: 0.4, holes: 0.15, layers: 5, light: 0.7 } },
-  { id: 'veil', ru: 'Вуаль', en: 'Veil', props: { density: 0.7, holes: 0.8, layers: 3, light: 0.3, placement: 'full', scale: 0.7 } },
+export const FOG_PRESETS: { id: string; ru: string; en: string; ka: string; props: FogProps }[] = [
+  { id: 'morning', ru: 'Утро', en: 'Morning', ka: 'დილა', props: {} },
+  { id: 'ceiling', ru: 'Потолок', en: 'Ceiling', ka: 'ჭერი', props: { detail: 0.8, height: 0.5, placement: 'top' } },
+  { id: 'dusk', ru: 'Сумерки', en: 'Dusk', ka: 'ბინდი', props: { colors: ['#f3c9b5', '#c69ab8', '#7b6aa3'], light: 1, lightColor: '#ffb27a' } },
+  { id: 'mono', ru: 'Серебро', en: 'Mono', ka: 'ვერცხლი', props: { colors: ['#3a3d45', '#8a8f98'], density: 0.8, holes: 0.7, light: 0 } },
+  { id: 'orchid', ru: 'Орхидея', en: 'Orchid', ka: 'ორქიდეა', props: { colors: ['#d8ccff', '#b49cf5', '#8463e0'], light: 0.9, lightColor: '#ffb3d1' } },
+  { id: 'valley', ru: 'Долина', en: 'Valley', ka: 'ველი', props: { density: 1.4, height: 0.4, holes: 0.15, layers: 5, light: 0.7 } },
+  { id: 'veil', ru: 'Вуаль', en: 'Veil', ka: 'ფარდა', props: { density: 0.7, holes: 0.8, layers: 3, light: 0.3, placement: 'full', scale: 0.7 } },
 ]

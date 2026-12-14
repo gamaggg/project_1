@@ -1,0 +1,23 @@
+{
+ "prefix": "ZU",
+ "bbox": {
+  "s": 47.73,
+  "w": 16.69,
+  "n": 48.54,
+  "e": 17.69
+ },
+ "gridFrom": {
+  "s": 47.73,
+  "w": 16.69,
+  "n": 48.54,
+  "e": 17.69
+ },
+ "boundaryFile": "boundary_bratislava.geojson",
+ "coreFile": "boundary_bratislava_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

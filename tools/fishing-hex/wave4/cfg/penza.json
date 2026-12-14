@@ -1,0 +1,23 @@
+{
+ "prefix": "HE",
+ "bbox": {
+  "s": 52.82,
+  "w": 44.37,
+  "n": 53.56,
+  "e": 45.69
+ },
+ "gridFrom": {
+  "s": 52.82,
+  "w": 44.37,
+  "n": 53.56,
+  "e": 45.69
+ },
+ "boundaryFile": "boundary_penza.geojson",
+ "coreFile": "boundary_penza_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

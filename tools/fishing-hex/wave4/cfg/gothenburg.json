@@ -1,0 +1,24 @@
+{
+ "prefix": "LM",
+ "bbox": {
+  "s": 57.37,
+  "w": 11.34,
+  "n": 58.05,
+  "e": 12.6
+ },
+ "gridFrom": {
+  "s": 57.37,
+  "w": 11.34,
+  "n": 58.05,
+  "e": 12.6
+ },
+ "boundaryFile": "boundary_gothenburg.geojson",
+ "coreFile": "boundary_gothenburg_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

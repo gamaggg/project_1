@@ -1,0 +1,23 @@
+{
+ "prefix": "CG",
+ "bbox": {
+  "s": 18.48,
+  "w": 98.65,
+  "n": 19.12,
+  "e": 99.32
+ },
+ "gridFrom": {
+  "s": 18.48,
+  "w": 98.65,
+  "n": 19.12,
+  "e": 99.32
+ },
+ "boundaryFile": "boundary_chiangmai.geojson",
+ "coreFile": "boundary_chiangmai_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

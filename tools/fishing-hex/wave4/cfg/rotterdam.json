@@ -1,0 +1,24 @@
+{
+ "prefix": "XW",
+ "bbox": {
+  "s": 51.57,
+  "w": 3.5,
+  "n": 52.28,
+  "e": 5.04
+ },
+ "gridFrom": {
+  "s": 51.57,
+  "w": 3.5,
+  "n": 52.28,
+  "e": 5.04
+ },
+ "boundaryFile": "boundary_rotterdam.geojson",
+ "coreFile": "boundary_rotterdam_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

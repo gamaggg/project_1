@@ -1,0 +1,23 @@
+{
+ "prefix": "FQ",
+ "bbox": {
+  "s": 50.56,
+  "w": 6.37,
+  "n": 51.21,
+  "e": 7.59
+ },
+ "gridFrom": {
+  "s": 50.56,
+  "w": 6.37,
+  "n": 51.21,
+  "e": 7.59
+ },
+ "boundaryFile": "boundary_cologne.geojson",
+ "coreFile": "boundary_cologne_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

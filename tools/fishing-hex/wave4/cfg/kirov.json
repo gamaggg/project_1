@@ -1,0 +1,23 @@
+{
+ "prefix": "IT",
+ "bbox": {
+  "s": 58.16,
+  "w": 48.59,
+  "n": 59.01,
+  "e": 50.34
+ },
+ "gridFrom": {
+  "s": 58.16,
+  "w": 48.59,
+  "n": 59.01,
+  "e": 50.34
+ },
+ "boundaryFile": "boundary_kirov.geojson",
+ "coreFile": "boundary_kirov_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

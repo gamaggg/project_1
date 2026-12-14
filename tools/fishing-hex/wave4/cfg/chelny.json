@@ -1,0 +1,23 @@
+{
+ "prefix": "IS",
+ "bbox": {
+  "s": 55.36,
+  "w": 51.7,
+  "n": 56.06,
+  "e": 53.06
+ },
+ "gridFrom": {
+  "s": 55.36,
+  "w": 51.7,
+  "n": 56.06,
+  "e": 53.06
+ },
+ "boundaryFile": "boundary_chelny.geojson",
+ "coreFile": "boundary_chelny_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "FW",
+ "bbox": {
+  "s": 53.98,
+  "w": 9.57,
+  "n": 54.71,
+  "e": 10.69
+ },
+ "gridFrom": {
+  "s": 53.98,
+  "w": 9.57,
+  "n": 54.71,
+  "e": 10.69
+ },
+ "boundaryFile": "boundary_kiel.geojson",
+ "coreFile": "boundary_kiel_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

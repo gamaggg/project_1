@@ -1,0 +1,23 @@
+{
+ "prefix": "DM",
+ "bbox": {
+  "s": 39.55,
+  "w": 32.36,
+  "n": 40.31,
+  "e": 33.36
+ },
+ "gridFrom": {
+  "s": 39.55,
+  "w": 32.36,
+  "n": 40.31,
+  "e": 33.36
+ },
+ "boundaryFile": "boundary_ankara.geojson",
+ "coreFile": "boundary_ankara_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

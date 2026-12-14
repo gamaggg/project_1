@@ -1,0 +1,23 @@
+{
+ "prefix": "FR",
+ "bbox": {
+  "s": 50.98,
+  "w": 6.25,
+  "n": 51.63,
+  "e": 7.38
+ },
+ "gridFrom": {
+  "s": 50.98,
+  "w": 6.25,
+  "n": 51.63,
+  "e": 7.38
+ },
+ "boundaryFile": "boundary_dusseldorf.geojson",
+ "coreFile": "boundary_dusseldorf_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

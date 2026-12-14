@@ -1,0 +1,24 @@
+{
+ "prefix": "WJ",
+ "bbox": {
+  "s": 55.72,
+  "w": 9.46,
+  "n": 56.61,
+  "e": 10.88
+ },
+ "gridFrom": {
+  "s": 55.72,
+  "w": 9.46,
+  "n": 56.61,
+  "e": 10.88
+ },
+ "boundaryFile": "boundary_aarhus.geojson",
+ "coreFile": "boundary_aarhus_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

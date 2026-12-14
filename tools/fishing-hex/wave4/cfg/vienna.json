@@ -1,0 +1,23 @@
+{
+ "prefix": "HM",
+ "bbox": {
+  "s": 47.84,
+  "w": 15.77,
+  "n": 48.6,
+  "e": 16.8
+ },
+ "gridFrom": {
+  "s": 47.84,
+  "w": 15.77,
+  "n": 48.6,
+  "e": 16.8
+ },
+ "boundaryFile": "boundary_vienna.geojson",
+ "coreFile": "boundary_vienna_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

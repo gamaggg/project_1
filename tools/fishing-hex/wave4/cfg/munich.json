@@ -1,0 +1,23 @@
+{
+ "prefix": "FU",
+ "bbox": {
+  "s": 47.79,
+  "w": 10.95,
+  "n": 48.52,
+  "e": 12.13
+ },
+ "gridFrom": {
+  "s": 47.79,
+  "w": 10.95,
+  "n": 48.52,
+  "e": 12.13
+ },
+ "boundaryFile": "boundary_munich.geojson",
+ "coreFile": "boundary_munich_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

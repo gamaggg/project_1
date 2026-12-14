@@ -1,0 +1,24 @@
+{
+ "prefix": "IA",
+ "bbox": {
+  "s": 52.61,
+  "w": 158.07,
+  "n": 53.4,
+  "e": 159.44
+ },
+ "gridFrom": {
+  "s": 52.61,
+  "w": 158.07,
+  "n": 53.4,
+  "e": 159.44
+ },
+ "boundaryFile": "boundary_kamchatka.geojson",
+ "coreFile": "boundary_kamchatka_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

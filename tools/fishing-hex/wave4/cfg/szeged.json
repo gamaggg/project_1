@@ -1,0 +1,23 @@
+{
+ "prefix": "FI",
+ "bbox": {
+  "s": 45.84,
+  "w": 19.58,
+  "n": 46.62,
+  "e": 20.7
+ },
+ "gridFrom": {
+  "s": 45.84,
+  "w": 19.58,
+  "n": 46.62,
+  "e": 20.7
+ },
+ "boundaryFile": "boundary_szeged.geojson",
+ "coreFile": "boundary_szeged_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "DH",
+ "bbox": {
+  "s": 59.9,
+  "w": 4.6,
+  "n": 60.81,
+  "e": 6.24
+ },
+ "gridFrom": {
+  "s": 59.9,
+  "w": 4.6,
+  "n": 60.81,
+  "e": 6.24
+ },
+ "boundaryFile": "boundary_bergen.geojson",
+ "coreFile": "boundary_bergen_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

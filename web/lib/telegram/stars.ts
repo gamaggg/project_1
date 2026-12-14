@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase/admin'
+import { TRANSLATION_READY, isLang, langFromLocale, translate, type Lang, type TKey, type TVars } from '@/lib/i18n/core'
 
 // Purchases for Telegram Stars (25.11.2026, supabase-drafts/economy-24-11/11): coins, keys (free secret box openings)
 // and three sector skins sold only for Stars. The app asks for an order (stars_order_create, under the player), the
@@ -19,38 +20,66 @@ export type StarsOrder = {
   stars: number
 }
 
+// The buyer's language (14.12.2026): the payment sheet, its refusals and the bot's thanks are in it. Russian stays
+// word for word as before (the shop's own names from the database); English and Georgian name the thing from the
+// dictionaries by its id, falling back to the stored name.
+const L = (lang: Lang, key: string, vars?: TVars) => translate(lang, key as TKey, vars)
+
+function thingName(lang: Lang, id: string | null, stored: string | null): string | null {
+  if (lang === 'ru' || !id) return stored
+  if (id === 'kit_ny') return L(lang, 'ny.kitTitle')
+  const kit = /^kit_gl_([a-z]+)$/.exec(id)
+  if (kit) {
+    const bg = thingName(lang, `bg_gl_${kit[1]}`, null)
+    return bg ? L(lang, 'shop.kitName', { name: bg }) : stored
+  }
+  for (const ns of ['heroBg', 'skin', 'shopFrame', 'nameStyle']) {
+    const key = `${ns}.${id.replace(/-/g, '_')}`
+    const out = L(lang, key)
+    if (out !== key) return out
+  }
+  return stored
+}
+
+const coinsText = (lang: Lang, n: number) => L(lang, 'stars.invCoins', { count: n, n: n.toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU') })
+
 // What the purchase is called on Telegram's payment sheet (title ≤ 32, description ≤ 255 characters).
-function invoiceText(o: StarsOrder): { title: string; description: string } {
+export function invoiceText(o: StarsOrder, lang: Lang): { title: string; description: string } {
   if (o.kind === 'coins') {
-    const n = o.amount.toLocaleString('ru-RU')
-    return { title: `${n} монет`, description: `${n} монет RANGE — сразу на счёт в игре.` }
+    const coins = coinsText(lang, o.amount)
+    return { title: coins, description: L(lang, 'stars.invCoinsDesc', { coins }) }
   }
   if (o.kind === 'keys') {
-    const word = o.amount === 1 ? 'ключ' : o.amount < 5 ? 'ключа' : 'ключей'
-    return {
-      title: `${o.amount} ${word}`,
-      description: `${o.amount} ${word} RANGE: каждый открывает секретный бокс в магазине бесплатно.`,
-    }
+    const keys = L(lang, 'stars.invKeys', { count: o.amount })
+    return { title: keys, description: L(lang, 'stars.invKeysDesc', { keys }) }
   }
+  const name = thingName(lang, o.item_id, o.item_name)
   // 25.11.2026: the paid live backgrounds, their frames and name styles, and the kits of the three (item_name is the
   // shop's own name of the thing, e.g. «Рамка «Сияние»» or «Комплект «Северное сияние»»).
   if (o.kind === 'kit') {
-    return {
-      title: (o.item_name ?? 'Комплект').slice(0, 32),
-      description: `${o.item_name ?? 'Комплект'} в RANGE: живой фон профиля, рамка и стиль имени в одном стиле. Только за Звёзды, вместе дешевле, чем по отдельности.`,
-    }
+    const kit = name ?? L(lang, 'stars.invKit')
+    return { title: kit.slice(0, 32), description: L(lang, 'stars.invKitDesc', { name: kit }) }
   }
   if (o.item_id && !o.item_id.startsWith('skin_')) {
-    const what = o.item_id.startsWith('bg_') ? 'Живой фон профиля' : o.item_id.startsWith('frame_') ? 'Рамка для аватара' : 'Стиль имени'
-    return {
-      title: (o.item_name ?? what).slice(0, 32),
-      description: `${what} «${o.item_name ?? ''}» в RANGE. Только за Звёзды: за монеты и в боксе его нет.`,
-    }
+    const what = L(lang, o.item_id.startsWith('bg_') ? 'stars.invBg' : o.item_id.startsWith('frame_') ? 'stars.invFrame' : 'stars.invName')
+    return { title: (name ?? what).slice(0, 32), description: L(lang, 'stars.invItemDesc', { what, name: name ?? '' }) }
   }
   return {
-    title: `Скин «${o.item_name ?? 'сектора'}»`.slice(0, 32),
-    description: `Скин сектора «${o.item_name ?? ''}» в RANGE. Только за Звёзды: за монеты и в боксе его нет.`,
+    title: L(lang, 'stars.invSkin', { name: name ?? L(lang, 'stars.invSkinAny') }).slice(0, 32),
+    description: L(lang, 'stars.invSkinDesc', { name: name ?? '' }),
   }
+}
+
+// The order's buyer reads this language: the one picked in the app (profiles.language), else Telegram's own.
+async function orderLang(orderId: string, locale?: string): Promise<Lang> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const db = createAdminClient() as any
+  const { data: order } = await db.from('stars_orders').select('user_id').eq('id', orderId).maybeSingle()
+  if (order?.user_id) {
+    const { data: p } = await db.from('profiles').select('language').eq('id', order.user_id).maybeSingle()
+    if (isLang(p?.language)) return p.language
+  }
+  return TRANSLATION_READY ? langFromLocale(locale) : 'ru'
 }
 
 async function tg(method: string, body: Record<string, unknown>) {
@@ -63,8 +92,8 @@ async function tg(method: string, body: Record<string, unknown>) {
 }
 
 // An invoice link for an order: Telegram shows it over the Mini App (WebApp.openInvoice).
-export async function createStarsInvoice(order: StarsOrder): Promise<string> {
-  const { title, description } = invoiceText(order)
+export async function createStarsInvoice(order: StarsOrder, lang: Lang = 'ru'): Promise<string> {
+  const { title, description } = invoiceText(order, lang)
   const r = await tg('createInvoiceLink', {
     title,
     description,
@@ -81,15 +110,9 @@ export async function createStarsInvoice(order: StarsOrder): Promise<string> {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // The player's reason when Telegram is told «no» (shown on the payment sheet).
-const PRECHECK_TEXT: Record<string, string> = {
-  order: 'Этот счёт уже не действует. Открой покупку в игре заново.',
-  amount: 'Цена поменялась. Открой покупку в игре заново.',
-  product: 'Этого товара больше нет в продаже.',
-  blocked: 'Покупки для этого аккаунта недоступны.',
-  owned: 'Этот скин у тебя уже есть.',
-}
+const PRECHECK_KEY: Record<string, string> = { order: 'preOrder', amount: 'preAmount', product: 'preProduct', blocked: 'preBlocked', owned: 'preOwned' }
 
-type PreCheckout = { id: string; currency: string; total_amount: number; invoice_payload: string }
+type PreCheckout = { id: string; currency: string; total_amount: number; invoice_payload: string; from?: { language_code?: string } }
 
 // Telegram asks before taking the Stars; it must hear back within 10 seconds.
 export async function answerStarsPreCheckout(q: PreCheckout) {
@@ -99,10 +122,11 @@ export async function answerStarsPreCheckout(q: PreCheckout) {
     verdict = error ? 'error' : String(data)
   }
   const ok = verdict === 'ok'
+  const lang = ok ? 'ru' : UUID.test(q.invoice_payload) ? await orderLang(q.invoice_payload, q.from?.language_code).catch(() => 'ru' as Lang) : 'ru'
   await tg('answerPreCheckoutQuery', {
     pre_checkout_query_id: q.id,
     ok,
-    ...(ok ? {} : { error_message: PRECHECK_TEXT[verdict] ?? 'Не получилось проверить покупку. Попробуй ещё раз чуть позже.' }),
+    ...(ok ? {} : { error_message: L(lang, `stars.${PRECHECK_KEY[verdict] ?? 'preError'}`) }),
   })
 }
 
@@ -118,7 +142,7 @@ type SuccessfulPayment = {
 
 // The payment went through: give the purchase (once — a repeat of the same update finds the order paid) and say so in
 // the chat. A database failure throws, so the webhook answers 500 and Telegram sends the update again.
-export async function fulfillStarsPayment(chatId: number, payerId: number | undefined, p: SuccessfulPayment) {
+export async function fulfillStarsPayment(chatId: number, payerId: number | undefined, p: SuccessfulPayment, locale?: string) {
   if (p.currency !== 'XTR' || !UUID.test(p.invoice_payload)) return
   const { data, error } = await (createAdminClient().rpc as unknown as Rpc)('stars_fulfill', {
     p_order: p.invoice_payload,
@@ -130,15 +154,16 @@ export async function fulfillStarsPayment(chatId: number, payerId: number | unde
   if (error) throw new Error(`stars_fulfill: ${error.message}`)
   const r = data as { already: boolean; kind: string; amount: number; item_id: string | null }
   if (r.already) return
+  const lang = await orderLang(p.invoice_payload, locale).catch(() => 'ru' as Lang)
   const what =
     r.kind === 'coins'
-      ? `${r.amount.toLocaleString('ru-RU')} монет уже на счёте`
+      ? L(lang, 'stars.thanksCoins', { coins: coinsText(lang, r.amount) })
       : r.kind === 'keys'
-        ? `Ключей: ${r.amount}. Секретный бокс в магазине откроется бесплатно`
+        ? L(lang, 'stars.thanksKeys', { n: r.amount })
         : r.kind === 'kit' || (r.item_id && !r.item_id.startsWith('skin_'))
-          ? 'Покупка уже в инвентаре — надень её в магазине'
-          : 'Скин уже в инвентаре — надень его в магазине'
-  await tg('sendMessage', { chat_id: chatId, text: `⭐ Спасибо за покупку! ${what}.` })
+          ? L(lang, 'stars.thanksItem')
+          : L(lang, 'stars.thanksSkin')
+  await tg('sendMessage', { chat_id: chatId, text: L(lang, 'stars.thanks', { what }) })
   // The owner is told about every sale (25.11.2026): who, when, what, how many Stars, and the running total.
   await notifyOwnerOfSale(p.invoice_payload)
 }

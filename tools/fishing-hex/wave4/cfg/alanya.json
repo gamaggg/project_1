@@ -1,0 +1,24 @@
+{
+ "prefix": "CQ",
+ "bbox": {
+  "s": 36.21,
+  "w": 31.59,
+  "n": 36.87,
+  "e": 32.41
+ },
+ "gridFrom": {
+  "s": 36.21,
+  "w": 31.59,
+  "n": 36.87,
+  "e": 32.41
+ },
+ "boundaryFile": "boundary_alanya.geojson",
+ "coreFile": "boundary_alanya_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

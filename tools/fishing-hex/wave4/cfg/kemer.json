@@ -1,0 +1,24 @@
+{
+ "prefix": "LR",
+ "bbox": {
+  "s": 36.17,
+  "w": 30.06,
+  "n": 36.79,
+  "e": 30.93
+ },
+ "gridFrom": {
+  "s": 36.17,
+  "w": 30.06,
+  "n": 36.79,
+  "e": 30.93
+ },
+ "boundaryFile": "boundary_kemer.geojson",
+ "coreFile": "boundary_kemer_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

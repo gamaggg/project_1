@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { useReportCatch } from '@/lib/supabase/queries'
-import { REPORT_REASONS } from '@/lib/data/reportReasons'
+import { REPORT_REASONS, reportReasonLabel } from '@/lib/data/reportReasons'
+import { tn } from '@/lib/i18n/runtime'
 
 // Rendered by FishZoneApp itself, not nested inside a screen's scrolling
 // .screen-inner — same reason as PhotoLightbox/EditProfileModal, see DECISIONS.md.
@@ -33,25 +34,25 @@ export function ReportPhotoModal({
           </svg>
         </div>
         <div className="modal-title" style={{ textAlign: 'center' }}>
-          Пожаловаться на фото
+          {tn('reportReason.title')}
         </div>
         <div className="modal-body" style={{ margin: '8px 0 16px' }}>
-          Расскажи, что не так с этим фото — мы проверим сектор.
+          {tn('reportReason.text')}
         </div>
 
         <div className="auth-field">
-          <label htmlFor="report-reason">Причина</label>
+          <label htmlFor="report-reason">{tn('reportReason.label')}</label>
           <select id="report-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
             {REPORT_REASONS.map((r) => (
               <option key={r} value={r}>
-                {r}
+                {reportReasonLabel(r)}
               </option>
             ))}
           </select>
         </div>
 
         <button className="btn-primary" style={{ marginTop: 6 }} onClick={handleSubmit} disabled={reportCatch.isPending}>
-          {reportCatch.isPending ? 'Отправляем…' : 'Отправить жалобу'}
+          {reportCatch.isPending ? tn('reportReason.sending') : tn('reportReason.send')}
         </button>
       </div>
     </div>

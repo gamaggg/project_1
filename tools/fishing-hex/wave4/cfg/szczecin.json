@@ -1,0 +1,24 @@
+{
+ "prefix": "ZJ",
+ "bbox": {
+  "s": 53.05,
+  "w": 13.99,
+  "n": 53.81,
+  "e": 15.26
+ },
+ "gridFrom": {
+  "s": 53.05,
+  "w": 13.99,
+  "n": 53.81,
+  "e": 15.26
+ },
+ "boundaryFile": "boundary_szczecin.geojson",
+ "coreFile": "boundary_szczecin_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

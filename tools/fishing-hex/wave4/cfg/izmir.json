@@ -1,0 +1,24 @@
+{
+ "prefix": "CL",
+ "bbox": {
+  "s": 38.06,
+  "w": 26.68,
+  "n": 38.78,
+  "e": 27.6
+ },
+ "gridFrom": {
+  "s": 38.06,
+  "w": 26.68,
+  "n": 38.78,
+  "e": 27.6
+ },
+ "boundaryFile": "boundary_izmir.geojson",
+ "coreFile": "boundary_izmir_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

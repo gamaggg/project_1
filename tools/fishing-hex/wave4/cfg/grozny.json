@@ -1,0 +1,23 @@
+{
+ "prefix": "HL",
+ "bbox": {
+  "s": 42.9,
+  "w": 45.06,
+  "n": 43.71,
+  "e": 46.19
+ },
+ "gridFrom": {
+  "s": 42.9,
+  "w": 45.06,
+  "n": 43.71,
+  "e": 46.19
+ },
+ "boundaryFile": "boundary_grozny.geojson",
+ "coreFile": "boundary_grozny_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

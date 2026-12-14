@@ -1,0 +1,23 @@
+{
+ "prefix": "FP",
+ "bbox": {
+  "s": 52.06,
+  "w": 12.64,
+  "n": 52.95,
+  "e": 14.21
+ },
+ "gridFrom": {
+  "s": 52.06,
+  "w": 12.64,
+  "n": 52.95,
+  "e": 14.21
+ },
+ "boundaryFile": "boundary_berlin.geojson",
+ "coreFile": "boundary_berlin_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "IQ",
+ "bbox": {
+  "s": 65.77,
+  "w": 65.36,
+  "n": 66.91,
+  "e": 67.59
+ },
+ "gridFrom": {
+  "s": 65.77,
+  "w": 65.36,
+  "n": 66.91,
+  "e": 67.59
+ },
+ "boundaryFile": "boundary_salekhard.geojson",
+ "coreFile": "boundary_salekhard_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "JH",
+ "bbox": {
+  "s": 48.54,
+  "w": 1.81,
+  "n": 49.18,
+  "e": 2.88
+ },
+ "gridFrom": {
+  "s": 48.54,
+  "w": 1.81,
+  "n": 49.18,
+  "e": 2.88
+ },
+ "boundaryFile": "boundary_paris.geojson",
+ "coreFile": "boundary_paris_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "FG",
+ "bbox": {
+  "s": 47.08,
+  "w": 18.52,
+  "n": 47.89,
+  "e": 19.74
+ },
+ "gridFrom": {
+  "s": 47.08,
+  "w": 18.52,
+  "n": 47.89,
+  "e": 19.74
+ },
+ "boundaryFile": "boundary_budapest.geojson",
+ "coreFile": "boundary_budapest_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

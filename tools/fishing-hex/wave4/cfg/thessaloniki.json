@@ -1,0 +1,24 @@
+{
+ "prefix": "WA",
+ "bbox": {
+  "s": 40.31,
+  "w": 22.54,
+  "n": 40.93,
+  "e": 23.35
+ },
+ "gridFrom": {
+  "s": 40.31,
+  "w": 22.54,
+  "n": 40.93,
+  "e": 23.35
+ },
+ "boundaryFile": "boundary_thessaloniki.geojson",
+ "coreFile": "boundary_thessaloniki_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

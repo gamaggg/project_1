@@ -1,0 +1,24 @@
+{
+ "prefix": "LQ",
+ "bbox": {
+  "s": 40.65,
+  "w": 37.45,
+  "n": 41.31,
+  "e": 38.31
+ },
+ "gridFrom": {
+  "s": 40.65,
+  "w": 37.45,
+  "n": 41.31,
+  "e": 38.31
+ },
+ "boundaryFile": "boundary_ordu.geojson",
+ "coreFile": "boundary_ordu_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

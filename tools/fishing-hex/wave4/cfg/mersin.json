@@ -1,0 +1,24 @@
+{
+ "prefix": "CX",
+ "bbox": {
+  "s": 36.45,
+  "w": 34.2,
+  "n": 37.15,
+  "e": 35.06
+ },
+ "gridFrom": {
+  "s": 36.45,
+  "w": 34.2,
+  "n": 37.15,
+  "e": 35.06
+ },
+ "boundaryFile": "boundary_mersin.geojson",
+ "coreFile": "boundary_mersin_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

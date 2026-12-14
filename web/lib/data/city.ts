@@ -16,7 +16,7 @@ export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan'
 // Wave 4 (11.12.2026) adds Central Asia, Mongolia, Belarus, Moldova, the Baltics, Serbia, Montenegro, Turkey, Cyprus.
 // 'crimea' is not a country: Crimea is its own neutral row (no flag, under no country), last in the list,
 // and not counted among the countries (12.12.2026).
-export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'crimea'
+export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'at' | 'al' | 'be' | 'ba' | 'hu' | 'de' | 'gr' | 'dk' | 'es' | 'it' | 'lu' | 'nl' | 'no' | 'pl' | 'pt' | 'ro' | 'sk' | 'si' | 'fi' | 'fr' | 'hr' | 'cz' | 'ch' | 'se' | 'lb' | 'vn' | 'kh' | 'th' | 'my' | 'sg' | 'crimea'
 
 export type CityInfo = {
   id: CityId
@@ -139,7 +139,8 @@ export const CITIES: Record<CityId, CityInfo> = {
     colorPreviewCenter: [43.5845, 39.7173],
     seaPoint: [43.5, 39.62],
     theme: 'sea',
-    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    // No lake sectors in Sochi (checked 14.12.2026): with a lake here «all waters» could never be done.
+    waterKinds: ['sea', 'river', 'pond'],
     zoomShift: -0.05,
   },
   // Tbilisi: the Kura, the Tbilisi Sea, Lisi and the Turtle lakes.
@@ -413,7 +414,7 @@ export const CITY_LIST: CityInfo[] = LAUNCHED_CITIES.map((id) => CITIES[id])
 
 // Countries that have a launched city, in the order the picker shows them; each with its
 // launched cities.
-export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy', 'crimea']
+export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy', 'at', 'al', 'be', 'ba', 'hu', 'de', 'gr', 'dk', 'es', 'it', 'lu', 'nl', 'no', 'pl', 'pt', 'ro', 'sk', 'si', 'fi', 'fr', 'hr', 'cz', 'ch', 'se', 'lb', 'vn', 'kh', 'th', 'my', 'sg', 'crimea']
 // Rows of the country list that are regions, not countries: shown, but not counted as countries.
 export const NOT_A_COUNTRY: CountryId[] = ['crimea']
 export function launchedCountries(): { id: CountryId; cities: CityInfo[] }[] {

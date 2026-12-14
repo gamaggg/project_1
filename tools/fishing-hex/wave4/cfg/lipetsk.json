@@ -1,0 +1,23 @@
+{
+ "prefix": "HC",
+ "bbox": {
+  "s": 52.22,
+  "w": 38.93,
+  "n": 52.99,
+  "e": 40.26
+ },
+ "gridFrom": {
+  "s": 52.22,
+  "w": 38.93,
+  "n": 52.99,
+  "e": 40.26
+ },
+ "boundaryFile": "boundary_lipetsk.geojson",
+ "coreFile": "boundary_lipetsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

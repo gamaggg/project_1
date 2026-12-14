@@ -28,6 +28,167 @@ const v3 = (a: string, b: string, c: string) => (
   </>
 )
 const MORE: Partial<Record<CountryId, React.ReactNode>> = {
+  // Wave 6 (14.12.2026): 30 more countries, simplified the same way (stripes, crosses, one sign).
+  at: h3('#C8102E', '#FFFFFF', '#C8102E'),
+  de: h3('#000000', '#DD0000', '#FFCE00'),
+  hu: h3('#CD2A3E', '#FFFFFF', '#436F4D'),
+  nl: h3('#AE1C28', '#FFFFFF', '#21468B'),
+  lu: h3('#EF3340', '#FFFFFF', '#00A3E0'),
+  be: v3('#000000', '#FDDA24', '#EF3340'),
+  fr: v3('#002654', '#FFFFFF', '#CE1126'),
+  it: v3('#009246', '#FFFFFF', '#CE2B37'),
+  ro: v3('#002B7F', '#FCD116', '#CE1126'),
+  pl: (
+    <>
+      <rect width="30" height="10" fill="#FFFFFF" />
+      <rect y="10" width="30" height="10" fill="#DC143C" />
+    </>
+  ),
+  es: (
+    <>
+      <rect width="30" height="20" fill="#AA151B" />
+      <rect y="5" width="30" height="10" fill="#F1BF00" />
+    </>
+  ),
+  dk: (
+    <>
+      <rect width="30" height="20" fill="#C8102E" />
+      <rect x="9" width="3" height="20" fill="#FFFFFF" />
+      <rect y="8.5" width="30" height="3" fill="#FFFFFF" />
+    </>
+  ),
+  se: (
+    <>
+      <rect width="30" height="20" fill="#006AA7" />
+      <rect x="9" width="3.4" height="20" fill="#FECC02" />
+      <rect y="8.3" width="30" height="3.4" fill="#FECC02" />
+    </>
+  ),
+  fi: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect x="8.5" width="4" height="20" fill="#002F6C" />
+      <rect y="8" width="30" height="4" fill="#002F6C" />
+    </>
+  ),
+  no: (
+    <>
+      <rect width="30" height="20" fill="#BA0C2F" />
+      <rect x="8" width="6" height="20" fill="#FFFFFF" />
+      <rect y="7" width="30" height="6" fill="#FFFFFF" />
+      <rect x="9.5" width="3" height="20" fill="#00205B" />
+      <rect y="8.5" width="30" height="3" fill="#00205B" />
+    </>
+  ),
+  ch: (
+    <>
+      <rect width="30" height="20" fill="#DA291C" />
+      <rect x="13.4" y="4" width="3.2" height="12" fill="#FFFFFF" />
+      <rect x="9" y="8.4" width="12" height="3.2" fill="#FFFFFF" />
+    </>
+  ),
+  gr: (
+    <>
+      {Array.from({ length: 9 }, (_, i) => <rect key={i} y={(i * 20) / 9} width="30" height={20 / 9 + 0.05} fill={i % 2 ? '#FFFFFF' : '#0D5EAF'} />)}
+      <rect width="11.1" height="11.1" fill="#0D5EAF" />
+      <rect x="4.45" width="2.2" height="11.1" fill="#FFFFFF" />
+      <rect y="4.45" width="11.1" height="2.2" fill="#FFFFFF" />
+    </>
+  ),
+  pt: (
+    <>
+      <rect width="30" height="20" fill="#DA291C" />
+      <rect width="12" height="20" fill="#046A38" />
+      <circle cx="12" cy="10" r="3.6" fill="#FFE900" />
+      <circle cx="12" cy="10" r="2.2" fill="#DA291C" />
+    </>
+  ),
+  cz: (
+    <>
+      <rect width="30" height="10" fill="#FFFFFF" />
+      <rect y="10" width="30" height="10" fill="#D7141A" />
+      <path d="M0 0L15 10L0 20z" fill="#11457E" />
+    </>
+  ),
+  sk: (
+    <>
+      {h3('#FFFFFF', '#0B4EA2', '#EE1C25')}
+      <path d="M6 4.5h7v7q0 3.5-3.5 5q-3.5-1.5-3.5-5z" fill="#EE1C25" stroke="#FFFFFF" strokeWidth="0.6" />
+      <rect x="9" y="6" width="1" height="7" fill="#FFFFFF" />
+      <rect x="7.6" y="8" width="3.8" height="1" fill="#FFFFFF" />
+    </>
+  ),
+  si: (
+    <>
+      {h3('#FFFFFF', '#0000FF', '#FF0000')}
+      <path d="M6 3.5h5v5q0 3-2.5 4q-2.5-1-2.5-4z" fill="#0000FF" stroke="#FF0000" strokeWidth="0.5" />
+    </>
+  ),
+  hr: (
+    <>
+      {h3('#FF0000', '#FFFFFF', '#171796')}
+      {Array.from({ length: 9 }, (_, i) => <rect key={i} x={12 + (i % 3) * 2} y={6 + Math.floor(i / 3) * 2} width="2" height="2" fill={(i + Math.floor(i / 3)) % 2 ? '#FFFFFF' : '#FF0000'} />)}
+    </>
+  ),
+  al: (
+    <>
+      <rect width="30" height="20" fill="#E41E20" />
+      <path d="M15 5l2.4 2.2 3.4-1.4-1.6 3.4 2.4 2.6-3.6-.2-1.4 3.6-1.6-2.8-1.6 2.8-1.4-3.6-3.6.2 2.4-2.6-1.6-3.4 3.4 1.4z" fill="#000000" />
+    </>
+  ),
+  ba: (
+    <>
+      <rect width="30" height="20" fill="#002395" />
+      <path d="M9 0h12v20z" fill="#FECB00" />
+      {Array.from({ length: 6 }, (_, i) => <polygon key={i} points={star(8 + i * 2.1, 1.8 + i * 3.2, 1)} fill="#FFFFFF" />)}
+    </>
+  ),
+  lb: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect width="30" height="5" fill="#ED1C24" />
+      <rect y="15" width="30" height="5" fill="#ED1C24" />
+      <path d="M15 6.2l3 5.2h-1.8l2 2.6h-6.4l2-2.6H12z" fill="#00A651" />
+    </>
+  ),
+  vn: (
+    <>
+      <rect width="30" height="20" fill="#DA251D" />
+      <polygon points={star(15, 10.3, 5.2)} fill="#FFFF00" />
+    </>
+  ),
+  kh: (
+    <>
+      <rect width="30" height="20" fill="#032EA1" />
+      <rect y="5" width="30" height="10" fill="#E00025" />
+      <path d="M10 13.5h10v-1.3h-1v-1.5h-1v-2h-.8l-.6-1.5h-.6v-1.2l-1-1-1 1v1.2h-.6l-.6 1.5H12v2h-1v1.5h-1z" fill="#FFFFFF" />
+    </>
+  ),
+  th: (
+    <>
+      <rect width="30" height="20" fill="#A51931" />
+      <rect y="3.33" width="30" height="13.34" fill="#F4F5F8" />
+      <rect y="6.67" width="30" height="6.66" fill="#2D2A4A" />
+    </>
+  ),
+  my: (
+    <>
+      {Array.from({ length: 14 }, (_, i) => <rect key={i} y={(i * 20) / 14} width="30" height={20 / 14 + 0.05} fill={i % 2 ? '#FFFFFF' : '#CC0001'} />)}
+      <rect width="15" height="11.43" fill="#010066" />
+      <circle cx="5.6" cy="5.7" r="3.6" fill="#FFCC00" />
+      <circle cx="6.6" cy="5.7" r="3" fill="#010066" />
+      <polygon points={star(11, 5.7, 2.4)} fill="#FFCC00" />
+    </>
+  ),
+  sg: (
+    <>
+      <rect width="30" height="10" fill="#EF3340" />
+      <rect y="10" width="30" height="10" fill="#FFFFFF" />
+      <circle cx="6.2" cy="5" r="3.3" fill="#FFFFFF" />
+      <circle cx="7.4" cy="5" r="3.1" fill="#EF3340" />
+      {[[9.4, 2.6], [11.4, 3.9], [10.7, 6.3], [8.1, 6.3], [7.4, 3.9]].map(([x, y]) => <polygon key={`${x}`} points={star(x, y, 0.75)} fill="#FFFFFF" />)}
+    </>
+  ),
   // Crimea is not a country in the list (12.12.2026): no flag of anyone, a neutral grey badge with a wave.
   crimea: (
     <>

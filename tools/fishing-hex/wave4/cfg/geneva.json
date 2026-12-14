@@ -1,0 +1,23 @@
+{
+ "prefix": "LF",
+ "bbox": {
+  "s": 45.85,
+  "w": 5.56,
+  "n": 46.64,
+  "e": 6.71
+ },
+ "gridFrom": {
+  "s": 45.85,
+  "w": 5.56,
+  "n": 46.64,
+  "e": 6.71
+ },
+ "boundaryFile": "boundary_geneva.geojson",
+ "coreFile": "boundary_geneva_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

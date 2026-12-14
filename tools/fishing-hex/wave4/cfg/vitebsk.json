@@ -1,0 +1,23 @@
+{
+ "prefix": "FB",
+ "bbox": {
+  "s": 54.86,
+  "w": 29.6,
+  "n": 55.59,
+  "e": 30.8
+ },
+ "gridFrom": {
+  "s": 54.86,
+  "w": 29.6,
+  "n": 55.59,
+  "e": 30.8
+ },
+ "boundaryFile": "boundary_vitebsk.geojson",
+ "coreFile": "boundary_vitebsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

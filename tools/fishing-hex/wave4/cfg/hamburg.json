@@ -1,0 +1,23 @@
+{
+ "prefix": "FV",
+ "bbox": {
+  "s": 53.12,
+  "w": 7.64,
+  "n": 54.09,
+  "e": 10.78
+ },
+ "gridFrom": {
+  "s": 53.12,
+  "w": 7.64,
+  "n": 54.09,
+  "e": 10.78
+ },
+ "boundaryFile": "boundary_hamburg.geojson",
+ "coreFile": "boundary_hamburg_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

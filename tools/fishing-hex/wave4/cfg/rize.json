@@ -1,0 +1,24 @@
+{
+ "prefix": "LP",
+ "bbox": {
+  "s": 40.55,
+  "w": 40.11,
+  "n": 41.35,
+  "e": 41.06
+ },
+ "gridFrom": {
+  "s": 40.55,
+  "w": 40.11,
+  "n": 41.35,
+  "e": 41.06
+ },
+ "boundaryFile": "boundary_rize.geojson",
+ "coreFile": "boundary_rize_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

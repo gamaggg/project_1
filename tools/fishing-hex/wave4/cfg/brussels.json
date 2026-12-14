@@ -1,0 +1,23 @@
+{
+ "prefix": "FC",
+ "bbox": {
+  "s": 50.52,
+  "w": 3.88,
+  "n": 51.19,
+  "e": 4.87
+ },
+ "gridFrom": {
+  "s": 50.52,
+  "w": 3.88,
+  "n": 51.19,
+  "e": 4.87
+ },
+ "boundaryFile": "boundary_brussels.geojson",
+ "coreFile": "boundary_brussels_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "IW",
+ "bbox": {
+  "s": 58.79,
+  "w": 37.15,
+  "n": 59.46,
+  "e": 38.58
+ },
+ "gridFrom": {
+  "s": 58.79,
+  "w": 37.15,
+  "n": 59.46,
+  "e": 38.58
+ },
+ "boundaryFile": "boundary_cherepovets.geojson",
+ "coreFile": "boundary_cherepovets_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,23 @@
+{
+ "prefix": "LE",
+ "bbox": {
+  "s": 49.67,
+  "w": 13.8,
+  "n": 50.45,
+  "e": 15.13
+ },
+ "gridFrom": {
+  "s": 49.67,
+  "w": 13.8,
+  "n": 50.45,
+  "e": 15.13
+ },
+ "boundaryFile": "boundary_prague.geojson",
+ "coreFile": "boundary_prague_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

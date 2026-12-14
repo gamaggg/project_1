@@ -14,6 +14,7 @@
 // drop      воды по имени не брать (пограничная река: Чу у Бишкека, Буг у Бреста; арыки и коллекторы в Средней Азии)
 // allowZones охранные зоны, где рыбачить можно (Прибайкальский нацпарк у Листвянки)
 // sea       Каспий (в OSM «озеро») считаем морем по имени
+import { W6 } from '../wave6/w6.mjs';
 export const W4 = {
   // ---------- часть 1 ----------
   crimea: { prefix: 'CR', rels: [3795586, 3788485], km: 2, coreAll: true, priority: ['sea', 'river', 'lake'], reservoirOnly: true },
@@ -84,4 +85,15 @@ export const W4 = {
   lviv: { prefix: 'WL', rels: [12219469], priority: ['river', 'lake', 'pond'] },
   dnipro: { prefix: 'WD', rels: [12617747], priority: ['river', 'lake', 'pond'] },
   kharkiv: { prefix: 'WK', rels: [3154746], priority: ['river', 'lake', 'pond'] },
+  // ---------- волна 5 (14.12.2026): города вокруг Москвы ----------
+  // Зона не заходит на Москву за А-108 (a108_ring.geojson: там сектора M…).
+  tula: { prefix: 'DL', rels: [4775559], exclude: ['a108_ring.geojson', 'boundary_kaluga.geojson'], priority: ['river', 'lake', 'pond'] },
+  kaluga: { prefix: 'DG', rels: [1235082], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
+  tver: { prefix: 'DV', rels: [369838], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
+  yaroslavl: { prefix: 'DY', rels: [1701436], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
+  ivanovo: { prefix: 'DI', rels: [543140], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
+  vladimir: { prefix: 'DW', rels: [389677], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
+  ryazan: { prefix: 'DR', rels: [1066115], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
+  // ---------- волна 6 (14.12.2026): 176 городов, данные в wave6/ ----------
+  ...W6,
 }

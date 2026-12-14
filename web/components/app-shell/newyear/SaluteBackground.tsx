@@ -15,10 +15,10 @@ import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
 
 export type SalutePreset = 'city' | 'embankment' | 'forest'
 
-export const SALUTE_PRESETS: { id: SalutePreset; ru: string; en: string }[] = [
-  { id: 'city', ru: 'Город', en: 'City' },
-  { id: 'embankment', ru: 'Набережная', en: 'Embankment' },
-  { id: 'forest', ru: 'Зимний лес', en: 'Winter forest' },
+export const SALUTE_PRESETS: { id: SalutePreset; ru: string; en: string; ka: string }[] = [
+  { id: 'city', ru: 'Город', en: 'City', ka: 'ქალაქი' },
+  { id: 'embankment', ru: 'Набережная', en: 'Embankment', ka: 'სანაპირო' },
+  { id: 'forest', ru: 'Зимний лес', en: 'Winter forest', ka: 'ზამთრის ტყე' },
 ]
 
 type Palette = { sky: [string, string, string]; sparks: string[]; ground: string; glow: string }

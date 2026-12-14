@@ -1,0 +1,24 @@
+{
+ "prefix": "CH",
+ "bbox": {
+  "s": 40.67,
+  "w": 39.29,
+  "n": 41.33,
+  "e": 40.13
+ },
+ "gridFrom": {
+  "s": 40.67,
+  "w": 39.29,
+  "n": 41.33,
+  "e": 40.13
+ },
+ "boundaryFile": "boundary_trabzon.geojson",
+ "coreFile": "boundary_trabzon_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

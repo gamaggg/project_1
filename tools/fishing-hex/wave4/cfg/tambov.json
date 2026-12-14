@@ -1,0 +1,23 @@
+{
+ "prefix": "HD",
+ "bbox": {
+  "s": 52.31,
+  "w": 40.82,
+  "n": 53.09,
+  "e": 41.98
+ },
+ "gridFrom": {
+  "s": 52.31,
+  "w": 40.82,
+  "n": 53.09,
+  "e": 41.98
+ },
+ "boundaryFile": "boundary_tambov.geojson",
+ "coreFile": "boundary_tambov_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

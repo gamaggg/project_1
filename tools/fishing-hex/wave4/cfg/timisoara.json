@@ -1,0 +1,23 @@
+{
+ "prefix": "ZS",
+ "bbox": {
+  "s": 45.41,
+  "w": 20.72,
+  "n": 46.11,
+  "e": 21.69
+ },
+ "gridFrom": {
+  "s": 45.41,
+  "w": 20.72,
+  "n": 46.11,
+  "e": 21.69
+ },
+ "boundaryFile": "boundary_timisoara.geojson",
+ "coreFile": "boundary_timisoara_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

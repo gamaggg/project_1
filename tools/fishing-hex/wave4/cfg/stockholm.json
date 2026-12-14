@@ -1,0 +1,24 @@
+{
+ "prefix": "LK",
+ "bbox": {
+  "s": 58.95,
+  "w": 17.23,
+  "n": 59.72,
+  "e": 18.73
+ },
+ "gridFrom": {
+  "s": 58.95,
+  "w": 17.23,
+  "n": 59.72,
+  "e": 18.73
+ },
+ "boundaryFile": "boundary_stockholm.geojson",
+ "coreFile": "boundary_stockholm_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

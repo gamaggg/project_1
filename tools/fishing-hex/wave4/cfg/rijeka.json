@@ -1,0 +1,24 @@
+{
+ "prefix": "JV",
+ "bbox": {
+  "s": 45.03,
+  "w": 13.95,
+  "n": 45.66,
+  "e": 14.92
+ },
+ "gridFrom": {
+  "s": 45.03,
+  "w": 13.95,
+  "n": 45.66,
+  "e": 14.92
+ },
+ "boundaryFile": "boundary_rijeka.geojson",
+ "coreFile": "boundary_rijeka_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

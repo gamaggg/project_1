@@ -1,0 +1,23 @@
+{
+ "prefix": "IC",
+ "bbox": {
+  "s": 61.69,
+  "w": 129.02,
+  "n": 62.37,
+  "e": 130.44
+ },
+ "gridFrom": {
+  "s": 61.69,
+  "w": 129.02,
+  "n": 62.37,
+  "e": 130.44
+ },
+ "boundaryFile": "boundary_yakutsk.geojson",
+ "coreFile": "boundary_yakutsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

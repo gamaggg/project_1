@@ -78,6 +78,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    // The tab's title: the page is served with the Russian one (app/layout.tsx); in English or Georgian the app's
+    // own title follows the language. Any other page's title (/about/en, /privacy…) is left as it is.
+    const plain = (s: string) => s.replace(/\u00a0/g, ' ')
+    const titles = (['ru', 'en', 'ka'] as const).filter(hasDict).map((l) => plain(translate(l, 'common.docTitle')))
+    const want = plain(translate(lang, 'common.docTitle'))
+    // Next puts its <title> in after the first render, so the head is watched, not read once.
+    const fix = () => {
+      const now = plain(document.title)
+      if (now !== want && titles.includes(now)) document.title = want
+    }
+    fix()
+    const watch = new MutationObserver(fix)
+    watch.observe(document.head, { childList: true, subtree: true, characterData: true })
+    return () => watch.disconnect()
   }, [lang])
 
   const setLang = useCallback((next: Lang) => {

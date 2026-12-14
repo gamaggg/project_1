@@ -1,0 +1,24 @@
+{
+ "prefix": "ZK",
+ "bbox": {
+  "s": 36.69,
+  "w": -8.35,
+  "n": 37.42,
+  "e": -7.46
+ },
+ "gridFrom": {
+  "s": 36.69,
+  "w": -8.35,
+  "n": 37.42,
+  "e": -7.46
+ },
+ "boundaryFile": "boundary_faro.geojson",
+ "coreFile": "boundary_faro_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -4,9 +4,9 @@ import { tn } from '@/lib/i18n/runtime'
 import type { CityInfo } from '@/lib/data/city'
 import type { ColorPreviewSector } from '@/lib/data/colorPreviewSectors'
 
-export const W4_IDS = ['crimea', 'novoross', 'rostov', 'stavropol', 'makhachkala', 'astrakhan', 'volgograd', 'saratov', 'samara', 'ulyanovsk', 'cheboksary', 'voronezh', 'ufa', 'perm', 'ekb', 'chelyabinsk', 'tyumen', 'petrozavodsk', 'kaliningrad', 'kutaisi', 'omsk', 'novosibirsk', 'krasnoyarsk', 'irkutsk', 'ulaanbaatar', 'almaty', 'astana', 'pavlodar', 'ustkam', 'shymkent', 'aktau', 'atyrau', 'bishkek', 'issykkul', 'tashkent', 'samarkand', 'dushanbe', 'ashgabat', 'minsk', 'gomel', 'brest', 'chisinau', 'lviv', 'dnipro', 'kharkiv', 'riga', 'klaipeda', 'tallinn', 'narva', 'belgrade', 'budva', 'istanbul', 'antalya', 'larnaca', 'limassol'] as const
+export const W4_IDS = ['crimea', 'novoross', 'rostov', 'stavropol', 'makhachkala', 'astrakhan', 'volgograd', 'saratov', 'samara', 'ulyanovsk', 'cheboksary', 'voronezh', 'ufa', 'perm', 'ekb', 'chelyabinsk', 'tyumen', 'petrozavodsk', 'kaliningrad', 'kutaisi', 'omsk', 'novosibirsk', 'krasnoyarsk', 'irkutsk', 'ulaanbaatar', 'almaty', 'astana', 'pavlodar', 'ustkam', 'shymkent', 'aktau', 'atyrau', 'bishkek', 'issykkul', 'tashkent', 'samarkand', 'dushanbe', 'ashgabat', 'minsk', 'gomel', 'brest', 'chisinau', 'lviv', 'dnipro', 'kharkiv', 'riga', 'klaipeda', 'tallinn', 'narva', 'belgrade', 'budva', 'istanbul', 'antalya', 'larnaca', 'limassol', 'tula', 'kaluga', 'tver', 'yaroslavl', 'ivanovo', 'vladimir', 'ryazan', 'kamchatka', 'magadan', 'yakutsk', 'khabarovsk', 'sakhalin', 'murmansk', 'arkhangelsk', 'blagoveshchensk', 'chita', 'ulanude', 'tomsk', 'barnaul', 'novokuznetsk', 'surgut', 'nizhnevartovsk', 'khmansiysk', 'salekhard', 'orenburg', 'chelny', 'kirov', 'syktyvkar', 'vologda', 'cherepovets', 'rybinsk', 'kostroma', 'orel', 'bryansk', 'kursk', 'lipetsk', 'tambov', 'penza', 'saransk', 'pyatigorsk', 'nalchik', 'vladikavkaz', 'grozny', 'vienna', 'salzburg', 'innsbruck', 'graz', 'lankaran', 'durres', 'tirana', 'shkoder', 'sarande', 'vlore', 'gyumri', 'mogilev', 'vitebsk', 'brussels', 'plovdiv', 'sofia', 'sarajevo', 'budapest', 'debrecen', 'szeged', 'danang', 'hanoi', 'nhatrang', 'hcmc', 'phuquoc', 'berlin', 'cologne', 'dusseldorf', 'frankfurt', 'stuttgart', 'munich', 'hamburg', 'kiel', 'rostock', 'rhodes', 'corfu', 'thessaloniki', 'athens', 'patras', 'heraklion', 'copenhagen', 'aarhus', 'bilbao', 'barcelona', 'valencia', 'alicante', 'malaga', 'seville', 'madrid', 'palma', 'milan', 'turin', 'genoa', 'florence', 'venice', 'rome', 'naples', 'bari', 'catania', 'palermo', 'cagliari', 'rimini', 'sihanoukville', 'osh', 'daugavpils', 'beirut', 'vilnius', 'kaunas', 'luxembourg', 'kualalumpur', 'penang', 'langkawi', 'amsterdam', 'rotterdam', 'oslo', 'trondheim', 'bergen', 'stavanger', 'bodo', 'tromso', 'warsaw', 'krakow', 'gdansk', 'szczecin', 'faro', 'lisbon', 'porto', 'constanta', 'bucharest', 'timisoara', 'singapore', 'bratislava', 'kosice', 'piran', 'ljubljana', 'pattaya', 'bangkok', 'samui', 'phuket', 'krabi', 'chiangmai', 'trabzon', 'samsun', 'sinop', 'bursa', 'izmir', 'bodrum', 'fethiye', 'alanya', 'mersin', 'hopa', 'rize', 'ordu', 'kemer', 'finike', 'demre', 'kas', 'marmaris', 'ankara', 'bukhara', 'rovaniemi', 'oulu', 'turku', 'helsinki', 'strasbourg', 'paris', 'lyon', 'nice', 'bordeaux', 'nantes', 'dubrovnik', 'split', 'zadar', 'rijeka', 'pula', 'zagreb', 'podgorica', 'ulcinj', 'brno', 'prague', 'geneva', 'bern', 'zurich', 'lugano', 'stockholm', 'malmo', 'gothenburg', 'kiruna'] as const
 export type W4CityId = (typeof W4_IDS)[number]
-export type W4Country = 'ru' | 'ge' | 'mn' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'by' | 'md' | 'ua' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'crimea'
+export type W4Country = 'crimea' | 'ru' | 'ge' | 'mn' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'by' | 'md' | 'ua' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'at' | 'az' | 'al' | 'am' | 'be' | 'bg' | 'ba' | 'hu' | 'vn' | 'de' | 'gr' | 'dk' | 'es' | 'it' | 'kh' | 'lb' | 'lu' | 'my' | 'nl' | 'no' | 'pl' | 'pt' | 'ro' | 'sg' | 'sk' | 'si' | 'th' | 'fi' | 'fr' | 'hr' | 'cz' | 'ch' | 'se'
 
 export const W4_CITIES: Record<W4CityId, CityInfo> = {
   // Крым: море, реки и водохранилища крыма (Sevastopol, Artillery Bay). 5522 sectors.
@@ -1109,6 +1109,3826 @@ export const W4_CITIES: Record<W4CityId, CityInfo> = {
     waterKinds: ['sea', 'river', 'lake'],
     zoomShift: 0.14,
   },
+  // Тула: упа, воронка и озёра тулы и окрестностей (Upa by the kremlin). 2707 sectors.
+  tula: {
+    id: 'tula',
+    country: 'ru',
+    idPrefix: 'DL',
+    get name() {
+      return tn('city.tulaName')
+    },
+    get boundaryLabel() {
+      return tn('city.tulaBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [54.197, 37.62],
+    zoom: 13.95,
+    colorPreviewCenter: [54.197, 37.62],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.35,
+  },
+  // Калуга: ока, угра и озёра калуги и окрестностей (Oka embankment). 2616 sectors.
+  kaluga: {
+    id: 'kaluga',
+    country: 'ru',
+    idPrefix: 'DG',
+    get name() {
+      return tn('city.kalugaName')
+    },
+    get boundaryLabel() {
+      return tn('city.kalugaBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [54.507, 36.255],
+    zoom: 13.94,
+    colorPreviewCenter: [54.507, 36.255],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.36,
+  },
+  // Тверь: волга, тверца и озёра твери и окрестностей (Volga embankment). 2025 sectors.
+  tver: {
+    id: 'tver',
+    country: 'ru',
+    idPrefix: 'DV',
+    get name() {
+      return tn('city.tverName')
+    },
+    get boundaryLabel() {
+      return tn('city.tverBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [56.862, 35.905],
+    zoom: 13.85,
+    colorPreviewCenter: [56.862, 35.905],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.45,
+  },
+  // Ярославль: волга, которосль и озёра ярославля и окрестностей (Strelka, Volga and Kotorosl). 2386 sectors.
+  yaroslavl: {
+    id: 'yaroslavl',
+    country: 'ru',
+    idPrefix: 'DY',
+    get name() {
+      return tn('city.yaroslavlName')
+    },
+    get boundaryLabel() {
+      return tn('city.yaroslavlBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [57.621, 39.903],
+    zoom: 13.82,
+    colorPreviewCenter: [57.621, 39.903],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.48,
+  },
+  // Иваново: уводь, талка и озёра иванова и окрестностей (Uvod in the centre). 1513 sectors.
+  ivanovo: {
+    id: 'ivanovo',
+    country: 'ru',
+    idPrefix: 'DI',
+    get name() {
+      return tn('city.ivanovoName')
+    },
+    get boundaryLabel() {
+      return tn('city.ivanovoBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [57, 40.975],
+    zoom: 13.84,
+    colorPreviewCenter: [57, 40.975],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.46,
+  },
+  // Владимир: клязьма, нерль и озёра владимира и окрестностей (Klyazma). 1959 sectors.
+  vladimir: {
+    id: 'vladimir',
+    country: 'ru',
+    idPrefix: 'DW',
+    get name() {
+      return tn('city.vladimirName')
+    },
+    get boundaryLabel() {
+      return tn('city.vladimirBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [56.12, 40.41],
+    zoom: 13.88,
+    colorPreviewCenter: [56.12, 40.41],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.42,
+  },
+  // Рязань: ока, трубеж и озёра рязани и окрестностей (Trubezh by the kremlin). 2682 sectors.
+  ryazan: {
+    id: 'ryazan',
+    country: 'ru',
+    idPrefix: 'DR',
+    get name() {
+      return tn('city.ryazanName')
+    },
+    get boundaryLabel() {
+      return tn('city.ryazanBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [54.637, 39.75],
+    zoom: 13.93,
+    colorPreviewCenter: [54.637, 39.75],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.37,
+  },
+  // Петропавловск-Камчатский: море, реки и озёра петропавловска-камчатского и окрестностей (). 2040 sectors.
+  kamchatka: {
+    id: 'kamchatka',
+    country: 'ru',
+    idPrefix: 'IA',
+    get name() {
+      return tn('city.kamchatkaName')
+    },
+    get boundaryLabel() {
+      return tn('city.kamchatkaBoundary')
+    },
+    timezone: 'Asia/Kamchatka',
+    center: [53.02, 158.65],
+    zoom: 13.99,
+    colorPreviewCenter: [53.02, 158.65],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.31,
+  },
+  // Магадан: море, реки и озёра магадана и окрестностей (). 1772 sectors.
+  magadan: {
+    id: 'magadan',
+    country: 'ru',
+    idPrefix: 'IB',
+    get name() {
+      return tn('city.magadanName')
+    },
+    get boundaryLabel() {
+      return tn('city.magadanBoundary')
+    },
+    timezone: 'Asia/Magadan',
+    center: [59.565, 150.8],
+    zoom: 13.74,
+    colorPreviewCenter: [59.565, 150.8],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.56,
+  },
+  // Якутск: реки и озёра якутска и окрестностей (). 1863 sectors.
+  yakutsk: {
+    id: 'yakutsk',
+    country: 'ru',
+    idPrefix: 'IC',
+    get name() {
+      return tn('city.yakutskName')
+    },
+    get boundaryLabel() {
+      return tn('city.yakutskBoundary')
+    },
+    timezone: 'Asia/Yakutsk',
+    center: [62.03, 129.73],
+    zoom: 13.63,
+    colorPreviewCenter: [62.03, 129.73],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.67,
+  },
+  // Хабаровск: реки и озёра хабаровска и окрестностей (). 3458 sectors.
+  khabarovsk: {
+    id: 'khabarovsk',
+    country: 'ru',
+    idPrefix: 'ID',
+    get name() {
+      return tn('city.khabarovskName')
+    },
+    get boundaryLabel() {
+      return tn('city.khabarovskBoundary')
+    },
+    timezone: 'Asia/Vladivostok',
+    center: [48.48, 135.07],
+    zoom: 14.13,
+    colorPreviewCenter: [48.48, 135.07],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.17,
+  },
+  // Южно-Сахалинск: море, реки и озёра южно-сахалинска и окрестностей (). 5555 sectors.
+  sakhalin: {
+    id: 'sakhalin',
+    country: 'ru',
+    idPrefix: 'IE',
+    get name() {
+      return tn('city.sakhalinName')
+    },
+    get boundaryLabel() {
+      return tn('city.sakhalinBoundary')
+    },
+    timezone: 'Asia/Sakhalin',
+    center: [46.96, 142.73],
+    zoom: 14.17,
+    colorPreviewCenter: [46.96, 142.73],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.13,
+  },
+  // Мурманск: море, реки и озёра мурманска и окрестностей (). 4345 sectors.
+  murmansk: {
+    id: 'murmansk',
+    country: 'ru',
+    idPrefix: 'IF',
+    get name() {
+      return tn('city.murmanskName')
+    },
+    get boundaryLabel() {
+      return tn('city.murmanskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [68.97, 33.08],
+    zoom: 13.24,
+    colorPreviewCenter: [68.97, 33.08],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -1.06,
+  },
+  // Архангельск: море, реки и озёра архангельска и окрестностей (). 4850 sectors.
+  arkhangelsk: {
+    id: 'arkhangelsk',
+    country: 'ru',
+    idPrefix: 'IG',
+    get name() {
+      return tn('city.arkhangelskName')
+    },
+    get boundaryLabel() {
+      return tn('city.arkhangelskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [64.54, 40.54],
+    zoom: 13.5,
+    colorPreviewCenter: [64.54, 40.54],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.8,
+  },
+  // Благовещенск: реки и озёра благовещенска и окрестностей (). 1576 sectors.
+  blagoveshchensk: {
+    id: 'blagoveshchensk',
+    country: 'ru',
+    idPrefix: 'IH',
+    get name() {
+      return tn('city.blagoveshchenskName')
+    },
+    get boundaryLabel() {
+      return tn('city.blagoveshchenskBoundary')
+    },
+    timezone: 'Asia/Yakutsk',
+    center: [50.29, 127.53],
+    zoom: 14.07,
+    colorPreviewCenter: [50.29, 127.53],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.23,
+  },
+  // Чита: реки и озёра читы и окрестностей (). 1489 sectors.
+  chita: {
+    id: 'chita',
+    country: 'ru',
+    idPrefix: 'II',
+    get name() {
+      return tn('city.chitaName')
+    },
+    get boundaryLabel() {
+      return tn('city.chitaBoundary')
+    },
+    timezone: 'Asia/Chita',
+    center: [52.03, 113.5],
+    zoom: 14.02,
+    colorPreviewCenter: [52.03, 113.5],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.28,
+  },
+  // Улан-Удэ: реки и озёра улан-удэ и окрестностей (). 1573 sectors.
+  ulanude: {
+    id: 'ulanude',
+    country: 'ru',
+    idPrefix: 'IJ',
+    get name() {
+      return tn('city.ulanudeName')
+    },
+    get boundaryLabel() {
+      return tn('city.ulanudeBoundary')
+    },
+    timezone: 'Asia/Irkutsk',
+    center: [51.83, 107.6],
+    zoom: 14.03,
+    colorPreviewCenter: [51.83, 107.6],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.27,
+  },
+  // Томск: реки и озёра томска и окрестностей (). 2310 sectors.
+  tomsk: {
+    id: 'tomsk',
+    country: 'ru',
+    idPrefix: 'IK',
+    get name() {
+      return tn('city.tomskName')
+    },
+    get boundaryLabel() {
+      return tn('city.tomskBoundary')
+    },
+    timezone: 'Asia/Tomsk',
+    center: [56.49, 84.95],
+    zoom: 13.86,
+    colorPreviewCenter: [56.49, 84.95],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.44,
+  },
+  // Барнаул: реки и озёра барнаула и окрестностей (). 3989 sectors.
+  barnaul: {
+    id: 'barnaul',
+    country: 'ru',
+    idPrefix: 'IL',
+    get name() {
+      return tn('city.barnaulName')
+    },
+    get boundaryLabel() {
+      return tn('city.barnaulBoundary')
+    },
+    timezone: 'Asia/Barnaul',
+    center: [53.35, 83.78],
+    zoom: 13.98,
+    colorPreviewCenter: [53.35, 83.78],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.32,
+  },
+  // Новокузнецк: реки и озёра новокузнецка и окрестностей (). 2518 sectors.
+  novokuznetsk: {
+    id: 'novokuznetsk',
+    country: 'ru',
+    idPrefix: 'IM',
+    get name() {
+      return tn('city.novokuznetskName')
+    },
+    get boundaryLabel() {
+      return tn('city.novokuznetskBoundary')
+    },
+    timezone: 'Asia/Novokuznetsk',
+    center: [53.76, 87.12],
+    zoom: 13.96,
+    colorPreviewCenter: [53.76, 87.12],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.34,
+  },
+  // Сургут: реки и озёра сургута и окрестностей (). 5150 sectors.
+  surgut: {
+    id: 'surgut',
+    country: 'ru',
+    idPrefix: 'IN',
+    get name() {
+      return tn('city.surgutName')
+    },
+    get boundaryLabel() {
+      return tn('city.surgutBoundary')
+    },
+    timezone: 'Asia/Yekaterinburg',
+    center: [61.25, 73.4],
+    zoom: 13.66,
+    colorPreviewCenter: [61.25, 73.4],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.64,
+  },
+  // Нижневартовск: реки и озёра нижневартовска и окрестностей (). 5140 sectors.
+  nizhnevartovsk: {
+    id: 'nizhnevartovsk',
+    country: 'ru',
+    idPrefix: 'IO',
+    get name() {
+      return tn('city.nizhnevartovskName')
+    },
+    get boundaryLabel() {
+      return tn('city.nizhnevartovskBoundary')
+    },
+    timezone: 'Asia/Yekaterinburg',
+    center: [60.94, 76.57],
+    zoom: 13.68,
+    colorPreviewCenter: [60.94, 76.57],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.62,
+  },
+  // Ханты-Мансийск: реки и озёра ханты-мансийска и окрестностей (). 5191 sectors.
+  khmansiysk: {
+    id: 'khmansiysk',
+    country: 'ru',
+    idPrefix: 'IP',
+    get name() {
+      return tn('city.khmansiyskName')
+    },
+    get boundaryLabel() {
+      return tn('city.khmansiyskBoundary')
+    },
+    timezone: 'Asia/Yekaterinburg',
+    center: [61, 69.02],
+    zoom: 13.68,
+    colorPreviewCenter: [61, 69.02],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.62,
+  },
+  // Салехард: реки и озёра салехарда и окрестностей (). 5456 sectors.
+  salekhard: {
+    id: 'salekhard',
+    country: 'ru',
+    idPrefix: 'IQ',
+    get name() {
+      return tn('city.salekhardName')
+    },
+    get boundaryLabel() {
+      return tn('city.salekhardBoundary')
+    },
+    timezone: 'Asia/Yekaterinburg',
+    center: [66.53, 66.6],
+    zoom: 13.39,
+    colorPreviewCenter: [66.53, 66.6],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.91,
+  },
+  // Оренбург: реки и озёра оренбурга и окрестностей (). 3286 sectors.
+  orenburg: {
+    id: 'orenburg',
+    country: 'ru',
+    idPrefix: 'IR',
+    get name() {
+      return tn('city.orenburgName')
+    },
+    get boundaryLabel() {
+      return tn('city.orenburgBoundary')
+    },
+    timezone: 'Asia/Yekaterinburg',
+    center: [51.77, 55.1],
+    zoom: 14.03,
+    colorPreviewCenter: [51.77, 55.1],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.27,
+  },
+  // Набережные Челны: реки и озёра набережных челнов и окрестностей (). 2232 sectors.
+  chelny: {
+    id: 'chelny',
+    country: 'ru',
+    idPrefix: 'IS',
+    get name() {
+      return tn('city.chelnyName')
+    },
+    get boundaryLabel() {
+      return tn('city.chelnyBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [55.74, 52.4],
+    zoom: 13.89,
+    colorPreviewCenter: [55.74, 52.4],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.41,
+  },
+  // Киров: реки и озёра кирова и окрестностей (). 3533 sectors.
+  kirov: {
+    id: 'kirov',
+    country: 'ru',
+    idPrefix: 'IT',
+    get name() {
+      return tn('city.kirovName')
+    },
+    get boundaryLabel() {
+      return tn('city.kirovBoundary')
+    },
+    timezone: 'Europe/Kirov',
+    center: [58.6, 49.66],
+    zoom: 13.78,
+    colorPreviewCenter: [58.6, 49.66],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.52,
+  },
+  // Сыктывкар: реки и озёра сыктывкара и окрестностей (). 3218 sectors.
+  syktyvkar: {
+    id: 'syktyvkar',
+    country: 'ru',
+    idPrefix: 'IU',
+    get name() {
+      return tn('city.syktyvkarName')
+    },
+    get boundaryLabel() {
+      return tn('city.syktyvkarBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [61.67, 50.84],
+    zoom: 13.65,
+    colorPreviewCenter: [61.67, 50.84],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.65,
+  },
+  // Вологда: реки и озёра вологды и окрестностей (). 1979 sectors.
+  vologda: {
+    id: 'vologda',
+    country: 'ru',
+    idPrefix: 'IV',
+    get name() {
+      return tn('city.vologdaName')
+    },
+    get boundaryLabel() {
+      return tn('city.vologdaBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [59.22, 39.89],
+    zoom: 13.75,
+    colorPreviewCenter: [59.22, 39.89],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.55,
+  },
+  // Череповец: реки и озёра череповца и окрестностей (). 1906 sectors.
+  cherepovets: {
+    id: 'cherepovets',
+    country: 'ru',
+    idPrefix: 'IW',
+    get name() {
+      return tn('city.cherepovetsName')
+    },
+    get boundaryLabel() {
+      return tn('city.cherepovetsBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [59.13, 37.9],
+    zoom: 13.76,
+    colorPreviewCenter: [59.13, 37.9],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake'],
+    zoomShift: -0.54,
+  },
+  // Рыбинск: реки и озёра рыбинска и окрестностей (). 1304 sectors.
+  rybinsk: {
+    id: 'rybinsk',
+    country: 'ru',
+    idPrefix: 'IX',
+    get name() {
+      return tn('city.rybinskName')
+    },
+    get boundaryLabel() {
+      return tn('city.rybinskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [58.05, 38.83],
+    zoom: 13.8,
+    colorPreviewCenter: [58.05, 38.83],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.5,
+  },
+  // Кострома: реки и озёра костромы и окрестностей (). 2459 sectors.
+  kostroma: {
+    id: 'kostroma',
+    country: 'ru',
+    idPrefix: 'IY',
+    get name() {
+      return tn('city.kostromaName')
+    },
+    get boundaryLabel() {
+      return tn('city.kostromaBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [57.77, 40.93],
+    zoom: 13.81,
+    colorPreviewCenter: [57.77, 40.93],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.49,
+  },
+  // Орёл: реки и озёра орла и окрестностей (). 1448 sectors.
+  orel: {
+    id: 'orel',
+    country: 'ru',
+    idPrefix: 'LY',
+    get name() {
+      return tn('city.orelName')
+    },
+    get boundaryLabel() {
+      return tn('city.orelBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [52.97, 36.07],
+    zoom: 13.99,
+    colorPreviewCenter: [52.97, 36.07],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.31,
+  },
+  // Брянск: реки и озёра брянска и окрестностей (). 1663 sectors.
+  bryansk: {
+    id: 'bryansk',
+    country: 'ru',
+    idPrefix: 'HA',
+    get name() {
+      return tn('city.bryanskName')
+    },
+    get boundaryLabel() {
+      return tn('city.bryanskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [53.25, 34.37],
+    zoom: 13.98,
+    colorPreviewCenter: [53.25, 34.37],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.32,
+  },
+  // Курск: реки и озёра курска и окрестностей (). 1325 sectors.
+  kursk: {
+    id: 'kursk',
+    country: 'ru',
+    idPrefix: 'HB',
+    get name() {
+      return tn('city.kurskName')
+    },
+    get boundaryLabel() {
+      return tn('city.kurskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [51.73, 36.19],
+    zoom: 14.03,
+    colorPreviewCenter: [51.73, 36.19],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.27,
+  },
+  // Липецк: реки и озёра липецка и окрестностей (). 1572 sectors.
+  lipetsk: {
+    id: 'lipetsk',
+    country: 'ru',
+    idPrefix: 'HC',
+    get name() {
+      return tn('city.lipetskName')
+    },
+    get boundaryLabel() {
+      return tn('city.lipetskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [52.61, 39.6],
+    zoom: 14,
+    colorPreviewCenter: [52.61, 39.6],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.3,
+  },
+  // Тамбов: реки и озёра тамбова и окрестностей (). 2024 sectors.
+  tambov: {
+    id: 'tambov',
+    country: 'ru',
+    idPrefix: 'HD',
+    get name() {
+      return tn('city.tambovName')
+    },
+    get boundaryLabel() {
+      return tn('city.tambovBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [52.72, 41.45],
+    zoom: 14,
+    colorPreviewCenter: [52.72, 41.45],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.3,
+  },
+  // Пенза: реки и озёра пензы и окрестностей (). 1734 sectors.
+  penza: {
+    id: 'penza',
+    country: 'ru',
+    idPrefix: 'HE',
+    get name() {
+      return tn('city.penzaName')
+    },
+    get boundaryLabel() {
+      return tn('city.penzaBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [53.2, 45],
+    zoom: 13.98,
+    colorPreviewCenter: [53.2, 45],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.32,
+  },
+  // Саранск: реки и озёра саранска и окрестностей (). 1958 sectors.
+  saransk: {
+    id: 'saransk',
+    country: 'ru',
+    idPrefix: 'HF',
+    get name() {
+      return tn('city.saranskName')
+    },
+    get boundaryLabel() {
+      return tn('city.saranskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [54.18, 45.18],
+    zoom: 13.95,
+    colorPreviewCenter: [54.18, 45.18],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.35,
+  },
+  // Пятигорск: реки и озёра пятигорска и окрестностей (). 1799 sectors.
+  pyatigorsk: {
+    id: 'pyatigorsk',
+    country: 'ru',
+    idPrefix: 'HG',
+    get name() {
+      return tn('city.pyatigorskName')
+    },
+    get boundaryLabel() {
+      return tn('city.pyatigorskBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [44.04, 43.06],
+    zoom: 14.24,
+    colorPreviewCenter: [44.04, 43.06],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.06,
+  },
+  // Нальчик: реки и озёра нальчика и окрестностей (). 1442 sectors.
+  nalchik: {
+    id: 'nalchik',
+    country: 'ru',
+    idPrefix: 'HH',
+    get name() {
+      return tn('city.nalchikName')
+    },
+    get boundaryLabel() {
+      return tn('city.nalchikBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [43.49, 43.6],
+    zoom: 14.26,
+    colorPreviewCenter: [43.49, 43.6],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.04,
+  },
+  // Владикавказ: реки и озёра владикавказа и окрестностей (). 1549 sectors.
+  vladikavkaz: {
+    id: 'vladikavkaz',
+    country: 'ru',
+    idPrefix: 'HJ',
+    get name() {
+      return tn('city.vladikavkazName')
+    },
+    get boundaryLabel() {
+      return tn('city.vladikavkazBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [43.03, 44.68],
+    zoom: 14.27,
+    colorPreviewCenter: [43.03, 44.68],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.03,
+  },
+  // Грозный: реки и озёра грозного и окрестностей (). 1931 sectors.
+  grozny: {
+    id: 'grozny',
+    country: 'ru',
+    idPrefix: 'HL',
+    get name() {
+      return tn('city.groznyName')
+    },
+    get boundaryLabel() {
+      return tn('city.groznyBoundary')
+    },
+    timezone: 'Europe/Moscow',
+    center: [43.32, 45.69],
+    zoom: 14.26,
+    colorPreviewCenter: [43.32, 45.69],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.04,
+  },
+  // Вена: реки и озёра вены и окрестностей (). 1359 sectors.
+  vienna: {
+    id: 'vienna',
+    country: 'at',
+    idPrefix: 'HM',
+    get name() {
+      return tn('city.viennaName')
+    },
+    get boundaryLabel() {
+      return tn('city.viennaBoundary')
+    },
+    timezone: 'Europe/Vienna',
+    center: [48.21, 16.37],
+    zoom: 14.13,
+    colorPreviewCenter: [48.21, 16.37],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.17,
+  },
+  // Зальцбург: реки и озёра зальцбурга и окрестностей (). 1019 sectors.
+  salzburg: {
+    id: 'salzburg',
+    country: 'at',
+    idPrefix: 'HP',
+    get name() {
+      return tn('city.salzburgName')
+    },
+    get boundaryLabel() {
+      return tn('city.salzburgBoundary')
+    },
+    timezone: 'Europe/Vienna',
+    center: [47.8, 13.04],
+    zoom: 14.15,
+    colorPreviewCenter: [47.8, 13.04],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.15,
+  },
+  // Инсбрук: реки и озёра инсбрука и окрестностей (). 835 sectors.
+  innsbruck: {
+    id: 'innsbruck',
+    country: 'at',
+    idPrefix: 'HQ',
+    get name() {
+      return tn('city.innsbruckName')
+    },
+    get boundaryLabel() {
+      return tn('city.innsbruckBoundary')
+    },
+    timezone: 'Europe/Vienna',
+    center: [47.27, 11.39],
+    zoom: 14.16,
+    colorPreviewCenter: [47.27, 11.39],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.14,
+  },
+  // Грац: реки и озёра граца и окрестностей (). 1158 sectors.
+  graz: {
+    id: 'graz',
+    country: 'at',
+    idPrefix: 'HR',
+    get name() {
+      return tn('city.grazName')
+    },
+    get boundaryLabel() {
+      return tn('city.grazBoundary')
+    },
+    timezone: 'Europe/Vienna',
+    center: [47.07, 15.44],
+    zoom: 14.17,
+    colorPreviewCenter: [47.07, 15.44],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.13,
+  },
+  // Ленкорань: море, реки и озёра ленкорани и окрестностей (). 492 sectors.
+  lankaran: {
+    id: 'lankaran',
+    country: 'az',
+    idPrefix: 'HS',
+    get name() {
+      return tn('city.lankaranName')
+    },
+    get boundaryLabel() {
+      return tn('city.lankaranBoundary')
+    },
+    timezone: 'Asia/Baku',
+    center: [38.75, 48.85],
+    zoom: 14.36,
+    colorPreviewCenter: [38.75, 48.85],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.06,
+  },
+  // Дуррес: море, реки и озёра дурреса и окрестностей (). 628 sectors.
+  durres: {
+    id: 'durres',
+    country: 'al',
+    idPrefix: 'HT',
+    get name() {
+      return tn('city.durresName')
+    },
+    get boundaryLabel() {
+      return tn('city.durresBoundary')
+    },
+    timezone: 'Europe/Tirane',
+    center: [41.32, 19.45],
+    zoom: 14.31,
+    colorPreviewCenter: [41.32, 19.45],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.01,
+  },
+  // Тирана: реки и озёра тираны и окрестностей (). 1354 sectors.
+  tirana: {
+    id: 'tirana',
+    country: 'al',
+    idPrefix: 'HV',
+    get name() {
+      return tn('city.tiranaName')
+    },
+    get boundaryLabel() {
+      return tn('city.tiranaBoundary')
+    },
+    timezone: 'Europe/Tirane',
+    center: [41.33, 19.82],
+    zoom: 14.31,
+    colorPreviewCenter: [41.33, 19.82],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.01,
+  },
+  // Шкодер: реки и озёра шкодера и окрестностей (). 761 sectors.
+  shkoder: {
+    id: 'shkoder',
+    country: 'al',
+    idPrefix: 'HW',
+    get name() {
+      return tn('city.shkoderName')
+    },
+    get boundaryLabel() {
+      return tn('city.shkoderBoundary')
+    },
+    timezone: 'Europe/Tirane',
+    center: [42.07, 19.51],
+    zoom: 14.29,
+    colorPreviewCenter: [42.07, 19.51],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake'],
+    zoomShift: -0.01,
+  },
+  // Саранда: море, реки и озёра саранды и окрестностей (). 403 sectors.
+  sarande: {
+    id: 'sarande',
+    country: 'al',
+    idPrefix: 'HX',
+    get name() {
+      return tn('city.sarandeName')
+    },
+    get boundaryLabel() {
+      return tn('city.sarandeBoundary')
+    },
+    timezone: 'Europe/Tirane',
+    center: [39.875, 20.005],
+    zoom: 14.34,
+    colorPreviewCenter: [39.875, 20.005],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.04,
+  },
+  // Влёра: море, реки и озёра влёры и окрестностей (). 1201 sectors.
+  vlore: {
+    id: 'vlore',
+    country: 'al',
+    idPrefix: 'HY',
+    get name() {
+      return tn('city.vloreName')
+    },
+    get boundaryLabel() {
+      return tn('city.vloreBoundary')
+    },
+    timezone: 'Europe/Tirane',
+    center: [40.47, 19.49],
+    zoom: 14.33,
+    colorPreviewCenter: [40.47, 19.49],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.03,
+  },
+  // Гюмри: реки и озёра гюмри и окрестностей (). 865 sectors.
+  gyumri: {
+    id: 'gyumri',
+    country: 'am',
+    idPrefix: 'DA',
+    get name() {
+      return tn('city.gyumriName')
+    },
+    get boundaryLabel() {
+      return tn('city.gyumriBoundary')
+    },
+    timezone: 'Asia/Yerevan',
+    center: [40.79, 43.85],
+    zoom: 14.32,
+    colorPreviewCenter: [40.79, 43.85],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake'],
+    zoomShift: 0.02,
+  },
+  // Могилёв: реки и озёра могилёва и окрестностей (). 1606 sectors.
+  mogilev: {
+    id: 'mogilev',
+    country: 'by',
+    idPrefix: 'FA',
+    get name() {
+      return tn('city.mogilevName')
+    },
+    get boundaryLabel() {
+      return tn('city.mogilevBoundary')
+    },
+    timezone: 'Europe/Minsk',
+    center: [53.9, 30.33],
+    zoom: 13.96,
+    colorPreviewCenter: [53.9, 30.33],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.34,
+  },
+  // Витебск: реки и озёра витебска и окрестностей (). 2317 sectors.
+  vitebsk: {
+    id: 'vitebsk',
+    country: 'by',
+    idPrefix: 'FB',
+    get name() {
+      return tn('city.vitebskName')
+    },
+    get boundaryLabel() {
+      return tn('city.vitebskBoundary')
+    },
+    timezone: 'Europe/Minsk',
+    center: [55.19, 30.2],
+    zoom: 13.91,
+    colorPreviewCenter: [55.19, 30.2],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.39,
+  },
+  // Брюссель: реки и озёра брюсселя и окрестностей (). 1134 sectors.
+  brussels: {
+    id: 'brussels',
+    country: 'be',
+    idPrefix: 'FC',
+    get name() {
+      return tn('city.brusselsName')
+    },
+    get boundaryLabel() {
+      return tn('city.brusselsBoundary')
+    },
+    timezone: 'Europe/Brussels',
+    center: [50.85, 4.35],
+    zoom: 14.06,
+    colorPreviewCenter: [50.85, 4.35],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.24,
+  },
+  // Пловдив: реки и озёра пловдива и окрестностей (). 1288 sectors.
+  plovdiv: {
+    id: 'plovdiv',
+    country: 'bg',
+    idPrefix: 'FD',
+    get name() {
+      return tn('city.plovdivName')
+    },
+    get boundaryLabel() {
+      return tn('city.plovdivBoundary')
+    },
+    timezone: 'Europe/Sofia',
+    center: [42.14, 24.75],
+    zoom: 14.29,
+    colorPreviewCenter: [42.14, 24.75],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.01,
+  },
+  // София: реки и озёра софии и окрестностей (). 2079 sectors.
+  sofia: {
+    id: 'sofia',
+    country: 'bg',
+    idPrefix: 'FE',
+    get name() {
+      return tn('city.sofiaName')
+    },
+    get boundaryLabel() {
+      return tn('city.sofiaBoundary')
+    },
+    timezone: 'Europe/Sofia',
+    center: [42.7, 23.32],
+    zoom: 14.28,
+    colorPreviewCenter: [42.7, 23.32],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.02,
+  },
+  // Сараево: реки и озёра сараева и окрестностей (). 989 sectors.
+  sarajevo: {
+    id: 'sarajevo',
+    country: 'ba',
+    idPrefix: 'FF',
+    get name() {
+      return tn('city.sarajevoName')
+    },
+    get boundaryLabel() {
+      return tn('city.sarajevoBoundary')
+    },
+    timezone: 'Europe/Sarajevo',
+    center: [43.86, 18.41],
+    zoom: 14.25,
+    colorPreviewCenter: [43.86, 18.41],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.05,
+  },
+  // Будапешт: реки и озёра будапешта и окрестностей (). 1234 sectors.
+  budapest: {
+    id: 'budapest',
+    country: 'hu',
+    idPrefix: 'FG',
+    get name() {
+      return tn('city.budapestName')
+    },
+    get boundaryLabel() {
+      return tn('city.budapestBoundary')
+    },
+    timezone: 'Europe/Budapest',
+    center: [47.5, 19.04],
+    zoom: 14.15,
+    colorPreviewCenter: [47.5, 19.04],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.15,
+  },
+  // Дебрецен: реки и озёра дебрецена и окрестностей (). 780 sectors.
+  debrecen: {
+    id: 'debrecen',
+    country: 'hu',
+    idPrefix: 'FH',
+    get name() {
+      return tn('city.debrecenName')
+    },
+    get boundaryLabel() {
+      return tn('city.debrecenBoundary')
+    },
+    timezone: 'Europe/Budapest',
+    center: [47.53, 21.63],
+    zoom: 14.15,
+    colorPreviewCenter: [47.53, 21.63],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.15,
+  },
+  // Сегед: реки и озёра сегеда и окрестностей (). 791 sectors.
+  szeged: {
+    id: 'szeged',
+    country: 'hu',
+    idPrefix: 'FI',
+    get name() {
+      return tn('city.szegedName')
+    },
+    get boundaryLabel() {
+      return tn('city.szegedBoundary')
+    },
+    timezone: 'Europe/Budapest',
+    center: [46.25, 20.15],
+    zoom: 14.19,
+    colorPreviewCenter: [46.25, 20.15],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.11,
+  },
+  // Дананг: море, реки и озёра дананга и окрестностей (). 1551 sectors.
+  danang: {
+    id: 'danang',
+    country: 'vn',
+    idPrefix: 'FJ',
+    get name() {
+      return tn('city.danangName')
+    },
+    get boundaryLabel() {
+      return tn('city.danangBoundary')
+    },
+    timezone: 'Asia/Ho_Chi_Minh',
+    center: [16.05, 108.21],
+    zoom: 14.66,
+    colorPreviewCenter: [16.05, 108.21],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.36,
+  },
+  // Ханой: реки и озёра ханоя и окрестностей (). 3071 sectors.
+  hanoi: {
+    id: 'hanoi',
+    country: 'vn',
+    idPrefix: 'FL',
+    get name() {
+      return tn('city.hanoiName')
+    },
+    get boundaryLabel() {
+      return tn('city.hanoiBoundary')
+    },
+    timezone: 'Asia/Ho_Chi_Minh',
+    center: [21.03, 105.85],
+    zoom: 14.62,
+    colorPreviewCenter: [21.03, 105.85],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.32,
+  },
+  // Нячанг: море, реки и озёра нячанга и окрестностей (). 1332 sectors.
+  nhatrang: {
+    id: 'nhatrang',
+    country: 'vn',
+    idPrefix: 'FM',
+    get name() {
+      return tn('city.nhatrangName')
+    },
+    get boundaryLabel() {
+      return tn('city.nhatrangBoundary')
+    },
+    timezone: 'Asia/Ho_Chi_Minh',
+    center: [12.24, 109.19],
+    zoom: 14.69,
+    colorPreviewCenter: [12.24, 109.19],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.39,
+  },
+  // Хошимин: море, реки и озёра хошимина и окрестностей (). 5241 sectors.
+  hcmc: {
+    id: 'hcmc',
+    country: 'vn',
+    idPrefix: 'FN',
+    get name() {
+      return tn('city.hcmcName')
+    },
+    get boundaryLabel() {
+      return tn('city.hcmcBoundary')
+    },
+    timezone: 'Asia/Ho_Chi_Minh',
+    center: [10.78, 106.7],
+    zoom: 14.69,
+    colorPreviewCenter: [10.78, 106.7],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.39,
+  },
+  // Фукуок: море, реки и озёра фукуока и окрестностей (). 450 sectors.
+  phuquoc: {
+    id: 'phuquoc',
+    country: 'vn',
+    idPrefix: 'FO',
+    get name() {
+      return tn('city.phuquocName')
+    },
+    get boundaryLabel() {
+      return tn('city.phuquocBoundary')
+    },
+    timezone: 'Asia/Ho_Chi_Minh',
+    center: [10.22, 103.96],
+    zoom: 14.7,
+    colorPreviewCenter: [10.22, 103.96],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.4,
+  },
+  // Берлин: реки и озёра берлина и окрестностей (). 3306 sectors.
+  berlin: {
+    id: 'berlin',
+    country: 'de',
+    idPrefix: 'FP',
+    get name() {
+      return tn('city.berlinName')
+    },
+    get boundaryLabel() {
+      return tn('city.berlinBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [52.52, 13.4],
+    zoom: 14,
+    colorPreviewCenter: [52.52, 13.4],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.3,
+  },
+  // Кёльн: реки и озёра кёльна и окрестностей (). 1519 sectors.
+  cologne: {
+    id: 'cologne',
+    country: 'de',
+    idPrefix: 'FQ',
+    get name() {
+      return tn('city.cologneName')
+    },
+    get boundaryLabel() {
+      return tn('city.cologneBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [50.94, 6.96],
+    zoom: 14.05,
+    colorPreviewCenter: [50.94, 6.96],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.25,
+  },
+  // Дюссельдорф: реки и озёра дюссельдорфа и окрестностей (). 1494 sectors.
+  dusseldorf: {
+    id: 'dusseldorf',
+    country: 'de',
+    idPrefix: 'FR',
+    get name() {
+      return tn('city.dusseldorfName')
+    },
+    get boundaryLabel() {
+      return tn('city.dusseldorfBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [51.23, 6.78],
+    zoom: 14.05,
+    colorPreviewCenter: [51.23, 6.78],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.25,
+  },
+  // Франкфурт-на-Майне: реки и озёра франкфурта-на-майне и окрестностей (). 1419 sectors.
+  frankfurt: {
+    id: 'frankfurt',
+    country: 'de',
+    idPrefix: 'FS',
+    get name() {
+      return tn('city.frankfurtName')
+    },
+    get boundaryLabel() {
+      return tn('city.frankfurtBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [50.11, 8.68],
+    zoom: 14.08,
+    colorPreviewCenter: [50.11, 8.68],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.22,
+  },
+  // Штутгарт: реки и озёра штутгарта и окрестностей (). 1367 sectors.
+  stuttgart: {
+    id: 'stuttgart',
+    country: 'de',
+    idPrefix: 'FT',
+    get name() {
+      return tn('city.stuttgartName')
+    },
+    get boundaryLabel() {
+      return tn('city.stuttgartBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [48.78, 9.18],
+    zoom: 14.12,
+    colorPreviewCenter: [48.78, 9.18],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.18,
+  },
+  // Мюнхен: реки и озёра мюнхена и окрестностей (). 1707 sectors.
+  munich: {
+    id: 'munich',
+    country: 'de',
+    idPrefix: 'FU',
+    get name() {
+      return tn('city.munichName')
+    },
+    get boundaryLabel() {
+      return tn('city.munichBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [48.14, 11.58],
+    zoom: 14.14,
+    colorPreviewCenter: [48.14, 11.58],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.16,
+  },
+  // Гамбург: реки и озёра гамбурга и окрестностей (). 3307 sectors.
+  hamburg: {
+    id: 'hamburg',
+    country: 'de',
+    idPrefix: 'FV',
+    get name() {
+      return tn('city.hamburgName')
+    },
+    get boundaryLabel() {
+      return tn('city.hamburgBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [53.55, 9.99],
+    zoom: 13.97,
+    colorPreviewCenter: [53.55, 9.99],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.33,
+  },
+  // Киль: море, реки и озёра киля и окрестностей (). 1757 sectors.
+  kiel: {
+    id: 'kiel',
+    country: 'de',
+    idPrefix: 'FW',
+    get name() {
+      return tn('city.kielName')
+    },
+    get boundaryLabel() {
+      return tn('city.kielBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [54.32, 10.13],
+    zoom: 13.94,
+    colorPreviewCenter: [54.32, 10.13],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.36,
+  },
+  // Росток: море, реки и озёра ростока и окрестностей (). 1045 sectors.
+  rostock: {
+    id: 'rostock',
+    country: 'de',
+    idPrefix: 'FX',
+    get name() {
+      return tn('city.rostockName')
+    },
+    get boundaryLabel() {
+      return tn('city.rostockBoundary')
+    },
+    timezone: 'Europe/Berlin',
+    center: [54.09, 12.13],
+    zoom: 13.95,
+    colorPreviewCenter: [54.09, 12.13],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.35,
+  },
+  // Родос: море, реки и озёра родоса и окрестностей (). 191 sectors.
+  rhodes: {
+    id: 'rhodes',
+    country: 'gr',
+    idPrefix: 'FY',
+    get name() {
+      return tn('city.rhodesName')
+    },
+    get boundaryLabel() {
+      return tn('city.rhodesBoundary')
+    },
+    timezone: 'Europe/Athens',
+    center: [36.43, 28.22],
+    zoom: 14.41,
+    colorPreviewCenter: [36.43, 28.22],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea'],
+    zoomShift: 0.11,
+  },
+  // Корфу: море, реки и озёра корфу и окрестностей (). 767 sectors.
+  corfu: {
+    id: 'corfu',
+    country: 'gr',
+    idPrefix: 'DD',
+    get name() {
+      return tn('city.corfuName')
+    },
+    get boundaryLabel() {
+      return tn('city.corfuBoundary')
+    },
+    timezone: 'Europe/Athens',
+    center: [39.62, 19.92],
+    zoom: 14.34,
+    colorPreviewCenter: [39.62, 19.92],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.04,
+  },
+  // Салоники: море, реки и озёра салоник и окрестностей (). 735 sectors.
+  thessaloniki: {
+    id: 'thessaloniki',
+    country: 'gr',
+    idPrefix: 'WA',
+    get name() {
+      return tn('city.thessalonikiName')
+    },
+    get boundaryLabel() {
+      return tn('city.thessalonikiBoundary')
+    },
+    timezone: 'Europe/Athens',
+    center: [40.64, 22.94],
+    zoom: 14.32,
+    colorPreviewCenter: [40.64, 22.94],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.02,
+  },
+  // Афины: море, реки и озёра афин и окрестностей (). 737 sectors.
+  athens: {
+    id: 'athens',
+    country: 'gr',
+    idPrefix: 'WE',
+    get name() {
+      return tn('city.athensName')
+    },
+    get boundaryLabel() {
+      return tn('city.athensBoundary')
+    },
+    timezone: 'Europe/Athens',
+    center: [37.98, 23.73],
+    zoom: 14.38,
+    colorPreviewCenter: [37.98, 23.73],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.08,
+  },
+  // Патры: море, реки и озёра патр и окрестностей (). 1465 sectors.
+  patras: {
+    id: 'patras',
+    country: 'gr',
+    idPrefix: 'WF',
+    get name() {
+      return tn('city.patrasName')
+    },
+    get boundaryLabel() {
+      return tn('city.patrasBoundary')
+    },
+    timezone: 'Europe/Athens',
+    center: [38.25, 21.73],
+    zoom: 14.37,
+    colorPreviewCenter: [38.25, 21.73],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.07,
+  },
+  // Ираклион: море, реки и озёра ираклиона и окрестностей (). 675 sectors.
+  heraklion: {
+    id: 'heraklion',
+    country: 'gr',
+    idPrefix: 'WH',
+    get name() {
+      return tn('city.heraklionName')
+    },
+    get boundaryLabel() {
+      return tn('city.heraklionBoundary')
+    },
+    timezone: 'Europe/Athens',
+    center: [35.34, 25.13],
+    zoom: 14.43,
+    colorPreviewCenter: [35.34, 25.13],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.13,
+  },
+  // Копенгаген: море, реки и озёра копенгагена и окрестностей (). 882 sectors.
+  copenhagen: {
+    id: 'copenhagen',
+    country: 'dk',
+    idPrefix: 'WI',
+    get name() {
+      return tn('city.copenhagenName')
+    },
+    get boundaryLabel() {
+      return tn('city.copenhagenBoundary')
+    },
+    timezone: 'Europe/Copenhagen',
+    center: [55.68, 12.57],
+    zoom: 13.89,
+    colorPreviewCenter: [55.68, 12.57],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.41,
+  },
+  // Орхус: море, реки и озёра орхуса и окрестностей (). 2475 sectors.
+  aarhus: {
+    id: 'aarhus',
+    country: 'dk',
+    idPrefix: 'WJ',
+    get name() {
+      return tn('city.aarhusName')
+    },
+    get boundaryLabel() {
+      return tn('city.aarhusBoundary')
+    },
+    timezone: 'Europe/Copenhagen',
+    center: [56.16, 10.2],
+    zoom: 13.88,
+    colorPreviewCenter: [56.16, 10.2],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.42,
+  },
+  // Бильбао: море, реки и озёра бильбао и окрестностей (). 1496 sectors.
+  bilbao: {
+    id: 'bilbao',
+    country: 'es',
+    idPrefix: 'WN',
+    get name() {
+      return tn('city.bilbaoName')
+    },
+    get boundaryLabel() {
+      return tn('city.bilbaoBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [43.26, -2.93],
+    zoom: 14.26,
+    colorPreviewCenter: [43.26, -2.93],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.04,
+  },
+  // Барселона: море, реки и озёра барселоны и окрестностей (). 631 sectors.
+  barcelona: {
+    id: 'barcelona',
+    country: 'es',
+    idPrefix: 'WO',
+    get name() {
+      return tn('city.barcelonaName')
+    },
+    get boundaryLabel() {
+      return tn('city.barcelonaBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [41.39, 2.17],
+    zoom: 14.31,
+    colorPreviewCenter: [41.39, 2.17],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.01,
+  },
+  // Валенсия: море, реки и озёра валенсии и окрестностей (). 722 sectors.
+  valencia: {
+    id: 'valencia',
+    country: 'es',
+    idPrefix: 'WP',
+    get name() {
+      return tn('city.valenciaName')
+    },
+    get boundaryLabel() {
+      return tn('city.valenciaBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [39.47, -0.38],
+    zoom: 14.35,
+    colorPreviewCenter: [39.47, -0.38],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.05,
+  },
+  // Аликанте: море, реки и озёра аликанте и окрестностей (). 834 sectors.
+  alicante: {
+    id: 'alicante',
+    country: 'es',
+    idPrefix: 'WQ',
+    get name() {
+      return tn('city.alicanteName')
+    },
+    get boundaryLabel() {
+      return tn('city.alicanteBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [38.35, -0.48],
+    zoom: 14.37,
+    colorPreviewCenter: [38.35, -0.48],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.07,
+  },
+  // Малага: море, реки и озёра малаги и окрестностей (). 1154 sectors.
+  malaga: {
+    id: 'malaga',
+    country: 'es',
+    idPrefix: 'WR',
+    get name() {
+      return tn('city.malagaName')
+    },
+    get boundaryLabel() {
+      return tn('city.malagaBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [36.72, -4.42],
+    zoom: 14.4,
+    colorPreviewCenter: [36.72, -4.42],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.1,
+  },
+  // Севилья: реки и озёра севильи и окрестностей (). 1218 sectors.
+  seville: {
+    id: 'seville',
+    country: 'es',
+    idPrefix: 'WS',
+    get name() {
+      return tn('city.sevilleName')
+    },
+    get boundaryLabel() {
+      return tn('city.sevilleBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [37.39, -5.98],
+    zoom: 14.39,
+    colorPreviewCenter: [37.39, -5.98],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.09,
+  },
+  // Мадрид: реки и озёра мадрида и окрестностей (). 1110 sectors.
+  madrid: {
+    id: 'madrid',
+    country: 'es',
+    idPrefix: 'WT',
+    get name() {
+      return tn('city.madridName')
+    },
+    get boundaryLabel() {
+      return tn('city.madridBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [40.42, -3.7],
+    zoom: 14.33,
+    colorPreviewCenter: [40.42, -3.7],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.03,
+  },
+  // Пальма-де-Майорка: море, реки и озёра пальмы-де-майорки и окрестностей (). 596 sectors.
+  palma: {
+    id: 'palma',
+    country: 'es',
+    idPrefix: 'WU',
+    get name() {
+      return tn('city.palmaName')
+    },
+    get boundaryLabel() {
+      return tn('city.palmaBoundary')
+    },
+    timezone: 'Europe/Madrid',
+    center: [39.57, 2.65],
+    zoom: 14.34,
+    colorPreviewCenter: [39.57, 2.65],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'lake', 'pond'],
+    zoomShift: 0.04,
+  },
+  // Милан: реки и озёра милана и окрестностей (). 1526 sectors.
+  milan: {
+    id: 'milan',
+    country: 'it',
+    idPrefix: 'WV',
+    get name() {
+      return tn('city.milanName')
+    },
+    get boundaryLabel() {
+      return tn('city.milanBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [45.46, 9.19],
+    zoom: 14.21,
+    colorPreviewCenter: [45.46, 9.19],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.09,
+  },
+  // Турин: реки и озёра турина и окрестностей (). 1394 sectors.
+  turin: {
+    id: 'turin',
+    country: 'it',
+    idPrefix: 'WW',
+    get name() {
+      return tn('city.turinName')
+    },
+    get boundaryLabel() {
+      return tn('city.turinBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [45.07, 7.69],
+    zoom: 14.22,
+    colorPreviewCenter: [45.07, 7.69],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.08,
+  },
+  // Генуя: море, реки и озёра генуи и окрестностей (). 1382 sectors.
+  genoa: {
+    id: 'genoa',
+    country: 'it',
+    idPrefix: 'WX',
+    get name() {
+      return tn('city.genoaName')
+    },
+    get boundaryLabel() {
+      return tn('city.genoaBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [44.41, 8.93],
+    zoom: 14.24,
+    colorPreviewCenter: [44.41, 8.93],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.06,
+  },
+  // Флоренция: реки и озёра флоренции и окрестностей (). 916 sectors.
+  florence: {
+    id: 'florence',
+    country: 'it',
+    idPrefix: 'WY',
+    get name() {
+      return tn('city.florenceName')
+    },
+    get boundaryLabel() {
+      return tn('city.florenceBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [43.77, 11.26],
+    zoom: 14.25,
+    colorPreviewCenter: [43.77, 11.26],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.05,
+  },
+  // Венеция: море, реки и озёра венеции и окрестностей (). 3893 sectors.
+  venice: {
+    id: 'venice',
+    country: 'it',
+    idPrefix: 'DF',
+    get name() {
+      return tn('city.veniceName')
+    },
+    get boundaryLabel() {
+      return tn('city.veniceBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [45.44, 12.33],
+    zoom: 14.21,
+    colorPreviewCenter: [45.44, 12.33],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.09,
+  },
+  // Рим: море, реки и озёра рима и окрестностей (). 1465 sectors.
+  rome: {
+    id: 'rome',
+    country: 'it',
+    idPrefix: 'XA',
+    get name() {
+      return tn('city.romeName')
+    },
+    get boundaryLabel() {
+      return tn('city.romeBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [41.9, 12.5],
+    zoom: 14.29,
+    colorPreviewCenter: [41.9, 12.5],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.01,
+  },
+  // Неаполь: море, реки и озёра неаполя и окрестностей (). 1297 sectors.
+  naples: {
+    id: 'naples',
+    country: 'it',
+    idPrefix: 'XB',
+    get name() {
+      return tn('city.naplesName')
+    },
+    get boundaryLabel() {
+      return tn('city.naplesBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [40.85, 14.27],
+    zoom: 14.32,
+    colorPreviewCenter: [40.85, 14.27],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.02,
+  },
+  // Бари: море, реки и озёра бари и окрестностей (). 222 sectors.
+  bari: {
+    id: 'bari',
+    country: 'it',
+    idPrefix: 'XC',
+    get name() {
+      return tn('city.bariName')
+    },
+    get boundaryLabel() {
+      return tn('city.bariBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [41.12, 16.87],
+    zoom: 14.31,
+    colorPreviewCenter: [41.12, 16.87],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea'],
+    zoomShift: 0.01,
+  },
+  // Катания: море, реки и озёра катании и окрестностей (). 840 sectors.
+  catania: {
+    id: 'catania',
+    country: 'it',
+    idPrefix: 'XD',
+    get name() {
+      return tn('city.cataniaName')
+    },
+    get boundaryLabel() {
+      return tn('city.cataniaBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [37.5, 15.09],
+    zoom: 14.39,
+    colorPreviewCenter: [37.5, 15.09],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.09,
+  },
+  // Палермо: море, реки и озёра палермо и окрестностей (). 692 sectors.
+  palermo: {
+    id: 'palermo',
+    country: 'it',
+    idPrefix: 'XE',
+    get name() {
+      return tn('city.palermoName')
+    },
+    get boundaryLabel() {
+      return tn('city.palermoBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [38.12, 13.36],
+    zoom: 14.37,
+    colorPreviewCenter: [38.12, 13.36],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.07,
+  },
+  // Кальяри: море, реки и озёра кальяри и окрестностей (). 936 sectors.
+  cagliari: {
+    id: 'cagliari',
+    country: 'it',
+    idPrefix: 'XF',
+    get name() {
+      return tn('city.cagliariName')
+    },
+    get boundaryLabel() {
+      return tn('city.cagliariBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [39.22, 9.12],
+    zoom: 14.35,
+    colorPreviewCenter: [39.22, 9.12],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.05,
+  },
+  // Римини: море, реки и озёра римини и окрестностей (). 1767 sectors.
+  rimini: {
+    id: 'rimini',
+    country: 'it',
+    idPrefix: 'XG',
+    get name() {
+      return tn('city.riminiName')
+    },
+    get boundaryLabel() {
+      return tn('city.riminiBoundary')
+    },
+    timezone: 'Europe/Rome',
+    center: [44.06, 12.57],
+    zoom: 14.24,
+    colorPreviewCenter: [44.06, 12.57],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.06,
+  },
+  // Сиануквиль: море, реки и озёра сиануквиля и окрестностей (). 708 sectors.
+  sihanoukville: {
+    id: 'sihanoukville',
+    country: 'kh',
+    idPrefix: 'XH',
+    get name() {
+      return tn('city.sihanoukvilleName')
+    },
+    get boundaryLabel() {
+      return tn('city.sihanoukvilleBoundary')
+    },
+    timezone: 'Asia/Phnom_Penh',
+    center: [10.63, 103.52],
+    zoom: 14.7,
+    colorPreviewCenter: [10.63, 103.52],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.4,
+  },
+  // Ош: реки и озёра оша и окрестностей (). 811 sectors.
+  osh: {
+    id: 'osh',
+    country: 'kg',
+    idPrefix: 'XI',
+    get name() {
+      return tn('city.oshName')
+    },
+    get boundaryLabel() {
+      return tn('city.oshBoundary')
+    },
+    timezone: 'Asia/Bishkek',
+    center: [40.53, 72.8],
+    zoom: 14.32,
+    colorPreviewCenter: [40.53, 72.8],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake'],
+    zoomShift: 0.02,
+  },
+  // Даугавпилс: реки и озёра даугавпилса и окрестностей (). 1486 sectors.
+  daugavpils: {
+    id: 'daugavpils',
+    country: 'lv',
+    idPrefix: 'XJ',
+    get name() {
+      return tn('city.daugavpilsName')
+    },
+    get boundaryLabel() {
+      return tn('city.daugavpilsBoundary')
+    },
+    timezone: 'Europe/Riga',
+    center: [55.87, 26.54],
+    zoom: 13.89,
+    colorPreviewCenter: [55.87, 26.54],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.41,
+  },
+  // Бейрут: море, реки и озёра бейрута и окрестностей (). 427 sectors.
+  beirut: {
+    id: 'beirut',
+    country: 'lb',
+    idPrefix: 'XL',
+    get name() {
+      return tn('city.beirutName')
+    },
+    get boundaryLabel() {
+      return tn('city.beirutBoundary')
+    },
+    timezone: 'Asia/Beirut',
+    center: [33.89, 35.5],
+    zoom: 14.45,
+    colorPreviewCenter: [33.89, 35.5],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.15,
+  },
+  // Вильнюс: реки и озёра вильнюса и окрестностей (). 2384 sectors.
+  vilnius: {
+    id: 'vilnius',
+    country: 'lt',
+    idPrefix: 'XM',
+    get name() {
+      return tn('city.vilniusName')
+    },
+    get boundaryLabel() {
+      return tn('city.vilniusBoundary')
+    },
+    timezone: 'Europe/Vilnius',
+    center: [54.69, 25.28],
+    zoom: 13.93,
+    colorPreviewCenter: [54.69, 25.28],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.37,
+  },
+  // Каунас: реки и озёра каунаса и окрестностей (). 1445 sectors.
+  kaunas: {
+    id: 'kaunas',
+    country: 'lt',
+    idPrefix: 'XO',
+    get name() {
+      return tn('city.kaunasName')
+    },
+    get boundaryLabel() {
+      return tn('city.kaunasBoundary')
+    },
+    timezone: 'Europe/Vilnius',
+    center: [54.9, 23.9],
+    zoom: 13.92,
+    colorPreviewCenter: [54.9, 23.9],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.38,
+  },
+  // Люксембург: реки и озёра люксембурга и окрестностей (). 743 sectors.
+  luxembourg: {
+    id: 'luxembourg',
+    country: 'lu',
+    idPrefix: 'XP',
+    get name() {
+      return tn('city.luxembourgName')
+    },
+    get boundaryLabel() {
+      return tn('city.luxembourgBoundary')
+    },
+    timezone: 'Europe/Luxembourg',
+    center: [49.61, 6.13],
+    zoom: 14.09,
+    colorPreviewCenter: [49.61, 6.13],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.21,
+  },
+  // Куала-Лумпур: реки и озёра куала-лумпура и окрестностей (). 3597 sectors.
+  kualalumpur: {
+    id: 'kualalumpur',
+    country: 'my',
+    idPrefix: 'XQ',
+    get name() {
+      return tn('city.kualalumpurName')
+    },
+    get boundaryLabel() {
+      return tn('city.kualalumpurBoundary')
+    },
+    timezone: 'Asia/Kuala_Lumpur',
+    center: [3.14, 101.69],
+    zoom: 14.72,
+    colorPreviewCenter: [3.14, 101.69],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.42,
+  },
+  // Пенанг: море, реки и озёра пенанга и окрестностей (). 3186 sectors.
+  penang: {
+    id: 'penang',
+    country: 'my',
+    idPrefix: 'XS',
+    get name() {
+      return tn('city.penangName')
+    },
+    get boundaryLabel() {
+      return tn('city.penangBoundary')
+    },
+    timezone: 'Asia/Kuala_Lumpur',
+    center: [5.41, 100.33],
+    zoom: 14.71,
+    colorPreviewCenter: [5.41, 100.33],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.41,
+  },
+  // Лангкави: море, реки и озёра лангкави и окрестностей (). 808 sectors.
+  langkawi: {
+    id: 'langkawi',
+    country: 'my',
+    idPrefix: 'XU',
+    get name() {
+      return tn('city.langkawiName')
+    },
+    get boundaryLabel() {
+      return tn('city.langkawiBoundary')
+    },
+    timezone: 'Asia/Kuala_Lumpur',
+    center: [6.35, 99.8],
+    zoom: 14.71,
+    colorPreviewCenter: [6.35, 99.8],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.41,
+  },
+  // Амстердам: море, реки и озёра амстердама и окрестностей (). 3589 sectors.
+  amsterdam: {
+    id: 'amsterdam',
+    country: 'nl',
+    idPrefix: 'XV',
+    get name() {
+      return tn('city.amsterdamName')
+    },
+    get boundaryLabel() {
+      return tn('city.amsterdamBoundary')
+    },
+    timezone: 'Europe/Amsterdam',
+    center: [52.37, 4.9],
+    zoom: 14.01,
+    colorPreviewCenter: [52.37, 4.9],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.29,
+  },
+  // Роттердам: море, реки и озёра роттердама и окрестностей (). 3820 sectors.
+  rotterdam: {
+    id: 'rotterdam',
+    country: 'nl',
+    idPrefix: 'XW',
+    get name() {
+      return tn('city.rotterdamName')
+    },
+    get boundaryLabel() {
+      return tn('city.rotterdamBoundary')
+    },
+    timezone: 'Europe/Amsterdam',
+    center: [51.92, 4.48],
+    zoom: 14.02,
+    colorPreviewCenter: [51.92, 4.48],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.28,
+  },
+  // Осло: море, реки и озёра осло и окрестностей (). 4893 sectors.
+  oslo: {
+    id: 'oslo',
+    country: 'no',
+    idPrefix: 'XX',
+    get name() {
+      return tn('city.osloName')
+    },
+    get boundaryLabel() {
+      return tn('city.osloBoundary')
+    },
+    timezone: 'Europe/Oslo',
+    center: [59.91, 10.75],
+    zoom: 13.72,
+    colorPreviewCenter: [59.91, 10.75],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.58,
+  },
+  // Тронхейм: море, реки и озёра тронхейма и окрестностей (). 5349 sectors.
+  trondheim: {
+    id: 'trondheim',
+    country: 'no',
+    idPrefix: 'XY',
+    get name() {
+      return tn('city.trondheimName')
+    },
+    get boundaryLabel() {
+      return tn('city.trondheimBoundary')
+    },
+    timezone: 'Europe/Oslo',
+    center: [63.43, 10.4],
+    zoom: 13.56,
+    colorPreviewCenter: [63.43, 10.4],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.74,
+  },
+  // Берген: море, реки и озёра бергена и окрестностей (). 7155 sectors.
+  bergen: {
+    id: 'bergen',
+    country: 'no',
+    idPrefix: 'DH',
+    get name() {
+      return tn('city.bergenName')
+    },
+    get boundaryLabel() {
+      return tn('city.bergenBoundary')
+    },
+    timezone: 'Europe/Oslo',
+    center: [60.39, 5.32],
+    zoom: 13.7,
+    colorPreviewCenter: [60.39, 5.32],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.6,
+  },
+  // Ставангер: море, реки и озёра ставангера и окрестностей (). 6934 sectors.
+  stavanger: {
+    id: 'stavanger',
+    country: 'no',
+    idPrefix: 'ZC',
+    get name() {
+      return tn('city.stavangerName')
+    },
+    get boundaryLabel() {
+      return tn('city.stavangerBoundary')
+    },
+    timezone: 'Europe/Oslo',
+    center: [58.97, 5.73],
+    zoom: 13.76,
+    colorPreviewCenter: [58.97, 5.73],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.54,
+  },
+  // Будё: море, реки и озёра будё и окрестностей (). 2931 sectors.
+  bodo: {
+    id: 'bodo',
+    country: 'no',
+    idPrefix: 'ZD',
+    get name() {
+      return tn('city.bodoName')
+    },
+    get boundaryLabel() {
+      return tn('city.bodoBoundary')
+    },
+    timezone: 'Europe/Oslo',
+    center: [67.28, 14.4],
+    zoom: 13.35,
+    colorPreviewCenter: [67.28, 14.4],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.95,
+  },
+  // Тромсё: море, реки и озёра тромсё и окрестностей (). 3293 sectors.
+  tromso: {
+    id: 'tromso',
+    country: 'no',
+    idPrefix: 'ZE',
+    get name() {
+      return tn('city.tromsoName')
+    },
+    get boundaryLabel() {
+      return tn('city.tromsoBoundary')
+    },
+    timezone: 'Europe/Oslo',
+    center: [69.65, 18.96],
+    zoom: 13.2,
+    colorPreviewCenter: [69.65, 18.96],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -1.1,
+  },
+  // Варшава: реки и озёра варшавы и окрестностей (). 2024 sectors.
+  warsaw: {
+    id: 'warsaw',
+    country: 'pl',
+    idPrefix: 'ZF',
+    get name() {
+      return tn('city.warsawName')
+    },
+    get boundaryLabel() {
+      return tn('city.warsawBoundary')
+    },
+    timezone: 'Europe/Warsaw',
+    center: [52.23, 21.01],
+    zoom: 14.01,
+    colorPreviewCenter: [52.23, 21.01],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.29,
+  },
+  // Краков: реки и озёра кракова и окрестностей (). 1926 sectors.
+  krakow: {
+    id: 'krakow',
+    country: 'pl',
+    idPrefix: 'ZG',
+    get name() {
+      return tn('city.krakowName')
+    },
+    get boundaryLabel() {
+      return tn('city.krakowBoundary')
+    },
+    timezone: 'Europe/Warsaw',
+    center: [50.06, 19.94],
+    zoom: 14.08,
+    colorPreviewCenter: [50.06, 19.94],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.22,
+  },
+  // Гданьск: море, реки и озёра гданьска и окрестностей (). 2327 sectors.
+  gdansk: {
+    id: 'gdansk',
+    country: 'pl',
+    idPrefix: 'ZH',
+    get name() {
+      return tn('city.gdanskName')
+    },
+    get boundaryLabel() {
+      return tn('city.gdanskBoundary')
+    },
+    timezone: 'Europe/Warsaw',
+    center: [54.35, 18.65],
+    zoom: 13.94,
+    colorPreviewCenter: [54.35, 18.65],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.36,
+  },
+  // Щецин: море, реки и озёра щецина и окрестностей (). 2205 sectors.
+  szczecin: {
+    id: 'szczecin',
+    country: 'pl',
+    idPrefix: 'ZJ',
+    get name() {
+      return tn('city.szczecinName')
+    },
+    get boundaryLabel() {
+      return tn('city.szczecinBoundary')
+    },
+    timezone: 'Europe/Warsaw',
+    center: [53.43, 14.55],
+    zoom: 13.97,
+    colorPreviewCenter: [53.43, 14.55],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.33,
+  },
+  // Фару: море, реки и озёра фару и окрестностей (). 571 sectors.
+  faro: {
+    id: 'faro',
+    country: 'pt',
+    idPrefix: 'ZK',
+    get name() {
+      return tn('city.faroName')
+    },
+    get boundaryLabel() {
+      return tn('city.faroBoundary')
+    },
+    timezone: 'Europe/Lisbon',
+    center: [37.02, -7.93],
+    zoom: 14.4,
+    colorPreviewCenter: [37.02, -7.93],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.1,
+  },
+  // Лиссабон: море, реки и озёра лиссабона и окрестностей (). 1358 sectors.
+  lisbon: {
+    id: 'lisbon',
+    country: 'pt',
+    idPrefix: 'ZN',
+    get name() {
+      return tn('city.lisbonName')
+    },
+    get boundaryLabel() {
+      return tn('city.lisbonBoundary')
+    },
+    timezone: 'Europe/Lisbon',
+    center: [38.72, -9.14],
+    zoom: 14.36,
+    colorPreviewCenter: [38.72, -9.14],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.06,
+  },
+  // Порту: море, реки и озёра порту и окрестностей (). 1166 sectors.
+  porto: {
+    id: 'porto',
+    country: 'pt',
+    idPrefix: 'ZO',
+    get name() {
+      return tn('city.portoName')
+    },
+    get boundaryLabel() {
+      return tn('city.portoBoundary')
+    },
+    timezone: 'Europe/Lisbon',
+    center: [41.15, -8.61],
+    zoom: 14.31,
+    colorPreviewCenter: [41.15, -8.61],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.01,
+  },
+  // Констанца: море, реки и озёра констанцы и окрестностей (). 851 sectors.
+  constanta: {
+    id: 'constanta',
+    country: 'ro',
+    idPrefix: 'ZQ',
+    get name() {
+      return tn('city.constantaName')
+    },
+    get boundaryLabel() {
+      return tn('city.constantaBoundary')
+    },
+    timezone: 'Europe/Bucharest',
+    center: [44.18, 28.63],
+    zoom: 14.24,
+    colorPreviewCenter: [44.18, 28.63],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: -0.06,
+  },
+  // Бухарест: реки и озёра бухареста и окрестностей (). 2397 sectors.
+  bucharest: {
+    id: 'bucharest',
+    country: 'ro',
+    idPrefix: 'ZR',
+    get name() {
+      return tn('city.bucharestName')
+    },
+    get boundaryLabel() {
+      return tn('city.bucharestBoundary')
+    },
+    timezone: 'Europe/Bucharest',
+    center: [44.43, 26.1],
+    zoom: 14.23,
+    colorPreviewCenter: [44.43, 26.1],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.07,
+  },
+  // Тимишоара: реки и озёра тимишоары и окрестностей (). 997 sectors.
+  timisoara: {
+    id: 'timisoara',
+    country: 'ro',
+    idPrefix: 'ZS',
+    get name() {
+      return tn('city.timisoaraName')
+    },
+    get boundaryLabel() {
+      return tn('city.timisoaraBoundary')
+    },
+    timezone: 'Europe/Bucharest',
+    center: [45.75, 21.23],
+    zoom: 14.2,
+    colorPreviewCenter: [45.75, 21.23],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.1,
+  },
+  // Сингапур: море, реки и озёра сингапура и окрестностей (). 2513 sectors.
+  singapore: {
+    id: 'singapore',
+    country: 'sg',
+    idPrefix: 'ZT',
+    get name() {
+      return tn('city.singaporeName')
+    },
+    get boundaryLabel() {
+      return tn('city.singaporeBoundary')
+    },
+    timezone: 'Asia/Singapore',
+    center: [1.35, 103.82],
+    zoom: 14.72,
+    colorPreviewCenter: [1.35, 103.82],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.42,
+  },
+  // Братислава: реки и озёра братиславы и окрестностей (). 1583 sectors.
+  bratislava: {
+    id: 'bratislava',
+    country: 'sk',
+    idPrefix: 'ZU',
+    get name() {
+      return tn('city.bratislavaName')
+    },
+    get boundaryLabel() {
+      return tn('city.bratislavaBoundary')
+    },
+    timezone: 'Europe/Bratislava',
+    center: [48.15, 17.11],
+    zoom: 14.14,
+    colorPreviewCenter: [48.15, 17.11],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.16,
+  },
+  // Кошице: реки и озёра кошице и окрестностей (). 983 sectors.
+  kosice: {
+    id: 'kosice',
+    country: 'sk',
+    idPrefix: 'ZV',
+    get name() {
+      return tn('city.kosiceName')
+    },
+    get boundaryLabel() {
+      return tn('city.kosiceBoundary')
+    },
+    timezone: 'Europe/Bratislava',
+    center: [48.72, 21.26],
+    zoom: 14.12,
+    colorPreviewCenter: [48.72, 21.26],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.18,
+  },
+  // Пиран: море, реки и озёра пирана и окрестностей (). 191 sectors.
+  piran: {
+    id: 'piran',
+    country: 'si',
+    idPrefix: 'ZW',
+    get name() {
+      return tn('city.piranName')
+    },
+    get boundaryLabel() {
+      return tn('city.piranBoundary')
+    },
+    timezone: 'Europe/Ljubljana',
+    center: [45.53, 13.57],
+    zoom: 14.21,
+    colorPreviewCenter: [45.53, 13.57],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'pond'],
+    zoomShift: -0.09,
+  },
+  // Любляна: реки и озёра любляны и окрестностей (). 1353 sectors.
+  ljubljana: {
+    id: 'ljubljana',
+    country: 'si',
+    idPrefix: 'ZX',
+    get name() {
+      return tn('city.ljubljanaName')
+    },
+    get boundaryLabel() {
+      return tn('city.ljubljanaBoundary')
+    },
+    timezone: 'Europe/Ljubljana',
+    center: [46.06, 14.51],
+    zoom: 14.19,
+    colorPreviewCenter: [46.06, 14.51],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.11,
+  },
+  // Паттайя: море, реки и озёра паттайи и окрестностей (). 680 sectors.
+  pattaya: {
+    id: 'pattaya',
+    country: 'th',
+    idPrefix: 'ZY',
+    get name() {
+      return tn('city.pattayaName')
+    },
+    get boundaryLabel() {
+      return tn('city.pattayaBoundary')
+    },
+    timezone: 'Asia/Bangkok',
+    center: [12.93, 100.88],
+    zoom: 14.68,
+    colorPreviewCenter: [12.93, 100.88],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.38,
+  },
+  // Бангкок: море, реки и озёра бангкока и окрестностей (). 3677 sectors.
+  bangkok: {
+    id: 'bangkok',
+    country: 'th',
+    idPrefix: 'DJ',
+    get name() {
+      return tn('city.bangkokName')
+    },
+    get boundaryLabel() {
+      return tn('city.bangkokBoundary')
+    },
+    timezone: 'Asia/Bangkok',
+    center: [13.75, 100.5],
+    zoom: 14.68,
+    colorPreviewCenter: [13.75, 100.5],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.38,
+  },
+  // Самуи: море, реки и озёра самуи и окрестностей (). 526 sectors.
+  samui: {
+    id: 'samui',
+    country: 'th',
+    idPrefix: 'CB',
+    get name() {
+      return tn('city.samuiName')
+    },
+    get boundaryLabel() {
+      return tn('city.samuiBoundary')
+    },
+    timezone: 'Asia/Bangkok',
+    center: [9.51, 100.01],
+    zoom: 14.7,
+    colorPreviewCenter: [9.51, 100.01],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.4,
+  },
+  // Пхукет: море, реки и озёра пхукета и окрестностей (). 786 sectors.
+  phuket: {
+    id: 'phuket',
+    country: 'th',
+    idPrefix: 'CE',
+    get name() {
+      return tn('city.phuketName')
+    },
+    get boundaryLabel() {
+      return tn('city.phuketBoundary')
+    },
+    timezone: 'Asia/Bangkok',
+    center: [7.88, 98.39],
+    zoom: 14.71,
+    colorPreviewCenter: [7.88, 98.39],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.41,
+  },
+  // Краби: море, реки и озёра краби и окрестностей (). 1160 sectors.
+  krabi: {
+    id: 'krabi',
+    country: 'th',
+    idPrefix: 'CF',
+    get name() {
+      return tn('city.krabiName')
+    },
+    get boundaryLabel() {
+      return tn('city.krabiBoundary')
+    },
+    timezone: 'Asia/Bangkok',
+    center: [8.08, 98.91],
+    zoom: 14.71,
+    colorPreviewCenter: [8.08, 98.91],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.41,
+  },
+  // Чиангмай: реки и озёра чиангмая и окрестностей (). 1116 sectors.
+  chiangmai: {
+    id: 'chiangmai',
+    country: 'th',
+    idPrefix: 'CG',
+    get name() {
+      return tn('city.chiangmaiName')
+    },
+    get boundaryLabel() {
+      return tn('city.chiangmaiBoundary')
+    },
+    timezone: 'Asia/Bangkok',
+    center: [18.79, 98.98],
+    zoom: 14.64,
+    colorPreviewCenter: [18.79, 98.98],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.34,
+  },
+  // Трабзон: море, реки и озёра трабзона и окрестностей (). 400 sectors.
+  trabzon: {
+    id: 'trabzon',
+    country: 'tr',
+    idPrefix: 'CH',
+    get name() {
+      return tn('city.trabzonName')
+    },
+    get boundaryLabel() {
+      return tn('city.trabzonBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [41, 39.72],
+    zoom: 14.31,
+    colorPreviewCenter: [41, 39.72],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.01,
+  },
+  // Самсун: море, реки и озёра самсуна и окрестностей (). 638 sectors.
+  samsun: {
+    id: 'samsun',
+    country: 'tr',
+    idPrefix: 'CI',
+    get name() {
+      return tn('city.samsunName')
+    },
+    get boundaryLabel() {
+      return tn('city.samsunBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [41.29, 36.33],
+    zoom: 14.31,
+    colorPreviewCenter: [41.29, 36.33],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.01,
+  },
+  // Синоп: море, реки и озёра синопа и окрестностей (). 629 sectors.
+  sinop: {
+    id: 'sinop',
+    country: 'tr',
+    idPrefix: 'CJ',
+    get name() {
+      return tn('city.sinopName')
+    },
+    get boundaryLabel() {
+      return tn('city.sinopBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [42.03, 35.15],
+    zoom: 14.29,
+    colorPreviewCenter: [42.03, 35.15],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: -0.01,
+  },
+  // Бурса: реки и озёра бурсы и окрестностей (). 633 sectors.
+  bursa: {
+    id: 'bursa',
+    country: 'tr',
+    idPrefix: 'CK',
+    get name() {
+      return tn('city.bursaName')
+    },
+    get boundaryLabel() {
+      return tn('city.bursaBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [40.19, 29.06],
+    zoom: 14.33,
+    colorPreviewCenter: [40.19, 29.06],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.03,
+  },
+  // Измир: море, реки и озёра измира и окрестностей (). 875 sectors.
+  izmir: {
+    id: 'izmir',
+    country: 'tr',
+    idPrefix: 'CL',
+    get name() {
+      return tn('city.izmirName')
+    },
+    get boundaryLabel() {
+      return tn('city.izmirBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [38.42, 27.14],
+    zoom: 14.37,
+    colorPreviewCenter: [38.42, 27.14],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.07,
+  },
+  // Бодрум: море, реки и озёра бодрума и окрестностей (). 1183 sectors.
+  bodrum: {
+    id: 'bodrum',
+    country: 'tr',
+    idPrefix: 'CO',
+    get name() {
+      return tn('city.bodrumName')
+    },
+    get boundaryLabel() {
+      return tn('city.bodrumBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [37.03, 27.43],
+    zoom: 14.4,
+    colorPreviewCenter: [37.03, 27.43],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.1,
+  },
+  // Фетхие: море, реки и озёра фетхие и окрестностей (). 1197 sectors.
+  fethiye: {
+    id: 'fethiye',
+    country: 'tr',
+    idPrefix: 'CP',
+    get name() {
+      return tn('city.fethiyeName')
+    },
+    get boundaryLabel() {
+      return tn('city.fethiyeBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.62, 29.12],
+    zoom: 14.4,
+    colorPreviewCenter: [36.62, 29.12],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.1,
+  },
+  // Алания: море, реки и озёра алании и окрестностей (). 471 sectors.
+  alanya: {
+    id: 'alanya',
+    country: 'tr',
+    idPrefix: 'CQ',
+    get name() {
+      return tn('city.alanyaName')
+    },
+    get boundaryLabel() {
+      return tn('city.alanyaBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.54, 32],
+    zoom: 14.4,
+    colorPreviewCenter: [36.54, 32],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.1,
+  },
+  // Мерсин: море, реки и озёра мерсина и окрестностей (). 539 sectors.
+  mersin: {
+    id: 'mersin',
+    country: 'tr',
+    idPrefix: 'CX',
+    get name() {
+      return tn('city.mersinName')
+    },
+    get boundaryLabel() {
+      return tn('city.mersinBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.8, 34.63],
+    zoom: 14.4,
+    colorPreviewCenter: [36.8, 34.63],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.1,
+  },
+  // Хопа: море, реки и озёра хопы и окрестностей (). 453 sectors.
+  hopa: {
+    id: 'hopa',
+    country: 'tr',
+    idPrefix: 'LO',
+    get name() {
+      return tn('city.hopaName')
+    },
+    get boundaryLabel() {
+      return tn('city.hopaBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [41.39, 41.43],
+    zoom: 14.31,
+    colorPreviewCenter: [41.39, 41.43],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.01,
+  },
+  // Ризе: море, реки и озёра ризе и окрестностей (). 732 sectors.
+  rize: {
+    id: 'rize',
+    country: 'tr',
+    idPrefix: 'LP',
+    get name() {
+      return tn('city.rizeName')
+    },
+    get boundaryLabel() {
+      return tn('city.rizeBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [41.02, 40.52],
+    zoom: 14.31,
+    colorPreviewCenter: [41.02, 40.52],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river'],
+    zoomShift: 0.01,
+  },
+  // Орду: море, реки и озёра орду и окрестностей (). 564 sectors.
+  ordu: {
+    id: 'ordu',
+    country: 'tr',
+    idPrefix: 'LQ',
+    get name() {
+      return tn('city.orduName')
+    },
+    get boundaryLabel() {
+      return tn('city.orduBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [40.98, 37.88],
+    zoom: 14.31,
+    colorPreviewCenter: [40.98, 37.88],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.01,
+  },
+  // Кемер: море, реки и озёра кемера и окрестностей (). 84 sectors.
+  kemer: {
+    id: 'kemer',
+    country: 'tr',
+    idPrefix: 'LR',
+    get name() {
+      return tn('city.kemerName')
+    },
+    get boundaryLabel() {
+      return tn('city.kemerBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.6, 30.56],
+    zoom: 14.4,
+    colorPreviewCenter: [36.6, 30.56],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'pond'],
+    zoomShift: 0.1,
+  },
+  // Финике: море, реки и озёра финике и окрестностей (). 246 sectors.
+  finike: {
+    id: 'finike',
+    country: 'tr',
+    idPrefix: 'LU',
+    get name() {
+      return tn('city.finikeName')
+    },
+    get boundaryLabel() {
+      return tn('city.finikeBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.3, 30.15],
+    zoom: 14.41,
+    colorPreviewCenter: [36.3, 30.15],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.11,
+  },
+  // Демре: море, реки и озёра демре и окрестностей (). 205 sectors.
+  demre: {
+    id: 'demre',
+    country: 'tr',
+    idPrefix: 'LV',
+    get name() {
+      return tn('city.demreName')
+    },
+    get boundaryLabel() {
+      return tn('city.demreBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.245, 29.985],
+    zoom: 14.41,
+    colorPreviewCenter: [36.245, 29.985],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: 0.11,
+  },
+  // Каш: море, реки и озёра каша и окрестностей (). 315 sectors.
+  kas: {
+    id: 'kas',
+    country: 'tr',
+    idPrefix: 'LW',
+    get name() {
+      return tn('city.kasName')
+    },
+    get boundaryLabel() {
+      return tn('city.kasBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.2, 29.64],
+    zoom: 14.41,
+    colorPreviewCenter: [36.2, 29.64],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river'],
+    zoomShift: 0.11,
+  },
+  // Мармарис: море, реки и озёра мармариса и окрестностей (). 1303 sectors.
+  marmaris: {
+    id: 'marmaris',
+    country: 'tr',
+    idPrefix: 'LX',
+    get name() {
+      return tn('city.marmarisName')
+    },
+    get boundaryLabel() {
+      return tn('city.marmarisBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [36.855, 28.27],
+    zoom: 14.4,
+    colorPreviewCenter: [36.855, 28.27],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: 0.1,
+  },
+  // Анкара: реки и озёра анкары и окрестностей (). 501 sectors.
+  ankara: {
+    id: 'ankara',
+    country: 'tr',
+    idPrefix: 'DM',
+    get name() {
+      return tn('city.ankaraName')
+    },
+    get boundaryLabel() {
+      return tn('city.ankaraBoundary')
+    },
+    timezone: 'Europe/Istanbul',
+    center: [39.93, 32.86],
+    zoom: 14.34,
+    colorPreviewCenter: [39.93, 32.86],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.04,
+  },
+  // Бухара: реки и озёра бухары и окрестностей (). 261 sectors.
+  bukhara: {
+    id: 'bukhara',
+    country: 'uz',
+    idPrefix: 'JB',
+    get name() {
+      return tn('city.bukharaName')
+    },
+    get boundaryLabel() {
+      return tn('city.bukharaBoundary')
+    },
+    timezone: 'Asia/Tashkent',
+    center: [39.77, 64.42],
+    zoom: 14.34,
+    colorPreviewCenter: [39.77, 64.42],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: 0.04,
+  },
+  // Рованиеми: реки и озёра рованиеми и окрестностей (). 2076 sectors.
+  rovaniemi: {
+    id: 'rovaniemi',
+    country: 'fi',
+    idPrefix: 'JC',
+    get name() {
+      return tn('city.rovaniemiName')
+    },
+    get boundaryLabel() {
+      return tn('city.rovaniemiBoundary')
+    },
+    timezone: 'Europe/Helsinki',
+    center: [66.5, 25.73],
+    zoom: 13.39,
+    colorPreviewCenter: [66.5, 25.73],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.91,
+  },
+  // Оулу: море, реки и озёра оулу и окрестностей (). 1955 sectors.
+  oulu: {
+    id: 'oulu',
+    country: 'fi',
+    idPrefix: 'JD',
+    get name() {
+      return tn('city.ouluName')
+    },
+    get boundaryLabel() {
+      return tn('city.ouluBoundary')
+    },
+    timezone: 'Europe/Helsinki',
+    center: [65.01, 25.47],
+    zoom: 13.48,
+    colorPreviewCenter: [65.01, 25.47],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.82,
+  },
+  // Турку: море, реки и озёра турку и окрестностей (). 4510 sectors.
+  turku: {
+    id: 'turku',
+    country: 'fi',
+    idPrefix: 'JE',
+    get name() {
+      return tn('city.turkuName')
+    },
+    get boundaryLabel() {
+      return tn('city.turkuBoundary')
+    },
+    timezone: 'Europe/Helsinki',
+    center: [60.45, 22.27],
+    zoom: 13.7,
+    colorPreviewCenter: [60.45, 22.27],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.6,
+  },
+  // Хельсинки: море, реки и озёра хельсинки и окрестностей (). 2939 sectors.
+  helsinki: {
+    id: 'helsinki',
+    country: 'fi',
+    idPrefix: 'JF',
+    get name() {
+      return tn('city.helsinkiName')
+    },
+    get boundaryLabel() {
+      return tn('city.helsinkiBoundary')
+    },
+    timezone: 'Europe/Helsinki',
+    center: [60.17, 24.94],
+    zoom: 13.71,
+    colorPreviewCenter: [60.17, 24.94],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.59,
+  },
+  // Страсбург: реки и озёра страсбурга и окрестностей (). 2346 sectors.
+  strasbourg: {
+    id: 'strasbourg',
+    country: 'fr',
+    idPrefix: 'JG',
+    get name() {
+      return tn('city.strasbourgName')
+    },
+    get boundaryLabel() {
+      return tn('city.strasbourgBoundary')
+    },
+    timezone: 'Europe/Paris',
+    center: [48.58, 7.75],
+    zoom: 14.12,
+    colorPreviewCenter: [48.58, 7.75],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.18,
+  },
+  // Париж: реки и озёра парижа и окрестностей (). 1358 sectors.
+  paris: {
+    id: 'paris',
+    country: 'fr',
+    idPrefix: 'JH',
+    get name() {
+      return tn('city.parisName')
+    },
+    get boundaryLabel() {
+      return tn('city.parisBoundary')
+    },
+    timezone: 'Europe/Paris',
+    center: [48.86, 2.35],
+    zoom: 14.12,
+    colorPreviewCenter: [48.86, 2.35],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.18,
+  },
+  // Лион: реки и озёра лиона и окрестностей (). 1463 sectors.
+  lyon: {
+    id: 'lyon',
+    country: 'fr',
+    idPrefix: 'JI',
+    get name() {
+      return tn('city.lyonName')
+    },
+    get boundaryLabel() {
+      return tn('city.lyonBoundary')
+    },
+    timezone: 'Europe/Paris',
+    center: [45.76, 4.84],
+    zoom: 14.2,
+    colorPreviewCenter: [45.76, 4.84],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.1,
+  },
+  // Ницца: море, реки и озёра ниццы и окрестностей (). 1101 sectors.
+  nice: {
+    id: 'nice',
+    country: 'fr',
+    idPrefix: 'JJ',
+    get name() {
+      return tn('city.niceName')
+    },
+    get boundaryLabel() {
+      return tn('city.niceBoundary')
+    },
+    timezone: 'Europe/Paris',
+    center: [43.7, 7.27],
+    zoom: 14.25,
+    colorPreviewCenter: [43.7, 7.27],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: -0.05,
+  },
+  // Бордо: реки и озёра бордо и окрестностей (). 949 sectors.
+  bordeaux: {
+    id: 'bordeaux',
+    country: 'fr',
+    idPrefix: 'JL',
+    get name() {
+      return tn('city.bordeauxName')
+    },
+    get boundaryLabel() {
+      return tn('city.bordeauxBoundary')
+    },
+    timezone: 'Europe/Paris',
+    center: [44.84, -0.58],
+    zoom: 14.22,
+    colorPreviewCenter: [44.84, -0.58],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.08,
+  },
+  // Нант: реки и озёра нанта и окрестностей (). 1494 sectors.
+  nantes: {
+    id: 'nantes',
+    country: 'fr',
+    idPrefix: 'JM',
+    get name() {
+      return tn('city.nantesName')
+    },
+    get boundaryLabel() {
+      return tn('city.nantesBoundary')
+    },
+    timezone: 'Europe/Paris',
+    center: [47.22, -1.55],
+    zoom: 14.16,
+    colorPreviewCenter: [47.22, -1.55],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.14,
+  },
+  // Дубровник: море, реки и озёра дубровника и окрестностей (). 850 sectors.
+  dubrovnik: {
+    id: 'dubrovnik',
+    country: 'hr',
+    idPrefix: 'JO',
+    get name() {
+      return tn('city.dubrovnikName')
+    },
+    get boundaryLabel() {
+      return tn('city.dubrovnikBoundary')
+    },
+    timezone: 'Europe/Zagreb',
+    center: [42.65, 18.09],
+    zoom: 14.28,
+    colorPreviewCenter: [42.65, 18.09],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.02,
+  },
+  // Сплит: море, реки и озёра сплита и окрестностей (). 1213 sectors.
+  split: {
+    id: 'split',
+    country: 'hr',
+    idPrefix: 'JQ',
+    get name() {
+      return tn('city.splitName')
+    },
+    get boundaryLabel() {
+      return tn('city.splitBoundary')
+    },
+    timezone: 'Europe/Zagreb',
+    center: [43.51, 16.44],
+    zoom: 14.26,
+    colorPreviewCenter: [43.51, 16.44],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: -0.04,
+  },
+  // Задар: море, реки и озёра задара и окрестностей (). 2661 sectors.
+  zadar: {
+    id: 'zadar',
+    country: 'hr',
+    idPrefix: 'JR',
+    get name() {
+      return tn('city.zadarName')
+    },
+    get boundaryLabel() {
+      return tn('city.zadarBoundary')
+    },
+    timezone: 'Europe/Zagreb',
+    center: [44.12, 15.23],
+    zoom: 14.24,
+    colorPreviewCenter: [44.12, 15.23],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.06,
+  },
+  // Риека: море, реки и озёра риеки и окрестностей (). 849 sectors.
+  rijeka: {
+    id: 'rijeka',
+    country: 'hr',
+    idPrefix: 'JV',
+    get name() {
+      return tn('city.rijekaName')
+    },
+    get boundaryLabel() {
+      return tn('city.rijekaBoundary')
+    },
+    timezone: 'Europe/Zagreb',
+    center: [45.33, 14.44],
+    zoom: 14.21,
+    colorPreviewCenter: [45.33, 14.44],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: -0.09,
+  },
+  // Пула: море, реки и озёра пулы и окрестностей (). 559 sectors.
+  pula: {
+    id: 'pula',
+    country: 'hr',
+    idPrefix: 'JW',
+    get name() {
+      return tn('city.pulaName')
+    },
+    get boundaryLabel() {
+      return tn('city.pulaBoundary')
+    },
+    timezone: 'Europe/Zagreb',
+    center: [44.87, 13.85],
+    zoom: 14.22,
+    colorPreviewCenter: [44.87, 13.85],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.08,
+  },
+  // Загреб: реки и озёра загреба и окрестностей (). 1806 sectors.
+  zagreb: {
+    id: 'zagreb',
+    country: 'hr',
+    idPrefix: 'JX',
+    get name() {
+      return tn('city.zagrebName')
+    },
+    get boundaryLabel() {
+      return tn('city.zagrebBoundary')
+    },
+    timezone: 'Europe/Zagreb',
+    center: [45.81, 15.98],
+    zoom: 14.2,
+    colorPreviewCenter: [45.81, 15.98],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.1,
+  },
+  // Подгорица: реки и озёра подгорицы и окрестностей (). 661 sectors.
+  podgorica: {
+    id: 'podgorica',
+    country: 'me',
+    idPrefix: 'JY',
+    get name() {
+      return tn('city.podgoricaName')
+    },
+    get boundaryLabel() {
+      return tn('city.podgoricaBoundary')
+    },
+    timezone: 'Europe/Podgorica',
+    center: [42.44, 19.26],
+    zoom: 14.28,
+    colorPreviewCenter: [42.44, 19.26],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake'],
+    zoomShift: -0.02,
+  },
+  // Ульцинь: море, реки и озёра ульциня и окрестностей (). 204 sectors.
+  ulcinj: {
+    id: 'ulcinj',
+    country: 'me',
+    idPrefix: 'DN',
+    get name() {
+      return tn('city.ulcinjName')
+    },
+    get boundaryLabel() {
+      return tn('city.ulcinjBoundary')
+    },
+    timezone: 'Europe/Podgorica',
+    center: [41.93, 19.22],
+    zoom: 14.29,
+    colorPreviewCenter: [41.93, 19.22],
+    seaPoint: null,
+    theme: 'sea',
+    waterKinds: ['sea', 'river', 'lake'],
+    zoomShift: -0.01,
+  },
+  // Брно: реки и озёра брно и окрестностей (). 1010 sectors.
+  brno: {
+    id: 'brno',
+    country: 'cz',
+    idPrefix: 'LC',
+    get name() {
+      return tn('city.brnoName')
+    },
+    get boundaryLabel() {
+      return tn('city.brnoBoundary')
+    },
+    timezone: 'Europe/Prague',
+    center: [49.2, 16.61],
+    zoom: 14.11,
+    colorPreviewCenter: [49.2, 16.61],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.19,
+  },
+  // Прага: реки и озёра праги и окрестностей (). 1406 sectors.
+  prague: {
+    id: 'prague',
+    country: 'cz',
+    idPrefix: 'LE',
+    get name() {
+      return tn('city.pragueName')
+    },
+    get boundaryLabel() {
+      return tn('city.pragueBoundary')
+    },
+    timezone: 'Europe/Prague',
+    center: [50.08, 14.44],
+    zoom: 14.08,
+    colorPreviewCenter: [50.08, 14.44],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.22,
+  },
+  // Женева: реки и озёра женевы и окрестностей (). 688 sectors.
+  geneva: {
+    id: 'geneva',
+    country: 'ch',
+    idPrefix: 'LF',
+    get name() {
+      return tn('city.genevaName')
+    },
+    get boundaryLabel() {
+      return tn('city.genevaBoundary')
+    },
+    timezone: 'Europe/Zurich',
+    center: [46.2, 6.14],
+    zoom: 14.19,
+    colorPreviewCenter: [46.2, 6.14],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.11,
+  },
+  // Берн: реки и озёра берна и окрестностей (). 1374 sectors.
+  bern: {
+    id: 'bern',
+    country: 'ch',
+    idPrefix: 'LG',
+    get name() {
+      return tn('city.bernName')
+    },
+    get boundaryLabel() {
+      return tn('city.bernBoundary')
+    },
+    timezone: 'Europe/Zurich',
+    center: [46.95, 7.45],
+    zoom: 14.17,
+    colorPreviewCenter: [46.95, 7.45],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.13,
+  },
+  // Цюрих: реки и озёра цюриха и окрестностей (). 1911 sectors.
+  zurich: {
+    id: 'zurich',
+    country: 'ch',
+    idPrefix: 'LH',
+    get name() {
+      return tn('city.zurichName')
+    },
+    get boundaryLabel() {
+      return tn('city.zurichBoundary')
+    },
+    timezone: 'Europe/Zurich',
+    center: [47.37, 8.54],
+    zoom: 14.16,
+    colorPreviewCenter: [47.37, 8.54],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.14,
+  },
+  // Лугано: реки и озёра лугано и окрестностей (). 1069 sectors.
+  lugano: {
+    id: 'lugano',
+    country: 'ch',
+    idPrefix: 'LJ',
+    get name() {
+      return tn('city.luganoName')
+    },
+    get boundaryLabel() {
+      return tn('city.luganoBoundary')
+    },
+    timezone: 'Europe/Zurich',
+    center: [46, 8.95],
+    zoom: 14.19,
+    colorPreviewCenter: [46, 8.95],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.11,
+  },
+  // Стокгольм: море, реки и озёра стокгольма и окрестностей (). 4224 sectors.
+  stockholm: {
+    id: 'stockholm',
+    country: 'se',
+    idPrefix: 'LK',
+    get name() {
+      return tn('city.stockholmName')
+    },
+    get boundaryLabel() {
+      return tn('city.stockholmBoundary')
+    },
+    timezone: 'Europe/Stockholm',
+    center: [59.33, 18.07],
+    zoom: 13.75,
+    colorPreviewCenter: [59.33, 18.07],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.55,
+  },
+  // Мальмё: море, реки и озёра мальмё и окрестностей (). 869 sectors.
+  malmo: {
+    id: 'malmo',
+    country: 'se',
+    idPrefix: 'LL',
+    get name() {
+      return tn('city.malmoName')
+    },
+    get boundaryLabel() {
+      return tn('city.malmoBoundary')
+    },
+    timezone: 'Europe/Stockholm',
+    center: [55.6, 13],
+    zoom: 13.9,
+    colorPreviewCenter: [55.6, 13],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.4,
+  },
+  // Гётеборг: море, реки и озёра гётеборга и окрестностей (). 2810 sectors.
+  gothenburg: {
+    id: 'gothenburg',
+    country: 'se',
+    idPrefix: 'LM',
+    get name() {
+      return tn('city.gothenburgName')
+    },
+    get boundaryLabel() {
+      return tn('city.gothenburgBoundary')
+    },
+    timezone: 'Europe/Stockholm',
+    center: [57.71, 11.97],
+    zoom: 13.82,
+    colorPreviewCenter: [57.71, 11.97],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['sea', 'river', 'lake', 'pond'],
+    zoomShift: -0.48,
+  },
+  // Кируна: реки и озёра кируны и окрестностей (). 1739 sectors.
+  kiruna: {
+    id: 'kiruna',
+    country: 'se',
+    idPrefix: 'LN',
+    get name() {
+      return tn('city.kirunaName')
+    },
+    get boundaryLabel() {
+      return tn('city.kirunaBoundary')
+    },
+    timezone: 'Europe/Stockholm',
+    center: [67.86, 20.23],
+    zoom: 13.31,
+    colorPreviewCenter: [67.86, 20.23],
+    seaPoint: null,
+    theme: 'fresh',
+    waterKinds: ['river', 'lake', 'pond'],
+    zoomShift: -0.99,
+  },
 }
 
 // Which fish a city plays: 'moscow' predator/peaceful, 'krd' + the *_krd rows (Don, Volga), 'spb' + the Baltic *_spb
@@ -1170,16 +4990,207 @@ export const W4_FISH: Record<W4CityId, W4Fish> = {
   antalya: 'blacksea',
   larnaca: 'blacksea',
   limassol: 'blacksea',
+  tula: 'moscow',
+  kaluga: 'moscow',
+  tver: 'moscow',
+  yaroslavl: 'moscow',
+  ivanovo: 'moscow',
+  vladimir: 'moscow',
+  ryazan: 'moscow',
+  kamchatka: 'spb',
+  magadan: 'spb',
+  yakutsk: 'moscow',
+  khabarovsk: 'moscow',
+  sakhalin: 'spb',
+  murmansk: 'spb',
+  arkhangelsk: 'spb',
+  blagoveshchensk: 'moscow',
+  chita: 'moscow',
+  ulanude: 'moscow',
+  tomsk: 'moscow',
+  barnaul: 'moscow',
+  novokuznetsk: 'moscow',
+  surgut: 'moscow',
+  nizhnevartovsk: 'moscow',
+  khmansiysk: 'moscow',
+  salekhard: 'moscow',
+  orenburg: 'moscow',
+  chelny: 'moscow',
+  kirov: 'moscow',
+  syktyvkar: 'moscow',
+  vologda: 'moscow',
+  cherepovets: 'moscow',
+  rybinsk: 'moscow',
+  kostroma: 'moscow',
+  orel: 'moscow',
+  bryansk: 'moscow',
+  kursk: 'moscow',
+  lipetsk: 'moscow',
+  tambov: 'moscow',
+  penza: 'moscow',
+  saransk: 'moscow',
+  pyatigorsk: 'tbilisi',
+  nalchik: 'tbilisi',
+  vladikavkaz: 'tbilisi',
+  grozny: 'tbilisi',
+  vienna: 'moscow',
+  salzburg: 'moscow',
+  innsbruck: 'moscow',
+  graz: 'moscow',
+  lankaran: 'caspian',
+  durres: 'blacksea',
+  tirana: 'moscow',
+  shkoder: 'moscow',
+  sarande: 'blacksea',
+  vlore: 'blacksea',
+  gyumri: 'tbilisi',
+  mogilev: 'moscow',
+  vitebsk: 'moscow',
+  brussels: 'moscow',
+  plovdiv: 'moscow',
+  sofia: 'moscow',
+  sarajevo: 'tbilisi',
+  budapest: 'moscow',
+  debrecen: 'moscow',
+  szeged: 'moscow',
+  danang: 'blacksea',
+  hanoi: 'blacksea',
+  nhatrang: 'blacksea',
+  hcmc: 'blacksea',
+  phuquoc: 'blacksea',
+  berlin: 'moscow',
+  cologne: 'moscow',
+  dusseldorf: 'moscow',
+  frankfurt: 'moscow',
+  stuttgart: 'moscow',
+  munich: 'moscow',
+  hamburg: 'moscow',
+  kiel: 'spb',
+  rostock: 'spb',
+  rhodes: 'blacksea',
+  corfu: 'blacksea',
+  thessaloniki: 'blacksea',
+  athens: 'blacksea',
+  patras: 'blacksea',
+  heraklion: 'blacksea',
+  copenhagen: 'spb',
+  aarhus: 'spb',
+  bilbao: 'blacksea',
+  barcelona: 'blacksea',
+  valencia: 'blacksea',
+  alicante: 'blacksea',
+  malaga: 'blacksea',
+  seville: 'moscow',
+  madrid: 'moscow',
+  palma: 'blacksea',
+  milan: 'moscow',
+  turin: 'moscow',
+  genoa: 'blacksea',
+  florence: 'moscow',
+  venice: 'blacksea',
+  rome: 'blacksea',
+  naples: 'blacksea',
+  bari: 'blacksea',
+  catania: 'blacksea',
+  palermo: 'blacksea',
+  cagliari: 'blacksea',
+  rimini: 'blacksea',
+  sihanoukville: 'blacksea',
+  osh: 'tbilisi',
+  daugavpils: 'moscow',
+  beirut: 'blacksea',
+  vilnius: 'moscow',
+  kaunas: 'moscow',
+  luxembourg: 'moscow',
+  kualalumpur: 'blacksea',
+  penang: 'blacksea',
+  langkawi: 'blacksea',
+  amsterdam: 'spb',
+  rotterdam: 'spb',
+  oslo: 'spb',
+  trondheim: 'spb',
+  bergen: 'spb',
+  stavanger: 'spb',
+  bodo: 'spb',
+  tromso: 'spb',
+  warsaw: 'moscow',
+  krakow: 'moscow',
+  gdansk: 'spb',
+  szczecin: 'spb',
+  faro: 'blacksea',
+  lisbon: 'blacksea',
+  porto: 'blacksea',
+  constanta: 'blacksea',
+  bucharest: 'moscow',
+  timisoara: 'moscow',
+  singapore: 'blacksea',
+  bratislava: 'moscow',
+  kosice: 'moscow',
+  piran: 'blacksea',
+  ljubljana: 'moscow',
+  pattaya: 'blacksea',
+  bangkok: 'blacksea',
+  samui: 'blacksea',
+  phuket: 'blacksea',
+  krabi: 'blacksea',
+  chiangmai: 'blacksea',
+  trabzon: 'blacksea',
+  samsun: 'blacksea',
+  sinop: 'blacksea',
+  bursa: 'moscow',
+  izmir: 'blacksea',
+  bodrum: 'blacksea',
+  fethiye: 'blacksea',
+  alanya: 'blacksea',
+  mersin: 'blacksea',
+  hopa: 'blacksea',
+  rize: 'blacksea',
+  ordu: 'blacksea',
+  kemer: 'blacksea',
+  finike: 'blacksea',
+  demre: 'blacksea',
+  kas: 'blacksea',
+  marmaris: 'blacksea',
+  ankara: 'moscow',
+  bukhara: 'tbilisi',
+  rovaniemi: 'moscow',
+  oulu: 'spb',
+  turku: 'spb',
+  helsinki: 'spb',
+  strasbourg: 'moscow',
+  paris: 'moscow',
+  lyon: 'moscow',
+  nice: 'blacksea',
+  bordeaux: 'moscow',
+  nantes: 'moscow',
+  dubrovnik: 'blacksea',
+  split: 'blacksea',
+  zadar: 'blacksea',
+  rijeka: 'blacksea',
+  pula: 'blacksea',
+  zagreb: 'moscow',
+  podgorica: 'moscow',
+  ulcinj: 'blacksea',
+  brno: 'moscow',
+  prague: 'moscow',
+  geneva: 'moscow',
+  bern: 'moscow',
+  zurich: 'moscow',
+  lugano: 'moscow',
+  stockholm: 'spb',
+  malmo: 'spb',
+  gothenburg: 'spb',
+  kiruna: 'moscow',
 }
 
 // Names for the server's pictures and messages (they write in every language at once).
 export const W4_NAMES: Record<'ru' | 'en' | 'ka', Record<W4CityId, string>> = {
-  ru: { crimea: 'Крым', novoross: 'Новороссийск/Геленджик', rostov: 'Ростов-на-Дону', stavropol: 'Ставрополь', makhachkala: 'Махачкала', astrakhan: 'Астрахань', volgograd: 'Волгоград', saratov: 'Саратов', samara: 'Самара/Тольятти', ulyanovsk: 'Ульяновск', cheboksary: 'Чебоксары', voronezh: 'Воронеж', ufa: 'Уфа', perm: 'Пермь', ekb: 'Екатеринбург', chelyabinsk: 'Челябинск', tyumen: 'Тюмень', petrozavodsk: 'Петрозаводск', kaliningrad: 'Калининград', kutaisi: 'Кутаиси', omsk: 'Омск', novosibirsk: 'Новосибирск', krasnoyarsk: 'Красноярск', irkutsk: 'Иркутск/Байкал', ulaanbaatar: 'Улан-Батор', almaty: 'Алматы', astana: 'Астана', pavlodar: 'Павлодар', ustkam: 'Усть-Каменогорск', shymkent: 'Шымкент', aktau: 'Актау', atyrau: 'Атырау', bishkek: 'Бишкек', issykkul: 'Иссык-Куль', tashkent: 'Ташкент', samarkand: 'Самарканд', dushanbe: 'Душанбе', ashgabat: 'Ашхабад', minsk: 'Минск', gomel: 'Гомель', brest: 'Брест', chisinau: 'Кишинёв', lviv: 'Львов', dnipro: 'Днепр', kharkiv: 'Харьков', riga: 'Рига/Юрмала', klaipeda: 'Клайпеда', tallinn: 'Таллин', narva: 'Нарва', belgrade: 'Белград', budva: 'Будва/Бар', istanbul: 'Стамбул', antalya: 'Анталья', larnaca: 'Ларнака', limassol: 'Лимасол/Пафос' },
-  en: { crimea: 'Crimea', novoross: 'Novorossiysk/Gelendzhik', rostov: 'Rostov-on-Don', stavropol: 'Stavropol', makhachkala: 'Makhachkala', astrakhan: 'Astrakhan', volgograd: 'Volgograd', saratov: 'Saratov', samara: 'Samara/Tolyatti', ulyanovsk: 'Ulyanovsk', cheboksary: 'Cheboksary', voronezh: 'Voronezh', ufa: 'Ufa', perm: 'Perm', ekb: 'Yekaterinburg', chelyabinsk: 'Chelyabinsk', tyumen: 'Tyumen', petrozavodsk: 'Petrozavodsk', kaliningrad: 'Kaliningrad', kutaisi: 'Kutaisi', omsk: 'Omsk', novosibirsk: 'Novosibirsk', krasnoyarsk: 'Krasnoyarsk', irkutsk: 'Irkutsk/Baikal', ulaanbaatar: 'Ulaanbaatar', almaty: 'Almaty', astana: 'Astana', pavlodar: 'Pavlodar', ustkam: 'Oskemen', shymkent: 'Shymkent', aktau: 'Aktau', atyrau: 'Atyrau', bishkek: 'Bishkek', issykkul: 'Issyk-Kul', tashkent: 'Tashkent', samarkand: 'Samarkand', dushanbe: 'Dushanbe', ashgabat: 'Ashgabat', minsk: 'Minsk', gomel: 'Gomel', brest: 'Brest', chisinau: 'Chișinău', lviv: 'Lviv', dnipro: 'Dnipro', kharkiv: 'Kharkiv', riga: 'Riga/Jūrmala', klaipeda: 'Klaipėda', tallinn: 'Tallinn', narva: 'Narva', belgrade: 'Belgrade', budva: 'Budva/Bar', istanbul: 'Istanbul', antalya: 'Antalya', larnaca: 'Larnaca', limassol: 'Limassol/Paphos' },
-  ka: { crimea: 'ყირიმი', novoross: 'ნოვოროსიისკი/გელენჯიკი', rostov: 'როსტოვი დონზე', stavropol: 'სტავროპოლი', makhachkala: 'მახაჩკალა', astrakhan: 'ასტრახანი', volgograd: 'ვოლგოგრადი', saratov: 'სარატოვი', samara: 'სამარა/ტოლიატი', ulyanovsk: 'ულიანოვსკი', cheboksary: 'ჩებოქსარი', voronezh: 'ვორონეჟი', ufa: 'უფა', perm: 'პერმი', ekb: 'ეკატერინბურგი', chelyabinsk: 'ჩელიაბინსკი', tyumen: 'ტიუმენი', petrozavodsk: 'პეტროზავოდსკი', kaliningrad: 'კალინინგრადი', kutaisi: 'ქუთაისი', omsk: 'ომსკი', novosibirsk: 'ნოვოსიბირსკი', krasnoyarsk: 'კრასნოიარსკი', irkutsk: 'ირკუტსკი/ბაიკალი', ulaanbaatar: 'ულან-ბატორი', almaty: 'ალმათი', astana: 'ასტანა', pavlodar: 'პავლოდარი', ustkam: 'უსტ-კამენოგორსკი', shymkent: 'შიმკენტი', aktau: 'აქტაუ', atyrau: 'ატირაუ', bishkek: 'ბიშკეკი', issykkul: 'ისიკ-კული', tashkent: 'ტაშკენტი', samarkand: 'სამარყანდი', dushanbe: 'დუშანბე', ashgabat: 'აშხაბადი', minsk: 'მინსკი', gomel: 'გომელი', brest: 'ბრესტი', chisinau: 'კიშინიოვი', lviv: 'ლვოვი', dnipro: 'დნიპრო', kharkiv: 'ხარკოვი', riga: 'რიგა/იურმალა', klaipeda: 'კლაიპედა', tallinn: 'ტალინი', narva: 'ნარვა', belgrade: 'ბელგრადი', budva: 'ბუდვა/ბარი', istanbul: 'სტამბოლი', antalya: 'ანტალია', larnaca: 'ლარნაკა', limassol: 'ლიმასოლი/პაფოსი' },
+  ru: { crimea: 'Крым', novoross: 'Новороссийск/Геленджик', rostov: 'Ростов-на-Дону', stavropol: 'Ставрополь', makhachkala: 'Махачкала', astrakhan: 'Астрахань', volgograd: 'Волгоград', saratov: 'Саратов', samara: 'Самара/Тольятти', ulyanovsk: 'Ульяновск', cheboksary: 'Чебоксары', voronezh: 'Воронеж', ufa: 'Уфа', perm: 'Пермь', ekb: 'Екатеринбург', chelyabinsk: 'Челябинск', tyumen: 'Тюмень', petrozavodsk: 'Петрозаводск', kaliningrad: 'Калининград', kutaisi: 'Кутаиси', omsk: 'Омск', novosibirsk: 'Новосибирск', krasnoyarsk: 'Красноярск', irkutsk: 'Иркутск/Байкал', ulaanbaatar: 'Улан-Батор', almaty: 'Алматы', astana: 'Астана', pavlodar: 'Павлодар', ustkam: 'Усть-Каменогорск', shymkent: 'Шымкент', aktau: 'Актау', atyrau: 'Атырау', bishkek: 'Бишкек', issykkul: 'Иссык-Куль', tashkent: 'Ташкент', samarkand: 'Самарканд', dushanbe: 'Душанбе', ashgabat: 'Ашхабад', minsk: 'Минск', gomel: 'Гомель', brest: 'Брест', chisinau: 'Кишинёв', lviv: 'Львов', dnipro: 'Днепр', kharkiv: 'Харьков', riga: 'Рига/Юрмала', klaipeda: 'Клайпеда', tallinn: 'Таллин', narva: 'Нарва', belgrade: 'Белград', budva: 'Будва/Бар', istanbul: 'Стамбул', antalya: 'Анталья', larnaca: 'Ларнака', limassol: 'Лимасол/Пафос', tula: 'Тула', kaluga: 'Калуга', tver: 'Тверь', yaroslavl: 'Ярославль', ivanovo: 'Иваново', vladimir: 'Владимир', ryazan: 'Рязань', kamchatka: 'Петропавловск-Камчатский', magadan: 'Магадан', yakutsk: 'Якутск', khabarovsk: 'Хабаровск', sakhalin: 'Южно-Сахалинск', murmansk: 'Мурманск', arkhangelsk: 'Архангельск', blagoveshchensk: 'Благовещенск', chita: 'Чита', ulanude: 'Улан-Удэ', tomsk: 'Томск', barnaul: 'Барнаул', novokuznetsk: 'Новокузнецк', surgut: 'Сургут', nizhnevartovsk: 'Нижневартовск', khmansiysk: 'Ханты-Мансийск', salekhard: 'Салехард', orenburg: 'Оренбург', chelny: 'Набережные Челны', kirov: 'Киров', syktyvkar: 'Сыктывкар', vologda: 'Вологда', cherepovets: 'Череповец', rybinsk: 'Рыбинск', kostroma: 'Кострома', orel: 'Орёл', bryansk: 'Брянск', kursk: 'Курск', lipetsk: 'Липецк', tambov: 'Тамбов', penza: 'Пенза', saransk: 'Саранск', pyatigorsk: 'Пятигорск', nalchik: 'Нальчик', vladikavkaz: 'Владикавказ', grozny: 'Грозный', vienna: 'Вена', salzburg: 'Зальцбург', innsbruck: 'Инсбрук', graz: 'Грац', lankaran: 'Ленкорань', durres: 'Дуррес', tirana: 'Тирана', shkoder: 'Шкодер', sarande: 'Саранда', vlore: 'Влёра', gyumri: 'Гюмри', mogilev: 'Могилёв', vitebsk: 'Витебск', brussels: 'Брюссель', plovdiv: 'Пловдив', sofia: 'София', sarajevo: 'Сараево', budapest: 'Будапешт', debrecen: 'Дебрецен', szeged: 'Сегед', danang: 'Дананг', hanoi: 'Ханой', nhatrang: 'Нячанг', hcmc: 'Хошимин', phuquoc: 'Фукуок', berlin: 'Берлин', cologne: 'Кёльн', dusseldorf: 'Дюссельдорф', frankfurt: 'Франкфурт-на-Майне', stuttgart: 'Штутгарт', munich: 'Мюнхен', hamburg: 'Гамбург', kiel: 'Киль', rostock: 'Росток', rhodes: 'Родос', corfu: 'Корфу', thessaloniki: 'Салоники', athens: 'Афины', patras: 'Патры', heraklion: 'Ираклион', copenhagen: 'Копенгаген', aarhus: 'Орхус', bilbao: 'Бильбао', barcelona: 'Барселона', valencia: 'Валенсия', alicante: 'Аликанте', malaga: 'Малага', seville: 'Севилья', madrid: 'Мадрид', palma: 'Пальма-де-Майорка', milan: 'Милан', turin: 'Турин', genoa: 'Генуя', florence: 'Флоренция', venice: 'Венеция', rome: 'Рим', naples: 'Неаполь', bari: 'Бари', catania: 'Катания', palermo: 'Палермо', cagliari: 'Кальяри', rimini: 'Римини', sihanoukville: 'Сиануквиль', osh: 'Ош', daugavpils: 'Даугавпилс', beirut: 'Бейрут', vilnius: 'Вильнюс', kaunas: 'Каунас', luxembourg: 'Люксембург', kualalumpur: 'Куала-Лумпур', penang: 'Пенанг', langkawi: 'Лангкави', amsterdam: 'Амстердам', rotterdam: 'Роттердам', oslo: 'Осло', trondheim: 'Тронхейм', bergen: 'Берген', stavanger: 'Ставангер', bodo: 'Будё', tromso: 'Тромсё', warsaw: 'Варшава', krakow: 'Краков', gdansk: 'Гданьск', szczecin: 'Щецин', faro: 'Фару', lisbon: 'Лиссабон', porto: 'Порту', constanta: 'Констанца', bucharest: 'Бухарест', timisoara: 'Тимишоара', singapore: 'Сингапур', bratislava: 'Братислава', kosice: 'Кошице', piran: 'Пиран', ljubljana: 'Любляна', pattaya: 'Паттайя', bangkok: 'Бангкок', samui: 'Самуи', phuket: 'Пхукет', krabi: 'Краби', chiangmai: 'Чиангмай', trabzon: 'Трабзон', samsun: 'Самсун', sinop: 'Синоп', bursa: 'Бурса', izmir: 'Измир', bodrum: 'Бодрум', fethiye: 'Фетхие', alanya: 'Алания', mersin: 'Мерсин', hopa: 'Хопа', rize: 'Ризе', ordu: 'Орду', kemer: 'Кемер', finike: 'Финике', demre: 'Демре', kas: 'Каш', marmaris: 'Мармарис', ankara: 'Анкара', bukhara: 'Бухара', rovaniemi: 'Рованиеми', oulu: 'Оулу', turku: 'Турку', helsinki: 'Хельсинки', strasbourg: 'Страсбург', paris: 'Париж', lyon: 'Лион', nice: 'Ницца', bordeaux: 'Бордо', nantes: 'Нант', dubrovnik: 'Дубровник', split: 'Сплит', zadar: 'Задар', rijeka: 'Риека', pula: 'Пула', zagreb: 'Загреб', podgorica: 'Подгорица', ulcinj: 'Ульцинь', brno: 'Брно', prague: 'Прага', geneva: 'Женева', bern: 'Берн', zurich: 'Цюрих', lugano: 'Лугано', stockholm: 'Стокгольм', malmo: 'Мальмё', gothenburg: 'Гётеборг', kiruna: 'Кируна' },
+  en: { crimea: 'Crimea', novoross: 'Novorossiysk/Gelendzhik', rostov: 'Rostov-on-Don', stavropol: 'Stavropol', makhachkala: 'Makhachkala', astrakhan: 'Astrakhan', volgograd: 'Volgograd', saratov: 'Saratov', samara: 'Samara/Tolyatti', ulyanovsk: 'Ulyanovsk', cheboksary: 'Cheboksary', voronezh: 'Voronezh', ufa: 'Ufa', perm: 'Perm', ekb: 'Yekaterinburg', chelyabinsk: 'Chelyabinsk', tyumen: 'Tyumen', petrozavodsk: 'Petrozavodsk', kaliningrad: 'Kaliningrad', kutaisi: 'Kutaisi', omsk: 'Omsk', novosibirsk: 'Novosibirsk', krasnoyarsk: 'Krasnoyarsk', irkutsk: 'Irkutsk/Baikal', ulaanbaatar: 'Ulaanbaatar', almaty: 'Almaty', astana: 'Astana', pavlodar: 'Pavlodar', ustkam: 'Oskemen', shymkent: 'Shymkent', aktau: 'Aktau', atyrau: 'Atyrau', bishkek: 'Bishkek', issykkul: 'Issyk-Kul', tashkent: 'Tashkent', samarkand: 'Samarkand', dushanbe: 'Dushanbe', ashgabat: 'Ashgabat', minsk: 'Minsk', gomel: 'Gomel', brest: 'Brest', chisinau: 'Chișinău', lviv: 'Lviv', dnipro: 'Dnipro', kharkiv: 'Kharkiv', riga: 'Riga/Jūrmala', klaipeda: 'Klaipėda', tallinn: 'Tallinn', narva: 'Narva', belgrade: 'Belgrade', budva: 'Budva/Bar', istanbul: 'Istanbul', antalya: 'Antalya', larnaca: 'Larnaca', limassol: 'Limassol/Paphos', tula: 'Tula', kaluga: 'Kaluga', tver: 'Tver', yaroslavl: 'Yaroslavl', ivanovo: 'Ivanovo', vladimir: 'Vladimir', ryazan: 'Ryazan', kamchatka: 'Petropavlovsk-Kamchatsky', magadan: 'Magadan', yakutsk: 'Yakutsk', khabarovsk: 'Khabarovsk', sakhalin: 'Yuzhno-Sakhalinsk', murmansk: 'Murmansk', arkhangelsk: 'Arkhangelsk', blagoveshchensk: 'Blagoveshchensk', chita: 'Chita', ulanude: 'Ulan-Ude', tomsk: 'Tomsk', barnaul: 'Barnaul', novokuznetsk: 'Novokuznetsk', surgut: 'Surgut', nizhnevartovsk: 'Nizhnevartovsk', khmansiysk: 'Khanty-Mansiysk', salekhard: 'Salekhard', orenburg: 'Orenburg', chelny: 'Naberezhnye Chelny', kirov: 'Kirov', syktyvkar: 'Syktyvkar', vologda: 'Vologda', cherepovets: 'Cherepovets', rybinsk: 'Rybinsk', kostroma: 'Kostroma', orel: 'Oryol', bryansk: 'Bryansk', kursk: 'Kursk', lipetsk: 'Lipetsk', tambov: 'Tambov', penza: 'Penza', saransk: 'Saransk', pyatigorsk: 'Pyatigorsk', nalchik: 'Nalchik', vladikavkaz: 'Vladikavkaz', grozny: 'Grozny', vienna: 'Vienna', salzburg: 'Salzburg', innsbruck: 'Innsbruck', graz: 'Graz', lankaran: 'Lankaran', durres: 'Durrës', tirana: 'Tirana', shkoder: 'Shkodër', sarande: 'Sarandë', vlore: 'Vlorë', gyumri: 'Gyumri', mogilev: 'Mogilev', vitebsk: 'Vitebsk', brussels: 'Brussels', plovdiv: 'Plovdiv', sofia: 'Sofia', sarajevo: 'Sarajevo', budapest: 'Budapest', debrecen: 'Debrecen', szeged: 'Szeged', danang: 'Da Nang', hanoi: 'Hanoi', nhatrang: 'Nha Trang', hcmc: 'Ho Chi Minh City', phuquoc: 'Phu Quoc', berlin: 'Berlin', cologne: 'Cologne', dusseldorf: 'Düsseldorf', frankfurt: 'Frankfurt', stuttgart: 'Stuttgart', munich: 'Munich', hamburg: 'Hamburg', kiel: 'Kiel', rostock: 'Rostock', rhodes: 'Rhodes', corfu: 'Corfu', thessaloniki: 'Thessaloniki', athens: 'Athens', patras: 'Patras', heraklion: 'Heraklion', copenhagen: 'Copenhagen', aarhus: 'Aarhus', bilbao: 'Bilbao', barcelona: 'Barcelona', valencia: 'Valencia', alicante: 'Alicante', malaga: 'Málaga', seville: 'Seville', madrid: 'Madrid', palma: 'Palma de Mallorca', milan: 'Milan', turin: 'Turin', genoa: 'Genoa', florence: 'Florence', venice: 'Venice', rome: 'Rome', naples: 'Naples', bari: 'Bari', catania: 'Catania', palermo: 'Palermo', cagliari: 'Cagliari', rimini: 'Rimini', sihanoukville: 'Sihanoukville', osh: 'Osh', daugavpils: 'Daugavpils', beirut: 'Beirut', vilnius: 'Vilnius', kaunas: 'Kaunas', luxembourg: 'Luxembourg', kualalumpur: 'Kuala Lumpur', penang: 'Penang', langkawi: 'Langkawi', amsterdam: 'Amsterdam', rotterdam: 'Rotterdam', oslo: 'Oslo', trondheim: 'Trondheim', bergen: 'Bergen', stavanger: 'Stavanger', bodo: 'Bodø', tromso: 'Tromsø', warsaw: 'Warsaw', krakow: 'Kraków', gdansk: 'Gdańsk', szczecin: 'Szczecin', faro: 'Faro', lisbon: 'Lisbon', porto: 'Porto', constanta: 'Constanța', bucharest: 'Bucharest', timisoara: 'Timișoara', singapore: 'Singapore', bratislava: 'Bratislava', kosice: 'Košice', piran: 'Piran', ljubljana: 'Ljubljana', pattaya: 'Pattaya', bangkok: 'Bangkok', samui: 'Koh Samui', phuket: 'Phuket', krabi: 'Krabi', chiangmai: 'Chiang Mai', trabzon: 'Trabzon', samsun: 'Samsun', sinop: 'Sinop', bursa: 'Bursa', izmir: 'Izmir', bodrum: 'Bodrum', fethiye: 'Fethiye', alanya: 'Alanya', mersin: 'Mersin', hopa: 'Hopa', rize: 'Rize', ordu: 'Ordu', kemer: 'Kemer', finike: 'Finike', demre: 'Demre', kas: 'Kaş', marmaris: 'Marmaris', ankara: 'Ankara', bukhara: 'Bukhara', rovaniemi: 'Rovaniemi', oulu: 'Oulu', turku: 'Turku', helsinki: 'Helsinki', strasbourg: 'Strasbourg', paris: 'Paris', lyon: 'Lyon', nice: 'Nice', bordeaux: 'Bordeaux', nantes: 'Nantes', dubrovnik: 'Dubrovnik', split: 'Split', zadar: 'Zadar', rijeka: 'Rijeka', pula: 'Pula', zagreb: 'Zagreb', podgorica: 'Podgorica', ulcinj: 'Ulcinj', brno: 'Brno', prague: 'Prague', geneva: 'Geneva', bern: 'Bern', zurich: 'Zurich', lugano: 'Lugano', stockholm: 'Stockholm', malmo: 'Malmö', gothenburg: 'Gothenburg', kiruna: 'Kiruna' },
+  ka: { crimea: 'ყირიმი', novoross: 'ნოვოროსიისკი/გელენჯიკი', rostov: 'როსტოვი დონზე', stavropol: 'სტავროპოლი', makhachkala: 'მახაჩკალა', astrakhan: 'ასტრახანი', volgograd: 'ვოლგოგრადი', saratov: 'სარატოვი', samara: 'სამარა/ტოლიატი', ulyanovsk: 'ულიანოვსკი', cheboksary: 'ჩებოქსარი', voronezh: 'ვორონეჟი', ufa: 'უფა', perm: 'პერმი', ekb: 'ეკატერინბურგი', chelyabinsk: 'ჩელიაბინსკი', tyumen: 'ტიუმენი', petrozavodsk: 'პეტროზავოდსკი', kaliningrad: 'კალინინგრადი', kutaisi: 'ქუთაისი', omsk: 'ომსკი', novosibirsk: 'ნოვოსიბირსკი', krasnoyarsk: 'კრასნოიარსკი', irkutsk: 'ირკუტსკი/ბაიკალი', ulaanbaatar: 'ულან-ბატორი', almaty: 'ალმათი', astana: 'ასტანა', pavlodar: 'პავლოდარი', ustkam: 'უსტ-კამენოგორსკი', shymkent: 'შიმკენტი', aktau: 'აქტაუ', atyrau: 'ატირაუ', bishkek: 'ბიშკეკი', issykkul: 'ისიკ-კული', tashkent: 'ტაშკენტი', samarkand: 'სამარყანდი', dushanbe: 'დუშანბე', ashgabat: 'აშხაბადი', minsk: 'მინსკი', gomel: 'გომელი', brest: 'ბრესტი', chisinau: 'კიშინიოვი', lviv: 'ლვოვი', dnipro: 'დნიპრო', kharkiv: 'ხარკოვი', riga: 'რიგა/იურმალა', klaipeda: 'კლაიპედა', tallinn: 'ტალინი', narva: 'ნარვა', belgrade: 'ბელგრადი', budva: 'ბუდვა/ბარი', istanbul: 'სტამბოლი', antalya: 'ანტალია', larnaca: 'ლარნაკა', limassol: 'ლიმასოლი/პაფოსი', tula: 'ტულა', kaluga: 'კალუგა', tver: 'ტვერი', yaroslavl: 'იაროსლავლი', ivanovo: 'ივანოვო', vladimir: 'ვლადიმირი', ryazan: 'რიაზანი', kamchatka: 'პეტროპავლოვსკ-კამჩატსკი', magadan: 'მაგადანი', yakutsk: 'იაკუტსკი', khabarovsk: 'ხაბაროვსკი', sakhalin: 'იუჟნო-სახალინსკი', murmansk: 'მურმანსკი', arkhangelsk: 'არხანგელსკი', blagoveshchensk: 'ბლაგოვეშჩენსკი', chita: 'ჩიტა', ulanude: 'ულან-უდე', tomsk: 'ტომსკი', barnaul: 'ბარნაული', novokuznetsk: 'ნოვოკუზნეცკი', surgut: 'სურგუტი', nizhnevartovsk: 'ნიჟნევარტოვსკი', khmansiysk: 'ხანტი-მანსიისკი', salekhard: 'სალეხარდი', orenburg: 'ორენბურგი', chelny: 'ნაბერეჟნიე ჩელნი', kirov: 'კიროვი', syktyvkar: 'სიქტივკარი', vologda: 'ვოლოგდა', cherepovets: 'ჩერეპოვეცი', rybinsk: 'რიბინსკი', kostroma: 'კოსტრომა', orel: 'ორიოლი', bryansk: 'ბრიანსკი', kursk: 'კურსკი', lipetsk: 'ლიპეცკი', tambov: 'ტამბოვი', penza: 'პენზა', saransk: 'სარანსკი', pyatigorsk: 'პიატიგორსკი', nalchik: 'ნალჩიკი', vladikavkaz: 'ვლადიკავკაზი', grozny: 'გროზნო', vienna: 'ვენა', salzburg: 'ზალცბურგი', innsbruck: 'ინსბრუკი', graz: 'გრაცი', lankaran: 'ლენქორანი', durres: 'დურესი', tirana: 'ტირანა', shkoder: 'შკოდერი', sarande: 'სარანდა', vlore: 'ვლორა', gyumri: 'გიუმრი', mogilev: 'მოგილიოვი', vitebsk: 'ვიტებსკი', brussels: 'ბრიუსელი', plovdiv: 'პლოვდივი', sofia: 'სოფია', sarajevo: 'სარაევო', budapest: 'ბუდაპეშტი', debrecen: 'დებრეცენი', szeged: 'სეგედი', danang: 'დანანგი', hanoi: 'ჰანოი', nhatrang: 'ნიაჩანგი', hcmc: 'ჰოშიმინი', phuquoc: 'ფუკუოკი', berlin: 'ბერლინი', cologne: 'კიოლნი', dusseldorf: 'დიუსელდორფი', frankfurt: 'ფრანკფურტი', stuttgart: 'შტუტგარტი', munich: 'მიუნხენი', hamburg: 'ჰამბურგი', kiel: 'კილი', rostock: 'როსტოკი', rhodes: 'როდოსი', corfu: 'კორფუ', thessaloniki: 'სალონიკი', athens: 'ათენი', patras: 'პატრა', heraklion: 'ჰერაკლიონი', copenhagen: 'კოპენჰაგენი', aarhus: 'ორჰუსი', bilbao: 'ბილბაო', barcelona: 'ბარსელონა', valencia: 'ვალენსია', alicante: 'ალიკანტე', malaga: 'მალაგა', seville: 'სევილია', madrid: 'მადრიდი', palma: 'პალმა-დე-მალიორკა', milan: 'მილანი', turin: 'ტურინი', genoa: 'გენუა', florence: 'ფლორენცია', venice: 'ვენეცია', rome: 'რომი', naples: 'ნეაპოლი', bari: 'ბარი', catania: 'კატანია', palermo: 'პალერმო', cagliari: 'კალიარი', rimini: 'რიმინი', sihanoukville: 'სიჰანუკვილი', osh: 'ოში', daugavpils: 'დაუგავპილსი', beirut: 'ბეირუთი', vilnius: 'ვილნიუსი', kaunas: 'კაუნასი', luxembourg: 'ლუქსემბურგი', kualalumpur: 'კუალა-ლუმპური', penang: 'პენანგი', langkawi: 'ლანგკავი', amsterdam: 'ამსტერდამი', rotterdam: 'როტერდამი', oslo: 'ოსლო', trondheim: 'ტრონჰეიმი', bergen: 'ბერგენი', stavanger: 'სტავანგერი', bodo: 'ბუდე', tromso: 'ტრომსე', warsaw: 'ვარშავა', krakow: 'კრაკოვი', gdansk: 'გდანსკი', szczecin: 'შჩეცინი', faro: 'ფარუ', lisbon: 'ლისაბონი', porto: 'პორტუ', constanta: 'კონსტანცა', bucharest: 'ბუქარესტი', timisoara: 'ტიმიშოარა', singapore: 'სინგაპური', bratislava: 'ბრატისლავა', kosice: 'კოშიცე', piran: 'პირანი', ljubljana: 'ლიუბლიანა', pattaya: 'პატაია', bangkok: 'ბანგკოკი', samui: 'სამუი', phuket: 'პხუკეტი', krabi: 'კრაბი', chiangmai: 'ჩიანგმაი', trabzon: 'ტრაპიზონი', samsun: 'სამსუნი', sinop: 'სინოპი', bursa: 'ბურსა', izmir: 'იზმირი', bodrum: 'ბოდრუმი', fethiye: 'ფეთჰიე', alanya: 'ალანია', mersin: 'მერსინი', hopa: 'ხოფა', rize: 'რიზე', ordu: 'ორდუ', kemer: 'კემერი', finike: 'ფინიკე', demre: 'დემრე', kas: 'კაში', marmaris: 'მარმარისი', ankara: 'ანკარა', bukhara: 'ბუხარა', rovaniemi: 'როვანიემი', oulu: 'ოულუ', turku: 'ტურკუ', helsinki: 'ჰელსინკი', strasbourg: 'სტრასბურგი', paris: 'პარიზი', lyon: 'ლიონი', nice: 'ნიცა', bordeaux: 'ბორდო', nantes: 'ნანტი', dubrovnik: 'დუბროვნიკი', split: 'სპლიტი', zadar: 'ზადარი', rijeka: 'რიეკა', pula: 'პულა', zagreb: 'ზაგრები', podgorica: 'პოდგორიცა', ulcinj: 'ულცინი', brno: 'ბრნო', prague: 'პრაღა', geneva: 'ჟენევა', bern: 'ბერნი', zurich: 'ციურიხი', lugano: 'ლუგანო', stockholm: 'სტოკჰოლმი', malmo: 'მალმე', gothenburg: 'გეტებორგი', kiruna: 'კირუნა' },
 }
 // «в Ростове-на-Дону» without «в» (Telegram messages).
-export const W4_IN_RU: Record<W4CityId, string> = { crimea: 'Крыму', novoross: 'Новороссийске/Геленджике', rostov: 'Ростове-на-Дону', stavropol: 'Ставрополе', makhachkala: 'Махачкале', astrakhan: 'Астрахани', volgograd: 'Волгограде', saratov: 'Саратове', samara: 'Самаре/Тольятти', ulyanovsk: 'Ульяновске', cheboksary: 'Чебоксарах', voronezh: 'Воронеже', ufa: 'Уфе', perm: 'Перми', ekb: 'Екатеринбурге', chelyabinsk: 'Челябинске', tyumen: 'Тюмени', petrozavodsk: 'Петрозаводске', kaliningrad: 'Калининграде', kutaisi: 'Кутаиси', omsk: 'Омске', novosibirsk: 'Новосибирске', krasnoyarsk: 'Красноярске', irkutsk: 'Иркутске/на Байкале', ulaanbaatar: 'Улан-Баторе', almaty: 'Алматы', astana: 'Астане', pavlodar: 'Павлодаре', ustkam: 'Усть-Каменогорске', shymkent: 'Шымкенте', aktau: 'Актау', atyrau: 'Атырау', bishkek: 'Бишкеке', issykkul: 'Иссык-Куле', tashkent: 'Ташкенте', samarkand: 'Самарканде', dushanbe: 'Душанбе', ashgabat: 'Ашхабаде', minsk: 'Минске', gomel: 'Гомеле', brest: 'Бресте', chisinau: 'Кишинёве', lviv: 'Львове', dnipro: 'Днепре', kharkiv: 'Харькове', riga: 'Риге/Юрмале', klaipeda: 'Клайпеде', tallinn: 'Таллине', narva: 'Нарве', belgrade: 'Белграде', budva: 'Будве/Баре', istanbul: 'Стамбуле', antalya: 'Анталье', larnaca: 'Ларнаке', limassol: 'Лимасоле/Пафосе' }
+export const W4_IN_RU: Record<W4CityId, string> = { crimea: 'Крыму', novoross: 'Новороссийске/Геленджике', rostov: 'Ростове-на-Дону', stavropol: 'Ставрополе', makhachkala: 'Махачкале', astrakhan: 'Астрахани', volgograd: 'Волгограде', saratov: 'Саратове', samara: 'Самаре/Тольятти', ulyanovsk: 'Ульяновске', cheboksary: 'Чебоксарах', voronezh: 'Воронеже', ufa: 'Уфе', perm: 'Перми', ekb: 'Екатеринбурге', chelyabinsk: 'Челябинске', tyumen: 'Тюмени', petrozavodsk: 'Петрозаводске', kaliningrad: 'Калининграде', kutaisi: 'Кутаиси', omsk: 'Омске', novosibirsk: 'Новосибирске', krasnoyarsk: 'Красноярске', irkutsk: 'Иркутске/на Байкале', ulaanbaatar: 'Улан-Баторе', almaty: 'Алматы', astana: 'Астане', pavlodar: 'Павлодаре', ustkam: 'Усть-Каменогорске', shymkent: 'Шымкенте', aktau: 'Актау', atyrau: 'Атырау', bishkek: 'Бишкеке', issykkul: 'Иссык-Куле', tashkent: 'Ташкенте', samarkand: 'Самарканде', dushanbe: 'Душанбе', ashgabat: 'Ашхабаде', minsk: 'Минске', gomel: 'Гомеле', brest: 'Бресте', chisinau: 'Кишинёве', lviv: 'Львове', dnipro: 'Днепре', kharkiv: 'Харькове', riga: 'Риге/Юрмале', klaipeda: 'Клайпеде', tallinn: 'Таллине', narva: 'Нарве', belgrade: 'Белграде', budva: 'Будве/Баре', istanbul: 'Стамбуле', antalya: 'Анталье', larnaca: 'Ларнаке', limassol: 'Лимасоле/Пафосе', tula: 'Туле', kaluga: 'Калуге', tver: 'Твери', yaroslavl: 'Ярославле', ivanovo: 'Иванове', vladimir: 'Владимире', ryazan: 'Рязани', kamchatka: 'Петропавловске-Камчатском', magadan: 'Магадане', yakutsk: 'Якутске', khabarovsk: 'Хабаровске', sakhalin: 'Южно-Сахалинске', murmansk: 'Мурманске', arkhangelsk: 'Архангельске', blagoveshchensk: 'Благовещенске', chita: 'Чите', ulanude: 'Улан-Удэ', tomsk: 'Томске', barnaul: 'Барнауле', novokuznetsk: 'Новокузнецке', surgut: 'Сургуте', nizhnevartovsk: 'Нижневартовске', khmansiysk: 'Ханты-Мансийске', salekhard: 'Салехарде', orenburg: 'Оренбурге', chelny: 'Набережных Челнах', kirov: 'Кирове', syktyvkar: 'Сыктывкаре', vologda: 'Вологде', cherepovets: 'Череповце', rybinsk: 'Рыбинске', kostroma: 'Костроме', orel: 'Орле', bryansk: 'Брянске', kursk: 'Курске', lipetsk: 'Липецке', tambov: 'Тамбове', penza: 'Пензе', saransk: 'Саранске', pyatigorsk: 'Пятигорске', nalchik: 'Нальчике', vladikavkaz: 'Владикавказе', grozny: 'Грозном', vienna: 'Вене', salzburg: 'Зальцбурге', innsbruck: 'Инсбруке', graz: 'Граце', lankaran: 'Ленкорани', durres: 'Дурресе', tirana: 'Тиране', shkoder: 'Шкодере', sarande: 'Саранде', vlore: 'Влёре', gyumri: 'Гюмри', mogilev: 'Могилёве', vitebsk: 'Витебске', brussels: 'Брюсселе', plovdiv: 'Пловдиве', sofia: 'Софии', sarajevo: 'Сараеве', budapest: 'Будапеште', debrecen: 'Дебрецене', szeged: 'Сегеде', danang: 'Дананге', hanoi: 'Ханое', nhatrang: 'Нячанге', hcmc: 'Хошимине', phuquoc: 'Фукуоке', berlin: 'Берлине', cologne: 'Кёльне', dusseldorf: 'Дюссельдорфе', frankfurt: 'Франкфурте-на-Майне', stuttgart: 'Штутгарте', munich: 'Мюнхене', hamburg: 'Гамбурге', kiel: 'Киле', rostock: 'Ростоке', rhodes: 'Родосе', corfu: 'Корфу', thessaloniki: 'Салониках', athens: 'Афинах', patras: 'Патрах', heraklion: 'Ираклионе', copenhagen: 'Копенгагене', aarhus: 'Орхусе', bilbao: 'Бильбао', barcelona: 'Барселоне', valencia: 'Валенсии', alicante: 'Аликанте', malaga: 'Малаге', seville: 'Севилье', madrid: 'Мадриде', palma: 'Пальме-де-Майорке', milan: 'Милане', turin: 'Турине', genoa: 'Генуе', florence: 'Флоренции', venice: 'Венеции', rome: 'Риме', naples: 'Неаполе', bari: 'Бари', catania: 'Катании', palermo: 'Палермо', cagliari: 'Кальяри', rimini: 'Римини', sihanoukville: 'Сиануквиле', osh: 'Оше', daugavpils: 'Даугавпилсе', beirut: 'Бейруте', vilnius: 'Вильнюсе', kaunas: 'Каунасе', luxembourg: 'Люксембурге', kualalumpur: 'Куала-Лумпуре', penang: 'Пенанге', langkawi: 'Лангкави', amsterdam: 'Амстердаме', rotterdam: 'Роттердаме', oslo: 'Осло', trondheim: 'Тронхейме', bergen: 'Бергене', stavanger: 'Ставангере', bodo: 'Будё', tromso: 'Тромсё', warsaw: 'Варшаве', krakow: 'Кракове', gdansk: 'Гданьске', szczecin: 'Щецине', faro: 'Фару', lisbon: 'Лиссабоне', porto: 'Порту', constanta: 'Констанце', bucharest: 'Бухаресте', timisoara: 'Тимишоаре', singapore: 'Сингапуре', bratislava: 'Братиславе', kosice: 'Кошице', piran: 'Пиране', ljubljana: 'Любляне', pattaya: 'Паттайе', bangkok: 'Бангкоке', samui: 'Самуи', phuket: 'Пхукете', krabi: 'Краби', chiangmai: 'Чиангмае', trabzon: 'Трабзоне', samsun: 'Самсуне', sinop: 'Синопе', bursa: 'Бурсе', izmir: 'Измире', bodrum: 'Бодруме', fethiye: 'Фетхие', alanya: 'Алании', mersin: 'Мерсине', hopa: 'Хопе', rize: 'Ризе', ordu: 'Орду', kemer: 'Кемере', finike: 'Финике', demre: 'Демре', kas: 'Каше', marmaris: 'Мармарисе', ankara: 'Анкаре', bukhara: 'Бухаре', rovaniemi: 'Рованиеми', oulu: 'Оулу', turku: 'Турку', helsinki: 'Хельсинки', strasbourg: 'Страсбурге', paris: 'Париже', lyon: 'Лионе', nice: 'Ницце', bordeaux: 'Бордо', nantes: 'Нанте', dubrovnik: 'Дубровнике', split: 'Сплите', zadar: 'Задаре', rijeka: 'Риеке', pula: 'Пуле', zagreb: 'Загребе', podgorica: 'Подгорице', ulcinj: 'Ульцине', brno: 'Брно', prague: 'Праге', geneva: 'Женеве', bern: 'Берне', zurich: 'Цюрихе', lugano: 'Лугано', stockholm: 'Стокгольме', malmo: 'Мальмё', gothenburg: 'Гётеборге', kiruna: 'Кируне' }
 
 // The grid's frame (= gridFrom in tools/fishing-hex, wave4/cfg/<city>.json): a sector added by hand in the app
 // lands on the city's own lattice (hexGrid.ts BBOXES).
@@ -1239,11 +5250,202 @@ export const W4_BBOX: Record<W4CityId, { s: number; w: number; n: number; e: num
   antalya: { s: 36.5, w: 30.07, n: 37.34, e: 31.1 },
   larnaca: { s: 34.66, w: 33.36, n: 35.14, e: 33.88 },
   limassol: { s: 34.46, w: 32.18, n: 34.99, e: 33.29 },
+  tula: { s: 53.74, w: 36.69, n: 54.72, e: 38.5 },
+  kaluga: { s: 54.08, w: 35.5, n: 55, e: 36.9 },
+  tver: { s: 56.51, w: 35.22, n: 57.21, e: 36.57 },
+  yaroslavl: { s: 57.25, w: 39.22, n: 58.05, e: 40.51 },
+  ivanovo: { s: 56.67, w: 40.37, n: 57.35, e: 41.63 },
+  vladimir: { s: 55.77, w: 39.68, n: 56.5, e: 41.17 },
+  ryazan: { s: 54.25, w: 39.07, n: 55.09, e: 40.37 },
+  kamchatka: { s: 52.61, w: 158.07, n: 53.4, e: 159.44 },
+  magadan: { s: 59.16, w: 149.96, n: 60.28, e: 151.71 },
+  yakutsk: { s: 61.69, w: 129.02, n: 62.37, e: 130.44 },
+  khabarovsk: { s: 48.05, w: 134.49, n: 48.88, e: 135.63 },
+  sakhalin: { s: 46.52, w: 142.04, n: 47.49, e: 143.38 },
+  murmansk: { s: 68.61, w: 32.18, n: 69.34, e: 34.05 },
+  arkhangelsk: { s: 64.12, w: 39.65, n: 65.05, e: 41.47 },
+  blagoveshchensk: { s: 49.93, w: 126.95, n: 50.85, e: 128.17 },
+  chita: { s: 51.61, w: 112.69, n: 52.45, e: 114.11 },
+  ulanude: { s: 51.44, w: 106.97, n: 52.3, e: 108.4 },
+  tomsk: { s: 56.08, w: 84.32, n: 56.97, e: 85.64 },
+  barnaul: { s: 52.82, w: 82.89, n: 53.78, e: 84.36 },
+  novokuznetsk: { s: 53.37, w: 86.4, n: 54.22, e: 87.91 },
+  surgut: { s: 60.95, w: 72.65, n: 61.66, e: 74.35 },
+  nizhnevartovsk: { s: 60.56, w: 75.78, n: 61.34, e: 77.52 },
+  khmansiysk: { s: 60.64, w: 68.37, n: 61.39, e: 69.98 },
+  salekhard: { s: 65.77, w: 65.36, n: 66.91, e: 67.59 },
+  orenburg: { s: 51.14, w: 53.62, n: 52.22, e: 56.04 },
+  chelny: { s: 55.36, w: 51.7, n: 56.06, e: 53.06 },
+  kirov: { s: 58.16, w: 48.59, n: 59.01, e: 50.34 },
+  syktyvkar: { s: 61.25, w: 49.87, n: 62.16, e: 51.83 },
+  vologda: { s: 58.89, w: 39.13, n: 59.57, e: 40.55 },
+  cherepovets: { s: 58.79, w: 37.15, n: 59.46, e: 38.58 },
+  rybinsk: { s: 57.73, w: 38.13, n: 58.4, e: 39.49 },
+  kostroma: { s: 57.43, w: 40.28, n: 58.16, e: 41.57 },
+  orel: { s: 52.62, w: 35.52, n: 53.32, e: 36.67 },
+  bryansk: { s: 52.91, w: 33.73, n: 53.65, e: 35.16 },
+  kursk: { s: 51.35, w: 35.62, n: 52.11, e: 36.74 },
+  lipetsk: { s: 52.22, w: 38.93, n: 52.99, e: 40.26 },
+  tambov: { s: 52.31, w: 40.82, n: 53.09, e: 41.98 },
+  penza: { s: 52.82, w: 44.37, n: 53.56, e: 45.69 },
+  saransk: { s: 53.72, w: 44.56, n: 54.54, e: 45.94 },
+  pyatigorsk: { s: 43.71, w: 42.55, n: 44.37, e: 43.61 },
+  nalchik: { s: 43.16, w: 43.16, n: 43.82, e: 44.07 },
+  vladikavkaz: { s: 42.47, w: 44.18, n: 43.39, e: 45.12 },
+  grozny: { s: 42.9, w: 45.06, n: 43.71, e: 46.19 },
+  vienna: { s: 47.84, w: 15.77, n: 48.6, e: 16.8 },
+  salzburg: { s: 47.48, w: 12.58, n: 48.13, e: 13.53 },
+  innsbruck: { s: 46.94, w: 10.9, n: 47.63, e: 11.86 },
+  graz: { s: 46.74, w: 14.95, n: 47.41, e: 15.94 },
+  lankaran: { s: 38.46, w: 48.44, n: 39.07, e: 49.22 },
+  durres: { s: 40.98, w: 19.03, n: 41.69, e: 19.66 },
+  tirana: { s: 40.85, w: 19.61, n: 41.78, e: 20.6 },
+  shkoder: { s: 41.76, w: 19.23, n: 42.36, e: 19.91 },
+  sarande: { s: 39.66, w: 19.62, n: 40.17, e: 20.42 },
+  vlore: { s: 39.96, w: 18.9, n: 40.9, e: 19.97 },
+  gyumri: { s: 40.45, w: 43.42, n: 41.12, e: 44.25 },
+  mogilev: { s: 53.52, w: 29.76, n: 54.25, e: 30.94 },
+  vitebsk: { s: 54.86, w: 29.6, n: 55.59, e: 30.8 },
+  brussels: { s: 50.52, w: 3.88, n: 51.19, e: 4.87 },
+  plovdiv: { s: 41.82, w: 24.29, n: 42.47, e: 25.19 },
+  sofia: { s: 42.28, w: 22.8, n: 43.14, e: 23.99 },
+  sarajevo: { s: 43.55, w: 17.87, n: 44.24, e: 18.9 },
+  budapest: { s: 47.08, w: 18.52, n: 47.89, e: 19.74 },
+  debrecen: { s: 47.15, w: 21.03, n: 47.91, e: 22.29 },
+  szeged: { s: 45.84, w: 19.58, n: 46.62, e: 20.7 },
+  danang: { s: 15.71, w: 107.86, n: 16.39, e: 108.56 },
+  hanoi: { s: 20.67, w: 105.46, n: 21.39, e: 106.24 },
+  nhatrang: { s: 11.9, w: 108.85, n: 12.58, e: 109.53 },
+  hcmc: { s: 10.41, w: 106.32, n: 11.15, e: 107.08 },
+  phuquoc: { s: 9.88, w: 103.62, n: 10.56, e: 104.3 },
+  berlin: { s: 52.06, w: 12.64, n: 52.95, e: 14.21 },
+  cologne: { s: 50.56, w: 6.37, n: 51.21, e: 7.59 },
+  dusseldorf: { s: 50.98, w: 6.25, n: 51.63, e: 7.38 },
+  frankfurt: { s: 49.74, w: 8.05, n: 50.5, e: 9.23 },
+  stuttgart: { s: 48.42, w: 8.62, n: 49.14, e: 9.73 },
+  munich: { s: 47.79, w: 10.95, n: 48.52, e: 12.13 },
+  hamburg: { s: 53.12, w: 7.64, n: 54.09, e: 10.78 },
+  kiel: { s: 53.98, w: 9.57, n: 54.71, e: 10.69 },
+  rostock: { s: 53.78, w: 11.53, n: 54.52, e: 12.76 },
+  rhodes: { s: 36.12, w: 27.85, n: 36.67, e: 28.58 },
+  corfu: { s: 39.28, w: 19.48, n: 39.83, e: 20.36 },
+  thessaloniki: { s: 40.31, w: 22.54, n: 40.93, e: 23.35 },
+  athens: { s: 37.67, w: 23.34, n: 38.31, e: 24.14 },
+  patras: { s: 37.84, w: 21.26, n: 38.62, e: 22.29 },
+  heraklion: { s: 34.87, w: 24.61, n: 35.63, e: 25.54 },
+  copenhagen: { s: 55.34, w: 11.97, n: 56.01, e: 12.96 },
+  aarhus: { s: 55.72, w: 9.46, n: 56.61, e: 10.88 },
+  bilbao: { s: 42.94, w: -3.36, n: 43.56, e: -2.5 },
+  barcelona: { s: 41.04, w: 1.69, n: 41.74, e: 2.59 },
+  valencia: { s: 39, w: -0.79, n: 39.84, e: 0.08 },
+  alicante: { s: 37.89, w: -1.01, n: 38.81, e: -0.03 },
+  malaga: { s: 36.36, w: -4.93, n: 37.17, e: -3.92 },
+  seville: { s: 37.03, w: -6.38, n: 37.73, e: -5.47 },
+  madrid: { s: 40.04, w: -4.25, n: 40.92, e: -3.16 },
+  palma: { s: 38.85, w: 2.21, n: 39.93, e: 3.33 },
+  milan: { s: 45.11, w: 8.65, n: 45.79, e: 9.67 },
+  turin: { s: 44.73, w: 7.19, n: 45.42, e: 8.16 },
+  genoa: { s: 44.1, w: 8.28, n: 44.79, e: 9.48 },
+  florence: { s: 43.45, w: 10.77, n: 44.11, e: 11.72 },
+  venice: { s: 44.96, w: 11.78, n: 45.85, e: 12.96 },
+  rome: { s: 41.38, w: 11.87, n: 42.42, e: 13.22 },
+  naples: { s: 40.26, w: 13.49, n: 41.29, e: 15.03 },
+  bari: { s: 40.74, w: 16.35, n: 41.44, e: 17.4 },
+  catania: { s: 37.08, w: 14.59, n: 37.84, e: 15.47 },
+  palermo: { s: 37.78, w: 12.89, n: 38.5, e: 13.8 },
+  cagliari: { s: 38.88, w: 8.65, n: 39.56, e: 9.54 },
+  rimini: { s: 43.46, w: 11.84, n: 44.44, e: 13.14 },
+  sihanoukville: { s: 10.28, w: 103.13, n: 10.97, e: 103.87 },
+  osh: { s: 40.12, w: 72.32, n: 40.86, e: 73.24 },
+  daugavpils: { s: 55.56, w: 25.95, n: 56.23, e: 27.12 },
+  beirut: { s: 33.59, w: 35.14, n: 34.19, e: 35.87 },
+  vilnius: { s: 54.29, w: 24.55, n: 55.11, e: 25.95 },
+  kaunas: { s: 54.55, w: 23.28, n: 55.23, e: 24.57 },
+  luxembourg: { s: 49.29, w: 5.65, n: 49.93, e: 6.63 },
+  kualalumpur: { s: 2.76, w: 101.34, n: 3.52, e: 102.03 },
+  penang: { s: 4.85, w: 99.9, n: 5.86, e: 100.83 },
+  langkawi: { s: 5.8, w: 99.36, n: 6.75, e: 100.32 },
+  amsterdam: { s: 52, w: 4.28, n: 52.71, e: 5.55 },
+  rotterdam: { s: 51.57, w: 3.5, n: 52.28, e: 5.04 },
+  oslo: { s: 59.53, w: 9.94, n: 60.41, e: 11.5 },
+  trondheim: { s: 62.89, w: 9.4, n: 63.79, e: 11.33 },
+  bergen: { s: 59.9, w: 4.6, n: 60.81, e: 6.24 },
+  stavanger: { s: 58.61, w: 4.97, n: 59.59, e: 6.66 },
+  bodo: { s: 66.94, w: 13.53, n: 67.62, e: 15.27 },
+  tromso: { s: 69.31, w: 18, n: 69.99, e: 19.92 },
+  warsaw: { s: 51.82, w: 20.41, n: 52.64, e: 21.72 },
+  krakow: { s: 49.69, w: 19.37, n: 50.4, e: 20.64 },
+  gdansk: { s: 54, w: 17.96, n: 54.86, e: 19.54 },
+  szczecin: { s: 53.05, w: 13.99, n: 53.81, e: 15.26 },
+  faro: { s: 36.69, w: -8.35, n: 37.42, e: -7.46 },
+  lisbon: { s: 38.42, w: -9.58, n: 39.07, e: -8.74 },
+  porto: { s: 40.86, w: -9.05, n: 41.46, e: -8.19 },
+  constanta: { s: 43.81, w: 28.13, n: 44.55, e: 29.09 },
+  bucharest: { s: 44.06, w: 25.58, n: 44.82, e: 26.61 },
+  timisoara: { s: 45.41, w: 20.72, n: 46.11, e: 21.69 },
+  singapore: { s: 1.01, w: 103.48, n: 1.69, e: 104.16 },
+  bratislava: { s: 47.73, w: 16.69, n: 48.54, e: 17.69 },
+  kosice: { s: 48.3, w: 20.71, n: 49.1, e: 21.77 },
+  piran: { s: 45.17, w: 12.99, n: 45.88, e: 14.08 },
+  ljubljana: { s: 45.7, w: 14.01, n: 46.42, e: 15.15 },
+  pattaya: { s: 12.58, w: 100.48, n: 13.29, e: 101.22 },
+  bangkok: { s: 13.37, w: 100.11, n: 14.13, e: 100.89 },
+  samui: { s: 9.17, w: 99.67, n: 9.85, e: 100.35 },
+  phuket: { s: 7.59, w: 98.09, n: 8.18, e: 98.69 },
+  krabi: { s: 7.74, w: 98.58, n: 8.42, e: 99.25 },
+  chiangmai: { s: 18.48, w: 98.65, n: 19.12, e: 99.32 },
+  trabzon: { s: 40.67, w: 39.29, n: 41.33, e: 40.13 },
+  samsun: { s: 40.95, w: 35.88, n: 41.63, e: 36.78 },
+  sinop: { s: 41.39, w: 34.44, n: 42.37, e: 35.58 },
+  bursa: { s: 39.83, w: 28.6, n: 40.55, e: 29.52 },
+  izmir: { s: 38.06, w: 26.68, n: 38.78, e: 27.6 },
+  bodrum: { s: 36.68, w: 26.86, n: 37.45, e: 27.98 },
+  fethiye: { s: 36.17, w: 28.64, n: 37.14, e: 29.65 },
+  alanya: { s: 36.21, w: 31.59, n: 36.87, e: 32.41 },
+  mersin: { s: 36.45, w: 34.2, n: 37.15, e: 35.06 },
+  hopa: { s: 41.04, w: 40.97, n: 41.73, e: 41.91 },
+  rize: { s: 40.55, w: 40.11, n: 41.35, e: 41.06 },
+  ordu: { s: 40.65, w: 37.45, n: 41.31, e: 38.31 },
+  kemer: { s: 36.17, w: 30.06, n: 36.79, e: 30.93 },
+  finike: { s: 35.98, w: 29.79, n: 36.83, e: 30.58 },
+  demre: { s: 35.89, w: 29.73, n: 36.68, e: 30.21 },
+  kas: { s: 35.89, w: 29.26, n: 36.51, e: 29.87 },
+  marmaris: { s: 36.61, w: 27.76, n: 37.3, e: 28.79 },
+  ankara: { s: 39.55, w: 32.36, n: 40.31, e: 33.36 },
+  bukhara: { s: 39.44, w: 64.02, n: 40.12, e: 64.88 },
+  rovaniemi: { s: 66.17, w: 24.91, n: 66.83, e: 26.55 },
+  oulu: { s: 64.67, w: 24.68, n: 65.35, e: 26.26 },
+  turku: { s: 60.06, w: 21.52, n: 61.01, e: 23.01 },
+  helsinki: { s: 59.68, w: 24.24, n: 60.57, e: 25.8 },
+  strasbourg: { s: 48.16, w: 7.12, n: 48.98, e: 8.31 },
+  paris: { s: 48.54, w: 1.81, n: 49.18, e: 2.88 },
+  lyon: { s: 45.43, w: 4.38, n: 46.08, e: 5.29 },
+  nice: { s: 43.37, w: 6.8, n: 44.04, e: 7.7 },
+  bordeaux: { s: 44.54, w: -1.02, n: 45.19, e: -0.15 },
+  nantes: { s: 46.91, w: -2.04, n: 47.57, e: -1.08 },
+  dubrovnik: { s: 42.35, w: 17.39, n: 43.05, e: 18.53 },
+  split: { s: 43.2, w: 15.93, n: 43.83, e: 17.02 },
+  zadar: { s: 43.72, w: 14.25, n: 44.71, e: 15.72 },
+  rijeka: { s: 45.03, w: 13.95, n: 45.66, e: 14.92 },
+  pula: { s: 44.55, w: 13.34, n: 45.22, e: 14.3 },
+  zagreb: { s: 45.34, w: 15.38, n: 46.24, e: 16.63 },
+  podgorica: { s: 42.19, w: 18.81, n: 42.77, e: 19.7 },
+  ulcinj: { s: 41.63, w: 18.82, n: 42.15, e: 19.56 },
+  brno: { s: 48.84, w: 16.01, n: 49.57, e: 17.15 },
+  prague: { s: 49.67, w: 13.8, n: 50.45, e: 15.13 },
+  geneva: { s: 45.85, w: 5.56, n: 46.64, e: 6.71 },
+  bern: { s: 46.64, w: 6.89, n: 47.26, e: 7.9 },
+  zurich: { s: 47.05, w: 8.04, n: 47.71, e: 9.03 },
+  lugano: { s: 45.66, w: 8.39, n: 46.42, e: 9.48 },
+  stockholm: { s: 58.95, w: 17.23, n: 59.72, e: 18.73 },
+  malmo: { s: 55.21, w: 12.55, n: 55.95, e: 13.63 },
+  gothenburg: { s: 57.37, w: 11.34, n: 58.05, e: 12.6 },
+  kiruna: { s: 67.55, w: 19.42, n: 68.17, e: 21.04 },
 }
 
-export const W4_JACKPOT: Record<W4CityId, 'frame_katran' | 'frame_som'> = { crimea: 'frame_katran', novoross: 'frame_katran', rostov: 'frame_som', stavropol: 'frame_som', makhachkala: 'frame_katran', astrakhan: 'frame_som', volgograd: 'frame_som', saratov: 'frame_som', samara: 'frame_som', ulyanovsk: 'frame_som', cheboksary: 'frame_som', voronezh: 'frame_som', ufa: 'frame_som', perm: 'frame_som', ekb: 'frame_som', chelyabinsk: 'frame_som', tyumen: 'frame_som', petrozavodsk: 'frame_som', kaliningrad: 'frame_som', kutaisi: 'frame_som', omsk: 'frame_som', novosibirsk: 'frame_som', krasnoyarsk: 'frame_som', irkutsk: 'frame_som', ulaanbaatar: 'frame_som', almaty: 'frame_som', astana: 'frame_som', pavlodar: 'frame_som', ustkam: 'frame_som', shymkent: 'frame_som', aktau: 'frame_katran', atyrau: 'frame_som', bishkek: 'frame_som', issykkul: 'frame_som', tashkent: 'frame_som', samarkand: 'frame_som', dushanbe: 'frame_som', ashgabat: 'frame_som', minsk: 'frame_som', gomel: 'frame_som', brest: 'frame_som', chisinau: 'frame_som', lviv: 'frame_som', dnipro: 'frame_som', kharkiv: 'frame_som', riga: 'frame_som', klaipeda: 'frame_som', tallinn: 'frame_som', narva: 'frame_som', belgrade: 'frame_som', budva: 'frame_katran', istanbul: 'frame_katran', antalya: 'frame_katran', larnaca: 'frame_katran', limassol: 'frame_katran' }
+export const W4_JACKPOT: Record<W4CityId, 'frame_katran' | 'frame_som'> = { crimea: 'frame_katran', novoross: 'frame_katran', rostov: 'frame_som', stavropol: 'frame_som', makhachkala: 'frame_katran', astrakhan: 'frame_som', volgograd: 'frame_som', saratov: 'frame_som', samara: 'frame_som', ulyanovsk: 'frame_som', cheboksary: 'frame_som', voronezh: 'frame_som', ufa: 'frame_som', perm: 'frame_som', ekb: 'frame_som', chelyabinsk: 'frame_som', tyumen: 'frame_som', petrozavodsk: 'frame_som', kaliningrad: 'frame_som', kutaisi: 'frame_som', omsk: 'frame_som', novosibirsk: 'frame_som', krasnoyarsk: 'frame_som', irkutsk: 'frame_som', ulaanbaatar: 'frame_som', almaty: 'frame_som', astana: 'frame_som', pavlodar: 'frame_som', ustkam: 'frame_som', shymkent: 'frame_som', aktau: 'frame_katran', atyrau: 'frame_som', bishkek: 'frame_som', issykkul: 'frame_som', tashkent: 'frame_som', samarkand: 'frame_som', dushanbe: 'frame_som', ashgabat: 'frame_som', minsk: 'frame_som', gomel: 'frame_som', brest: 'frame_som', chisinau: 'frame_som', lviv: 'frame_som', dnipro: 'frame_som', kharkiv: 'frame_som', riga: 'frame_som', klaipeda: 'frame_som', tallinn: 'frame_som', narva: 'frame_som', belgrade: 'frame_som', budva: 'frame_katran', istanbul: 'frame_katran', antalya: 'frame_katran', larnaca: 'frame_katran', limassol: 'frame_katran', tula: 'frame_som', kaluga: 'frame_som', tver: 'frame_som', yaroslavl: 'frame_som', ivanovo: 'frame_som', vladimir: 'frame_som', ryazan: 'frame_som', kamchatka: 'frame_som', magadan: 'frame_som', yakutsk: 'frame_som', khabarovsk: 'frame_som', sakhalin: 'frame_som', murmansk: 'frame_som', arkhangelsk: 'frame_som', blagoveshchensk: 'frame_som', chita: 'frame_som', ulanude: 'frame_som', tomsk: 'frame_som', barnaul: 'frame_som', novokuznetsk: 'frame_som', surgut: 'frame_som', nizhnevartovsk: 'frame_som', khmansiysk: 'frame_som', salekhard: 'frame_som', orenburg: 'frame_som', chelny: 'frame_som', kirov: 'frame_som', syktyvkar: 'frame_som', vologda: 'frame_som', cherepovets: 'frame_som', rybinsk: 'frame_som', kostroma: 'frame_som', orel: 'frame_som', bryansk: 'frame_som', kursk: 'frame_som', lipetsk: 'frame_som', tambov: 'frame_som', penza: 'frame_som', saransk: 'frame_som', pyatigorsk: 'frame_som', nalchik: 'frame_som', vladikavkaz: 'frame_som', grozny: 'frame_som', vienna: 'frame_som', salzburg: 'frame_som', innsbruck: 'frame_som', graz: 'frame_som', lankaran: 'frame_katran', durres: 'frame_katran', tirana: 'frame_som', shkoder: 'frame_som', sarande: 'frame_katran', vlore: 'frame_katran', gyumri: 'frame_som', mogilev: 'frame_som', vitebsk: 'frame_som', brussels: 'frame_som', plovdiv: 'frame_som', sofia: 'frame_som', sarajevo: 'frame_som', budapest: 'frame_som', debrecen: 'frame_som', szeged: 'frame_som', danang: 'frame_katran', hanoi: 'frame_som', nhatrang: 'frame_katran', hcmc: 'frame_katran', phuquoc: 'frame_katran', berlin: 'frame_som', cologne: 'frame_som', dusseldorf: 'frame_som', frankfurt: 'frame_som', stuttgart: 'frame_som', munich: 'frame_som', hamburg: 'frame_som', kiel: 'frame_som', rostock: 'frame_som', rhodes: 'frame_katran', corfu: 'frame_katran', thessaloniki: 'frame_katran', athens: 'frame_katran', patras: 'frame_katran', heraklion: 'frame_katran', copenhagen: 'frame_som', aarhus: 'frame_som', bilbao: 'frame_katran', barcelona: 'frame_katran', valencia: 'frame_katran', alicante: 'frame_katran', malaga: 'frame_katran', seville: 'frame_som', madrid: 'frame_som', palma: 'frame_katran', milan: 'frame_som', turin: 'frame_som', genoa: 'frame_katran', florence: 'frame_som', venice: 'frame_katran', rome: 'frame_katran', naples: 'frame_katran', bari: 'frame_katran', catania: 'frame_katran', palermo: 'frame_katran', cagliari: 'frame_katran', rimini: 'frame_katran', sihanoukville: 'frame_katran', osh: 'frame_som', daugavpils: 'frame_som', beirut: 'frame_katran', vilnius: 'frame_som', kaunas: 'frame_som', luxembourg: 'frame_som', kualalumpur: 'frame_som', penang: 'frame_katran', langkawi: 'frame_katran', amsterdam: 'frame_som', rotterdam: 'frame_som', oslo: 'frame_som', trondheim: 'frame_som', bergen: 'frame_som', stavanger: 'frame_som', bodo: 'frame_som', tromso: 'frame_som', warsaw: 'frame_som', krakow: 'frame_som', gdansk: 'frame_som', szczecin: 'frame_som', faro: 'frame_katran', lisbon: 'frame_katran', porto: 'frame_katran', constanta: 'frame_katran', bucharest: 'frame_som', timisoara: 'frame_som', singapore: 'frame_katran', bratislava: 'frame_som', kosice: 'frame_som', piran: 'frame_katran', ljubljana: 'frame_som', pattaya: 'frame_katran', bangkok: 'frame_katran', samui: 'frame_katran', phuket: 'frame_katran', krabi: 'frame_katran', chiangmai: 'frame_som', trabzon: 'frame_katran', samsun: 'frame_katran', sinop: 'frame_katran', bursa: 'frame_som', izmir: 'frame_katran', bodrum: 'frame_katran', fethiye: 'frame_katran', alanya: 'frame_katran', mersin: 'frame_katran', hopa: 'frame_katran', rize: 'frame_katran', ordu: 'frame_katran', kemer: 'frame_katran', finike: 'frame_katran', demre: 'frame_katran', kas: 'frame_katran', marmaris: 'frame_katran', ankara: 'frame_som', bukhara: 'frame_som', rovaniemi: 'frame_som', oulu: 'frame_som', turku: 'frame_som', helsinki: 'frame_som', strasbourg: 'frame_som', paris: 'frame_som', lyon: 'frame_som', nice: 'frame_katran', bordeaux: 'frame_som', nantes: 'frame_som', dubrovnik: 'frame_katran', split: 'frame_katran', zadar: 'frame_katran', rijeka: 'frame_katran', pula: 'frame_katran', zagreb: 'frame_som', podgorica: 'frame_som', ulcinj: 'frame_katran', brno: 'frame_som', prague: 'frame_som', geneva: 'frame_som', bern: 'frame_som', zurich: 'frame_som', lugano: 'frame_som', stockholm: 'frame_som', malmo: 'frame_som', gothenburg: 'frame_som', kiruna: 'frame_som' }
 
-export const W4_TG_IN = { crimea: 'tg.inCrimea', novoross: 'tg.inNovoross', rostov: 'tg.inRostov', stavropol: 'tg.inStavropol', makhachkala: 'tg.inMakhachkala', astrakhan: 'tg.inAstrakhan', volgograd: 'tg.inVolgograd', saratov: 'tg.inSaratov', samara: 'tg.inSamara', ulyanovsk: 'tg.inUlyanovsk', cheboksary: 'tg.inCheboksary', voronezh: 'tg.inVoronezh', ufa: 'tg.inUfa', perm: 'tg.inPerm', ekb: 'tg.inEkb', chelyabinsk: 'tg.inChelyabinsk', tyumen: 'tg.inTyumen', petrozavodsk: 'tg.inPetrozavodsk', kaliningrad: 'tg.inKaliningrad', kutaisi: 'tg.inKutaisi', omsk: 'tg.inOmsk', novosibirsk: 'tg.inNovosibirsk', krasnoyarsk: 'tg.inKrasnoyarsk', irkutsk: 'tg.inIrkutsk', ulaanbaatar: 'tg.inUlaanbaatar', almaty: 'tg.inAlmaty', astana: 'tg.inAstana', pavlodar: 'tg.inPavlodar', ustkam: 'tg.inUstkam', shymkent: 'tg.inShymkent', aktau: 'tg.inAktau', atyrau: 'tg.inAtyrau', bishkek: 'tg.inBishkek', issykkul: 'tg.inIssykkul', tashkent: 'tg.inTashkent', samarkand: 'tg.inSamarkand', dushanbe: 'tg.inDushanbe', ashgabat: 'tg.inAshgabat', minsk: 'tg.inMinsk', gomel: 'tg.inGomel', brest: 'tg.inBrest', chisinau: 'tg.inChisinau', lviv: 'tg.inLviv', dnipro: 'tg.inDnipro', kharkiv: 'tg.inKharkiv', riga: 'tg.inRiga', klaipeda: 'tg.inKlaipeda', tallinn: 'tg.inTallinn', narva: 'tg.inNarva', belgrade: 'tg.inBelgrade', budva: 'tg.inBudva', istanbul: 'tg.inIstanbul', antalya: 'tg.inAntalya', larnaca: 'tg.inLarnaca', limassol: 'tg.inLimassol' } as const
+export const W4_TG_IN = { crimea: 'tg.inCrimea', novoross: 'tg.inNovoross', rostov: 'tg.inRostov', stavropol: 'tg.inStavropol', makhachkala: 'tg.inMakhachkala', astrakhan: 'tg.inAstrakhan', volgograd: 'tg.inVolgograd', saratov: 'tg.inSaratov', samara: 'tg.inSamara', ulyanovsk: 'tg.inUlyanovsk', cheboksary: 'tg.inCheboksary', voronezh: 'tg.inVoronezh', ufa: 'tg.inUfa', perm: 'tg.inPerm', ekb: 'tg.inEkb', chelyabinsk: 'tg.inChelyabinsk', tyumen: 'tg.inTyumen', petrozavodsk: 'tg.inPetrozavodsk', kaliningrad: 'tg.inKaliningrad', kutaisi: 'tg.inKutaisi', omsk: 'tg.inOmsk', novosibirsk: 'tg.inNovosibirsk', krasnoyarsk: 'tg.inKrasnoyarsk', irkutsk: 'tg.inIrkutsk', ulaanbaatar: 'tg.inUlaanbaatar', almaty: 'tg.inAlmaty', astana: 'tg.inAstana', pavlodar: 'tg.inPavlodar', ustkam: 'tg.inUstkam', shymkent: 'tg.inShymkent', aktau: 'tg.inAktau', atyrau: 'tg.inAtyrau', bishkek: 'tg.inBishkek', issykkul: 'tg.inIssykkul', tashkent: 'tg.inTashkent', samarkand: 'tg.inSamarkand', dushanbe: 'tg.inDushanbe', ashgabat: 'tg.inAshgabat', minsk: 'tg.inMinsk', gomel: 'tg.inGomel', brest: 'tg.inBrest', chisinau: 'tg.inChisinau', lviv: 'tg.inLviv', dnipro: 'tg.inDnipro', kharkiv: 'tg.inKharkiv', riga: 'tg.inRiga', klaipeda: 'tg.inKlaipeda', tallinn: 'tg.inTallinn', narva: 'tg.inNarva', belgrade: 'tg.inBelgrade', budva: 'tg.inBudva', istanbul: 'tg.inIstanbul', antalya: 'tg.inAntalya', larnaca: 'tg.inLarnaca', limassol: 'tg.inLimassol', tula: 'tg.inTula', kaluga: 'tg.inKaluga', tver: 'tg.inTver', yaroslavl: 'tg.inYaroslavl', ivanovo: 'tg.inIvanovo', vladimir: 'tg.inVladimir', ryazan: 'tg.inRyazan', kamchatka: 'tg.inKamchatka', magadan: 'tg.inMagadan', yakutsk: 'tg.inYakutsk', khabarovsk: 'tg.inKhabarovsk', sakhalin: 'tg.inSakhalin', murmansk: 'tg.inMurmansk', arkhangelsk: 'tg.inArkhangelsk', blagoveshchensk: 'tg.inBlagoveshchensk', chita: 'tg.inChita', ulanude: 'tg.inUlanude', tomsk: 'tg.inTomsk', barnaul: 'tg.inBarnaul', novokuznetsk: 'tg.inNovokuznetsk', surgut: 'tg.inSurgut', nizhnevartovsk: 'tg.inNizhnevartovsk', khmansiysk: 'tg.inKhmansiysk', salekhard: 'tg.inSalekhard', orenburg: 'tg.inOrenburg', chelny: 'tg.inChelny', kirov: 'tg.inKirov', syktyvkar: 'tg.inSyktyvkar', vologda: 'tg.inVologda', cherepovets: 'tg.inCherepovets', rybinsk: 'tg.inRybinsk', kostroma: 'tg.inKostroma', orel: 'tg.inOrel', bryansk: 'tg.inBryansk', kursk: 'tg.inKursk', lipetsk: 'tg.inLipetsk', tambov: 'tg.inTambov', penza: 'tg.inPenza', saransk: 'tg.inSaransk', pyatigorsk: 'tg.inPyatigorsk', nalchik: 'tg.inNalchik', vladikavkaz: 'tg.inVladikavkaz', grozny: 'tg.inGrozny', vienna: 'tg.inVienna', salzburg: 'tg.inSalzburg', innsbruck: 'tg.inInnsbruck', graz: 'tg.inGraz', lankaran: 'tg.inLankaran', durres: 'tg.inDurres', tirana: 'tg.inTirana', shkoder: 'tg.inShkoder', sarande: 'tg.inSarande', vlore: 'tg.inVlore', gyumri: 'tg.inGyumri', mogilev: 'tg.inMogilev', vitebsk: 'tg.inVitebsk', brussels: 'tg.inBrussels', plovdiv: 'tg.inPlovdiv', sofia: 'tg.inSofia', sarajevo: 'tg.inSarajevo', budapest: 'tg.inBudapest', debrecen: 'tg.inDebrecen', szeged: 'tg.inSzeged', danang: 'tg.inDanang', hanoi: 'tg.inHanoi', nhatrang: 'tg.inNhatrang', hcmc: 'tg.inHcmc', phuquoc: 'tg.inPhuquoc', berlin: 'tg.inBerlin', cologne: 'tg.inCologne', dusseldorf: 'tg.inDusseldorf', frankfurt: 'tg.inFrankfurt', stuttgart: 'tg.inStuttgart', munich: 'tg.inMunich', hamburg: 'tg.inHamburg', kiel: 'tg.inKiel', rostock: 'tg.inRostock', rhodes: 'tg.inRhodes', corfu: 'tg.inCorfu', thessaloniki: 'tg.inThessaloniki', athens: 'tg.inAthens', patras: 'tg.inPatras', heraklion: 'tg.inHeraklion', copenhagen: 'tg.inCopenhagen', aarhus: 'tg.inAarhus', bilbao: 'tg.inBilbao', barcelona: 'tg.inBarcelona', valencia: 'tg.inValencia', alicante: 'tg.inAlicante', malaga: 'tg.inMalaga', seville: 'tg.inSeville', madrid: 'tg.inMadrid', palma: 'tg.inPalma', milan: 'tg.inMilan', turin: 'tg.inTurin', genoa: 'tg.inGenoa', florence: 'tg.inFlorence', venice: 'tg.inVenice', rome: 'tg.inRome', naples: 'tg.inNaples', bari: 'tg.inBari', catania: 'tg.inCatania', palermo: 'tg.inPalermo', cagliari: 'tg.inCagliari', rimini: 'tg.inRimini', sihanoukville: 'tg.inSihanoukville', osh: 'tg.inOsh', daugavpils: 'tg.inDaugavpils', beirut: 'tg.inBeirut', vilnius: 'tg.inVilnius', kaunas: 'tg.inKaunas', luxembourg: 'tg.inLuxembourg', kualalumpur: 'tg.inKualalumpur', penang: 'tg.inPenang', langkawi: 'tg.inLangkawi', amsterdam: 'tg.inAmsterdam', rotterdam: 'tg.inRotterdam', oslo: 'tg.inOslo', trondheim: 'tg.inTrondheim', bergen: 'tg.inBergen', stavanger: 'tg.inStavanger', bodo: 'tg.inBodo', tromso: 'tg.inTromso', warsaw: 'tg.inWarsaw', krakow: 'tg.inKrakow', gdansk: 'tg.inGdansk', szczecin: 'tg.inSzczecin', faro: 'tg.inFaro', lisbon: 'tg.inLisbon', porto: 'tg.inPorto', constanta: 'tg.inConstanta', bucharest: 'tg.inBucharest', timisoara: 'tg.inTimisoara', singapore: 'tg.inSingapore', bratislava: 'tg.inBratislava', kosice: 'tg.inKosice', piran: 'tg.inPiran', ljubljana: 'tg.inLjubljana', pattaya: 'tg.inPattaya', bangkok: 'tg.inBangkok', samui: 'tg.inSamui', phuket: 'tg.inPhuket', krabi: 'tg.inKrabi', chiangmai: 'tg.inChiangmai', trabzon: 'tg.inTrabzon', samsun: 'tg.inSamsun', sinop: 'tg.inSinop', bursa: 'tg.inBursa', izmir: 'tg.inIzmir', bodrum: 'tg.inBodrum', fethiye: 'tg.inFethiye', alanya: 'tg.inAlanya', mersin: 'tg.inMersin', hopa: 'tg.inHopa', rize: 'tg.inRize', ordu: 'tg.inOrdu', kemer: 'tg.inKemer', finike: 'tg.inFinike', demre: 'tg.inDemre', kas: 'tg.inKas', marmaris: 'tg.inMarmaris', ankara: 'tg.inAnkara', bukhara: 'tg.inBukhara', rovaniemi: 'tg.inRovaniemi', oulu: 'tg.inOulu', turku: 'tg.inTurku', helsinki: 'tg.inHelsinki', strasbourg: 'tg.inStrasbourg', paris: 'tg.inParis', lyon: 'tg.inLyon', nice: 'tg.inNice', bordeaux: 'tg.inBordeaux', nantes: 'tg.inNantes', dubrovnik: 'tg.inDubrovnik', split: 'tg.inSplit', zadar: 'tg.inZadar', rijeka: 'tg.inRijeka', pula: 'tg.inPula', zagreb: 'tg.inZagreb', podgorica: 'tg.inPodgorica', ulcinj: 'tg.inUlcinj', brno: 'tg.inBrno', prague: 'tg.inPrague', geneva: 'tg.inGeneva', bern: 'tg.inBern', zurich: 'tg.inZurich', lugano: 'tg.inLugano', stockholm: 'tg.inStockholm', malmo: 'tg.inMalmo', gothenburg: 'tg.inGothenburg', kiruna: 'tg.inKiruna' } as const
 export const W4_GEO_IN = {
   get crimea() {
     return tn('geoGame.inCrimea')
@@ -1410,6 +5612,579 @@ export const W4_GEO_IN = {
   get limassol() {
     return tn('geoGame.inLimassol')
   },
+  get tula() {
+    return tn('geoGame.inTula')
+  },
+  get kaluga() {
+    return tn('geoGame.inKaluga')
+  },
+  get tver() {
+    return tn('geoGame.inTver')
+  },
+  get yaroslavl() {
+    return tn('geoGame.inYaroslavl')
+  },
+  get ivanovo() {
+    return tn('geoGame.inIvanovo')
+  },
+  get vladimir() {
+    return tn('geoGame.inVladimir')
+  },
+  get ryazan() {
+    return tn('geoGame.inRyazan')
+  },
+  get kamchatka() {
+    return tn('geoGame.inKamchatka')
+  },
+  get magadan() {
+    return tn('geoGame.inMagadan')
+  },
+  get yakutsk() {
+    return tn('geoGame.inYakutsk')
+  },
+  get khabarovsk() {
+    return tn('geoGame.inKhabarovsk')
+  },
+  get sakhalin() {
+    return tn('geoGame.inSakhalin')
+  },
+  get murmansk() {
+    return tn('geoGame.inMurmansk')
+  },
+  get arkhangelsk() {
+    return tn('geoGame.inArkhangelsk')
+  },
+  get blagoveshchensk() {
+    return tn('geoGame.inBlagoveshchensk')
+  },
+  get chita() {
+    return tn('geoGame.inChita')
+  },
+  get ulanude() {
+    return tn('geoGame.inUlanude')
+  },
+  get tomsk() {
+    return tn('geoGame.inTomsk')
+  },
+  get barnaul() {
+    return tn('geoGame.inBarnaul')
+  },
+  get novokuznetsk() {
+    return tn('geoGame.inNovokuznetsk')
+  },
+  get surgut() {
+    return tn('geoGame.inSurgut')
+  },
+  get nizhnevartovsk() {
+    return tn('geoGame.inNizhnevartovsk')
+  },
+  get khmansiysk() {
+    return tn('geoGame.inKhmansiysk')
+  },
+  get salekhard() {
+    return tn('geoGame.inSalekhard')
+  },
+  get orenburg() {
+    return tn('geoGame.inOrenburg')
+  },
+  get chelny() {
+    return tn('geoGame.inChelny')
+  },
+  get kirov() {
+    return tn('geoGame.inKirov')
+  },
+  get syktyvkar() {
+    return tn('geoGame.inSyktyvkar')
+  },
+  get vologda() {
+    return tn('geoGame.inVologda')
+  },
+  get cherepovets() {
+    return tn('geoGame.inCherepovets')
+  },
+  get rybinsk() {
+    return tn('geoGame.inRybinsk')
+  },
+  get kostroma() {
+    return tn('geoGame.inKostroma')
+  },
+  get orel() {
+    return tn('geoGame.inOrel')
+  },
+  get bryansk() {
+    return tn('geoGame.inBryansk')
+  },
+  get kursk() {
+    return tn('geoGame.inKursk')
+  },
+  get lipetsk() {
+    return tn('geoGame.inLipetsk')
+  },
+  get tambov() {
+    return tn('geoGame.inTambov')
+  },
+  get penza() {
+    return tn('geoGame.inPenza')
+  },
+  get saransk() {
+    return tn('geoGame.inSaransk')
+  },
+  get pyatigorsk() {
+    return tn('geoGame.inPyatigorsk')
+  },
+  get nalchik() {
+    return tn('geoGame.inNalchik')
+  },
+  get vladikavkaz() {
+    return tn('geoGame.inVladikavkaz')
+  },
+  get grozny() {
+    return tn('geoGame.inGrozny')
+  },
+  get vienna() {
+    return tn('geoGame.inVienna')
+  },
+  get salzburg() {
+    return tn('geoGame.inSalzburg')
+  },
+  get innsbruck() {
+    return tn('geoGame.inInnsbruck')
+  },
+  get graz() {
+    return tn('geoGame.inGraz')
+  },
+  get lankaran() {
+    return tn('geoGame.inLankaran')
+  },
+  get durres() {
+    return tn('geoGame.inDurres')
+  },
+  get tirana() {
+    return tn('geoGame.inTirana')
+  },
+  get shkoder() {
+    return tn('geoGame.inShkoder')
+  },
+  get sarande() {
+    return tn('geoGame.inSarande')
+  },
+  get vlore() {
+    return tn('geoGame.inVlore')
+  },
+  get gyumri() {
+    return tn('geoGame.inGyumri')
+  },
+  get mogilev() {
+    return tn('geoGame.inMogilev')
+  },
+  get vitebsk() {
+    return tn('geoGame.inVitebsk')
+  },
+  get brussels() {
+    return tn('geoGame.inBrussels')
+  },
+  get plovdiv() {
+    return tn('geoGame.inPlovdiv')
+  },
+  get sofia() {
+    return tn('geoGame.inSofia')
+  },
+  get sarajevo() {
+    return tn('geoGame.inSarajevo')
+  },
+  get budapest() {
+    return tn('geoGame.inBudapest')
+  },
+  get debrecen() {
+    return tn('geoGame.inDebrecen')
+  },
+  get szeged() {
+    return tn('geoGame.inSzeged')
+  },
+  get danang() {
+    return tn('geoGame.inDanang')
+  },
+  get hanoi() {
+    return tn('geoGame.inHanoi')
+  },
+  get nhatrang() {
+    return tn('geoGame.inNhatrang')
+  },
+  get hcmc() {
+    return tn('geoGame.inHcmc')
+  },
+  get phuquoc() {
+    return tn('geoGame.inPhuquoc')
+  },
+  get berlin() {
+    return tn('geoGame.inBerlin')
+  },
+  get cologne() {
+    return tn('geoGame.inCologne')
+  },
+  get dusseldorf() {
+    return tn('geoGame.inDusseldorf')
+  },
+  get frankfurt() {
+    return tn('geoGame.inFrankfurt')
+  },
+  get stuttgart() {
+    return tn('geoGame.inStuttgart')
+  },
+  get munich() {
+    return tn('geoGame.inMunich')
+  },
+  get hamburg() {
+    return tn('geoGame.inHamburg')
+  },
+  get kiel() {
+    return tn('geoGame.inKiel')
+  },
+  get rostock() {
+    return tn('geoGame.inRostock')
+  },
+  get rhodes() {
+    return tn('geoGame.inRhodes')
+  },
+  get corfu() {
+    return tn('geoGame.inCorfu')
+  },
+  get thessaloniki() {
+    return tn('geoGame.inThessaloniki')
+  },
+  get athens() {
+    return tn('geoGame.inAthens')
+  },
+  get patras() {
+    return tn('geoGame.inPatras')
+  },
+  get heraklion() {
+    return tn('geoGame.inHeraklion')
+  },
+  get copenhagen() {
+    return tn('geoGame.inCopenhagen')
+  },
+  get aarhus() {
+    return tn('geoGame.inAarhus')
+  },
+  get bilbao() {
+    return tn('geoGame.inBilbao')
+  },
+  get barcelona() {
+    return tn('geoGame.inBarcelona')
+  },
+  get valencia() {
+    return tn('geoGame.inValencia')
+  },
+  get alicante() {
+    return tn('geoGame.inAlicante')
+  },
+  get malaga() {
+    return tn('geoGame.inMalaga')
+  },
+  get seville() {
+    return tn('geoGame.inSeville')
+  },
+  get madrid() {
+    return tn('geoGame.inMadrid')
+  },
+  get palma() {
+    return tn('geoGame.inPalma')
+  },
+  get milan() {
+    return tn('geoGame.inMilan')
+  },
+  get turin() {
+    return tn('geoGame.inTurin')
+  },
+  get genoa() {
+    return tn('geoGame.inGenoa')
+  },
+  get florence() {
+    return tn('geoGame.inFlorence')
+  },
+  get venice() {
+    return tn('geoGame.inVenice')
+  },
+  get rome() {
+    return tn('geoGame.inRome')
+  },
+  get naples() {
+    return tn('geoGame.inNaples')
+  },
+  get bari() {
+    return tn('geoGame.inBari')
+  },
+  get catania() {
+    return tn('geoGame.inCatania')
+  },
+  get palermo() {
+    return tn('geoGame.inPalermo')
+  },
+  get cagliari() {
+    return tn('geoGame.inCagliari')
+  },
+  get rimini() {
+    return tn('geoGame.inRimini')
+  },
+  get sihanoukville() {
+    return tn('geoGame.inSihanoukville')
+  },
+  get osh() {
+    return tn('geoGame.inOsh')
+  },
+  get daugavpils() {
+    return tn('geoGame.inDaugavpils')
+  },
+  get beirut() {
+    return tn('geoGame.inBeirut')
+  },
+  get vilnius() {
+    return tn('geoGame.inVilnius')
+  },
+  get kaunas() {
+    return tn('geoGame.inKaunas')
+  },
+  get luxembourg() {
+    return tn('geoGame.inLuxembourg')
+  },
+  get kualalumpur() {
+    return tn('geoGame.inKualalumpur')
+  },
+  get penang() {
+    return tn('geoGame.inPenang')
+  },
+  get langkawi() {
+    return tn('geoGame.inLangkawi')
+  },
+  get amsterdam() {
+    return tn('geoGame.inAmsterdam')
+  },
+  get rotterdam() {
+    return tn('geoGame.inRotterdam')
+  },
+  get oslo() {
+    return tn('geoGame.inOslo')
+  },
+  get trondheim() {
+    return tn('geoGame.inTrondheim')
+  },
+  get bergen() {
+    return tn('geoGame.inBergen')
+  },
+  get stavanger() {
+    return tn('geoGame.inStavanger')
+  },
+  get bodo() {
+    return tn('geoGame.inBodo')
+  },
+  get tromso() {
+    return tn('geoGame.inTromso')
+  },
+  get warsaw() {
+    return tn('geoGame.inWarsaw')
+  },
+  get krakow() {
+    return tn('geoGame.inKrakow')
+  },
+  get gdansk() {
+    return tn('geoGame.inGdansk')
+  },
+  get szczecin() {
+    return tn('geoGame.inSzczecin')
+  },
+  get faro() {
+    return tn('geoGame.inFaro')
+  },
+  get lisbon() {
+    return tn('geoGame.inLisbon')
+  },
+  get porto() {
+    return tn('geoGame.inPorto')
+  },
+  get constanta() {
+    return tn('geoGame.inConstanta')
+  },
+  get bucharest() {
+    return tn('geoGame.inBucharest')
+  },
+  get timisoara() {
+    return tn('geoGame.inTimisoara')
+  },
+  get singapore() {
+    return tn('geoGame.inSingapore')
+  },
+  get bratislava() {
+    return tn('geoGame.inBratislava')
+  },
+  get kosice() {
+    return tn('geoGame.inKosice')
+  },
+  get piran() {
+    return tn('geoGame.inPiran')
+  },
+  get ljubljana() {
+    return tn('geoGame.inLjubljana')
+  },
+  get pattaya() {
+    return tn('geoGame.inPattaya')
+  },
+  get bangkok() {
+    return tn('geoGame.inBangkok')
+  },
+  get samui() {
+    return tn('geoGame.inSamui')
+  },
+  get phuket() {
+    return tn('geoGame.inPhuket')
+  },
+  get krabi() {
+    return tn('geoGame.inKrabi')
+  },
+  get chiangmai() {
+    return tn('geoGame.inChiangmai')
+  },
+  get trabzon() {
+    return tn('geoGame.inTrabzon')
+  },
+  get samsun() {
+    return tn('geoGame.inSamsun')
+  },
+  get sinop() {
+    return tn('geoGame.inSinop')
+  },
+  get bursa() {
+    return tn('geoGame.inBursa')
+  },
+  get izmir() {
+    return tn('geoGame.inIzmir')
+  },
+  get bodrum() {
+    return tn('geoGame.inBodrum')
+  },
+  get fethiye() {
+    return tn('geoGame.inFethiye')
+  },
+  get alanya() {
+    return tn('geoGame.inAlanya')
+  },
+  get mersin() {
+    return tn('geoGame.inMersin')
+  },
+  get hopa() {
+    return tn('geoGame.inHopa')
+  },
+  get rize() {
+    return tn('geoGame.inRize')
+  },
+  get ordu() {
+    return tn('geoGame.inOrdu')
+  },
+  get kemer() {
+    return tn('geoGame.inKemer')
+  },
+  get finike() {
+    return tn('geoGame.inFinike')
+  },
+  get demre() {
+    return tn('geoGame.inDemre')
+  },
+  get kas() {
+    return tn('geoGame.inKas')
+  },
+  get marmaris() {
+    return tn('geoGame.inMarmaris')
+  },
+  get ankara() {
+    return tn('geoGame.inAnkara')
+  },
+  get bukhara() {
+    return tn('geoGame.inBukhara')
+  },
+  get rovaniemi() {
+    return tn('geoGame.inRovaniemi')
+  },
+  get oulu() {
+    return tn('geoGame.inOulu')
+  },
+  get turku() {
+    return tn('geoGame.inTurku')
+  },
+  get helsinki() {
+    return tn('geoGame.inHelsinki')
+  },
+  get strasbourg() {
+    return tn('geoGame.inStrasbourg')
+  },
+  get paris() {
+    return tn('geoGame.inParis')
+  },
+  get lyon() {
+    return tn('geoGame.inLyon')
+  },
+  get nice() {
+    return tn('geoGame.inNice')
+  },
+  get bordeaux() {
+    return tn('geoGame.inBordeaux')
+  },
+  get nantes() {
+    return tn('geoGame.inNantes')
+  },
+  get dubrovnik() {
+    return tn('geoGame.inDubrovnik')
+  },
+  get split() {
+    return tn('geoGame.inSplit')
+  },
+  get zadar() {
+    return tn('geoGame.inZadar')
+  },
+  get rijeka() {
+    return tn('geoGame.inRijeka')
+  },
+  get pula() {
+    return tn('geoGame.inPula')
+  },
+  get zagreb() {
+    return tn('geoGame.inZagreb')
+  },
+  get podgorica() {
+    return tn('geoGame.inPodgorica')
+  },
+  get ulcinj() {
+    return tn('geoGame.inUlcinj')
+  },
+  get brno() {
+    return tn('geoGame.inBrno')
+  },
+  get prague() {
+    return tn('geoGame.inPrague')
+  },
+  get geneva() {
+    return tn('geoGame.inGeneva')
+  },
+  get bern() {
+    return tn('geoGame.inBern')
+  },
+  get zurich() {
+    return tn('geoGame.inZurich')
+  },
+  get lugano() {
+    return tn('geoGame.inLugano')
+  },
+  get stockholm() {
+    return tn('geoGame.inStockholm')
+  },
+  get malmo() {
+    return tn('geoGame.inMalmo')
+  },
+  get gothenburg() {
+    return tn('geoGame.inGothenburg')
+  },
+  get kiruna() {
+    return tn('geoGame.inKiruna')
+  },
 }
 
 export const W4_COLOR_PREVIEW: Record<W4CityId, { demo: ColorPreviewSector[]; context: ColorPreviewSector[] }> = {
@@ -1468,4 +6243,195 @@ export const W4_COLOR_PREVIEW: Record<W4CityId, { demo: ColorPreviewSector[]; co
   antalya: { demo: [{ id: 'ZA0302', corners: [[36.884927,30.705799],[36.887624,30.703851],[36.887624,30.699954],[36.884927,30.698006],[36.882229,30.699954],[36.882229,30.703851]] }, { id: 'ZA0298', corners: [[36.882229,30.699954],[36.884927,30.698006],[36.884927,30.694109],[36.882229,30.692161],[36.879531,30.694109],[36.879531,30.698006]] }, { id: 'ZA0301', corners: [[36.879531,30.705799],[36.882229,30.703851],[36.882229,30.699954],[36.879531,30.698006],[36.876833,30.699954],[36.876833,30.703851]] }], context: [{ id: 'ZA0295', corners: [[36.884927,30.694109],[36.887624,30.692161],[36.887624,30.688264],[36.884927,30.686315],[36.882229,30.688264],[36.882229,30.692161]] }, { id: 'ZA0304', corners: [[36.876833,30.711644],[36.879531,30.709696],[36.879531,30.705799],[36.876833,30.703851],[36.874135,30.705799],[36.874135,30.709696]] }] },
   larnaca: { demo: [{ id: 'ZL0071', corners: [[34.908094,33.643741],[34.910792,33.641841],[34.910792,33.638043],[34.908094,33.636144],[34.905396,33.638043],[34.905396,33.641841]] }, { id: 'ZL0072', corners: [[34.91349,33.643741],[34.916188,33.641841],[34.916188,33.638043],[34.91349,33.636144],[34.910792,33.638043],[34.910792,33.641841]] }, { id: 'ZL0063', corners: [[34.905396,33.638043],[34.908094,33.636144],[34.908094,33.632345],[34.905396,33.630446],[34.902698,33.632345],[34.902698,33.636144]] }], context: [{ id: 'ZL0070', corners: [[34.902698,33.643741],[34.905396,33.641841],[34.905396,33.638043],[34.902698,33.636144],[34.9,33.638043],[34.9,33.641841]] }, { id: 'ZL0074', corners: [[34.916188,33.649438],[34.918886,33.647539],[34.918886,33.643741],[34.916188,33.641841],[34.91349,33.643741],[34.91349,33.647539]] }] },
   limassol: { demo: [{ id: 'ZP0303', corners: [[34.671041,33.042974],[34.673739,33.041079],[34.673739,33.037288],[34.671041,33.035393],[34.668343,33.037288],[34.668343,33.041079]] }, { id: 'ZP0305', corners: [[34.668343,33.04866],[34.671041,33.046764],[34.671041,33.042974],[34.668343,33.041079],[34.665645,33.042974],[34.665645,33.046764]] }, { id: 'ZP0302', corners: [[34.665645,33.042974],[34.668343,33.041079],[34.668343,33.037288],[34.665645,33.035393],[34.662947,33.037288],[34.662947,33.041079]] }], context: [{ id: 'ZP0306', corners: [[34.673739,33.04866],[34.676437,33.046764],[34.676437,33.042974],[34.673739,33.041079],[34.671041,33.042974],[34.671041,33.046764]] }, { id: 'ZP0300', corners: [[34.668343,33.037288],[34.671041,33.035393],[34.671041,33.031603],[34.668343,33.029707],[34.665645,33.031603],[34.665645,33.035393]] }] },
+  tula: { demo: [{ id: 'DL1454', corners: [[54.194927,37.628311],[54.197624,37.625646],[54.197624,37.620316],[54.194927,37.617652],[54.192229,37.620316],[54.192229,37.625646]] }, { id: 'DL1433', corners: [[54.197624,37.620316],[54.200322,37.617652],[54.200322,37.612322],[54.197624,37.609657],[54.194927,37.612322],[54.194927,37.617652]] }, { id: 'DL1455', corners: [[54.200322,37.628311],[54.20302,37.625646],[54.20302,37.620316],[54.200322,37.617652],[54.197624,37.620316],[54.197624,37.625646]] }], context: [{ id: 'DL1470', corners: [[54.197624,37.636306],[54.200322,37.633641],[54.200322,37.628311],[54.197624,37.625646],[54.194927,37.628311],[54.194927,37.633641]] }, { id: 'DL1434', corners: [[54.20302,37.620316],[54.205718,37.617652],[54.205718,37.612322],[54.20302,37.609657],[54.200322,37.612322],[54.200322,37.617652]] }] },
+  kaluga: { demo: [{ id: 'DG1390', corners: [[54.502229,36.253701],[54.504927,36.251016],[54.504927,36.245646],[54.502229,36.242961],[54.499531,36.245646],[54.499531,36.251016]] }, { id: 'DG1410', corners: [[54.499531,36.261756],[54.502229,36.259071],[54.502229,36.253701],[54.499531,36.251016],[54.496833,36.253701],[54.496833,36.259071]] }, { id: 'DG1368', corners: [[54.504927,36.245646],[54.507624,36.242961],[54.507624,36.237591],[54.504927,36.234906],[54.502229,36.237591],[54.502229,36.242961]] }], context: [{ id: 'DG1434', corners: [[54.496833,36.269812],[54.499531,36.267126],[54.499531,36.261756],[54.496833,36.259071],[54.494135,36.261756],[54.494135,36.267126]] }, { id: 'DG1409', corners: [[54.494135,36.261756],[54.496833,36.259071],[54.496833,36.253701],[54.494135,36.251016],[54.491437,36.253701],[54.491437,36.259071]] }] },
+  tver: { demo: [{ id: 'DV0873', corners: [[56.86,35.909247],[56.862698,35.906397],[56.862698,35.900699],[56.86,35.897849],[56.857302,35.900699],[56.857302,35.906397]] }, { id: 'DV0874', corners: [[56.865396,35.909247],[56.868094,35.906397],[56.868094,35.900699],[56.865396,35.897849],[56.862698,35.900699],[56.862698,35.906397]] }, { id: 'DV0883', corners: [[56.862698,35.917795],[56.865396,35.914945],[56.865396,35.909247],[56.862698,35.906397],[56.86,35.909247],[56.86,35.914945]] }], context: [{ id: 'DV0862', corners: [[56.862698,35.900699],[56.865396,35.897849],[56.865396,35.892151],[56.862698,35.889301],[56.86,35.892151],[56.86,35.897849]] }, { id: 'DV0861', corners: [[56.857302,35.900699],[56.86,35.897849],[56.86,35.892151],[56.857302,35.889301],[56.854604,35.892151],[56.854604,35.897849]] }] },
+  yaroslavl: { demo: [{ id: 'DY1379', corners: [[57.62302,39.905755],[57.625718,39.902844],[57.625718,39.897022],[57.62302,39.894111],[57.620322,39.897022],[57.620322,39.902844]] }, { id: 'DY1425', corners: [[57.620322,39.914488],[57.62302,39.911577],[57.62302,39.905755],[57.620322,39.902844],[57.617624,39.905755],[57.617624,39.911577]] }, { id: 'DY1378', corners: [[57.617624,39.905755],[57.620322,39.902844],[57.620322,39.897022],[57.617624,39.894111],[57.614927,39.897022],[57.614927,39.902844]] }], context: [{ id: 'DY1342', corners: [[57.620322,39.897022],[57.62302,39.894111],[57.62302,39.888289],[57.620322,39.885378],[57.617624,39.888289],[57.617624,39.894111]] }, { id: 'DY1424', corners: [[57.614927,39.914488],[57.617624,39.911577],[57.617624,39.905755],[57.614927,39.902844],[57.612229,39.905755],[57.612229,39.911577]] }] },
+  ivanovo: { demo: [{ id: 'DI0761', corners: [[57.001906,40.984266],[57.004604,40.981405],[57.004604,40.975683],[57.001906,40.972822],[56.999208,40.975683],[56.999208,40.981405]] }, { id: 'DI0754', corners: [[56.999208,40.975683],[57.001906,40.972822],[57.001906,40.967101],[56.999208,40.96424],[56.99651,40.967101],[56.99651,40.972822]] }, { id: 'DI0771', corners: [[57.004604,40.992848],[57.007302,40.989987],[57.007302,40.984266],[57.004604,40.981405],[57.001906,40.984266],[57.001906,40.989987]] }], context: [{ id: 'DI0755', corners: [[57.01,40.975683],[57.012698,40.972822],[57.012698,40.967101],[57.01,40.96424],[57.007302,40.967101],[57.007302,40.972822]] }, { id: 'DI0742', corners: [[57.007302,40.967101],[57.01,40.96424],[57.01,40.958518],[57.007302,40.955657],[57.004604,40.958518],[57.004604,40.96424]] }] },
+  vladimir: { demo: [{ id: 'DW0870', corners: [[56.118812,40.413818],[56.12151,40.411023],[56.12151,40.405432],[56.118812,40.402637],[56.116114,40.405432],[56.116114,40.411023]] }, { id: 'DW0887', corners: [[56.12151,40.422205],[56.124208,40.419409],[56.124208,40.413818],[56.12151,40.411023],[56.118812,40.413818],[56.118812,40.419409]] }, { id: 'DW0871', corners: [[56.124208,40.413818],[56.126906,40.411023],[56.126906,40.405432],[56.124208,40.402637],[56.12151,40.405432],[56.12151,40.411023]] }], context: [{ id: 'DW0886', corners: [[56.116114,40.422205],[56.118812,40.419409],[56.118812,40.413818],[56.116114,40.411023],[56.113416,40.413818],[56.113416,40.419409]] }, { id: 'DW0852', corners: [[56.12151,40.405432],[56.124208,40.402637],[56.124208,40.397046],[56.12151,40.394251],[56.118812,40.397046],[56.118812,40.402637]] }] },
+  ryazan: { demo: [{ id: 'DR1515', corners: [[54.637624,39.74963],[54.640322,39.746936],[54.640322,39.741549],[54.637624,39.738855],[54.634927,39.741549],[54.634927,39.746936]] }, { id: 'DR1546', corners: [[54.640322,39.757711],[54.64302,39.755017],[54.64302,39.74963],[54.640322,39.746936],[54.637624,39.74963],[54.637624,39.755017]] }, { id: 'DR1516', corners: [[54.64302,39.74963],[54.645718,39.746936],[54.645718,39.741549],[54.64302,39.738855],[54.640322,39.741549],[54.640322,39.746936]] }], context: [{ id: 'DR1576', corners: [[54.64302,39.765792],[54.645718,39.763098],[54.645718,39.757711],[54.64302,39.755017],[54.640322,39.757711],[54.640322,39.763098]] }, { id: 'DR1482', corners: [[54.640322,39.741549],[54.64302,39.738855],[54.64302,39.733468],[54.640322,39.730775],[54.637624,39.733468],[54.637624,39.738855]] }] },
+  kamchatka: { demo: [{ id: 'IA1179', corners: [[53.015792,158.655338],[53.01849,158.652749],[53.01849,158.647572],[53.015792,158.644983],[53.013094,158.647572],[53.013094,158.652749]] }, { id: 'IA1162', corners: [[53.01849,158.647572],[53.021188,158.644983],[53.021188,158.639806],[53.01849,158.637218],[53.015792,158.639806],[53.015792,158.644983]] }, { id: 'IA1163', corners: [[53.023886,158.647572],[53.026584,158.644983],[53.026584,158.639806],[53.023886,158.637218],[53.021188,158.639806],[53.021188,158.644983]] }], context: [{ id: 'IA1180', corners: [[53.026584,158.655338],[53.029282,158.652749],[53.029282,158.647572],[53.026584,158.644983],[53.023886,158.647572],[53.023886,158.652749]] }, { id: 'IA1161', corners: [[53.013094,158.647572],[53.015792,158.644983],[53.015792,158.639806],[53.013094,158.637218],[53.010396,158.639806],[53.010396,158.644983]] }] },
+  magadan: { demo: [{ id: 'IB0897', corners: [[59.571612,150.808741],[59.57431,150.805651],[59.57431,150.799473],[59.571612,150.796384],[59.568914,150.799473],[59.568914,150.805651]] }, { id: 'IB0909', corners: [[59.568914,150.818009],[59.571612,150.814919],[59.571612,150.808741],[59.568914,150.805651],[59.566216,150.808741],[59.566216,150.814919]] }, { id: 'IB0917', corners: [[59.566216,150.827277],[59.568914,150.824187],[59.568914,150.818009],[59.566216,150.814919],[59.563518,150.818009],[59.563518,150.824187]] }], context: [{ id: 'IB0916', corners: [[59.56082,150.827277],[59.563518,150.824187],[59.563518,150.818009],[59.56082,150.814919],[59.558122,150.818009],[59.558122,150.824187]] }, { id: 'IB0898', corners: [[59.577008,150.808741],[59.579706,150.805651],[59.579706,150.799473],[59.577008,150.796384],[59.57431,150.799473],[59.57431,150.805651]] }] },
+  yakutsk: { demo: [{ id: 'IC0549', corners: [[62.03,129.741624],[62.032698,129.738303],[62.032698,129.731661],[62.03,129.728339],[62.027302,129.731661],[62.027302,129.738303]] }, { id: 'IC0508', corners: [[62.027302,129.731661],[62.03,129.728339],[62.03,129.721697],[62.027302,129.718376],[62.024604,129.721697],[62.024604,129.728339]] }, { id: 'IC0509', corners: [[62.032698,129.731661],[62.035396,129.728339],[62.035396,129.721697],[62.032698,129.718376],[62.03,129.721697],[62.03,129.728339]] }], context: [{ id: 'IC0548', corners: [[62.024604,129.741624],[62.027302,129.738303],[62.027302,129.731661],[62.024604,129.728339],[62.021906,129.731661],[62.021906,129.738303]] }, { id: 'IC0580', corners: [[62.027302,129.751588],[62.03,129.748267],[62.03,129.741624],[62.027302,129.738303],[62.024604,129.741624],[62.024604,129.748267]] }] },
+  khabarovsk: { demo: [{ id: 'ID1998', corners: [[48.473094,135.061175],[48.475792,135.058825],[48.475792,135.054127],[48.473094,135.051778],[48.470396,135.054127],[48.470396,135.058825]] }, { id: 'ID1963', corners: [[48.475792,135.054127],[48.47849,135.051778],[48.47849,135.04708],[48.475792,135.04473],[48.473094,135.04708],[48.473094,135.051778]] }, { id: 'ID1997', corners: [[48.467698,135.061175],[48.470396,135.058825],[48.470396,135.054127],[48.467698,135.051778],[48.465,135.054127],[48.465,135.058825]] }], context: [{ id: 'ID2031', corners: [[48.465,135.068222],[48.467698,135.065873],[48.467698,135.061175],[48.465,135.058825],[48.462302,135.061175],[48.462302,135.065873]] }, { id: 'ID2093', corners: [[48.465,135.082317],[48.467698,135.079968],[48.467698,135.07527],[48.465,135.07292],[48.462302,135.07527],[48.462302,135.079968]] }] },
+  sakhalin: { demo: [{ id: 'IE3071', corners: [[46.967229,142.738553],[46.969927,142.736269],[46.969927,142.7317],[46.967229,142.729416],[46.964531,142.7317],[46.964531,142.736269]] }, { id: 'IE3122', corners: [[46.964531,142.745405],[46.967229,142.743121],[46.967229,142.738553],[46.964531,142.736269],[46.961833,142.738553],[46.961833,142.743121]] }, { id: 'IE3018', corners: [[46.969927,142.7317],[46.972624,142.729416],[46.972624,142.724847],[46.969927,142.722563],[46.967229,142.724847],[46.967229,142.729416]] }], context: [{ id: 'IE2907', corners: [[46.959135,142.717995],[46.961833,142.715711],[46.961833,142.711142],[46.959135,142.708858],[46.956437,142.711142],[46.956437,142.715711]] }, { id: 'IE2908', corners: [[46.964531,142.717995],[46.967229,142.715711],[46.967229,142.711142],[46.964531,142.708858],[46.961833,142.711142],[46.961833,142.715711]] }] },
+  murmansk: { demo: [{ id: 'IF1806', corners: [[68.969604,33.065069],[68.972302,33.060728],[68.972302,33.052044],[68.969604,33.047702],[68.966906,33.052044],[68.966906,33.060728]] }, { id: 'IF1851', corners: [[68.977698,33.078095],[68.980396,33.073753],[68.980396,33.065069],[68.977698,33.060728],[68.975,33.065069],[68.975,33.073753]] }, { id: 'IF1807', corners: [[68.975,33.065069],[68.977698,33.060728],[68.977698,33.052044],[68.975,33.047702],[68.972302,33.052044],[68.972302,33.060728]] }], context: [{ id: 'IF1808', corners: [[68.980396,33.065069],[68.983094,33.060728],[68.983094,33.052044],[68.980396,33.047702],[68.977698,33.052044],[68.977698,33.060728]] }, { id: 'IF1760', corners: [[68.966906,33.052044],[68.969604,33.047702],[68.969604,33.039019],[68.966906,33.034677],[68.964208,33.039019],[68.964208,33.047702]] }] },
+  arkhangelsk: { demo: [{ id: 'IG2697', corners: [[64.531041,40.540037],[64.533739,40.536408],[64.533739,40.529148],[64.531041,40.525519],[64.528343,40.529148],[64.528343,40.536408]] }, { id: 'IG2652', corners: [[64.533739,40.529148],[64.536437,40.525519],[64.536437,40.51826],[64.533739,40.51463],[64.531041,40.51826],[64.531041,40.525519]] }, { id: 'IG2736', corners: [[64.528343,40.550926],[64.531041,40.547296],[64.531041,40.540037],[64.528343,40.536408],[64.525645,40.540037],[64.525645,40.547296]] }], context: [{ id: 'IG2604', corners: [[64.541833,40.51826],[64.544531,40.51463],[64.544531,40.507371],[64.541833,40.503741],[64.539135,40.507371],[64.539135,40.51463]] }, { id: 'IG2603', corners: [[64.536437,40.51826],[64.539135,40.51463],[64.539135,40.507371],[64.536437,40.503741],[64.533739,40.507371],[64.533739,40.51463]] }] },
+  blagoveshchensk: { demo: [{ id: 'IH0508', corners: [[50.287477,127.517244],[50.290175,127.514801],[50.290175,127.509914],[50.287477,127.507471],[50.28478,127.509914],[50.28478,127.514801]] }, { id: 'IH0507', corners: [[50.282082,127.517244],[50.28478,127.514801],[50.28478,127.509914],[50.282082,127.507471],[50.279384,127.509914],[50.279384,127.514801]] }, { id: 'IH0490', corners: [[50.28478,127.509914],[50.287477,127.507471],[50.287477,127.502585],[50.28478,127.500141],[50.282082,127.502585],[50.282082,127.507471]] }], context: [{ id: 'IH0472', corners: [[50.276686,127.502585],[50.279384,127.500141],[50.279384,127.495255],[50.276686,127.492812],[50.273988,127.495255],[50.273988,127.500141]] }, { id: 'IH0638', corners: [[50.287477,127.575881],[50.290175,127.573438],[50.290175,127.568551],[50.287477,127.566108],[50.28478,127.568551],[50.28478,127.573438]] }] },
+  chita: { demo: [{ id: 'II0775', corners: [[52.027302,113.503804],[52.03,113.501272],[52.03,113.496209],[52.027302,113.493677],[52.024604,113.496209],[52.024604,113.501272]] }, { id: 'II0761', corners: [[52.03,113.496209],[52.032698,113.493677],[52.032698,113.488613],[52.03,113.486082],[52.027302,113.488613],[52.027302,113.493677]] }, { id: 'II0786', corners: [[52.024604,113.5114],[52.027302,113.508868],[52.027302,113.503804],[52.024604,113.501272],[52.021906,113.503804],[52.021906,113.508868]] }], context: [{ id: 'II0762', corners: [[52.035396,113.496209],[52.038094,113.493677],[52.038094,113.488613],[52.035396,113.486082],[52.032698,113.488613],[52.032698,113.493677]] }, { id: 'II0760', corners: [[52.024604,113.496209],[52.027302,113.493677],[52.027302,113.488613],[52.024604,113.486082],[52.021906,113.488613],[52.021906,113.493677]] }] },
+  ulanude: { demo: [{ id: 'IJ1089', corners: [[51.821437,107.606793],[51.824135,107.604271],[51.824135,107.599225],[51.821437,107.596702],[51.818739,107.599225],[51.818739,107.604271]] }, { id: 'IJ1102', corners: [[51.826833,107.62193],[51.829531,107.619407],[51.829531,107.614362],[51.826833,107.611839],[51.824135,107.614362],[51.824135,107.619407]] }, { id: 'IJ1080', corners: [[51.818739,107.599225],[51.821437,107.596702],[51.821437,107.591657],[51.818739,107.589134],[51.816041,107.591657],[51.816041,107.596702]] }], context: [{ id: 'IJ1070', corners: [[51.821437,107.591657],[51.824135,107.589134],[51.824135,107.584088],[51.821437,107.581565],[51.818739,107.584088],[51.818739,107.589134]] }, { id: 'IJ1096', corners: [[51.818739,107.614362],[51.821437,107.611839],[51.821437,107.606793],[51.818739,107.604271],[51.816041,107.606793],[51.816041,107.611839]] }] },
+  tomsk: { demo: [{ id: 'IK1199', corners: [[56.489927,84.951759],[56.492624,84.948935],[56.492624,84.943287],[56.489927,84.940463],[56.487229,84.943287],[56.487229,84.948935]] }, { id: 'IK1236', corners: [[56.487229,84.960231],[56.489927,84.957407],[56.489927,84.951759],[56.487229,84.948935],[56.484531,84.951759],[56.484531,84.957407]] }, { id: 'IK1200', corners: [[56.495322,84.951759],[56.49802,84.948935],[56.49802,84.943287],[56.495322,84.940463],[56.492624,84.943287],[56.492624,84.948935]] }], context: [{ id: 'IK1198', corners: [[56.484531,84.951759],[56.487229,84.948935],[56.487229,84.943287],[56.484531,84.940463],[56.481833,84.943287],[56.481833,84.948935]] }, { id: 'IK1159', corners: [[56.492624,84.943287],[56.495322,84.940463],[56.495322,84.934815],[56.492624,84.93199],[56.489927,84.934815],[56.489927,84.940463]] }] },
+  barnaul: { demo: [{ id: 'IL2695', corners: [[53.351261,83.80615],[53.353959,83.803544],[53.353959,83.798331],[53.351261,83.795724],[53.348563,83.798331],[53.348563,83.803544]] }, { id: 'IL2694', corners: [[53.345865,83.80615],[53.348563,83.803544],[53.348563,83.798331],[53.345865,83.795724],[53.343167,83.798331],[53.343167,83.803544]] }, { id: 'IL2696', corners: [[53.356657,83.80615],[53.359355,83.803544],[53.359355,83.798331],[53.356657,83.795724],[53.353959,83.798331],[53.353959,83.803544]] }], context: [{ id: 'IL2693', corners: [[53.340469,83.80615],[53.343167,83.803544],[53.343167,83.798331],[53.340469,83.795724],[53.337771,83.798331],[53.337771,83.803544]] }, { id: 'IL2697', corners: [[53.362053,83.80615],[53.364751,83.803544],[53.364751,83.798331],[53.362053,83.795724],[53.359355,83.798331],[53.359355,83.803544]] }] },
+  novokuznetsk: { demo: [{ id: 'IM1269', corners: [[53.759927,87.120717],[53.762624,87.11808],[53.762624,87.112806],[53.759927,87.110169],[53.757229,87.112806],[53.757229,87.11808]] }, { id: 'IM1278', corners: [[53.762624,87.128629],[53.765322,87.125991],[53.765322,87.120717],[53.762624,87.11808],[53.759927,87.120717],[53.759927,87.125991]] }, { id: 'IM1260', corners: [[53.762624,87.112806],[53.765322,87.110169],[53.765322,87.104894],[53.762624,87.102257],[53.759927,87.104894],[53.759927,87.110169]] }], context: [{ id: 'IM1279', corners: [[53.76802,87.128629],[53.770718,87.125991],[53.770718,87.120717],[53.76802,87.11808],[53.765322,87.120717],[53.765322,87.125991]] }, { id: 'IM1240', corners: [[53.759927,87.104894],[53.762624,87.102257],[53.762624,87.096983],[53.759927,87.094346],[53.757229,87.096983],[53.757229,87.102257]] }] },
+  surgut: { demo: [{ id: 'IN2361', corners: [[61.248343,73.404295],[61.251041,73.401051],[61.251041,73.394562],[61.248343,73.391318],[61.245645,73.394562],[61.245645,73.401051]] }, { id: 'IN2419', corners: [[61.245645,73.414028],[61.248343,73.410783],[61.248343,73.404295],[61.245645,73.401051],[61.242947,73.404295],[61.242947,73.410783]] }, { id: 'IN2360', corners: [[61.242947,73.404295],[61.245645,73.401051],[61.245645,73.394562],[61.242947,73.391318],[61.240249,73.394562],[61.240249,73.401051]] }], context: [{ id: 'IN2473', corners: [[61.248343,73.42376],[61.251041,73.420516],[61.251041,73.414028],[61.248343,73.410783],[61.245645,73.414028],[61.245645,73.420516]] }, { id: 'IN2418', corners: [[61.240249,73.414028],[61.242947,73.410783],[61.242947,73.404295],[61.240249,73.401051],[61.237551,73.404295],[61.237551,73.410783]] }] },
+  nizhnevartovsk: { demo: [{ id: 'IO2224', corners: [[60.944604,76.584236],[60.947302,76.581028],[60.947302,76.574612],[60.944604,76.571404],[60.941906,76.574612],[60.941906,76.581028]] }, { id: 'IO2225', corners: [[60.95,76.584236],[60.952698,76.581028],[60.952698,76.574612],[60.95,76.571404],[60.947302,76.574612],[60.947302,76.581028]] }, { id: 'IO2223', corners: [[60.928416,76.584236],[60.931114,76.581028],[60.931114,76.574612],[60.928416,76.571404],[60.925718,76.574612],[60.925718,76.581028]] }], context: [{ id: 'IO2196', corners: [[60.952698,76.574612],[60.955396,76.571404],[60.955396,76.564988],[60.952698,76.56178],[60.95,76.564988],[60.95,76.571404]] }, { id: 'IO2171', corners: [[60.928416,76.564988],[60.931114,76.56178],[60.931114,76.555364],[60.928416,76.552156],[60.925718,76.555364],[60.925718,76.56178]] }] },
+  khmansiysk: { demo: [{ id: 'IP1515', corners: [[61.009604,69.003022],[61.012302,68.999807],[61.012302,68.993378],[61.009604,68.990163],[61.006906,68.993378],[61.006906,68.999807]] }, { id: 'IP1456', corners: [[61.00151,68.993378],[61.004208,68.990163],[61.004208,68.983734],[61.00151,68.98052],[60.998812,68.983734],[60.998812,68.990163]] }, { id: 'IP1455', corners: [[60.996114,68.993378],[60.998812,68.990163],[60.998812,68.983734],[60.996114,68.98052],[60.993416,68.983734],[60.993416,68.990163]] }], context: [{ id: 'IP1457', corners: [[61.006906,68.993378],[61.009604,68.990163],[61.009604,68.983734],[61.006906,68.98052],[61.004208,68.983734],[61.004208,68.990163]] }, { id: 'IP1454', corners: [[60.990718,68.993378],[60.993416,68.990163],[60.993416,68.983734],[60.990718,68.98052],[60.98802,68.983734],[60.98802,68.990163]] }] },
+  salekhard: { demo: [{ id: 'IQ3441', corners: [[66.531555,66.605036],[66.534253,66.601155],[66.534253,66.593391],[66.531555,66.58951],[66.528857,66.593391],[66.528857,66.601155]] }, { id: 'IQ3395', corners: [[66.528857,66.593391],[66.531555,66.58951],[66.531555,66.581746],[66.528857,66.577865],[66.526159,66.581746],[66.526159,66.58951]] }, { id: 'IQ3442', corners: [[66.536951,66.605036],[66.539649,66.601155],[66.539649,66.593391],[66.536951,66.58951],[66.534253,66.593391],[66.534253,66.601155]] }], context: [{ id: 'IQ3396', corners: [[66.534253,66.593391],[66.536951,66.58951],[66.536951,66.581746],[66.534253,66.577865],[66.531555,66.581746],[66.531555,66.58951]] }, { id: 'IQ3476', corners: [[66.523461,66.616681],[66.526159,66.6128],[66.526159,66.605036],[66.523461,66.601155],[66.520763,66.605036],[66.520763,66.6128]] }] },
+  orenburg: { demo: [{ id: 'IR1862', corners: [[51.755543,55.113887],[51.758241,55.111374],[51.758241,55.10635],[51.755543,55.103838],[51.752845,55.10635],[51.752845,55.111374]] }, { id: 'IR1878', corners: [[51.758241,55.121423],[51.760939,55.118911],[51.760939,55.113887],[51.758241,55.111374],[51.755543,55.113887],[51.755543,55.118911]] }, { id: 'IR1853', corners: [[51.752845,55.10635],[51.755543,55.103838],[51.755543,55.098813],[51.752845,55.096301],[51.750147,55.098813],[51.750147,55.103838]] }], context: [{ id: 'IR1830', corners: [[51.752845,55.091276],[51.755543,55.088764],[51.755543,55.083739],[51.752845,55.081227],[51.750147,55.083739],[51.750147,55.088764]] }, { id: 'IR1877', corners: [[51.752845,55.121423],[51.755543,55.118911],[51.755543,55.113887],[51.752845,55.111374],[51.750147,55.113887],[51.750147,55.118911]] }] },
+  chelny: { demo: [{ id: 'IS1223', corners: [[55.739678,52.373088],[55.742376,52.370323],[55.742376,52.364793],[55.739678,52.362028],[55.73698,52.364793],[55.73698,52.370323]] }, { id: 'IS1224', corners: [[55.745073,52.373088],[55.747771,52.370323],[55.747771,52.364793],[55.745073,52.362028],[55.742376,52.364793],[55.742376,52.370323]] }, { id: 'IS1283', corners: [[55.758563,52.397972],[55.761261,52.395207],[55.761261,52.389677],[55.758563,52.386912],[55.755865,52.389677],[55.755865,52.395207]] }], context: [{ id: 'IS1225', corners: [[55.750469,52.373088],[55.753167,52.370323],[55.753167,52.364793],[55.750469,52.362028],[55.747771,52.364793],[55.747771,52.370323]] }, { id: 'IS1202', corners: [[55.742376,52.364793],[55.745073,52.362028],[55.745073,52.356498],[55.742376,52.353733],[55.739678,52.356498],[55.739678,52.362028]] }] },
+  kirov: { demo: [{ id: 'IT2243', corners: [[58.61198,49.650288],[58.614678,49.6473],[58.614678,49.641322],[58.61198,49.638334],[58.609282,49.641322],[58.609282,49.6473]] }, { id: 'IT2359', corners: [[58.59849,49.695116],[58.601188,49.692127],[58.601188,49.68615],[58.59849,49.683162],[58.595792,49.68615],[58.595792,49.692127]] }, { id: 'IT2360', corners: [[58.603886,49.695116],[58.606584,49.692127],[58.606584,49.68615],[58.603886,49.683162],[58.601188,49.68615],[58.601188,49.692127]] }], context: [{ id: 'IT2358', corners: [[58.593094,49.695116],[58.595792,49.692127],[58.595792,49.68615],[58.593094,49.683162],[58.590396,49.68615],[58.590396,49.692127]] }, { id: 'IT2361', corners: [[58.609282,49.695116],[58.61198,49.692127],[58.61198,49.68615],[58.609282,49.683162],[58.606584,49.68615],[58.606584,49.692127]] }] },
+  syktyvkar: { demo: [{ id: 'IU1881', corners: [[61.672624,50.851643],[61.675322,50.848357],[61.675322,50.841784],[61.672624,50.838498],[61.669927,50.841784],[61.669927,50.848357]] }, { id: 'IU1911', corners: [[61.669927,50.861502],[61.672624,50.858216],[61.672624,50.851643],[61.669927,50.848357],[61.667229,50.851643],[61.667229,50.858216]] }, { id: 'IU1882', corners: [[61.67802,50.851643],[61.680718,50.848357],[61.680718,50.841784],[61.67802,50.838498],[61.675322,50.841784],[61.675322,50.848357]] }], context: [{ id: 'IU1912', corners: [[61.675322,50.861502],[61.67802,50.858216],[61.67802,50.851643],[61.675322,50.848357],[61.672624,50.851643],[61.672624,50.858216]] }, { id: 'IU1947', corners: [[61.672624,50.871361],[61.675322,50.868074],[61.675322,50.861502],[61.672624,50.858216],[61.669927,50.861502],[61.669927,50.868074]] }] },
+  vologda: { demo: [{ id: 'IV0981', corners: [[59.219208,39.900896],[59.221906,39.897851],[59.221906,39.891762],[59.219208,39.888717],[59.21651,39.891762],[59.21651,39.897851]] }, { id: 'IV0951', corners: [[59.221906,39.891762],[59.224604,39.888717],[59.224604,39.882627],[59.221906,39.879582],[59.219208,39.882627],[59.219208,39.888717]] }, { id: 'IV0950', corners: [[59.21651,39.891762],[59.219208,39.888717],[59.219208,39.882627],[59.21651,39.879582],[59.213812,39.882627],[59.213812,39.888717]] }], context: [{ id: 'IV0982', corners: [[59.224604,39.900896],[59.227302,39.897851],[59.227302,39.891762],[59.224604,39.888717],[59.221906,39.891762],[59.221906,39.897851]] }, { id: 'IV1009', corners: [[59.221906,39.91003],[59.224604,39.906986],[59.224604,39.900896],[59.221906,39.897851],[59.219208,39.900896],[59.219208,39.906986]] }] },
+  cherepovets: { demo: [{ id: 'IW0835', corners: [[59.116906,37.91205],[59.119604,37.909014],[59.119604,37.902943],[59.116906,37.899908],[59.114208,37.902943],[59.114208,37.909014]] }, { id: 'IW0827', corners: [[59.114208,37.902943],[59.116906,37.899908],[59.116906,37.893837],[59.114208,37.890801],[59.11151,37.893837],[59.11151,37.899908]] }, { id: 'IW0848', corners: [[59.114208,37.921156],[59.116906,37.918121],[59.116906,37.91205],[59.114208,37.909014],[59.11151,37.91205],[59.11151,37.918121]] }], context: [{ id: 'IW0866', corners: [[59.116906,37.930262],[59.119604,37.927227],[59.119604,37.921156],[59.116906,37.918121],[59.114208,37.921156],[59.114208,37.927227]] }, { id: 'IW0867', corners: [[59.143886,37.930262],[59.146584,37.927227],[59.146584,37.921156],[59.143886,37.918121],[59.141188,37.921156],[59.141188,37.927227]] }] },
+  rybinsk: { demo: [{ id: 'IX0642', corners: [[58.054208,38.842393],[58.056906,38.839448],[58.056906,38.833559],[58.054208,38.830614],[58.05151,38.833559],[58.05151,38.839448]] }, { id: 'IX0622', corners: [[58.056906,38.833559],[58.059604,38.830614],[58.059604,38.824724],[58.056906,38.821779],[58.054208,38.824724],[58.054208,38.830614]] }, { id: 'IX0641', corners: [[58.043416,38.842393],[58.046114,38.839448],[58.046114,38.833559],[58.043416,38.830614],[58.040718,38.833559],[58.040718,38.839448]] }], context: [{ id: 'IX0656', corners: [[58.05151,38.851228],[58.054208,38.848283],[58.054208,38.842393],[58.05151,38.839448],[58.048812,38.842393],[58.048812,38.848283]] }, { id: 'IX0657', corners: [[58.056906,38.851228],[58.059604,38.848283],[58.059604,38.842393],[58.056906,38.839448],[58.054208,38.842393],[58.054208,38.848283]] }] },
+  kostroma: { demo: [{ id: 'IY1403', corners: [[57.76802,40.939614],[57.770718,40.936691],[57.770718,40.930846],[57.76802,40.927923],[57.765322,40.930846],[57.765322,40.936691]] }, { id: 'IY1388', corners: [[57.765322,40.930846],[57.76802,40.927923],[57.76802,40.922077],[57.765322,40.919154],[57.762624,40.922077],[57.762624,40.927923]] }, { id: 'IY1363', corners: [[57.76802,40.922077],[57.770718,40.919154],[57.770718,40.913309],[57.76802,40.910386],[57.765322,40.913309],[57.765322,40.919154]] }], context: [{ id: 'IY1402', corners: [[57.762624,40.939614],[57.765322,40.936691],[57.765322,40.930846],[57.762624,40.927923],[57.759927,40.930846],[57.759927,40.936691]] }, { id: 'IY1362', corners: [[57.762624,40.922077],[57.765322,40.919154],[57.765322,40.913309],[57.762624,40.910386],[57.759927,40.913309],[57.759927,40.919154]] }] },
+  orel: { demo: [{ id: 'LY0792', corners: [[52.967302,36.073015],[52.97,36.070428],[52.97,36.065255],[52.967302,36.062669],[52.964604,36.065255],[52.964604,36.070428]] }, { id: 'LY0793', corners: [[52.972698,36.073015],[52.975396,36.070428],[52.975396,36.065255],[52.972698,36.062669],[52.97,36.065255],[52.97,36.070428]] }, { id: 'LY0805', corners: [[52.97,36.080774],[52.972698,36.078188],[52.972698,36.073015],[52.97,36.070428],[52.967302,36.073015],[52.967302,36.078188]] }], context: [{ id: 'LY0806', corners: [[52.975396,36.080774],[52.978094,36.078188],[52.978094,36.073015],[52.975396,36.070428],[52.972698,36.073015],[52.972698,36.078188]] }, { id: 'LY0804', corners: [[52.964604,36.080774],[52.967302,36.078188],[52.967302,36.073015],[52.964604,36.070428],[52.961906,36.073015],[52.961906,36.078188]] }] },
+  bryansk: { demo: [{ id: 'HA0827', corners: [[53.250322,34.387684],[53.25302,34.385079],[53.25302,34.379869],[53.250322,34.377263],[53.247624,34.379869],[53.247624,34.385079]] }, { id: 'HA0806', corners: [[53.242229,34.379869],[53.244927,34.377263],[53.244927,34.372053],[53.242229,34.369448],[53.239531,34.372053],[53.239531,34.377263]] }, { id: 'HA0826', corners: [[53.244927,34.387684],[53.247624,34.385079],[53.247624,34.379869],[53.244927,34.377263],[53.242229,34.379869],[53.242229,34.385079]] }], context: [{ id: 'HA0828', corners: [[53.255718,34.387684],[53.258416,34.385079],[53.258416,34.379869],[53.255718,34.377263],[53.25302,34.379869],[53.25302,34.385079]] }, { id: 'HA0853', corners: [[53.247624,34.3955],[53.250322,34.392895],[53.250322,34.387684],[53.247624,34.385079],[53.244927,34.387684],[53.244927,34.392895]] }] },
+  kursk: { demo: [{ id: 'HB0637', corners: [[51.73,36.188802],[51.732698,36.186287],[51.732698,36.181257],[51.73,36.178743],[51.727302,36.181257],[51.727302,36.186287]] }, { id: 'HB0659', corners: [[51.73,36.203892],[51.732698,36.201377],[51.732698,36.196347],[51.73,36.193832],[51.727302,36.196347],[51.727302,36.201377]] }, { id: 'HB0638', corners: [[51.735396,36.188802],[51.738094,36.186287],[51.738094,36.181257],[51.735396,36.178743],[51.732698,36.181257],[51.732698,36.186287]] }], context: [{ id: 'HB0658', corners: [[51.724604,36.203892],[51.727302,36.201377],[51.727302,36.196347],[51.724604,36.193832],[51.721906,36.196347],[51.721906,36.201377]] }, { id: 'HB0660', corners: [[51.735396,36.203892],[51.738094,36.201377],[51.738094,36.196347],[51.735396,36.193832],[51.732698,36.196347],[51.732698,36.201377]] }] },
+  lipetsk: { demo: [{ id: 'HC0562', corners: [[52.605,39.60013],[52.607698,39.597565],[52.607698,39.592435],[52.605,39.58987],[52.602302,39.592435],[52.602302,39.597565]] }, { id: 'HC0551', corners: [[52.607698,39.592435],[52.610396,39.58987],[52.610396,39.58474],[52.607698,39.582175],[52.605,39.58474],[52.605,39.58987]] }, { id: 'HC0552', corners: [[52.613094,39.592435],[52.615792,39.58987],[52.615792,39.58474],[52.613094,39.582175],[52.610396,39.58474],[52.610396,39.58987]] }], context: [{ id: 'HC0561', corners: [[52.599604,39.60013],[52.602302,39.597565],[52.602302,39.592435],[52.599604,39.58987],[52.596906,39.592435],[52.596906,39.597565]] }, { id: 'HC0595', corners: [[52.613094,39.623214],[52.615792,39.620649],[52.615792,39.615519],[52.613094,39.612954],[52.610396,39.615519],[52.610396,39.620649]] }] },
+  tambov: { demo: [{ id: 'HD1072', corners: [[52.721584,41.462977],[52.724282,41.460406],[52.724282,41.455265],[52.721584,41.452695],[52.718886,41.455265],[52.718886,41.460406]] }, { id: 'HD1040', corners: [[52.72698,41.447554],[52.729678,41.444984],[52.729678,41.439843],[52.72698,41.437272],[52.724282,41.439843],[52.724282,41.444984]] }, { id: 'HD1073', corners: [[52.72698,41.462977],[52.729678,41.460406],[52.729678,41.455265],[52.72698,41.452695],[52.724282,41.455265],[52.724282,41.460406]] }], context: [{ id: 'HD1096', corners: [[52.718886,41.470688],[52.721584,41.468118],[52.721584,41.462977],[52.718886,41.460406],[52.716188,41.462977],[52.716188,41.468118]] }, { id: 'HD1054', corners: [[52.729678,41.455265],[52.732376,41.452695],[52.732376,41.447554],[52.729678,41.444984],[52.72698,41.447554],[52.72698,41.452695]] }] },
+  penza: { demo: [{ id: 'HE0669', corners: [[53.192698,45.0274],[53.195396,45.0248],[53.195396,45.019601],[53.192698,45.017001],[53.19,45.019601],[53.19,45.0248]] }, { id: 'HE0670', corners: [[53.208886,45.0274],[53.211584,45.0248],[53.211584,45.019601],[53.208886,45.017001],[53.206188,45.019601],[53.206188,45.0248]] }, { id: 'HE0658', corners: [[53.184604,45.019601],[53.187302,45.017001],[53.187302,45.011802],[53.184604,45.009202],[53.181906,45.011802],[53.181906,45.017001]] }], context: [{ id: 'HE0684', corners: [[53.200792,45.0352],[53.20349,45.0326],[53.20349,45.0274],[53.200792,45.0248],[53.198094,45.0274],[53.198094,45.0326]] }, { id: 'HE0668', corners: [[53.187302,45.0274],[53.19,45.0248],[53.19,45.019601],[53.187302,45.017001],[53.184604,45.019601],[53.184604,45.0248]] }] },
+  saransk: { demo: [{ id: 'HF0886', corners: [[54.183959,45.19949],[54.186657,45.196832],[54.186657,45.191515],[54.183959,45.188856],[54.181261,45.191515],[54.181261,45.196832]] }, { id: 'HF0904', corners: [[54.181261,45.207465],[54.183959,45.204807],[54.183959,45.19949],[54.181261,45.196832],[54.178563,45.19949],[54.178563,45.204807]] }, { id: 'HF0903', corners: [[54.175865,45.207465],[54.178563,45.204807],[54.178563,45.19949],[54.175865,45.196832],[54.173167,45.19949],[54.173167,45.204807]] }], context: [{ id: 'HF0905', corners: [[54.186657,45.207465],[54.189355,45.204807],[54.189355,45.19949],[54.186657,45.196832],[54.183959,45.19949],[54.183959,45.204807]] }, { id: 'HF0885', corners: [[54.167771,45.19949],[54.170469,45.196832],[54.170469,45.191515],[54.167771,45.188856],[54.165073,45.191515],[54.165073,45.196832]] }] },
+  pyatigorsk: { demo: [{ id: 'HG0911', corners: [[44.034604,43.064832],[44.037302,43.062665],[44.037302,43.058331],[44.034604,43.056164],[44.031906,43.058331],[44.031906,43.062665]] }, { id: 'HG0910', corners: [[44.029208,43.064832],[44.031906,43.062665],[44.031906,43.058331],[44.029208,43.056164],[44.02651,43.058331],[44.02651,43.062665]] }, { id: 'HG0880', corners: [[44.029208,43.05183],[44.031906,43.049664],[44.031906,43.04533],[44.029208,43.043163],[44.02651,43.04533],[44.02651,43.049664]] }], context: [{ id: 'HG0895', corners: [[44.02651,43.058331],[44.029208,43.056164],[44.029208,43.05183],[44.02651,43.049664],[44.023812,43.05183],[44.023812,43.056164]] }, { id: 'HG0924', corners: [[44.02651,43.071332],[44.029208,43.069166],[44.029208,43.064832],[44.02651,43.062665],[44.023812,43.064832],[44.023812,43.069166]] }] },
+  nalchik: { demo: [{ id: 'HH0661', corners: [[43.479208,43.616074],[43.481906,43.613926],[43.481906,43.609632],[43.479208,43.607485],[43.47651,43.609632],[43.47651,43.613926]] }, { id: 'HH0646', corners: [[43.47651,43.609632],[43.479208,43.607485],[43.479208,43.603191],[43.47651,43.601044],[43.473812,43.603191],[43.473812,43.607485]] }, { id: 'HH0660', corners: [[43.473812,43.616074],[43.47651,43.613926],[43.47651,43.609632],[43.473812,43.607485],[43.471114,43.609632],[43.471114,43.613926]] }], context: [{ id: 'HH0676', corners: [[43.47651,43.622515],[43.479208,43.620368],[43.479208,43.616074],[43.47651,43.613926],[43.473812,43.616074],[43.473812,43.620368]] }, { id: 'HH0645', corners: [[43.471114,43.609632],[43.473812,43.607485],[43.473812,43.603191],[43.471114,43.601044],[43.468416,43.603191],[43.468416,43.607485]] }] },
+  vladikavkaz: { demo: [{ id: 'HJ1129', corners: [[43.032523,44.682975],[43.03522,44.680848],[43.03522,44.676593],[43.032523,44.674465],[43.029825,44.676593],[43.029825,44.680848]] }, { id: 'HJ1128', corners: [[43.027127,44.682975],[43.029825,44.680848],[43.029825,44.676593],[43.027127,44.674465],[43.024429,44.676593],[43.024429,44.680848]] }, { id: 'HJ1110', corners: [[43.029825,44.676593],[43.032523,44.674465],[43.032523,44.670211],[43.029825,44.668083],[43.027127,44.670211],[43.027127,44.674465]] }], context: [{ id: 'HJ1111', corners: [[43.03522,44.676593],[43.037918,44.674465],[43.037918,44.670211],[43.03522,44.668083],[43.032523,44.670211],[43.032523,44.674465]] }, { id: 'HJ1127', corners: [[43.021731,44.682975],[43.024429,44.680848],[43.024429,44.676593],[43.021731,44.674465],[43.019033,44.676593],[43.019033,44.680848]] }] },
+  grozny: { demo: [{ id: 'HL0902', corners: [[43.31849,45.696707],[43.321188,45.694567],[43.321188,45.690286],[43.31849,45.688145],[43.315792,45.690286],[43.315792,45.694567]] }, { id: 'HL0909', corners: [[43.321188,45.703129],[43.323886,45.700988],[43.323886,45.696707],[43.321188,45.694567],[43.31849,45.696707],[43.31849,45.700988]] }, { id: 'HL0901', corners: [[43.313094,45.696707],[43.315792,45.694567],[43.315792,45.690286],[43.313094,45.688145],[43.310396,45.690286],[43.310396,45.694567]] }], context: [{ id: 'HL0908', corners: [[43.315792,45.703129],[43.31849,45.700988],[43.31849,45.696707],[43.315792,45.694567],[43.313094,45.696707],[43.313094,45.700988]] }, { id: 'HL0910', corners: [[43.326584,45.703129],[43.329282,45.700988],[43.329282,45.696707],[43.326584,45.694567],[43.323886,45.696707],[43.323886,45.700988]] }] },
+  vienna: { demo: [{ id: 'HM0789', corners: [[48.214604,16.380854],[48.217302,16.378516],[48.217302,16.37384],[48.214604,16.371502],[48.211906,16.37384],[48.211906,16.378516]] }, { id: 'HM0760', corners: [[48.217302,16.37384],[48.22,16.371502],[48.22,16.366827],[48.217302,16.364489],[48.214604,16.366827],[48.214604,16.371502]] }, { id: 'HM0788', corners: [[48.203812,16.380854],[48.20651,16.378516],[48.20651,16.37384],[48.203812,16.371502],[48.201114,16.37384],[48.201114,16.378516]] }], context: [{ id: 'HM0816', corners: [[48.211906,16.387868],[48.214604,16.38553],[48.214604,16.380854],[48.211906,16.378516],[48.209208,16.380854],[48.209208,16.38553]] }, { id: 'HM0815', corners: [[48.20651,16.387868],[48.209208,16.38553],[48.209208,16.380854],[48.20651,16.378516],[48.203812,16.380854],[48.203812,16.38553]] }] },
+  salzburg: { demo: [{ id: 'HP0288', corners: [[47.799604,13.045723],[47.802302,13.043404],[47.802302,13.038766],[47.799604,13.036447],[47.796906,13.038766],[47.796906,13.043404]] }, { id: 'HP0289', corners: [[47.805,13.045723],[47.807698,13.043404],[47.807698,13.038766],[47.805,13.036447],[47.802302,13.038766],[47.802302,13.043404]] }, { id: 'HP0287', corners: [[47.794208,13.045723],[47.796906,13.043404],[47.796906,13.038766],[47.794208,13.036447],[47.79151,13.038766],[47.79151,13.043404]] }], context: [{ id: 'HP0301', corners: [[47.802302,13.052681],[47.805,13.050362],[47.805,13.045723],[47.802302,13.043404],[47.799604,13.045723],[47.799604,13.050362]] }, { id: 'HP0300', corners: [[47.796906,13.052681],[47.799604,13.050362],[47.799604,13.045723],[47.796906,13.043404],[47.794208,13.045723],[47.794208,13.050362]] }] },
+  innsbruck: { demo: [{ id: 'HQ0385', corners: [[47.268812,11.39837],[47.27151,11.396074],[47.27151,11.391481],[47.268812,11.389185],[47.266114,11.391481],[47.266114,11.396074]] }, { id: 'HQ0367', corners: [[47.266114,11.391481],[47.268812,11.389185],[47.268812,11.384593],[47.266114,11.382296],[47.263416,11.384593],[47.263416,11.389185]] }, { id: 'HQ0386', corners: [[47.274208,11.39837],[47.276906,11.396074],[47.276906,11.391481],[47.274208,11.389185],[47.27151,11.391481],[47.27151,11.396074]] }], context: [{ id: 'HQ0400', corners: [[47.266114,11.405259],[47.268812,11.402963],[47.268812,11.39837],[47.266114,11.396074],[47.263416,11.39837],[47.263416,11.402963]] }, { id: 'HQ0352', corners: [[47.263416,11.384593],[47.266114,11.382296],[47.266114,11.377704],[47.263416,11.375407],[47.260718,11.377704],[47.260718,11.382296]] }] },
+  graz: { demo: [{ id: 'HR0517', corners: [[47.072302,15.439282],[47.075,15.436995],[47.075,15.43242],[47.072302,15.430133],[47.069604,15.43242],[47.069604,15.436995]] }, { id: 'HR0516', corners: [[47.066906,15.439282],[47.069604,15.436995],[47.069604,15.43242],[47.066906,15.430133],[47.064208,15.43242],[47.064208,15.436995]] }, { id: 'HR0530', corners: [[47.075,15.446144],[47.077698,15.443856],[47.077698,15.439282],[47.075,15.436995],[47.072302,15.439282],[47.072302,15.443856]] }], context: [{ id: 'HR0539', corners: [[47.072302,15.453005],[47.075,15.450718],[47.075,15.446144],[47.072302,15.443856],[47.069604,15.446144],[47.069604,15.450718]] }, { id: 'HR0504', corners: [[47.069604,15.43242],[47.072302,15.430133],[47.072302,15.425559],[47.069604,15.423272],[47.066906,15.425559],[47.066906,15.430133]] }] },
+  lankaran: { demo: [{ id: 'HS0306', corners: [[38.746114,48.857968],[38.748812,48.855971],[38.748812,48.851975],[38.746114,48.849977],[38.743416,48.851975],[38.743416,48.855971]] }, { id: 'HS0297', corners: [[38.743416,48.851975],[38.746114,48.849977],[38.746114,48.845982],[38.743416,48.843984],[38.740718,48.845982],[38.740718,48.849977]] }, { id: 'HS0315', corners: [[38.748812,48.863961],[38.75151,48.861964],[38.75151,48.857968],[38.748812,48.855971],[38.746114,48.857968],[38.746114,48.861964]] }], context: [{ id: 'HS0284', corners: [[38.740718,48.845982],[38.743416,48.843984],[38.743416,48.839989],[38.740718,48.837991],[38.73802,48.839989],[38.73802,48.843984]] }, { id: 'HS0316', corners: [[38.759604,48.863961],[38.762302,48.861964],[38.762302,48.857968],[38.759604,48.855971],[38.756906,48.857968],[38.756906,48.861964]] }] },
+  durres: { demo: [{ id: 'HT0113', corners: [[41.316114,19.458061],[41.318812,19.455987],[41.318812,19.451838],[41.316114,19.449763],[41.313416,19.451838],[41.313416,19.455987]] }, { id: 'HT0112', corners: [[41.310718,19.458061],[41.313416,19.455987],[41.313416,19.451838],[41.310718,19.449763],[41.30802,19.451838],[41.30802,19.455987]] }, { id: 'HT0131', corners: [[41.313416,19.464285],[41.316114,19.46221],[41.316114,19.458061],[41.313416,19.455987],[41.310718,19.458061],[41.310718,19.46221]] }], context: [{ id: 'HT0050', corners: [[41.318812,19.43939],[41.32151,19.437316],[41.32151,19.433167],[41.318812,19.431092],[41.316114,19.433167],[41.316114,19.437316]] }, { id: 'HT0069', corners: [[41.310718,19.445614],[41.313416,19.443539],[41.313416,19.43939],[41.310718,19.437316],[41.30802,19.43939],[41.30802,19.443539]] }] },
+  tirana: { demo: [{ id: 'HV0500', corners: [[41.325792,19.826062],[41.32849,19.823989],[41.32849,19.819841],[41.325792,19.817767],[41.323094,19.819841],[41.323094,19.823989]] }, { id: 'HV0518', corners: [[41.32849,19.832284],[41.331188,19.83021],[41.331188,19.826062],[41.32849,19.823989],[41.325792,19.826062],[41.325792,19.83021]] }, { id: 'HV0484', corners: [[41.323094,19.819841],[41.325792,19.817767],[41.325792,19.813619],[41.323094,19.811545],[41.320396,19.813619],[41.320396,19.817767]] }], context: [{ id: 'HV0533', corners: [[41.331188,19.838506],[41.333886,19.836432],[41.333886,19.832284],[41.331188,19.83021],[41.32849,19.832284],[41.32849,19.836432]] }, { id: 'HV0470', corners: [[41.320396,19.813619],[41.323094,19.811545],[41.323094,19.807397],[41.320396,19.805324],[41.317698,19.807397],[41.317698,19.811545]] }] },
+  shkoder: { demo: [{ id: 'HW0148', corners: [[42.068094,19.533284],[42.070792,19.531186],[42.070792,19.52699],[42.068094,19.524892],[42.065396,19.52699],[42.065396,19.531186]] }, { id: 'HW0147', corners: [[42.062698,19.533284],[42.065396,19.531186],[42.065396,19.52699],[42.062698,19.524892],[42.06,19.52699],[42.06,19.531186]] }, { id: 'HW0125', corners: [[42.057302,19.49552],[42.06,19.493422],[42.06,19.489226],[42.057302,19.487128],[42.054604,19.489226],[42.054604,19.493422]] }], context: [{ id: 'HW0155', corners: [[42.070792,19.539578],[42.07349,19.53748],[42.07349,19.533284],[42.070792,19.531186],[42.068094,19.533284],[42.068094,19.53748]] }, { id: 'HW0146', corners: [[42.057302,19.533284],[42.06,19.531186],[42.06,19.52699],[42.057302,19.524892],[42.054604,19.52699],[42.054604,19.531186]] }] },
+  sarande: { demo: [{ id: 'HX0111', corners: [[39.874531,20.00883],[39.877229,20.006799],[39.877229,20.002738],[39.874531,20.000707],[39.871833,20.002738],[39.871833,20.006799]] }, { id: 'HX0118', corners: [[39.871833,20.014923],[39.874531,20.012892],[39.874531,20.00883],[39.871833,20.006799],[39.869135,20.00883],[39.869135,20.012892]] }, { id: 'HX0106', corners: [[39.871833,20.002738],[39.874531,20.000707],[39.874531,19.996645],[39.871833,19.994614],[39.869135,19.996645],[39.869135,20.000707]] }], context: [{ id: 'HX0110', corners: [[39.869135,20.00883],[39.871833,20.006799],[39.871833,20.002738],[39.869135,20.000707],[39.866437,20.002738],[39.866437,20.006799]] }, { id: 'HX0102', corners: [[39.874531,19.996645],[39.877229,19.994614],[39.877229,19.990552],[39.874531,19.988521],[39.871833,19.990552],[39.871833,19.994614]] }] },
+  vlore: { demo: [{ id: 'HY0467', corners: [[40.454282,19.482066],[40.45698,19.48002],[40.45698,19.475927],[40.454282,19.473881],[40.451584,19.475927],[40.451584,19.48002]] }, { id: 'HY0490', corners: [[40.451584,19.488205],[40.454282,19.486159],[40.454282,19.482066],[40.451584,19.48002],[40.448886,19.482066],[40.448886,19.486159]] }, { id: 'HY0447', corners: [[40.45698,19.475927],[40.459678,19.473881],[40.459678,19.469788],[40.45698,19.467742],[40.454282,19.469788],[40.454282,19.473881]] }], context: [{ id: 'HY0506', corners: [[40.448886,19.494344],[40.451584,19.492298],[40.451584,19.488205],[40.448886,19.486159],[40.446188,19.488205],[40.446188,19.492298]] }, { id: 'HY0438', corners: [[40.459678,19.469788],[40.462376,19.467742],[40.462376,19.463649],[40.459678,19.461603],[40.45698,19.463649],[40.45698,19.467742]] }] },
+  gyumri: { demo: [{ id: 'DA0422', corners: [[40.806584,43.839114],[40.809282,43.837057],[40.809282,43.832943],[40.806584,43.830886],[40.803886,43.832943],[40.803886,43.837057]] }, { id: 'DA0423', corners: [[40.81198,43.839114],[40.814678,43.837057],[40.814678,43.832943],[40.81198,43.830886],[40.809282,43.832943],[40.809282,43.837057]] }, { id: 'DA0424', corners: [[40.817376,43.839114],[40.820073,43.837057],[40.820073,43.832943],[40.817376,43.830886],[40.814678,43.832943],[40.814678,43.837057]] }], context: [{ id: 'DA0372', corners: [[40.790396,43.814428],[40.793094,43.81237],[40.793094,43.808256],[40.790396,43.806199],[40.787698,43.808256],[40.787698,43.81237]] }, { id: 'DA0371', corners: [[40.785,43.814428],[40.787698,43.81237],[40.787698,43.808256],[40.785,43.806199],[40.782302,43.808256],[40.782302,43.81237]] }] },
+  mogilev: { demo: [{ id: 'FA0829', corners: [[53.89849,30.3315],[53.901188,30.328858],[53.901188,30.323572],[53.89849,30.320929],[53.895792,30.323572],[53.895792,30.328858]] }, { id: 'FA0851', corners: [[53.901188,30.339429],[53.903886,30.336786],[53.903886,30.3315],[53.901188,30.328858],[53.89849,30.3315],[53.89849,30.336786]] }, { id: 'FA0830', corners: [[53.903886,30.3315],[53.906584,30.328858],[53.906584,30.323572],[53.903886,30.320929],[53.901188,30.323572],[53.901188,30.328858]] }], context: [{ id: 'FA0852', corners: [[53.906584,30.339429],[53.909282,30.336786],[53.909282,30.3315],[53.906584,30.328858],[53.903886,30.3315],[53.903886,30.336786]] }, { id: 'FA0828', corners: [[53.893094,30.3315],[53.895792,30.328858],[53.895792,30.323572],[53.893094,30.320929],[53.890396,30.323572],[53.890396,30.328858]] }] },
+  vitebsk: { demo: [{ id: 'FB1165', corners: [[55.189927,30.209559],[55.192624,30.206828],[55.192624,30.201366],[55.189927,30.198634],[55.187229,30.201366],[55.187229,30.206828]] }, { id: 'FB1135', corners: [[55.192624,30.201366],[55.195322,30.198634],[55.195322,30.193172],[55.192624,30.190441],[55.189927,30.193172],[55.189927,30.198634]] }, { id: 'FB1134', corners: [[55.187229,30.201366],[55.189927,30.198634],[55.189927,30.193172],[55.187229,30.190441],[55.184531,30.193172],[55.184531,30.198634]] }], context: [{ id: 'FB1166', corners: [[55.195322,30.209559],[55.19802,30.206828],[55.19802,30.201366],[55.195322,30.198634],[55.192624,30.201366],[55.192624,30.206828]] }, { id: 'FB1197', corners: [[55.192624,30.217752],[55.195322,30.215021],[55.195322,30.209559],[55.192624,30.206828],[55.189927,30.209559],[55.189927,30.215021]] }] },
+  brussels: { demo: [{ id: 'FC0619', corners: [[50.860396,4.354026],[50.863094,4.351559],[50.863094,4.346624],[50.860396,4.344157],[50.857698,4.346624],[50.857698,4.351559]] }, { id: 'FC0625', corners: [[50.863094,4.361429],[50.865792,4.358961],[50.865792,4.354026],[50.863094,4.351559],[50.860396,4.354026],[50.860396,4.358961]] }, { id: 'FC0620', corners: [[50.865792,4.354026],[50.86849,4.351559],[50.86849,4.346624],[50.865792,4.344157],[50.863094,4.346624],[50.863094,4.351559]] }], context: [{ id: 'FC0626', corners: [[50.86849,4.361429],[50.871188,4.358961],[50.871188,4.354026],[50.86849,4.351559],[50.865792,4.354026],[50.865792,4.358961]] }, { id: 'FC0586', corners: [[50.830718,4.331819],[50.833416,4.329352],[50.833416,4.324417],[50.830718,4.321949],[50.82802,4.324417],[50.82802,4.329352]] }] },
+  plovdiv: { demo: [{ id: 'FD0667', corners: [[42.142302,24.756807],[42.145,24.754706],[42.145,24.750504],[42.142302,24.748403],[42.139604,24.750504],[42.139604,24.754706]] }, { id: 'FD0655', corners: [[42.145,24.750504],[42.147698,24.748403],[42.147698,24.744202],[42.145,24.742101],[42.142302,24.744202],[42.142302,24.748403]] }, { id: 'FD0668', corners: [[42.153094,24.756807],[42.155792,24.754706],[42.155792,24.750504],[42.153094,24.748403],[42.150396,24.750504],[42.150396,24.754706]] }], context: [{ id: 'FD0638', corners: [[42.153094,24.744202],[42.155792,24.742101],[42.155792,24.737899],[42.153094,24.735798],[42.150396,24.737899],[42.150396,24.742101]] }, { id: 'FD0629', corners: [[42.150396,24.737899],[42.153094,24.735798],[42.153094,24.731597],[42.150396,24.729496],[42.147698,24.731597],[42.147698,24.735798]] }] },
+  sofia: { demo: [{ id: 'FE0678', corners: [[42.704604,23.322924],[42.707302,23.320804],[42.707302,23.316564],[42.704604,23.314444],[42.701906,23.316564],[42.701906,23.320804]] }, { id: 'FE0689', corners: [[42.707302,23.329284],[42.71,23.327164],[42.71,23.322924],[42.707302,23.320804],[42.704604,23.322924],[42.704604,23.327164]] }, { id: 'FE0666', corners: [[42.707302,23.316564],[42.71,23.314444],[42.71,23.310205],[42.707302,23.308085],[42.704604,23.310205],[42.704604,23.314444]] }], context: [{ id: 'FE0697', corners: [[42.704604,23.335643],[42.707302,23.333523],[42.707302,23.329284],[42.704604,23.327164],[42.701906,23.329284],[42.701906,23.333523]] }, { id: 'FE0652', corners: [[42.699208,23.310205],[42.701906,23.308085],[42.701906,23.303845],[42.699208,23.301725],[42.69651,23.303845],[42.69651,23.308085]] }] },
+  sarajevo: { demo: [{ id: 'FF0580', corners: [[43.857229,18.415262],[43.859927,18.413101],[43.859927,18.408778],[43.857229,18.406616],[43.854531,18.408778],[43.854531,18.413101]] }, { id: 'FF0573', corners: [[43.854531,18.408778],[43.857229,18.406616],[43.857229,18.402293],[43.854531,18.400131],[43.851833,18.402293],[43.851833,18.406616]] }, { id: 'FF0584', corners: [[43.854531,18.421747],[43.857229,18.419586],[43.857229,18.415262],[43.854531,18.413101],[43.851833,18.415262],[43.851833,18.419586]] }], context: [{ id: 'FF0579', corners: [[43.851833,18.415262],[43.854531,18.413101],[43.854531,18.408778],[43.851833,18.406616],[43.849135,18.408778],[43.849135,18.413101]] }, { id: 'FF0587', corners: [[43.857229,18.428232],[43.859927,18.426071],[43.859927,18.421747],[43.857229,18.419586],[43.854531,18.421747],[43.854531,18.426071]] }] },
+  budapest: { demo: [{ id: 'FG0576', corners: [[47.501188,19.048172],[47.503886,19.045867],[47.503886,19.041257],[47.501188,19.038952],[47.49849,19.041257],[47.49849,19.045867]] }, { id: 'FG0540', corners: [[47.503886,19.041257],[47.506584,19.038952],[47.506584,19.034342],[47.503886,19.032037],[47.501188,19.034342],[47.501188,19.038952]] }, { id: 'FG0575', corners: [[47.495792,19.048172],[47.49849,19.045867],[47.49849,19.041257],[47.495792,19.038952],[47.493094,19.041257],[47.493094,19.045867]] }], context: [{ id: 'FG0577', corners: [[47.506584,19.048172],[47.509282,19.045867],[47.509282,19.041257],[47.506584,19.038952],[47.503886,19.041257],[47.503886,19.045867]] }, { id: 'FG0623', corners: [[47.49849,19.055087],[47.501188,19.052782],[47.501188,19.048172],[47.49849,19.045867],[47.495792,19.048172],[47.495792,19.052782]] }] },
+  debrecen: { demo: [{ id: 'FH0609', corners: [[47.551584,21.63347],[47.554282,21.631163],[47.554282,21.626549],[47.551584,21.624242],[47.548886,21.626549],[47.548886,21.631163]] }, { id: 'FH0608', corners: [[47.50302,21.63347],[47.505718,21.631163],[47.505718,21.626549],[47.50302,21.624242],[47.500322,21.626549],[47.500322,21.631163]] }, { id: 'FH0599', corners: [[47.554282,21.598865],[47.55698,21.596558],[47.55698,21.591944],[47.554282,21.589637],[47.551584,21.591944],[47.551584,21.596558]] }], context: [{ id: 'FH0600', corners: [[47.559678,21.598865],[47.562376,21.596558],[47.562376,21.591944],[47.559678,21.589637],[47.55698,21.591944],[47.55698,21.596558]] }, { id: 'FH0650', corners: [[47.497624,21.702679],[47.500322,21.700372],[47.500322,21.695758],[47.497624,21.693451],[47.494927,21.695758],[47.494927,21.700372]] }] },
+  szeged: { demo: [{ id: 'FI0397', corners: [[46.251584,20.154636],[46.254282,20.152385],[46.254282,20.147881],[46.251584,20.145629],[46.248886,20.147881],[46.248886,20.152385]] }, { id: 'FI0396', corners: [[46.246188,20.154636],[46.248886,20.152385],[46.248886,20.147881],[46.246188,20.145629],[46.24349,20.147881],[46.24349,20.152385]] }, { id: 'FI0412', corners: [[46.248886,20.161392],[46.251584,20.15914],[46.251584,20.154636],[46.248886,20.152385],[46.246188,20.154636],[46.246188,20.15914]] }], context: [{ id: 'FI0413', corners: [[46.254282,20.161392],[46.25698,20.15914],[46.25698,20.154636],[46.254282,20.152385],[46.251584,20.154636],[46.251584,20.15914]] }, { id: 'FI0411', corners: [[46.24349,20.161392],[46.246188,20.15914],[46.246188,20.154636],[46.24349,20.152385],[46.240792,20.154636],[46.240792,20.15914]] }] },
+  danang: { demo: [{ id: 'FJ0891', corners: [[16.060792,108.208379],[16.06349,108.206758],[16.06349,108.203517],[16.060792,108.201896],[16.058094,108.203517],[16.058094,108.206758]] }, { id: 'FJ0910', corners: [[16.06349,108.213242],[16.066188,108.211621],[16.066188,108.208379],[16.06349,108.206758],[16.060792,108.208379],[16.060792,108.211621]] }, { id: 'FJ0975', corners: [[16.05,108.227829],[16.052698,108.226208],[16.052698,108.222967],[16.05,108.221346],[16.047302,108.222967],[16.047302,108.226208]] }], context: [{ id: 'FJ0976', corners: [[16.055396,108.227829],[16.058094,108.226208],[16.058094,108.222967],[16.055396,108.221346],[16.052698,108.222967],[16.052698,108.226208]] }, { id: 'FJ0974', corners: [[16.044604,108.227829],[16.047302,108.226208],[16.047302,108.222967],[16.044604,108.221346],[16.041906,108.222967],[16.041906,108.226208]] }] },
+  hanoi: { demo: [{ id: 'FL1513', corners: [[21.032698,105.853338],[21.035396,105.851669],[21.035396,105.848331],[21.032698,105.846662],[21.03,105.848331],[21.03,105.851669]] }, { id: 'FL1512', corners: [[21.027302,105.853338],[21.03,105.851669],[21.03,105.848331],[21.027302,105.846662],[21.024604,105.848331],[21.024604,105.851669]] }, { id: 'FL1554', corners: [[21.03,105.858344],[21.032698,105.856675],[21.032698,105.853338],[21.03,105.851669],[21.027302,105.853338],[21.027302,105.856675]] }], context: [{ id: 'FL1553', corners: [[21.024604,105.858344],[21.027302,105.856675],[21.027302,105.853338],[21.024604,105.851669],[21.021906,105.853338],[21.021906,105.856675]] }, { id: 'FL1592', corners: [[21.032698,105.863351],[21.035396,105.861682],[21.035396,105.858344],[21.032698,105.856675],[21.03,105.858344],[21.03,105.861682]] }] },
+  nhatrang: { demo: [{ id: 'FM0803', corners: [[12.24,109.20036],[12.242698,109.198766],[12.242698,109.195579],[12.24,109.193985],[12.237302,109.195579],[12.237302,109.198766]] }, { id: 'FM0802', corners: [[12.234604,109.20036],[12.237302,109.198766],[12.237302,109.195579],[12.234604,109.193985],[12.231906,109.195579],[12.231906,109.198766]] }, { id: 'FM0804', corners: [[12.245396,109.20036],[12.248094,109.198766],[12.248094,109.195579],[12.245396,109.193985],[12.242698,109.195579],[12.242698,109.198766]] }], context: [{ id: 'FM0705', corners: [[12.234604,109.181234],[12.237302,109.17964],[12.237302,109.176452],[12.234604,109.174858],[12.231906,109.176452],[12.231906,109.17964]] }, { id: 'FM0801', corners: [[12.229208,109.20036],[12.231906,109.198766],[12.231906,109.195579],[12.229208,109.193985],[12.22651,109.195579],[12.22651,109.198766]] }] },
+  hcmc: { demo: [{ id: 'FN2213', corners: [[10.777302,106.707928],[10.78,106.706343],[10.78,106.703171],[10.777302,106.701586],[10.774604,106.703171],[10.774604,106.706343]] }, { id: 'FN2268', corners: [[10.78,106.712685],[10.782698,106.7111],[10.782698,106.707928],[10.78,106.706343],[10.777302,106.707928],[10.777302,106.7111]] }, { id: 'FN2212', corners: [[10.771906,106.707928],[10.774604,106.706343],[10.774604,106.703171],[10.771906,106.701586],[10.769208,106.703171],[10.769208,106.706343]] }], context: [{ id: 'FN2214', corners: [[10.788094,106.707928],[10.790792,106.706343],[10.790792,106.703171],[10.788094,106.701586],[10.785396,106.703171],[10.785396,106.706343]] }, { id: 'FN2267', corners: [[10.774604,106.712685],[10.777302,106.7111],[10.777302,106.707928],[10.774604,106.706343],[10.771906,106.707928],[10.771906,106.7111]] }] },
+  phuquoc: { demo: [{ id: 'FO0172', corners: [[10.217302,103.963166],[10.22,103.961583],[10.22,103.958417],[10.217302,103.956834],[10.214604,103.958417],[10.214604,103.961583]] }, { id: 'FO0173', corners: [[10.222698,103.963166],[10.225396,103.961583],[10.225396,103.958417],[10.222698,103.956834],[10.22,103.958417],[10.22,103.961583]] }, { id: 'FO0180', corners: [[10.22,103.967914],[10.222698,103.966331],[10.222698,103.963166],[10.22,103.961583],[10.217302,103.963166],[10.217302,103.966331]] }], context: [{ id: 'FO0164', corners: [[10.22,103.958417],[10.222698,103.956834],[10.222698,103.953669],[10.22,103.952086],[10.217302,103.953669],[10.217302,103.956834]] }, { id: 'FO0179', corners: [[10.214604,103.967914],[10.217302,103.966331],[10.217302,103.963166],[10.214604,103.961583],[10.211906,103.963166],[10.211906,103.966331]] }] },
+  berlin: { demo: [{ id: 'FP1576', corners: [[52.521188,13.403248],[52.523886,13.400689],[52.523886,13.39557],[52.521188,13.393011],[52.51849,13.39557],[52.51849,13.400689]] }, { id: 'FP1606', corners: [[52.51849,13.410925],[52.521188,13.408366],[52.521188,13.403248],[52.51849,13.400689],[52.515792,13.403248],[52.515792,13.408366]] }, { id: 'FP1559', corners: [[52.523886,13.39557],[52.526584,13.393011],[52.526584,13.387893],[52.523886,13.385334],[52.521188,13.387893],[52.521188,13.393011]] }], context: [{ id: 'FP1605', corners: [[52.513094,13.410925],[52.515792,13.408366],[52.515792,13.403248],[52.513094,13.400689],[52.510396,13.403248],[52.510396,13.408366]] }, { id: 'FP1635', corners: [[52.515792,13.418602],[52.51849,13.416043],[52.51849,13.410925],[52.515792,13.408366],[52.513094,13.410925],[52.513094,13.416043]] }] },
+  cologne: { demo: [{ id: 'FQ0459', corners: [[50.938959,6.970124],[50.941657,6.967655],[50.941657,6.962716],[50.938959,6.960247],[50.936261,6.962716],[50.936261,6.967655]] }, { id: 'FQ0460', corners: [[50.944355,6.970124],[50.947053,6.967655],[50.947053,6.962716],[50.944355,6.960247],[50.941657,6.962716],[50.941657,6.967655]] }, { id: 'FQ0458', corners: [[50.933563,6.970124],[50.936261,6.967655],[50.936261,6.962716],[50.933563,6.960247],[50.930865,6.962716],[50.930865,6.967655]] }], context: [{ id: 'FQ0484', corners: [[50.941657,6.977531],[50.944355,6.975062],[50.944355,6.970124],[50.941657,6.967655],[50.938959,6.970124],[50.938959,6.975062]] }, { id: 'FQ0483', corners: [[50.936261,6.977531],[50.938959,6.975062],[50.938959,6.970124],[50.936261,6.967655],[50.933563,6.970124],[50.933563,6.975062]] }] },
+  dusseldorf: { demo: [{ id: 'FR0816', corners: [[51.229457,6.782609],[51.232155,6.780118],[51.232155,6.775134],[51.229457,6.772643],[51.226759,6.775134],[51.226759,6.780118]] }, { id: 'FR0836', corners: [[51.226759,6.790084],[51.229457,6.787592],[51.229457,6.782609],[51.226759,6.780118],[51.224061,6.782609],[51.224061,6.787592]] }, { id: 'FR0815', corners: [[51.224061,6.782609],[51.226759,6.780118],[51.226759,6.775134],[51.224061,6.772643],[51.221363,6.775134],[51.221363,6.780118]] }], context: [{ id: 'FR0788', corners: [[51.232155,6.775134],[51.234853,6.772643],[51.234853,6.76766],[51.232155,6.765168],[51.229457,6.76766],[51.229457,6.772643]] }, { id: 'FR0787', corners: [[51.226759,6.775134],[51.229457,6.772643],[51.229457,6.76766],[51.226759,6.765168],[51.224061,6.76766],[51.224061,6.772643]] }] },
+  frankfurt: { demo: [{ id: 'FS0584', corners: [[50.109208,8.684944],[50.111906,8.682514],[50.111906,8.677656],[50.109208,8.675226],[50.10651,8.677656],[50.10651,8.682514]] }, { id: 'FS0593', corners: [[50.111906,8.692232],[50.114604,8.689803],[50.114604,8.684944],[50.111906,8.682514],[50.109208,8.684944],[50.109208,8.689803]] }, { id: 'FS0567', corners: [[50.10651,8.677656],[50.109208,8.675226],[50.109208,8.670367],[50.10651,8.667938],[50.103812,8.670367],[50.103812,8.675226]] }], context: [{ id: 'FS0592', corners: [[50.10651,8.692232],[50.109208,8.689803],[50.109208,8.684944],[50.10651,8.682514],[50.103812,8.684944],[50.103812,8.689803]] }, { id: 'FS0583', corners: [[50.103812,8.684944],[50.10651,8.682514],[50.10651,8.677656],[50.103812,8.675226],[50.101114,8.677656],[50.101114,8.682514]] }] },
+  stuttgart: { demo: [{ id: 'FT0646', corners: [[48.78,9.186819],[48.782698,9.184456],[48.782698,9.179728],[48.78,9.177364],[48.777302,9.179728],[48.777302,9.184456]] }, { id: 'FT0609', corners: [[48.774604,9.172636],[48.777302,9.170272],[48.777302,9.165544],[48.774604,9.163181],[48.771906,9.165544],[48.771906,9.170272]] }, { id: 'FT0662', corners: [[48.788094,9.193911],[48.790792,9.191547],[48.790792,9.186819],[48.788094,9.184456],[48.785396,9.186819],[48.785396,9.191547]] }], context: [{ id: 'FT0661', corners: [[48.76651,9.193911],[48.769208,9.191547],[48.769208,9.186819],[48.76651,9.184456],[48.763812,9.186819],[48.763812,9.191547]] }, { id: 'FT0588', corners: [[48.771906,9.165544],[48.774604,9.163181],[48.774604,9.158453],[48.771906,9.156089],[48.769208,9.158453],[48.769208,9.163181]] }] },
+  munich: { demo: [{ id: 'FU0953', corners: [[48.144208,11.590201],[48.146906,11.587866],[48.146906,11.583197],[48.144208,11.580862],[48.14151,11.583197],[48.14151,11.587866]] }, { id: 'FU0952', corners: [[48.133416,11.590201],[48.136114,11.587866],[48.136114,11.583197],[48.133416,11.580862],[48.130718,11.583197],[48.130718,11.587866]] }, { id: 'FU0964', corners: [[48.14151,11.597206],[48.144208,11.594871],[48.144208,11.590201],[48.14151,11.587866],[48.138812,11.590201],[48.138812,11.594871]] }], context: [{ id: 'FU0963', corners: [[48.136114,11.597206],[48.138812,11.594871],[48.138812,11.590201],[48.136114,11.587866],[48.133416,11.590201],[48.133416,11.594871]] }, { id: 'FU0945', corners: [[48.130718,11.583197],[48.133416,11.580862],[48.133416,11.576192],[48.130718,11.573857],[48.12802,11.576192],[48.12802,11.580862]] }] },
+  hamburg: { demo: [{ id: 'FV1592', corners: [[53.551041,9.991066],[53.553739,9.988441],[53.553739,9.98319],[53.551041,9.980564],[53.548343,9.98319],[53.548343,9.988441]] }, { id: 'FV1612', corners: [[53.548343,9.998942],[53.551041,9.996317],[53.551041,9.991066],[53.548343,9.988441],[53.545645,9.991066],[53.545645,9.996317]] }, { id: 'FV1613', corners: [[53.553739,9.998942],[53.556437,9.996317],[53.556437,9.991066],[53.553739,9.988441],[53.551041,9.991066],[53.551041,9.996317]] }], context: [{ id: 'FV1591', corners: [[53.545645,9.991066],[53.548343,9.988441],[53.548343,9.98319],[53.545645,9.980564],[53.542947,9.98319],[53.542947,9.988441]] }, { id: 'FV1611', corners: [[53.542947,9.998942],[53.545645,9.996317],[53.545645,9.991066],[53.542947,9.988441],[53.540249,9.991066],[53.540249,9.996317]] }] },
+  kiel: { demo: [{ id: 'FW0894', corners: [[54.315322,10.135345],[54.31802,10.132672],[54.31802,10.127328],[54.315322,10.124655],[54.312624,10.127328],[54.312624,10.132672]] }, { id: 'FW0907', corners: [[54.31802,10.143361],[54.320718,10.140689],[54.320718,10.135345],[54.31802,10.132672],[54.315322,10.135345],[54.315322,10.140689]] }, { id: 'FW0908', corners: [[54.323416,10.143361],[54.326114,10.140689],[54.326114,10.135345],[54.323416,10.132672],[54.320718,10.135345],[54.320718,10.140689]] }], context: [{ id: 'FW0882', corners: [[54.323416,10.127328],[54.326114,10.124655],[54.326114,10.119311],[54.323416,10.116639],[54.320718,10.119311],[54.320718,10.124655]] }, { id: 'FW0895', corners: [[54.326114,10.135345],[54.328812,10.132672],[54.328812,10.127328],[54.326114,10.124655],[54.323416,10.127328],[54.323416,10.132672]] }] },
+  rostock: { demo: [{ id: 'FX0467', corners: [[54.087947,12.138351],[54.090645,12.135691],[54.090645,12.130372],[54.087947,12.127712],[54.085249,12.130372],[54.085249,12.135691]] }, { id: 'FX0452', corners: [[54.090645,12.130372],[54.093343,12.127712],[54.093343,12.122393],[54.090645,12.119733],[54.087947,12.122393],[54.087947,12.127712]] }, { id: 'FX0468', corners: [[54.093343,12.138351],[54.096041,12.135691],[54.096041,12.130372],[54.093343,12.127712],[54.090645,12.130372],[54.090645,12.135691]] }], context: [{ id: 'FX0451', corners: [[54.085249,12.130372],[54.087947,12.127712],[54.087947,12.122393],[54.085249,12.119733],[54.082551,12.122393],[54.082551,12.127712]] }, { id: 'FX0480', corners: [[54.090645,12.14633],[54.093343,12.14367],[54.093343,12.138351],[54.090645,12.135691],[54.087947,12.138351],[54.087947,12.14367]] }] },
+  rhodes: { demo: [{ id: 'FY0166', corners: [[36.42198,28.233384],[36.424678,28.231449],[36.424678,28.227578],[36.42198,28.225643],[36.419282,28.227578],[36.419282,28.231449]] }, { id: 'FY0178', corners: [[36.430073,28.239189],[36.432771,28.237254],[36.432771,28.233384],[36.430073,28.231449],[36.427376,28.233384],[36.427376,28.237254]] }, { id: 'FY0177', corners: [[36.424678,28.239189],[36.427376,28.237254],[36.427376,28.233384],[36.424678,28.231449],[36.42198,28.233384],[36.42198,28.237254]] }], context: [{ id: 'FY0179', corners: [[36.435469,28.239189],[36.438167,28.237254],[36.438167,28.233384],[36.435469,28.231449],[36.432771,28.233384],[36.432771,28.237254]] }, { id: 'FY0142', corners: [[36.438167,28.210162],[36.440865,28.208227],[36.440865,28.204357],[36.438167,28.202422],[36.435469,28.204357],[36.435469,28.208227]] }] },
+  corfu: { demo: [{ id: 'DD0285', corners: [[39.619751,19.927071],[39.622449,19.925051],[39.622449,19.92101],[39.619751,19.91899],[39.617053,19.92101],[39.617053,19.925051]] }, { id: 'DD0265', corners: [[39.622449,19.92101],[39.625147,19.91899],[39.625147,19.914949],[39.622449,19.912929],[39.619751,19.914949],[39.619751,19.91899]] }, { id: 'DD0286', corners: [[39.625147,19.927071],[39.627845,19.925051],[39.627845,19.92101],[39.625147,19.91899],[39.622449,19.92101],[39.622449,19.925051]] }], context: [{ id: 'DD0284', corners: [[39.614355,19.927071],[39.617053,19.925051],[39.617053,19.92101],[39.614355,19.91899],[39.611657,19.92101],[39.611657,19.925051]] }, { id: 'DD0301', corners: [[39.622449,19.933132],[39.625147,19.931112],[39.625147,19.927071],[39.622449,19.925051],[39.619751,19.927071],[39.619751,19.931112]] }] },
+  thessaloniki: { demo: [{ id: 'WA0509', corners: [[40.636188,22.93987],[40.638886,22.937817],[40.638886,22.933713],[40.636188,22.931661],[40.63349,22.933713],[40.63349,22.937817]] }, { id: 'WA0518', corners: [[40.63349,22.946026],[40.636188,22.943974],[40.636188,22.93987],[40.63349,22.937817],[40.630792,22.93987],[40.630792,22.943974]] }, { id: 'WA0502', corners: [[40.638886,22.933713],[40.641584,22.931661],[40.641584,22.927557],[40.638886,22.925505],[40.636188,22.927557],[40.636188,22.931661]] }], context: [{ id: 'WA0508', corners: [[40.630792,22.93987],[40.63349,22.937817],[40.63349,22.933713],[40.630792,22.931661],[40.628094,22.933713],[40.628094,22.937817]] }, { id: 'WA0501', corners: [[40.63349,22.933713],[40.636188,22.931661],[40.636188,22.927557],[40.63349,22.925505],[40.630792,22.927557],[40.630792,22.931661]] }] },
+  athens: { demo: [{ id: 'WE0421', corners: [[37.957624,23.702448],[37.960322,23.700471],[37.960322,23.696518],[37.957624,23.694542],[37.954927,23.696518],[37.954927,23.700471]] }, { id: 'WE0415', corners: [[37.954927,23.696518],[37.957624,23.694542],[37.957624,23.690589],[37.954927,23.688612],[37.952229,23.690589],[37.952229,23.694542]] }, { id: 'WE0404', corners: [[37.965718,23.684659],[37.968416,23.682683],[37.968416,23.67873],[37.965718,23.676754],[37.96302,23.67873],[37.96302,23.682683]] }], context: [{ id: 'WE0447', corners: [[38.022376,23.726165],[38.025073,23.724188],[38.025073,23.720236],[38.022376,23.718259],[38.019678,23.720236],[38.019678,23.724188]] }, { id: 'WE0410', corners: [[37.952229,23.690589],[37.954927,23.688612],[37.954927,23.684659],[37.952229,23.682683],[37.949531,23.684659],[37.949531,23.688612]] }] },
+  patras: { demo: [{ id: 'WF0674', corners: [[38.251584,21.740298],[38.254282,21.738315],[38.254282,21.734349],[38.251584,21.732366],[38.248886,21.734349],[38.248886,21.738315]] }, { id: 'WF0644', corners: [[38.246188,21.728401],[38.248886,21.726418],[38.248886,21.722452],[38.246188,21.720469],[38.24349,21.722452],[38.24349,21.726418]] }, { id: 'WF0661', corners: [[38.24349,21.734349],[38.246188,21.732366],[38.246188,21.728401],[38.24349,21.726418],[38.240792,21.728401],[38.240792,21.732366]] }], context: [{ id: 'WF0643', corners: [[38.240792,21.728401],[38.24349,21.726418],[38.24349,21.722452],[38.240792,21.720469],[38.238094,21.722452],[38.238094,21.726418]] }, { id: 'WF0675', corners: [[38.262376,21.740298],[38.265073,21.738315],[38.265073,21.734349],[38.262376,21.732366],[38.259678,21.734349],[38.259678,21.738315]] }] },
+  heraklion: { demo: [{ id: 'WH0355', corners: [[35.341731,25.130315],[35.344429,25.128408],[35.344429,25.124593],[35.341731,25.122685],[35.339033,25.124593],[35.339033,25.128408]] }, { id: 'WH0357', corners: [[35.344429,25.136037],[35.347127,25.13413],[35.347127,25.130315],[35.344429,25.128408],[35.341731,25.130315],[35.341731,25.13413]] }, { id: 'WH0363', corners: [[35.341731,25.14176],[35.344429,25.139852],[35.344429,25.136037],[35.341731,25.13413],[35.339033,25.136037],[35.339033,25.139852]] }], context: [{ id: 'WH0351', corners: [[35.339033,25.124593],[35.341731,25.122685],[35.341731,25.118871],[35.339033,25.116963],[35.336335,25.118871],[35.336335,25.122685]] }, { id: 'WH0352', corners: [[35.344429,25.124593],[35.347127,25.122685],[35.347127,25.118871],[35.344429,25.116963],[35.341731,25.118871],[35.341731,25.122685]] }] },
+  copenhagen: { demo: [{ id: 'WI0662', corners: [[55.677698,12.578259],[55.680396,12.575496],[55.680396,12.569971],[55.677698,12.567209],[55.675,12.569971],[55.675,12.575496]] }, { id: 'WI0643', corners: [[55.680396,12.569971],[55.683094,12.567209],[55.683094,12.561684],[55.680396,12.558922],[55.677698,12.561684],[55.677698,12.567209]] }, { id: 'WI0642', corners: [[55.675,12.569971],[55.677698,12.567209],[55.677698,12.561684],[55.675,12.558922],[55.672302,12.561684],[55.672302,12.567209]] }], context: [{ id: 'WI0688', corners: [[55.680396,12.586546],[55.683094,12.583783],[55.683094,12.578259],[55.680396,12.575496],[55.677698,12.578259],[55.677698,12.583783]] }, { id: 'WI0644', corners: [[55.685792,12.569971],[55.68849,12.567209],[55.68849,12.561684],[55.685792,12.558922],[55.683094,12.561684],[55.683094,12.567209]] }] },
+  aarhus: { demo: [{ id: 'WJ1477', corners: [[56.156906,10.200773],[56.159604,10.197976],[56.159604,10.192381],[56.156906,10.189583],[56.154208,10.192381],[56.154208,10.197976]] }, { id: 'WJ1493', corners: [[56.154208,10.209166],[56.156906,10.206368],[56.156906,10.200773],[56.154208,10.197976],[56.15151,10.200773],[56.15151,10.206368]] }, { id: 'WJ1512', corners: [[56.162302,10.217559],[56.165,10.214761],[56.165,10.209166],[56.162302,10.206368],[56.159604,10.209166],[56.159604,10.214761]] }], context: [{ id: 'WJ1511', corners: [[56.156906,10.217559],[56.159604,10.214761],[56.159604,10.209166],[56.156906,10.206368],[56.154208,10.209166],[56.154208,10.214761]] }, { id: 'WJ1455', corners: [[56.154208,10.192381],[56.156906,10.189583],[56.156906,10.183988],[56.154208,10.18119],[56.15151,10.183988],[56.15151,10.189583]] }] },
+  bilbao: { demo: [{ id: 'WN0739', corners: [[43.260792,-2.928931],[43.26349,-2.931069],[43.26349,-2.935346],[43.260792,-2.937485],[43.258094,-2.935346],[43.258094,-2.931069]] }, { id: 'WN0760', corners: [[43.258094,-2.922515],[43.260792,-2.924654],[43.260792,-2.928931],[43.258094,-2.931069],[43.255396,-2.928931],[43.255396,-2.924654]] }, { id: 'WN0761', corners: [[43.26349,-2.922515],[43.266188,-2.924654],[43.266188,-2.928931],[43.26349,-2.931069],[43.260792,-2.928931],[43.260792,-2.924654]] }], context: [{ id: 'WN0740', corners: [[43.266188,-2.928931],[43.268886,-2.931069],[43.268886,-2.935346],[43.266188,-2.937485],[43.26349,-2.935346],[43.26349,-2.931069]] }, { id: 'WN0792', corners: [[43.260792,-2.916099],[43.26349,-2.918238],[43.26349,-2.922515],[43.260792,-2.924654],[43.258094,-2.922515],[43.258094,-2.918238]] }] },
+  barcelona: { demo: [{ id: 'WO0424', corners: [[41.37651,2.181525],[41.379208,2.179449],[41.379208,2.175297],[41.37651,2.17322],[41.373812,2.175297],[41.373812,2.179449]] }, { id: 'WO0438', corners: [[41.387302,2.193983],[41.39,2.191907],[41.39,2.187754],[41.387302,2.185678],[41.384604,2.187754],[41.384604,2.191907]] }, { id: 'WO0430', corners: [[41.373812,2.187754],[41.37651,2.185678],[41.37651,2.181525],[41.373812,2.179449],[41.371114,2.181525],[41.371114,2.185678]] }], context: [{ id: 'WO0423', corners: [[41.371114,2.181525],[41.373812,2.179449],[41.373812,2.175297],[41.371114,2.17322],[41.368416,2.175297],[41.368416,2.179449]] }, { id: 'WO0437', corners: [[41.37651,2.193983],[41.379208,2.191907],[41.379208,2.187754],[41.37651,2.185678],[41.373812,2.187754],[41.373812,2.191907]] }] },
+  valencia: { demo: [{ id: 'WP0345', corners: [[39.460469,-0.372139],[39.463167,-0.374156],[39.463167,-0.378188],[39.460469,-0.380205],[39.457771,-0.378188],[39.457771,-0.374156]] }, { id: 'WP0339', corners: [[39.457771,-0.378188],[39.460469,-0.380205],[39.460469,-0.384237],[39.457771,-0.386254],[39.455073,-0.384237],[39.455073,-0.380205]] }, { id: 'WP0344', corners: [[39.455073,-0.372139],[39.457771,-0.374156],[39.457771,-0.378188],[39.455073,-0.380205],[39.452376,-0.378188],[39.452376,-0.374156]] }], context: [{ id: 'WP0340', corners: [[39.490147,-0.378188],[39.492845,-0.380205],[39.492845,-0.384237],[39.490147,-0.386254],[39.487449,-0.384237],[39.487449,-0.380205]] }, { id: 'WP0316', corners: [[39.473959,-0.402385],[39.476657,-0.404401],[39.476657,-0.408434],[39.473959,-0.41045],[39.471261,-0.408434],[39.471261,-0.404401]] }] },
+  alicante: { demo: [{ id: 'WQ0477', corners: [[38.347302,-0.474317],[38.35,-0.476303],[38.35,-0.480275],[38.347302,-0.482262],[38.344604,-0.480275],[38.344604,-0.476303]] }, { id: 'WQ0487', corners: [[38.35,-0.468358],[38.352698,-0.470344],[38.352698,-0.474317],[38.35,-0.476303],[38.347302,-0.474317],[38.347302,-0.470344]] }, { id: 'WQ0466', corners: [[38.344604,-0.480275],[38.347302,-0.482262],[38.347302,-0.486234],[38.344604,-0.48822],[38.341906,-0.486234],[38.341906,-0.482262]] }], context: [{ id: 'WQ0486', corners: [[38.344604,-0.468358],[38.347302,-0.470344],[38.347302,-0.474317],[38.344604,-0.476303],[38.341906,-0.474317],[38.341906,-0.470344]] }, { id: 'WQ0476', corners: [[38.341906,-0.474317],[38.344604,-0.476303],[38.344604,-0.480275],[38.341906,-0.482262],[38.339208,-0.480275],[38.339208,-0.476303]] }] },
+  malaga: { demo: [{ id: 'WR0648', corners: [[36.719135,-4.412361],[36.721833,-4.414306],[36.721833,-4.418195],[36.719135,-4.420139],[36.716437,-4.418195],[36.716437,-4.414306]] }, { id: 'WR0640', corners: [[36.716437,-4.418195],[36.719135,-4.420139],[36.719135,-4.424028],[36.716437,-4.425972],[36.713739,-4.424028],[36.713739,-4.420139]] }, { id: 'WR0647', corners: [[36.713739,-4.412361],[36.716437,-4.414306],[36.716437,-4.418195],[36.713739,-4.420139],[36.711041,-4.418195],[36.711041,-4.414306]] }], context: [{ id: 'WR0653', corners: [[36.716437,-4.406528],[36.719135,-4.408472],[36.719135,-4.412361],[36.716437,-4.414306],[36.713739,-4.412361],[36.713739,-4.408472]] }, { id: 'WR0639', corners: [[36.711041,-4.418195],[36.713739,-4.420139],[36.713739,-4.424028],[36.711041,-4.425972],[36.708343,-4.424028],[36.708343,-4.420139]] }] },
+  seville: { demo: [{ id: 'WS0617', corners: [[37.385396,-5.991649],[37.388094,-5.993609],[37.388094,-5.99753],[37.385396,-5.99949],[37.382698,-5.99753],[37.382698,-5.993609]] }, { id: 'WS0642', corners: [[37.377302,-5.985768],[37.38,-5.987728],[37.38,-5.991649],[37.377302,-5.993609],[37.374604,-5.991649],[37.374604,-5.987728]] }, { id: 'WS0616', corners: [[37.38,-5.991649],[37.382698,-5.993609],[37.382698,-5.99753],[37.38,-5.99949],[37.377302,-5.99753],[37.377302,-5.993609]] }], context: [{ id: 'WS0618', corners: [[37.401584,-5.991649],[37.404282,-5.993609],[37.404282,-5.99753],[37.401584,-5.99949],[37.398886,-5.99753],[37.398886,-5.993609]] }, { id: 'WS0595', corners: [[37.388094,-5.99753],[37.390792,-5.99949],[37.390792,-6.00341],[37.388094,-6.005371],[37.385396,-6.00341],[37.385396,-5.99949]] }] },
+  madrid: { demo: [{ id: 'WT0690', corners: [[40.412551,-3.685545],[40.415249,-3.687593],[40.415249,-3.691689],[40.412551,-3.693737],[40.409853,-3.691689],[40.409853,-3.687593]] }, { id: 'WT0700', corners: [[40.420645,-3.679402],[40.423343,-3.681449],[40.423343,-3.685545],[40.420645,-3.687593],[40.417947,-3.685545],[40.417947,-3.681449]] }, { id: 'WT0699', corners: [[40.415249,-3.679402],[40.417947,-3.681449],[40.417947,-3.685545],[40.415249,-3.687593],[40.412551,-3.685545],[40.412551,-3.681449]] }], context: [{ id: 'WT0689', corners: [[40.407155,-3.685545],[40.409853,-3.687593],[40.409853,-3.691689],[40.407155,-3.693737],[40.404457,-3.691689],[40.404457,-3.687593]] }, { id: 'WT0664', corners: [[40.420645,-3.716263],[40.423343,-3.718311],[40.423343,-3.722407],[40.420645,-3.724455],[40.417947,-3.722407],[40.417947,-3.718311]] }] },
+  palma: { demo: [{ id: 'WU0244', corners: [[39.565367,2.650077],[39.568065,2.648061],[39.568065,2.64403],[39.565367,2.642015],[39.56267,2.64403],[39.56267,2.648061]] }, { id: 'WU0247', corners: [[39.56267,2.656123],[39.565367,2.654108],[39.565367,2.650077],[39.56267,2.648061],[39.559972,2.650077],[39.559972,2.654108]] }, { id: 'WU0249', corners: [[39.565367,2.66217],[39.568065,2.660154],[39.568065,2.656123],[39.565367,2.654108],[39.56267,2.656123],[39.56267,2.660154]] }], context: [{ id: 'WU0242', corners: [[39.568065,2.64403],[39.570763,2.642015],[39.570763,2.637984],[39.568065,2.635968],[39.565367,2.637984],[39.565367,2.642015]] }, { id: 'WU0241', corners: [[39.56267,2.64403],[39.565367,2.642015],[39.565367,2.637984],[39.56267,2.635968],[39.559972,2.637984],[39.559972,2.642015]] }] },
+  milan: { demo: [{ id: 'WV0730', corners: [[45.455396,9.184424],[45.458094,9.182204],[45.458094,9.177763],[45.455396,9.175543],[45.452698,9.177763],[45.452698,9.182204]] }, { id: 'WV0729', corners: [[45.45,9.184424],[45.452698,9.182204],[45.452698,9.177763],[45.45,9.175543],[45.447302,9.177763],[45.447302,9.182204]] }, { id: 'WV0719', corners: [[45.452698,9.177763],[45.455396,9.175543],[45.455396,9.171102],[45.452698,9.168882],[45.45,9.171102],[45.45,9.175543]] }], context: [{ id: 'WV0728', corners: [[45.444604,9.184424],[45.447302,9.182204],[45.447302,9.177763],[45.444604,9.175543],[45.441906,9.177763],[45.441906,9.182204]] }, { id: 'WV0718', corners: [[45.447302,9.177763],[45.45,9.175543],[45.45,9.171102],[45.447302,9.168882],[45.444604,9.171102],[45.444604,9.175543]] }] },
+  turin: { demo: [{ id: 'WW0823', corners: [[45.072302,7.699264],[45.075,7.697058],[45.075,7.692646],[45.072302,7.69044],[45.069604,7.692646],[45.069604,7.697058]] }, { id: 'WW0797', corners: [[45.075,7.692646],[45.077698,7.69044],[45.077698,7.686029],[45.075,7.683823],[45.072302,7.686029],[45.072302,7.69044]] }, { id: 'WW0842', corners: [[45.069604,7.705881],[45.072302,7.703675],[45.072302,7.699264],[45.069604,7.697058],[45.066906,7.699264],[45.066906,7.703675]] }], context: [{ id: 'WW0824', corners: [[45.077698,7.699264],[45.080396,7.697058],[45.080396,7.692646],[45.077698,7.69044],[45.075,7.692646],[45.075,7.697058]] }, { id: 'WW0822', corners: [[45.06151,7.699264],[45.064208,7.697058],[45.064208,7.692646],[45.06151,7.69044],[45.058812,7.692646],[45.058812,7.697058]] }] },
+  genoa: { demo: [{ id: 'WX0832', corners: [[44.412624,8.933456],[44.415322,8.931274],[44.415322,8.92691],[44.412624,8.924728],[44.409927,8.92691],[44.409927,8.931274]] }, { id: 'WX0831', corners: [[44.407229,8.933456],[44.409927,8.931274],[44.409927,8.92691],[44.407229,8.924728],[44.404531,8.92691],[44.404531,8.931274]] }, { id: 'WX0817', corners: [[44.409927,8.92691],[44.412624,8.924728],[44.412624,8.920364],[44.409927,8.918183],[44.407229,8.920364],[44.407229,8.924728]] }], context: [{ id: 'WX0818', corners: [[44.415322,8.92691],[44.41802,8.924728],[44.41802,8.920364],[44.415322,8.918183],[44.412624,8.920364],[44.412624,8.924728]] }, { id: 'WX0816', corners: [[44.404531,8.92691],[44.407229,8.924728],[44.407229,8.920364],[44.404531,8.918183],[44.401833,8.920364],[44.401833,8.924728]] }] },
+  florence: { demo: [{ id: 'WY0529', corners: [[43.769208,11.268732],[43.771906,11.266574],[43.771906,11.26226],[43.769208,11.260102],[43.76651,11.26226],[43.76651,11.266574]] }, { id: 'WY0517', corners: [[43.76651,11.26226],[43.769208,11.260102],[43.769208,11.255787],[43.76651,11.25363],[43.763812,11.255787],[43.763812,11.260102]] }, { id: 'WY0504', corners: [[43.769208,11.255787],[43.771906,11.25363],[43.771906,11.249315],[43.769208,11.247157],[43.76651,11.249315],[43.76651,11.25363]] }], context: [{ id: 'WY0528', corners: [[43.763812,11.268732],[43.76651,11.266574],[43.76651,11.26226],[43.763812,11.260102],[43.761114,11.26226],[43.761114,11.266574]] }, { id: 'WY0503', corners: [[43.763812,11.255787],[43.76651,11.25363],[43.76651,11.249315],[43.763812,11.247157],[43.761114,11.249315],[43.761114,11.25363]] }] },
+  venice: { demo: [{ id: 'DF2129', corners: [[45.437376,12.334502],[45.440073,12.332283],[45.440073,12.327846],[45.437376,12.325627],[45.434678,12.327846],[45.434678,12.332283]] }, { id: 'DF2130', corners: [[45.442771,12.334502],[45.445469,12.332283],[45.445469,12.327846],[45.442771,12.325627],[45.440073,12.327846],[45.440073,12.332283]] }, { id: 'DF2068', corners: [[45.440073,12.327846],[45.442771,12.325627],[45.442771,12.32119],[45.440073,12.318971],[45.437376,12.32119],[45.437376,12.325627]] }], context: [{ id: 'DF2184', corners: [[45.440073,12.341158],[45.442771,12.338939],[45.442771,12.334502],[45.440073,12.332283],[45.437376,12.334502],[45.437376,12.338939]] }, { id: 'DF2067', corners: [[45.434678,12.327846],[45.437376,12.325627],[45.437376,12.32119],[45.434678,12.318971],[45.43198,12.32119],[45.43198,12.325627]] }] },
+  rome: { demo: [{ id: 'XA0744', corners: [[41.891906,12.486402],[41.894604,12.484309],[41.894604,12.480124],[41.891906,12.478031],[41.889208,12.480124],[41.889208,12.484309]] }, { id: 'XA0731', corners: [[41.905396,12.480124],[41.908094,12.478031],[41.908094,12.473845],[41.905396,12.471752],[41.902698,12.473845],[41.902698,12.478031]] }, { id: 'XA0743', corners: [[41.88651,12.486402],[41.889208,12.484309],[41.889208,12.480124],[41.88651,12.478031],[41.883812,12.480124],[41.883812,12.484309]] }], context: [{ id: 'XA0745', corners: [[41.91349,12.486402],[41.916188,12.484309],[41.916188,12.480124],[41.91349,12.478031],[41.910792,12.480124],[41.910792,12.484309]] }, { id: 'XA0730', corners: [[41.889208,12.480124],[41.891906,12.478031],[41.891906,12.473845],[41.889208,12.471752],[41.88651,12.473845],[41.88651,12.478031]] }] },
+  naples: { demo: [{ id: 'XB0540', corners: [[40.845147,14.27337],[40.847845,14.271313],[40.847845,14.267199],[40.845147,14.265142],[40.842449,14.267199],[40.842449,14.271313]] }, { id: 'XB0544', corners: [[40.842449,14.279541],[40.845147,14.277484],[40.845147,14.27337],[40.842449,14.271313],[40.839751,14.27337],[40.839751,14.277484]] }, { id: 'XB0534', corners: [[40.842449,14.267199],[40.845147,14.265142],[40.845147,14.261028],[40.842449,14.258972],[40.839751,14.261028],[40.839751,14.265142]] }], context: [{ id: 'XB0547', corners: [[40.845147,14.285712],[40.847845,14.283655],[40.847845,14.279541],[40.845147,14.277484],[40.842449,14.279541],[40.842449,14.283655]] }, { id: 'XB0535', corners: [[40.858637,14.267199],[40.861335,14.265142],[40.861335,14.261028],[40.858637,14.258972],[40.855939,14.261028],[40.855939,14.265142]] }] },
+  bari: { demo: [{ id: 'XC0111', corners: [[41.125073,16.876033],[41.127771,16.873967],[41.127771,16.869833],[41.125073,16.867766],[41.122376,16.869833],[41.122376,16.873967]] }, { id: 'XC0114', corners: [[41.122376,16.882234],[41.125073,16.880167],[41.125073,16.876033],[41.122376,16.873967],[41.119678,16.876033],[41.119678,16.880167]] }, { id: 'XC0109', corners: [[41.127771,16.869833],[41.130469,16.867766],[41.130469,16.863633],[41.127771,16.861566],[41.125073,16.863633],[41.125073,16.867766]] }], context: [{ id: 'XC0112', corners: [[41.130469,16.876033],[41.133167,16.873967],[41.133167,16.869833],[41.130469,16.867766],[41.127771,16.869833],[41.127771,16.873967]] }, { id: 'XC0115', corners: [[41.119678,16.888434],[41.122376,16.886367],[41.122376,16.882234],[41.119678,16.880167],[41.11698,16.882234],[41.11698,16.886367]] }] },
+  catania: { demo: [{ id: 'XD0577', corners: [[37.497771,15.101626],[37.500469,15.099664],[37.500469,15.095739],[37.497771,15.093777],[37.495073,15.095739],[37.495073,15.099664]] }, { id: 'XD0578', corners: [[37.503167,15.101626],[37.505865,15.099664],[37.505865,15.095739],[37.503167,15.093777],[37.500469,15.095739],[37.500469,15.099664]] }, { id: 'XD0576', corners: [[37.492376,15.101626],[37.495073,15.099664],[37.495073,15.095739],[37.492376,15.093777],[37.489678,15.095739],[37.489678,15.099664]] }], context: [{ id: 'XD0566', corners: [[37.489678,15.095739],[37.492376,15.093777],[37.492376,15.089852],[37.489678,15.087889],[37.48698,15.089852],[37.48698,15.093777]] }, { id: 'XD0585', corners: [[37.495073,15.107513],[37.497771,15.105551],[37.497771,15.101626],[37.495073,15.099664],[37.492376,15.101626],[37.492376,15.105551]] }] },
+  palermo: { demo: [{ id: 'XE0396', corners: [[38.121114,13.369756],[38.123812,13.367776],[38.123812,13.363815],[38.121114,13.361834],[38.118416,13.363815],[38.118416,13.367776]] }, { id: 'XE0397', corners: [[38.12651,13.369756],[38.129208,13.367776],[38.129208,13.363815],[38.12651,13.361834],[38.123812,13.363815],[38.123812,13.367776]] }, { id: 'XE0384', corners: [[38.129208,13.363815],[38.131906,13.361834],[38.131906,13.357873],[38.129208,13.355893],[38.12651,13.357873],[38.12651,13.361834]] }], context: [{ id: 'XE0414', corners: [[38.118416,13.375698],[38.121114,13.373717],[38.121114,13.369756],[38.118416,13.367776],[38.115718,13.369756],[38.115718,13.373717]] }, { id: 'XE0415', corners: [[38.123812,13.375698],[38.12651,13.373717],[38.12651,13.369756],[38.123812,13.367776],[38.121114,13.369756],[38.121114,13.373717]] }] },
+  cagliari: { demo: [{ id: 'XF0638', corners: [[39.214604,9.120133],[39.217302,9.118122],[39.217302,9.114101],[39.214604,9.11209],[39.211906,9.114101],[39.211906,9.118122]] }, { id: 'XF0627', corners: [[39.222698,9.114101],[39.225396,9.11209],[39.225396,9.108069],[39.222698,9.106058],[39.22,9.108069],[39.22,9.11209]] }, { id: 'XF0626', corners: [[39.211906,9.114101],[39.214604,9.11209],[39.214604,9.108069],[39.211906,9.106058],[39.209208,9.108069],[39.209208,9.11209]] }], context: [{ id: 'XF0615', corners: [[39.214604,9.108069],[39.217302,9.106058],[39.217302,9.102037],[39.214604,9.100027],[39.211906,9.102037],[39.211906,9.106058]] }, { id: 'XF0646', corners: [[39.20651,9.126165],[39.209208,9.124154],[39.209208,9.120133],[39.20651,9.118122],[39.203812,9.120133],[39.203812,9.124154]] }] },
+  rimini: { demo: [{ id: 'XG1291', corners: [[44.066012,12.572217],[44.06871,12.570054],[44.06871,12.565727],[44.066012,12.563563],[44.063314,12.565727],[44.063314,12.570054]] }, { id: 'XG1279', corners: [[44.063314,12.565727],[44.066012,12.563563],[44.066012,12.559236],[44.063314,12.557072],[44.060616,12.559236],[44.060616,12.563563]] }, { id: 'XG1299', corners: [[44.06871,12.578708],[44.071408,12.576545],[44.071408,12.572217],[44.06871,12.570054],[44.066012,12.572217],[44.066012,12.576545]] }], context: [{ id: 'XG1290', corners: [[44.049825,12.572217],[44.052523,12.570054],[44.052523,12.565727],[44.049825,12.563563],[44.047127,12.565727],[44.047127,12.570054]] }, { id: 'XG1280', corners: [[44.06871,12.565727],[44.071408,12.563563],[44.071408,12.559236],[44.06871,12.557072],[44.066012,12.559236],[44.066012,12.563563]] }] },
+  sihanoukville: { demo: [{ id: 'XH0084', corners: [[10.646584,103.517433],[10.649282,103.515848],[10.649282,103.512679],[10.646584,103.511094],[10.643886,103.512679],[10.643886,103.515848]] }, { id: 'XH0089', corners: [[10.649282,103.522188],[10.65198,103.520603],[10.65198,103.517433],[10.649282,103.515848],[10.646584,103.517433],[10.646584,103.520603]] }, { id: 'XH0069', corners: [[10.633094,103.50317],[10.635792,103.501585],[10.635792,103.498415],[10.633094,103.49683],[10.630396,103.498415],[10.630396,103.501585]] }], context: [{ id: 'XH0078', corners: [[10.61151,103.512679],[10.614208,103.511094],[10.614208,103.507924],[10.61151,103.506339],[10.608812,103.507924],[10.608812,103.511094]] }, { id: 'XH0070', corners: [[10.63849,103.50317],[10.641188,103.501585],[10.641188,103.498415],[10.63849,103.49683],[10.635792,103.498415],[10.635792,103.501585]] }] },
+  osh: { demo: [{ id: 'XI0370', corners: [[40.514282,72.811747],[40.51698,72.809699],[40.51698,72.805602],[40.514282,72.803554],[40.511584,72.805602],[40.511584,72.809699]] }, { id: 'XI0382', corners: [[40.511584,72.817891],[40.514282,72.815843],[40.514282,72.811747],[40.511584,72.809699],[40.508886,72.811747],[40.508886,72.815843]] }, { id: 'XI0381', corners: [[40.506188,72.817891],[40.508886,72.815843],[40.508886,72.811747],[40.506188,72.809699],[40.50349,72.811747],[40.50349,72.815843]] }], context: [{ id: 'XI0388', corners: [[40.50349,72.824036],[40.506188,72.821988],[40.506188,72.817891],[40.50349,72.815843],[40.500792,72.817891],[40.500792,72.821988]] }, { id: 'XI0387', corners: [[40.498094,72.824036],[40.500792,72.821988],[40.500792,72.817891],[40.498094,72.815843],[40.495396,72.817891],[40.495396,72.821988]] }] },
+  daugavpils: { demo: [{ id: 'XJ0717', corners: [[55.862624,26.553057],[55.865322,26.550279],[55.865322,26.544723],[55.862624,26.541945],[55.859927,26.544723],[55.859927,26.550279]] }, { id: 'XJ0666', corners: [[55.862624,26.536389],[55.865322,26.533611],[55.865322,26.528055],[55.862624,26.525277],[55.859927,26.528055],[55.859927,26.533611]] }, { id: 'XJ0696', corners: [[55.859927,26.544723],[55.862624,26.541945],[55.862624,26.536389],[55.859927,26.533611],[55.857229,26.536389],[55.857229,26.541945]] }], context: [{ id: 'XJ0637', corners: [[55.865322,26.528055],[55.86802,26.525277],[55.86802,26.519721],[55.865322,26.516943],[55.862624,26.519721],[55.862624,26.525277]] }, { id: 'XJ0730', corners: [[55.859927,26.561392],[55.862624,26.558613],[55.862624,26.553057],[55.859927,26.550279],[55.857229,26.553057],[55.857229,26.558613]] }] },
+  beirut: { demo: [{ id: 'XL0102', corners: [[33.898094,35.511568],[33.900792,35.509691],[33.900792,35.505938],[33.898094,35.504062],[33.895396,35.505938],[33.895396,35.509691]] }, { id: 'XL0095', corners: [[33.900792,35.494679],[33.90349,35.492803],[33.90349,35.48905],[33.900792,35.487174],[33.898094,35.48905],[33.898094,35.492803]] }, { id: 'XL0097', corners: [[33.90349,35.500309],[33.906188,35.498432],[33.906188,35.494679],[33.90349,35.492803],[33.900792,35.494679],[33.900792,35.498432]] }], context: [{ id: 'XL0103', corners: [[33.90349,35.511568],[33.906188,35.509691],[33.906188,35.505938],[33.90349,35.504062],[33.900792,35.505938],[33.900792,35.509691]] }, { id: 'XL0105', corners: [[33.900792,35.517197],[33.90349,35.515321],[33.90349,35.511568],[33.900792,35.509691],[33.898094,35.511568],[33.898094,35.515321]] }] },
+  vilnius: { demo: [{ id: 'XM1418', corners: [[54.691906,25.287739],[54.694604,25.285043],[54.694604,25.279652],[54.691906,25.276956],[54.689208,25.279652],[54.689208,25.285043]] }, { id: 'XM1407', corners: [[54.689208,25.279652],[54.691906,25.276956],[54.691906,25.271565],[54.689208,25.268869],[54.68651,25.271565],[54.68651,25.276956]] }, { id: 'XM1408', corners: [[54.694604,25.279652],[54.697302,25.276956],[54.697302,25.271565],[54.694604,25.268869],[54.691906,25.271565],[54.691906,25.276956]] }], context: [{ id: 'XM1428', corners: [[54.689208,25.295826],[54.691906,25.29313],[54.691906,25.287739],[54.689208,25.285043],[54.68651,25.287739],[54.68651,25.29313]] }, { id: 'XM1427', corners: [[54.683812,25.295826],[54.68651,25.29313],[54.68651,25.287739],[54.683812,25.285043],[54.681114,25.287739],[54.681114,25.29313]] }] },
+  kaunas: { demo: [{ id: 'XO0503', corners: [[54.895396,23.901979],[54.898094,23.899271],[54.898094,23.893854],[54.895396,23.891146],[54.892698,23.893854],[54.892698,23.899271]] }, { id: 'XO0504', corners: [[54.906188,23.901979],[54.908886,23.899271],[54.908886,23.893854],[54.906188,23.891146],[54.90349,23.893854],[54.90349,23.899271]] }, { id: 'XO0484', corners: [[54.898094,23.893854],[54.900792,23.891146],[54.900792,23.885729],[54.898094,23.883021],[54.895396,23.885729],[54.895396,23.891146]] }], context: [{ id: 'XO0485', corners: [[54.90349,23.893854],[54.906188,23.891146],[54.906188,23.885729],[54.90349,23.883021],[54.900792,23.885729],[54.900792,23.891146]] }, { id: 'XO0527', corners: [[54.892698,23.910104],[54.895396,23.907396],[54.895396,23.901979],[54.892698,23.899271],[54.89,23.901979],[54.89,23.907396]] }] },
+  luxembourg: { demo: [{ id: 'XP0343', corners: [[49.607302,6.141202],[49.61,6.138798],[49.61,6.13399],[49.607302,6.131586],[49.604604,6.13399],[49.604604,6.138798]] }, { id: 'XP0344', corners: [[49.612698,6.141202],[49.615396,6.138798],[49.615396,6.13399],[49.612698,6.131586],[49.61,6.13399],[49.61,6.138798]] }, { id: 'XP0324', corners: [[49.615396,6.13399],[49.618094,6.131586],[49.618094,6.126779],[49.615396,6.124375],[49.612698,6.126779],[49.612698,6.131586]] }], context: [{ id: 'XP0311', corners: [[49.607302,6.126779],[49.61,6.124375],[49.61,6.119567],[49.607302,6.117163],[49.604604,6.119567],[49.604604,6.124375]] }, { id: 'XP0360', corners: [[49.61,6.148414],[49.612698,6.14601],[49.612698,6.141202],[49.61,6.138798],[49.607302,6.141202],[49.607302,6.14601]] }] },
+  kualalumpur: { demo: [{ id: 'XQ1712', corners: [[3.142698,101.6928],[3.145396,101.69124],[3.145396,101.68812],[3.142698,101.68656],[3.14,101.68812],[3.14,101.69124]] }, { id: 'XQ1742', corners: [[3.14,101.69748],[3.142698,101.69592],[3.142698,101.6928],[3.14,101.69124],[3.137302,101.6928],[3.137302,101.69592]] }, { id: 'XQ1666', corners: [[3.14,101.68812],[3.142698,101.68656],[3.142698,101.68344],[3.14,101.68188],[3.137302,101.68344],[3.137302,101.68656]] }], context: [{ id: 'XQ1743', corners: [[3.145396,101.69748],[3.148094,101.69592],[3.148094,101.6928],[3.145396,101.69124],[3.142698,101.6928],[3.142698,101.69592]] }, { id: 'XQ1741', corners: [[3.134604,101.69748],[3.137302,101.69592],[3.137302,101.6928],[3.134604,101.69124],[3.131906,101.6928],[3.131906,101.69592]] }] },
+  penang: { demo: [{ id: 'XS0337', corners: [[5.406261,100.337621],[5.408959,100.336057],[5.408959,100.332928],[5.406261,100.331363],[5.403563,100.332928],[5.403563,100.336057]] }, { id: 'XS0319', corners: [[5.406261,100.328234],[5.408959,100.32667],[5.408959,100.323541],[5.406261,100.321976],[5.403563,100.323541],[5.403563,100.32667]] }, { id: 'XS0326', corners: [[5.403563,100.332928],[5.406261,100.331363],[5.406261,100.328234],[5.403563,100.32667],[5.400865,100.328234],[5.400865,100.331363]] }], context: [{ id: 'XS0342', corners: [[5.408959,100.342315],[5.411657,100.34075],[5.411657,100.337621],[5.408959,100.336057],[5.406261,100.337621],[5.406261,100.34075]] }, { id: 'XS0307', corners: [[5.408959,100.323541],[5.411657,100.321976],[5.411657,100.318847],[5.408959,100.317283],[5.406261,100.318847],[5.406261,100.321976]] }] },
+  langkawi: { demo: [{ id: 'XU0300', corners: [[6.361335,99.789071],[6.364033,99.787504],[6.364033,99.784369],[6.361335,99.782802],[6.358637,99.784369],[6.358637,99.787504]] }, { id: 'XU0288', corners: [[6.358637,99.784369],[6.361335,99.782802],[6.361335,99.779668],[6.358637,99.778101],[6.355939,99.779668],[6.355939,99.782802]] }, { id: 'XU0301', corners: [[6.366731,99.789071],[6.369429,99.787504],[6.369429,99.784369],[6.366731,99.782802],[6.364033,99.784369],[6.364033,99.787504]] }], context: [{ id: 'XU0274', corners: [[6.350543,99.779668],[6.353241,99.778101],[6.353241,99.774967],[6.350543,99.7734],[6.347845,99.774967],[6.347845,99.778101]] }, { id: 'XU0289', corners: [[6.364033,99.784369],[6.366731,99.782802],[6.366731,99.779668],[6.364033,99.778101],[6.361335,99.779668],[6.361335,99.782802]] }] },
+  amsterdam: { demo: [{ id: 'XV1506', corners: [[52.371188,4.908624],[52.373886,4.906074],[52.373886,4.900973],[52.371188,4.898423],[52.36849,4.900973],[52.36849,4.906074]] }, { id: 'XV1464', corners: [[52.36849,4.900973],[52.371188,4.898423],[52.371188,4.893322],[52.36849,4.890771],[52.365792,4.893322],[52.365792,4.898423]] }, { id: 'XV1505', corners: [[52.365792,4.908624],[52.36849,4.906074],[52.36849,4.900973],[52.365792,4.898423],[52.363094,4.900973],[52.363094,4.906074]] }], context: [{ id: 'XV1507', corners: [[52.376584,4.908624],[52.379282,4.906074],[52.379282,4.900973],[52.376584,4.898423],[52.373886,4.900973],[52.373886,4.906074]] }, { id: 'XV1549', corners: [[52.36849,4.916275],[52.371188,4.913725],[52.371188,4.908624],[52.36849,4.906074],[52.365792,4.908624],[52.365792,4.913725]] }] },
+  rotterdam: { demo: [{ id: 'XW1871', corners: [[51.919604,4.487227],[51.922302,4.484701],[51.922302,4.479649],[51.919604,4.477123],[51.916906,4.479649],[51.916906,4.484701]] }, { id: 'XW1838', corners: [[51.922302,4.479649],[51.925,4.477123],[51.925,4.472071],[51.922302,4.469545],[51.919604,4.472071],[51.919604,4.477123]] }, { id: 'XW1872', corners: [[51.925,4.487227],[51.927698,4.484701],[51.927698,4.479649],[51.925,4.477123],[51.922302,4.479649],[51.922302,4.484701]] }], context: [{ id: 'XW1870', corners: [[51.914208,4.487227],[51.916906,4.484701],[51.916906,4.479649],[51.914208,4.477123],[51.91151,4.479649],[51.91151,4.484701]] }, { id: 'XW1906', corners: [[51.922302,4.494804],[51.925,4.492278],[51.925,4.487227],[51.922302,4.484701],[51.919604,4.487227],[51.919604,4.492278]] }] },
+  oslo: { demo: [{ id: 'XX2704', corners: [[59.910645,10.758907],[59.913343,10.755795],[59.913343,10.74957],[59.910645,10.746457],[59.907947,10.74957],[59.907947,10.755795]] }, { id: 'XX2658', corners: [[59.907947,10.74957],[59.910645,10.746457],[59.910645,10.740232],[59.907947,10.737119],[59.905249,10.740232],[59.905249,10.746457]] }, { id: 'XX2703', corners: [[59.905249,10.758907],[59.907947,10.755795],[59.907947,10.74957],[59.905249,10.746457],[59.902551,10.74957],[59.902551,10.755795]] }], context: [{ id: 'XX2705', corners: [[59.916041,10.758907],[59.918739,10.755795],[59.918739,10.74957],[59.916041,10.746457],[59.913343,10.74957],[59.913343,10.755795]] }, { id: 'XX2746', corners: [[59.907947,10.768245],[59.910645,10.765133],[59.910645,10.758907],[59.907947,10.755795],[59.905249,10.758907],[59.905249,10.765133]] }] },
+  trondheim: { demo: [{ id: 'XY2716', corners: [[63.429033,10.408396],[63.431731,10.404924],[63.431731,10.397981],[63.429033,10.394509],[63.426335,10.397981],[63.426335,10.404924]] }, { id: 'XY2690', corners: [[63.431731,10.397981],[63.434429,10.394509],[63.434429,10.387566],[63.431731,10.384094],[63.429033,10.387566],[63.429033,10.394509]] }, { id: 'XY2717', corners: [[63.434429,10.408396],[63.437127,10.404924],[63.437127,10.397981],[63.434429,10.394509],[63.431731,10.397981],[63.431731,10.404924]] }], context: [{ id: 'XY2689', corners: [[63.426335,10.397981],[63.429033,10.394509],[63.429033,10.387566],[63.426335,10.384094],[63.423637,10.387566],[63.423637,10.394509]] }, { id: 'XY2747', corners: [[63.431731,10.418811],[63.434429,10.415339],[63.434429,10.408396],[63.431731,10.404924],[63.429033,10.408396],[63.429033,10.415339]] }] },
+  bergen: { demo: [{ id: 'DH3277', corners: [[60.390073,5.322372],[60.392771,5.319223],[60.392771,5.312925],[60.390073,5.309775],[60.387376,5.312925],[60.387376,5.319223]] }, { id: 'DH3338', corners: [[60.387376,5.33182],[60.390073,5.328671],[60.390073,5.322372],[60.387376,5.319223],[60.384678,5.322372],[60.384678,5.328671]] }, { id: 'DH3339', corners: [[60.392771,5.33182],[60.395469,5.328671],[60.395469,5.322372],[60.392771,5.319223],[60.390073,5.322372],[60.390073,5.328671]] }], context: [{ id: 'DH3276', corners: [[60.384678,5.322372],[60.387376,5.319223],[60.387376,5.312925],[60.384678,5.309775],[60.38198,5.312925],[60.38198,5.319223]] }, { id: 'DH3278', corners: [[60.395469,5.322372],[60.398167,5.319223],[60.398167,5.312925],[60.395469,5.309775],[60.392771,5.312925],[60.392771,5.319223]] }] },
+  stavanger: { demo: [{ id: 'ZC2238', corners: [[58.970498,5.739168],[58.973196,5.736135],[58.973196,5.730068],[58.970498,5.727035],[58.9678,5.730068],[58.9678,5.736135]] }, { id: 'ZC2184', corners: [[58.973196,5.730068],[58.975894,5.727035],[58.975894,5.720969],[58.973196,5.717935],[58.970498,5.720969],[58.970498,5.727035]] }, { id: 'ZC2237', corners: [[58.965102,5.739168],[58.9678,5.736135],[58.9678,5.730068],[58.965102,5.727035],[58.962404,5.730068],[58.962404,5.736135]] }], context: [{ id: 'ZC2239', corners: [[58.975894,5.739168],[58.978592,5.736135],[58.978592,5.730068],[58.975894,5.727035],[58.973196,5.730068],[58.973196,5.736135]] }, { id: 'ZC2300', corners: [[58.973196,5.748268],[58.975894,5.745235],[58.975894,5.739168],[58.973196,5.736135],[58.970498,5.739168],[58.970498,5.745235]] }] },
+  bodo: { demo: [{ id: 'ZD0965', corners: [[67.288094,14.395967],[67.290792,14.391934],[67.290792,14.383867],[67.288094,14.379834],[67.285396,14.383867],[67.285396,14.391934]] }, { id: 'ZD1019', corners: [[67.271906,14.420166],[67.274604,14.416133],[67.274604,14.408066],[67.271906,14.404033],[67.269208,14.408066],[67.269208,14.416133]] }, { id: 'ZD0939', corners: [[67.28,14.383867],[67.282698,14.379834],[67.282698,14.371768],[67.28,14.367735],[67.277302,14.371768],[67.277302,14.379834]] }], context: [{ id: 'ZD0992', corners: [[67.290792,14.408066],[67.29349,14.404033],[67.29349,14.395967],[67.290792,14.391934],[67.288094,14.395967],[67.288094,14.404033]] }, { id: 'ZD0991', corners: [[67.269208,14.408066],[67.271906,14.404033],[67.271906,14.395967],[67.269208,14.391934],[67.26651,14.395967],[67.26651,14.404033]] }] },
+  tromso: { demo: [{ id: 'ZE1590', corners: [[69.652698,18.96224],[69.655396,18.95776],[69.655396,18.948801],[69.652698,18.944322],[69.65,18.948801],[69.65,18.95776]] }, { id: 'ZE1589', corners: [[69.647302,18.96224],[69.65,18.95776],[69.65,18.948801],[69.647302,18.944322],[69.644604,18.948801],[69.644604,18.95776]] }, { id: 'ZE1623', corners: [[69.655396,18.975678],[69.658094,18.971199],[69.658094,18.96224],[69.655396,18.95776],[69.652698,18.96224],[69.652698,18.971199]] }], context: [{ id: 'ZE1656', corners: [[69.652698,18.989116],[69.655396,18.984637],[69.655396,18.975678],[69.652698,18.971199],[69.65,18.975678],[69.65,18.984637]] }, { id: 'ZE1655', corners: [[69.647302,18.989116],[69.65,18.984637],[69.65,18.975678],[69.647302,18.971199],[69.644604,18.975678],[69.644604,18.984637]] }] },
+  warsaw: { demo: [{ id: 'ZF0861', corners: [[52.221906,21.031938],[52.224604,21.029395],[52.224604,21.024309],[52.221906,21.021766],[52.219208,21.024309],[52.219208,21.029395]] }, { id: 'ZF0884', corners: [[52.235396,21.039568],[52.238094,21.037025],[52.238094,21.031938],[52.235396,21.029395],[52.232698,21.031938],[52.232698,21.037025]] }, { id: 'ZF0862', corners: [[52.24349,21.031938],[52.246188,21.029395],[52.246188,21.024309],[52.24349,21.021766],[52.240792,21.024309],[52.240792,21.029395]] }], context: [{ id: 'ZF0838', corners: [[52.246188,21.024309],[52.248886,21.021766],[52.248886,21.016679],[52.246188,21.014136],[52.24349,21.016679],[52.24349,21.021766]] }, { id: 'ZF0883', corners: [[52.219208,21.039568],[52.221906,21.037025],[52.221906,21.031938],[52.219208,21.029395],[52.21651,21.031938],[52.21651,21.037025]] }] },
+  krakow: { demo: [{ id: 'ZG0878', corners: [[50.055792,19.940722],[50.05849,19.938296],[50.05849,19.933445],[50.055792,19.931019],[50.053094,19.933445],[50.053094,19.938296]] }, { id: 'ZG0877', corners: [[50.050396,19.940722],[50.053094,19.938296],[50.053094,19.933445],[50.050396,19.931019],[50.047698,19.933445],[50.047698,19.938296]] }, { id: 'ZG0856', corners: [[50.053094,19.933445],[50.055792,19.931019],[50.055792,19.926168],[50.053094,19.923742],[50.050396,19.926168],[50.050396,19.931019]] }], context: [{ id: 'ZG0909', corners: [[50.050396,19.955275],[50.053094,19.95285],[50.053094,19.947998],[50.050396,19.945573],[50.047698,19.947998],[50.047698,19.95285]] }, { id: 'ZG0896', corners: [[50.047698,19.947998],[50.050396,19.945573],[50.050396,19.940722],[50.047698,19.938296],[50.045,19.940722],[50.045,19.945573]] }] },
+  gdansk: { demo: [{ id: 'ZH1242', corners: [[54.351759,18.66297],[54.354457,18.660292],[54.354457,18.654936],[54.351759,18.652258],[54.349061,18.654936],[54.349061,18.660292]] }, { id: 'ZH1210', corners: [[54.351759,18.646902],[54.354457,18.644225],[54.354457,18.638869],[54.351759,18.636191],[54.349061,18.638869],[54.349061,18.644225]] }, { id: 'ZH1241', corners: [[54.346363,18.66297],[54.349061,18.660292],[54.349061,18.654936],[54.346363,18.652258],[54.343665,18.654936],[54.343665,18.660292]] }], context: [{ id: 'ZH1224', corners: [[54.343665,18.654936],[54.346363,18.652258],[54.346363,18.646902],[54.343665,18.644225],[54.340967,18.646902],[54.340967,18.652258]] }, { id: 'ZH1240', corners: [[54.340967,18.66297],[54.343665,18.660292],[54.343665,18.654936],[54.340967,18.652258],[54.338269,18.654936],[54.338269,18.660292]] }] },
+  szczecin: { demo: [{ id: 'ZJ0745', corners: [[53.424604,14.563561],[53.427302,14.560946],[53.427302,14.555718],[53.424604,14.553103],[53.421906,14.555718],[53.421906,14.560946]] }, { id: 'ZJ0783', corners: [[53.427302,14.571404],[53.43,14.56879],[53.43,14.563561],[53.427302,14.560946],[53.424604,14.563561],[53.424604,14.56879]] }, { id: 'ZJ0784', corners: [[53.432698,14.571404],[53.435396,14.56879],[53.435396,14.563561],[53.432698,14.560946],[53.43,14.563561],[53.43,14.56879]] }], context: [{ id: 'ZJ0744', corners: [[53.419208,14.563561],[53.421906,14.560946],[53.421906,14.555718],[53.419208,14.553103],[53.41651,14.555718],[53.41651,14.560946]] }, { id: 'ZJ0782', corners: [[53.421906,14.571404],[53.424604,14.56879],[53.424604,14.563561],[53.421906,14.560946],[53.419208,14.563561],[53.419208,14.56879]] }] },
+  faro: { demo: [{ id: 'ZK0180', corners: [[37.022624,-7.924518],[37.025322,-7.92647],[37.025322,-7.930374],[37.022624,-7.932326],[37.019927,-7.930374],[37.019927,-7.92647]] }, { id: 'ZK0175', corners: [[37.014531,-7.930374],[37.017229,-7.932326],[37.017229,-7.936229],[37.014531,-7.938181],[37.011833,-7.936229],[37.011833,-7.932326]] }, { id: 'ZK0179', corners: [[37.011833,-7.924518],[37.014531,-7.92647],[37.014531,-7.930374],[37.011833,-7.932326],[37.009135,-7.930374],[37.009135,-7.92647]] }], context: [{ id: 'ZK0168', corners: [[37.017229,-7.936229],[37.019927,-7.938181],[37.019927,-7.942085],[37.017229,-7.944037],[37.014531,-7.942085],[37.014531,-7.938181]] }, { id: 'ZK0174', corners: [[37.009135,-7.930374],[37.011833,-7.932326],[37.011833,-7.936229],[37.009135,-7.938181],[37.006437,-7.936229],[37.006437,-7.932326]] }] },
+  lisbon: { demo: [{ id: 'ZN0540', corners: [[38.720718,-9.138031],[38.723416,-9.140028],[38.723416,-9.144023],[38.720718,-9.14602],[38.71802,-9.144023],[38.71802,-9.140028]] }, { id: 'ZN0539', corners: [[38.715322,-9.138031],[38.71802,-9.140028],[38.71802,-9.144023],[38.715322,-9.14602],[38.712624,-9.144023],[38.712624,-9.140028]] }, { id: 'ZN0522', corners: [[38.71802,-9.144023],[38.720718,-9.14602],[38.720718,-9.150014],[38.71802,-9.152011],[38.715322,-9.150014],[38.715322,-9.14602]] }], context: [{ id: 'ZN0563', corners: [[38.709927,-9.126048],[38.712624,-9.128045],[38.712624,-9.13204],[38.709927,-9.134037],[38.707229,-9.13204],[38.707229,-9.128045]] }, { id: 'ZN0552', corners: [[38.707229,-9.13204],[38.709927,-9.134037],[38.709927,-9.138031],[38.707229,-9.140028],[38.704531,-9.138031],[38.704531,-9.134037]] }] },
+  porto: { demo: [{ id: 'ZO0318', corners: [[41.143812,-8.597241],[41.14651,-8.59931],[41.14651,-8.603448],[41.143812,-8.605517],[41.141114,-8.603448],[41.141114,-8.59931]] }, { id: 'ZO0313', corners: [[41.141114,-8.603448],[41.143812,-8.605517],[41.143812,-8.609655],[41.141114,-8.611724],[41.138416,-8.609655],[41.138416,-8.605517]] }, { id: 'ZO0297', corners: [[41.141114,-8.615862],[41.143812,-8.617931],[41.143812,-8.622069],[41.141114,-8.624138],[41.138416,-8.622069],[41.138416,-8.617931]] }], context: [{ id: 'ZO0307', corners: [[41.138416,-8.609655],[41.141114,-8.611724],[41.141114,-8.615862],[41.138416,-8.617931],[41.135718,-8.615862],[41.135718,-8.611724]] }, { id: 'ZO0285', corners: [[41.149208,-8.622069],[41.151906,-8.624138],[41.151906,-8.628276],[41.149208,-8.630345],[41.14651,-8.628276],[41.14651,-8.624138]] }] },
+  constanta: { demo: [{ id: 'ZQ0619', corners: [[44.185396,28.656699],[44.188094,28.654527],[44.188094,28.650183],[44.185396,28.64801],[44.182698,28.650183],[44.182698,28.654527]] }, { id: 'ZQ0590', corners: [[44.16651,28.650183],[44.169208,28.64801],[44.169208,28.643666],[44.16651,28.641494],[44.163812,28.643666],[44.163812,28.64801]] }, { id: 'ZQ0618', corners: [[44.169208,28.656699],[44.171906,28.654527],[44.171906,28.650183],[44.169208,28.64801],[44.16651,28.650183],[44.16651,28.654527]] }], context: [{ id: 'ZQ0647', corners: [[44.177302,28.663215],[44.18,28.661043],[44.18,28.656699],[44.177302,28.654527],[44.174604,28.656699],[44.174604,28.661043]] }, { id: 'ZQ0648', corners: [[44.182698,28.663215],[44.185396,28.661043],[44.185396,28.656699],[44.182698,28.654527],[44.18,28.656699],[44.18,28.661043]] }] },
+  bucharest: { demo: [{ id: 'ZR1250', corners: [[44.431906,26.102636],[44.434604,26.100454],[44.434604,26.096091],[44.431906,26.093909],[44.429208,26.096091],[44.429208,26.100454]] }, { id: 'ZR1274', corners: [[44.429208,26.109181],[44.431906,26.106999],[44.431906,26.102636],[44.429208,26.100454],[44.42651,26.102636],[44.42651,26.106999]] }, { id: 'ZR1249', corners: [[44.42651,26.102636],[44.429208,26.100454],[44.429208,26.096091],[44.42651,26.093909],[44.423812,26.096091],[44.423812,26.100454]] }], context: [{ id: 'ZR1273', corners: [[44.423812,26.109181],[44.42651,26.106999],[44.42651,26.102636],[44.423812,26.100454],[44.421114,26.102636],[44.421114,26.106999]] }, { id: 'ZR1225', corners: [[44.434604,26.096091],[44.437302,26.093909],[44.437302,26.089546],[44.434604,26.087364],[44.431906,26.089546],[44.431906,26.093909]] }] },
+  timisoara: { demo: [{ id: 'ZS0479', corners: [[45.743812,21.202767],[45.74651,21.200535],[45.74651,21.196069],[45.743812,21.193836],[45.741114,21.196069],[45.741114,21.200535]] }, { id: 'ZS0579', corners: [[45.76,21.269748],[45.762698,21.267516],[45.762698,21.26305],[45.76,21.260818],[45.757302,21.26305],[45.757302,21.267516]] }, { id: 'ZS0478', corners: [[45.73302,21.202767],[45.735718,21.200535],[45.735718,21.196069],[45.73302,21.193836],[45.730322,21.196069],[45.730322,21.200535]] }], context: [{ id: 'ZS0471', corners: [[45.741114,21.196069],[45.743812,21.193836],[45.743812,21.189371],[45.741114,21.187138],[45.738416,21.189371],[45.738416,21.193836]] }, { id: 'ZS0588', corners: [[45.757302,21.276446],[45.76,21.274214],[45.76,21.269748],[45.757302,21.267516],[45.754604,21.269748],[45.754604,21.274214]] }] },
+  singapore: { demo: [{ id: 'ZT1313', corners: [[1.35,103.823116],[1.352698,103.821558],[1.352698,103.818442],[1.35,103.816884],[1.347302,103.818442],[1.347302,103.821558]] }, { id: 'ZT1294', corners: [[1.347302,103.818442],[1.35,103.816884],[1.35,103.813768],[1.347302,103.812209],[1.344604,103.813768],[1.344604,103.816884]] }, { id: 'ZT1332', corners: [[1.347302,103.827791],[1.35,103.826232],[1.35,103.823116],[1.347302,103.821558],[1.344604,103.823116],[1.344604,103.826232]] }], context: [{ id: 'ZT1312', corners: [[1.344604,103.823116],[1.347302,103.821558],[1.347302,103.818442],[1.344604,103.816884],[1.341906,103.818442],[1.341906,103.821558]] }, { id: 'ZT1293', corners: [[1.341906,103.818442],[1.344604,103.816884],[1.344604,103.813768],[1.341906,103.812209],[1.339208,103.813768],[1.339208,103.816884]] }] },
+  bratislava: { demo: [{ id: 'ZU0418', corners: [[48.140396,17.110643],[48.143094,17.108309],[48.143094,17.103641],[48.140396,17.101307],[48.137698,17.103641],[48.137698,17.108309]] }, { id: 'ZU0432', corners: [[48.140396,17.124647],[48.143094,17.122313],[48.143094,17.117645],[48.140396,17.115311],[48.137698,17.117645],[48.137698,17.122313]] }, { id: 'ZU0424', corners: [[48.137698,17.117645],[48.140396,17.115311],[48.140396,17.110643],[48.137698,17.108309],[48.135,17.110643],[48.135,17.115311]] }], context: [{ id: 'ZU0410', corners: [[48.137698,17.103641],[48.140396,17.101307],[48.140396,17.096639],[48.137698,17.094305],[48.135,17.096639],[48.135,17.101307]] }, { id: 'ZU0417', corners: [[48.135,17.110643],[48.137698,17.108309],[48.137698,17.103641],[48.135,17.101307],[48.132302,17.103641],[48.132302,17.108309]] }] },
+  kosice: { demo: [{ id: 'ZV0585', corners: [[48.72698,21.262421],[48.729678,21.260061],[48.729678,21.255341],[48.72698,21.252981],[48.724282,21.255341],[48.724282,21.260061]] }, { id: 'ZV0630', corners: [[48.721584,21.276582],[48.724282,21.274222],[48.724282,21.269501],[48.721584,21.267141],[48.718886,21.269501],[48.718886,21.274222]] }, { id: 'ZV0631', corners: [[48.72698,21.276582],[48.729678,21.274222],[48.729678,21.269501],[48.72698,21.267141],[48.724282,21.269501],[48.724282,21.274222]] }], context: [{ id: 'ZV0586', corners: [[48.732376,21.262421],[48.735073,21.260061],[48.735073,21.255341],[48.732376,21.252981],[48.729678,21.255341],[48.729678,21.260061]] }, { id: 'ZV0648', corners: [[48.718886,21.283662],[48.721584,21.281302],[48.721584,21.276582],[48.718886,21.274222],[48.716188,21.276582],[48.716188,21.281302]] }] },
+  piran: { demo: [{ id: 'ZW0012', corners: [[45.530396,13.576132],[45.533094,13.573909],[45.533094,13.569462],[45.530396,13.567239],[45.527698,13.569462],[45.527698,13.573909]] }, { id: 'ZW0006', corners: [[45.527698,13.569462],[45.530396,13.567239],[45.530396,13.562792],[45.527698,13.560569],[45.525,13.562792],[45.525,13.567239]] }, { id: 'ZW0007', corners: [[45.533094,13.569462],[45.535792,13.567239],[45.535792,13.562792],[45.533094,13.560569],[45.530396,13.562792],[45.530396,13.567239]] }], context: [{ id: 'ZW0011', corners: [[45.525,13.576132],[45.527698,13.573909],[45.527698,13.569462],[45.525,13.567239],[45.522302,13.569462],[45.522302,13.573909]] }, { id: 'ZW0016', corners: [[45.527698,13.582802],[45.530396,13.580579],[45.530396,13.576132],[45.527698,13.573909],[45.525,13.576132],[45.525,13.580579]] }] },
+  ljubljana: { demo: [{ id: 'ZX0659', corners: [[46.051906,14.517145],[46.054604,14.514901],[46.054604,14.510411],[46.051906,14.508166],[46.049208,14.510411],[46.049208,14.514901]] }, { id: 'ZX0625', corners: [[46.051906,14.503677],[46.054604,14.501432],[46.054604,14.496942],[46.051906,14.494697],[46.049208,14.496942],[46.049208,14.501432]] }, { id: 'ZX0646', corners: [[46.049208,14.510411],[46.051906,14.508166],[46.051906,14.503677],[46.049208,14.501432],[46.04651,14.503677],[46.04651,14.508166]] }], context: [{ id: 'ZX0671', corners: [[46.049208,14.52388],[46.051906,14.521635],[46.051906,14.517145],[46.049208,14.514901],[46.04651,14.517145],[46.04651,14.521635]] }, { id: 'ZX0605', corners: [[46.054604,14.496942],[46.057302,14.494697],[46.057302,14.490208],[46.054604,14.487963],[46.051906,14.490208],[46.051906,14.494697]] }] },
+  pattaya: { demo: [{ id: 'ZY0166', corners: [[12.932302,100.884362],[12.935,100.882764],[12.935,100.879567],[12.932302,100.877969],[12.929604,100.879567],[12.929604,100.882764]] }, { id: 'ZY0150', corners: [[12.929604,100.879567],[12.932302,100.877969],[12.932302,100.874772],[12.929604,100.873174],[12.926906,100.874772],[12.926906,100.877969]] }, { id: 'ZY0167', corners: [[12.937698,100.884362],[12.940396,100.882764],[12.940396,100.879567],[12.937698,100.877969],[12.935,100.879567],[12.935,100.882764]] }], context: [{ id: 'ZY0191', corners: [[12.924208,100.889157],[12.926906,100.887558],[12.926906,100.884362],[12.924208,100.882764],[12.92151,100.884362],[12.92151,100.887558]] }, { id: 'ZY0137', corners: [[12.926906,100.874772],[12.929604,100.873174],[12.929604,100.869978],[12.926906,100.86838],[12.924208,100.869978],[12.924208,100.873174]] }] },
+  bangkok: { demo: [{ id: 'DJ1380', corners: [[13.747302,100.503207],[13.75,100.501604],[13.75,100.498396],[13.747302,100.496793],[13.744604,100.498396],[13.744604,100.501604]] }, { id: 'DJ1343', corners: [[13.75,100.498396],[13.752698,100.496793],[13.752698,100.493585],[13.75,100.491982],[13.747302,100.493585],[13.747302,100.496793]] }, { id: 'DJ1416', corners: [[13.75,100.508018],[13.752698,100.506415],[13.752698,100.503207],[13.75,100.501604],[13.747302,100.503207],[13.747302,100.506415]] }], context: [{ id: 'DJ1342', corners: [[13.744604,100.498396],[13.747302,100.496793],[13.747302,100.493585],[13.744604,100.491982],[13.741906,100.493585],[13.741906,100.496793]] }, { id: 'DJ1417', corners: [[13.755396,100.508018],[13.758094,100.506415],[13.758094,100.503207],[13.755396,100.501604],[13.752698,100.503207],[13.752698,100.506415]] }] },
+  samui: { demo: [{ id: 'CB0389', corners: [[9.528886,100.051064],[9.531584,100.049484],[9.531584,100.046326],[9.528886,100.044746],[9.526188,100.046326],[9.526188,100.049484]] }, { id: 'CB0402', corners: [[9.51,100.055802],[9.512698,100.054222],[9.512698,100.051064],[9.51,100.049484],[9.507302,100.051064],[9.507302,100.054222]] }, { id: 'CB0403', corners: [[9.515396,100.055802],[9.518094,100.054222],[9.518094,100.051064],[9.515396,100.049484],[9.512698,100.051064],[9.512698,100.054222]] }], context: [{ id: 'CB0390', corners: [[9.534282,100.051064],[9.53698,100.049484],[9.53698,100.046326],[9.534282,100.044746],[9.531584,100.046326],[9.531584,100.049484]] }, { id: 'CB0404', corners: [[9.526188,100.055802],[9.528886,100.054222],[9.528886,100.051064],[9.526188,100.049484],[9.52349,100.051064],[9.52349,100.054222]] }] },
+  phuket: { demo: [{ id: 'CE0376', corners: [[7.874208,98.397863],[7.876906,98.39629],[7.876906,98.393145],[7.874208,98.391573],[7.87151,98.393145],[7.87151,98.39629]] }, { id: 'CE0342', corners: [[7.876906,98.38371],[7.879604,98.382137],[7.879604,98.378992],[7.876906,98.37742],[7.874208,98.378992],[7.874208,98.382137]] }, { id: 'CE0397', corners: [[7.876906,98.40258],[7.879604,98.401008],[7.879604,98.397863],[7.876906,98.39629],[7.874208,98.397863],[7.874208,98.401008]] }], context: [{ id: 'CE0396', corners: [[7.87151,98.40258],[7.874208,98.401008],[7.874208,98.397863],[7.87151,98.39629],[7.868812,98.397863],[7.868812,98.401008]] }, { id: 'CE0321', corners: [[7.879604,98.378992],[7.882302,98.37742],[7.882302,98.374275],[7.879604,98.372702],[7.876906,98.374275],[7.876906,98.37742]] }] },
+  krabi: { demo: [{ id: 'CF0497', corners: [[8.074604,98.918147],[8.077302,98.916573],[8.077302,98.913427],[8.074604,98.911853],[8.071906,98.913427],[8.071906,98.916573]] }, { id: 'CF0494', corners: [[8.071906,98.913427],[8.074604,98.911853],[8.074604,98.908707],[8.071906,98.907134],[8.069208,98.908707],[8.069208,98.911853]] }, { id: 'CF0505', corners: [[8.077302,98.922866],[8.08,98.921293],[8.08,98.918147],[8.077302,98.916573],[8.074604,98.918147],[8.074604,98.921293]] }], context: [{ id: 'CF0506', corners: [[8.082698,98.922866],[8.085396,98.921293],[8.085396,98.918147],[8.082698,98.916573],[8.08,98.918147],[8.08,98.921293]] }, { id: 'CF0496', corners: [[8.069208,98.918147],[8.071906,98.916573],[8.071906,98.913427],[8.069208,98.911853],[8.06651,98.913427],[8.06651,98.916573]] }] },
+  chiangmai: { demo: [{ id: 'CG0490', corners: [[18.794604,98.968545],[18.797302,98.9669],[18.797302,98.963609],[18.794604,98.961964],[18.791906,98.963609],[18.791906,98.9669]] }, { id: 'CG0450', corners: [[18.791906,98.963609],[18.794604,98.961964],[18.794604,98.958673],[18.791906,98.957027],[18.789208,98.958673],[18.789208,98.961964]] }, { id: 'CG0638', corners: [[18.791906,99.0031],[18.794604,99.001455],[18.794604,98.998164],[18.791906,98.996518],[18.789208,98.998164],[18.789208,99.001455]] }], context: [{ id: 'CG0449', corners: [[18.78651,98.963609],[18.789208,98.961964],[18.789208,98.958673],[18.78651,98.957027],[18.783812,98.958673],[18.783812,98.961964]] }, { id: 'CG0451', corners: [[18.797302,98.963609],[18.8,98.961964],[18.8,98.958673],[18.797302,98.957027],[18.794604,98.958673],[18.794604,98.961964]] }] },
+  trabzon: { demo: [{ id: 'CH0165', corners: [[41.010792,39.729607],[41.01349,39.727543],[41.01349,39.723416],[41.010792,39.721352],[41.008094,39.723416],[41.008094,39.727543]] }, { id: 'CH0169', corners: [[41.008094,39.735799],[41.010792,39.733735],[41.010792,39.729607],[41.008094,39.727543],[41.005396,39.729607],[41.005396,39.733735]] }, { id: 'CH0156', corners: [[41.010792,39.717224],[41.01349,39.71516],[41.01349,39.711032],[41.010792,39.708968],[41.008094,39.711032],[41.008094,39.71516]] }], context: [{ id: 'CH0151', corners: [[41.008094,39.711032],[41.010792,39.708968],[41.010792,39.70484],[41.008094,39.702776],[41.005396,39.70484],[41.005396,39.708968]] }, { id: 'CH0161', corners: [[41.01349,39.723416],[41.016188,39.721352],[41.016188,39.717224],[41.01349,39.71516],[41.010792,39.717224],[41.010792,39.721352]] }] },
+  samsun: { demo: [{ id: 'CI0292', corners: [[41.295396,36.340365],[41.298094,36.338292],[41.298094,36.334146],[41.295396,36.332073],[41.292698,36.334146],[41.292698,36.338292]] }, { id: 'CI0299', corners: [[41.287302,36.346585],[41.29,36.344512],[41.29,36.340365],[41.287302,36.338292],[41.284604,36.340365],[41.284604,36.344512]] }, { id: 'CI0300', corners: [[41.292698,36.346585],[41.295396,36.344512],[41.295396,36.340365],[41.292698,36.338292],[41.29,36.340365],[41.29,36.344512]] }], context: [{ id: 'CI0309', corners: [[41.29,36.352804],[41.292698,36.350731],[41.292698,36.346585],[41.29,36.344512],[41.287302,36.346585],[41.287302,36.350731]] }, { id: 'CI0308', corners: [[41.284604,36.352804],[41.287302,36.350731],[41.287302,36.346585],[41.284604,36.344512],[41.281906,36.346585],[41.281906,36.350731]] }] },
+  sinop: { demo: [{ id: 'CJ0509', corners: [[42.031086,35.155403],[42.033784,35.153311],[42.033784,35.149126],[42.031086,35.147034],[42.028388,35.149126],[42.028388,35.153311]] }, { id: 'CJ0503', corners: [[42.028388,35.149126],[42.031086,35.147034],[42.031086,35.14285],[42.028388,35.140758],[42.02569,35.14285],[42.02569,35.147034]] }, { id: 'CJ0508', corners: [[42.02569,35.155403],[42.028388,35.153311],[42.028388,35.149126],[42.02569,35.147034],[42.022992,35.149126],[42.022992,35.153311]] }], context: [{ id: 'CJ0514', corners: [[42.033784,35.161679],[42.036482,35.159587],[42.036482,35.155403],[42.033784,35.153311],[42.031086,35.155403],[42.031086,35.159587]] }, { id: 'CJ0502', corners: [[42.022992,35.149126],[42.02569,35.147034],[42.02569,35.14285],[42.022992,35.140758],[42.020294,35.14285],[42.020294,35.147034]] }] },
+  bursa: { demo: [{ id: 'CK0477', corners: [[40.214282,29.045726],[40.21698,29.043687],[40.21698,29.039609],[40.214282,29.03757],[40.211584,29.039609],[40.211584,29.043687]] }, { id: 'CK0480', corners: [[40.21698,29.051844],[40.219678,29.049805],[40.219678,29.045726],[40.21698,29.043687],[40.214282,29.045726],[40.214282,29.049805]] }, { id: 'CK0484', corners: [[40.219678,29.057961],[40.222376,29.055922],[40.222376,29.051844],[40.219678,29.049805],[40.21698,29.051844],[40.21698,29.055922]] }], context: [{ id: 'CK0487', corners: [[40.222376,29.064078],[40.225073,29.062039],[40.225073,29.057961],[40.222376,29.055922],[40.219678,29.057961],[40.219678,29.062039]] }, { id: 'CK0472', corners: [[40.21698,29.039609],[40.219678,29.03757],[40.219678,29.033492],[40.21698,29.031453],[40.214282,29.033492],[40.214282,29.03757]] }] },
+  izmir: { demo: [{ id: 'CL0682', corners: [[38.422698,27.138012],[38.425396,27.136024],[38.425396,27.132047],[38.422698,27.130059],[38.42,27.132047],[38.42,27.136024]] }, { id: 'CL0672', corners: [[38.42,27.132047],[38.422698,27.130059],[38.422698,27.126083],[38.42,27.124095],[38.417302,27.126083],[38.417302,27.130059]] }, { id: 'CL0703', corners: [[38.428094,27.149941],[38.430792,27.147953],[38.430792,27.143976],[38.428094,27.141988],[38.425396,27.143976],[38.425396,27.147953]] }], context: [{ id: 'CL0683', corners: [[38.428094,27.138012],[38.430792,27.136024],[38.430792,27.132047],[38.428094,27.130059],[38.425396,27.132047],[38.425396,27.136024]] }, { id: 'CL0673', corners: [[38.425396,27.132047],[38.428094,27.130059],[38.428094,27.126083],[38.425396,27.124095],[38.422698,27.126083],[38.422698,27.130059]] }] },
+  bodrum: { demo: [{ id: 'CO0437', corners: [[37.029927,27.432689],[37.032624,27.430737],[37.032624,27.426832],[37.029927,27.42488],[37.027229,27.426832],[37.027229,27.430737]] }, { id: 'CO0454', corners: [[37.032624,27.438545],[37.035322,27.436593],[37.035322,27.432689],[37.032624,27.430737],[37.029927,27.432689],[37.029927,27.436593]] }, { id: 'CO0438', corners: [[37.035322,27.432689],[37.03802,27.430737],[37.03802,27.426832],[37.035322,27.42488],[37.032624,27.426832],[37.032624,27.430737]] }], context: [{ id: 'CO0422', corners: [[37.032624,27.426832],[37.035322,27.42488],[37.035322,27.420976],[37.032624,27.419024],[37.029927,27.420976],[37.029927,27.42488]] }, { id: 'CO0421', corners: [[37.027229,27.426832],[37.029927,27.42488],[37.029927,27.420976],[37.027229,27.419024],[37.024531,27.420976],[37.024531,27.42488]] }] },
+  fethiye: { demo: [{ id: 'CP0718', corners: [[36.625322,29.122671],[36.62802,29.120729],[36.62802,29.116846],[36.625322,29.114904],[36.622624,29.116846],[36.622624,29.120729]] }, { id: 'CP0697', corners: [[36.622624,29.116846],[36.625322,29.114904],[36.625322,29.111021],[36.622624,29.10908],[36.619927,29.111021],[36.619927,29.114904]] }, { id: 'CP0698', corners: [[36.62802,29.116846],[36.630718,29.114904],[36.630718,29.111021],[36.62802,29.10908],[36.625322,29.111021],[36.625322,29.114904]] }], context: [{ id: 'CP0672', corners: [[36.619927,29.111021],[36.622624,29.10908],[36.622624,29.105196],[36.619927,29.103255],[36.617229,29.105196],[36.617229,29.10908]] }, { id: 'CP0719', corners: [[36.630718,29.122671],[36.633416,29.120729],[36.633416,29.116846],[36.630718,29.114904],[36.62802,29.116846],[36.62802,29.120729]] }] },
+  alanya: { demo: [{ id: 'CQ0197', corners: [[36.54,32.000969],[36.542698,31.999031],[36.542698,31.995153],[36.54,31.993214],[36.537302,31.995153],[36.537302,31.999031]] }, { id: 'CQ0200', corners: [[36.537302,32.006786],[36.54,32.004847],[36.54,32.000969],[36.537302,31.999031],[36.534604,32.000969],[36.534604,32.004847]] }, { id: 'CQ0201', corners: [[36.542698,32.006786],[36.545396,32.004847],[36.545396,32.000969],[36.542698,31.999031],[36.54,32.000969],[36.54,32.004847]] }], context: [{ id: 'CQ0196', corners: [[36.534604,32.000969],[36.537302,31.999031],[36.537302,31.995153],[36.534604,31.993214],[36.531906,31.995153],[36.531906,31.999031]] }, { id: 'CQ0192', corners: [[36.537302,31.995153],[36.54,31.993214],[36.54,31.989337],[36.537302,31.987398],[36.534604,31.989337],[36.534604,31.993214]] }] },
+  mersin: { demo: [{ id: 'CX0104', corners: [[36.797302,34.636809],[36.8,34.634863],[36.8,34.630973],[36.797302,34.629027],[36.794604,34.630973],[36.794604,34.634863]] }, { id: 'CX0101', corners: [[36.794604,34.630973],[36.797302,34.629027],[36.797302,34.625137],[36.794604,34.623191],[36.791906,34.625137],[36.791906,34.629027]] }, { id: 'CX0108', corners: [[36.8,34.642645],[36.802698,34.640699],[36.802698,34.636809],[36.8,34.634863],[36.797302,34.636809],[36.797302,34.640699]] }], context: [{ id: 'CX0103', corners: [[36.791906,34.636809],[36.794604,34.634863],[36.794604,34.630973],[36.791906,34.629027],[36.789208,34.630973],[36.789208,34.634863]] }, { id: 'CX0107', corners: [[36.794604,34.642645],[36.797302,34.640699],[36.797302,34.636809],[36.794604,34.634863],[36.791906,34.636809],[36.791906,34.640699]] }] },
+  hopa: { demo: [{ id: 'LO0196', corners: [[41.390396,41.431696],[41.393094,41.429619],[41.393094,41.425467],[41.390396,41.423391],[41.387698,41.425467],[41.387698,41.429619]] }, { id: 'LO0202', corners: [[41.387698,41.437924],[41.390396,41.435848],[41.390396,41.431696],[41.387698,41.429619],[41.385,41.431696],[41.385,41.435848]] }, { id: 'LO0194', corners: [[41.393094,41.425467],[41.395792,41.423391],[41.395792,41.419239],[41.393094,41.417163],[41.390396,41.419239],[41.390396,41.423391]] }], context: [{ id: 'LO0195', corners: [[41.39849,41.425467],[41.401188,41.423391],[41.401188,41.419239],[41.39849,41.417163],[41.395792,41.419239],[41.395792,41.423391]] }, { id: 'LO0192', corners: [[41.390396,41.419239],[41.393094,41.417163],[41.393094,41.41301],[41.390396,41.410934],[41.387698,41.41301],[41.387698,41.417163]] }] },
+  rize: { demo: [{ id: 'LP0246', corners: [[41.028241,40.52416],[41.030939,40.522097],[41.030939,40.517973],[41.028241,40.51591],[41.025543,40.517973],[41.025543,40.522097]] }, { id: 'LP0242', corners: [[41.030939,40.517973],[41.033637,40.51591],[41.033637,40.511786],[41.030939,40.509723],[41.028241,40.511786],[41.028241,40.51591]] }, { id: 'LP0250', corners: [[41.030939,40.530347],[41.033637,40.528285],[41.033637,40.52416],[41.030939,40.522097],[41.028241,40.52416],[41.028241,40.528285]] }], context: [{ id: 'LP0258', corners: [[41.028241,40.536534],[41.030939,40.534472],[41.030939,40.530347],[41.028241,40.528285],[41.025543,40.530347],[41.025543,40.534472]] }, { id: 'LP0247', corners: [[41.033637,40.52416],[41.036335,40.522097],[41.036335,40.517973],[41.033637,40.51591],[41.030939,40.517973],[41.030939,40.522097]] }] },
+  ordu: { demo: [{ id: 'LQ0350', corners: [[40.985396,37.890317],[40.988094,37.888253],[40.988094,37.884127],[40.985396,37.882063],[40.982698,37.884127],[40.982698,37.888253]] }, { id: 'LQ0346', corners: [[40.988094,37.884127],[40.990792,37.882063],[40.990792,37.877937],[40.988094,37.875873],[40.985396,37.877937],[40.985396,37.882063]] }, { id: 'LQ0352', corners: [[40.982698,37.896507],[40.985396,37.894443],[40.985396,37.890317],[40.982698,37.888253],[40.98,37.890317],[40.98,37.894443]] }], context: [{ id: 'LQ0340', corners: [[40.990792,37.877937],[40.99349,37.875873],[40.99349,37.871747],[40.990792,37.869683],[40.988094,37.871747],[40.988094,37.875873]] }, { id: 'LQ0347', corners: [[40.99349,37.884127],[40.996188,37.882063],[40.996188,37.877937],[40.99349,37.875873],[40.990792,37.877937],[40.990792,37.882063]] }] },
+  kemer: { demo: [{ id: 'LR0084', corners: [[36.531261,30.571521],[36.533959,30.569584],[36.533959,30.56571],[36.531261,30.563772],[36.528563,30.56571],[36.528563,30.569584]] }, { id: 'LR0083', corners: [[36.525865,30.559898],[36.528563,30.557961],[36.528563,30.554086],[36.525865,30.552149],[36.523167,30.554086],[36.523167,30.557961]] }, { id: 'LR0081', corners: [[36.523167,30.554086],[36.525865,30.552149],[36.525865,30.548274],[36.523167,30.546337],[36.520469,30.548274],[36.520469,30.552149]] }], context: [{ id: 'LR0082', corners: [[36.520469,30.559898],[36.523167,30.557961],[36.523167,30.554086],[36.520469,30.552149],[36.517771,30.554086],[36.517771,30.557961]] }, { id: 'LR0079', corners: [[36.520469,30.548274],[36.523167,30.546337],[36.523167,30.542463],[36.520469,30.540525],[36.517771,30.542463],[36.517771,30.546337]] }] },
+  finike: { demo: [{ id: 'LU0071', corners: [[36.29978,30.154034],[36.302477,30.152099],[36.302477,30.148228],[36.29978,30.146292],[36.297082,30.148228],[36.297082,30.152099]] }, { id: 'LU0065', corners: [[36.297082,30.148228],[36.29978,30.146292],[36.29978,30.142422],[36.297082,30.140486],[36.294384,30.142422],[36.294384,30.146292]] }, { id: 'LU0074', corners: [[36.302477,30.15984],[36.305175,30.157905],[36.305175,30.154034],[36.302477,30.152099],[36.29978,30.154034],[36.29978,30.157905]] }], context: [{ id: 'LU0070', corners: [[36.294384,30.154034],[36.297082,30.152099],[36.297082,30.148228],[36.294384,30.146292],[36.291686,30.148228],[36.291686,30.152099]] }, { id: 'LU0075', corners: [[36.307873,30.15984],[36.310571,30.157905],[36.310571,30.154034],[36.307873,30.152099],[36.305175,30.154034],[36.305175,30.157905]] }] },
+  demre: { demo: [{ id: 'LV0160', corners: [[36.228343,29.997054],[36.231041,29.995121],[36.231041,29.991256],[36.228343,29.989324],[36.225645,29.991256],[36.225645,29.995121]] }, { id: 'LV0163', corners: [[36.231041,30.002851],[36.233739,30.000918],[36.233739,29.997054],[36.231041,29.995121],[36.228343,29.997054],[36.228343,30.000918]] }, { id: 'LV0156', corners: [[36.225645,29.991256],[36.228343,29.989324],[36.228343,29.985459],[36.225645,29.983527],[36.222947,29.985459],[36.222947,29.989324]] }], context: [{ id: 'LV0172', corners: [[36.247229,30.014445],[36.249927,30.012513],[36.249927,30.008648],[36.247229,30.006715],[36.244531,30.008648],[36.244531,30.012513]] }, { id: 'LV0171', corners: [[36.241833,30.014445],[36.244531,30.012513],[36.244531,30.008648],[36.241833,30.006715],[36.239135,30.008648],[36.239135,30.012513]] }] },
+  kas: { demo: [{ id: 'LW0222', corners: [[36.2,29.647038],[36.202698,29.645107],[36.202698,29.641247],[36.2,29.639316],[36.197302,29.641247],[36.197302,29.645107]] }, { id: 'LW0214', corners: [[36.202698,29.641247],[36.205396,29.639316],[36.205396,29.635456],[36.202698,29.633525],[36.2,29.635456],[36.2,29.639316]] }, { id: 'LW0213', corners: [[36.197302,29.641247],[36.2,29.639316],[36.2,29.635456],[36.197302,29.633525],[36.194604,29.635456],[36.194604,29.639316]] }], context: [{ id: 'LW0221', corners: [[36.194604,29.647038],[36.197302,29.645107],[36.197302,29.641247],[36.194604,29.639316],[36.191906,29.641247],[36.191906,29.645107]] }, { id: 'LW0207', corners: [[36.2,29.635456],[36.202698,29.633525],[36.202698,29.629665],[36.2,29.627735],[36.197302,29.629665],[36.197302,29.633525]] }] },
+  marmaris: { demo: [{ id: 'LX0791', corners: [[36.852477,28.273051],[36.855175,28.271101],[36.855175,28.267203],[36.852477,28.265254],[36.84978,28.267203],[36.84978,28.271101]] }, { id: 'LX0804', corners: [[36.855175,28.278899],[36.857873,28.276949],[36.857873,28.273051],[36.855175,28.271101],[36.852477,28.273051],[36.852477,28.276949]] }, { id: 'LX0803', corners: [[36.84978,28.278899],[36.852477,28.276949],[36.852477,28.273051],[36.84978,28.271101],[36.847082,28.273051],[36.847082,28.276949]] }], context: [{ id: 'LX0775', corners: [[36.84978,28.267203],[36.852477,28.265254],[36.852477,28.261355],[36.84978,28.259406],[36.847082,28.261355],[36.847082,28.265254]] }, { id: 'LX0817', corners: [[36.852477,28.284746],[36.855175,28.282797],[36.855175,28.278899],[36.852477,28.276949],[36.84978,28.278899],[36.84978,28.282797]] }] },
+  ankara: { demo: [{ id: 'DM0221', corners: [[39.938094,32.857969],[39.940792,32.855937],[39.940792,32.851875],[39.938094,32.849843],[39.935396,32.851875],[39.935396,32.855937]] }, { id: 'DM0218', corners: [[39.935396,32.851875],[39.938094,32.849843],[39.938094,32.845781],[39.935396,32.843749],[39.932698,32.845781],[39.932698,32.849843]] }, { id: 'DM0233', corners: [[39.927302,32.882345],[39.93,32.880313],[39.93,32.876251],[39.927302,32.874219],[39.924604,32.876251],[39.924604,32.880313]] }], context: [{ id: 'DM0229', corners: [[39.913812,32.876251],[39.91651,32.874219],[39.91651,32.870157],[39.913812,32.868125],[39.911114,32.870157],[39.911114,32.874219]] }, { id: 'DM0215', corners: [[39.954282,32.845781],[39.95698,32.843749],[39.95698,32.839687],[39.954282,32.837655],[39.951584,32.839687],[39.951584,32.843749]] }] },
+  bukhara: { demo: [{ id: 'JB0048', corners: [[39.771906,64.426691],[39.774604,64.424664],[39.774604,64.42061],[39.771906,64.418583],[39.769208,64.42061],[39.769208,64.424664]] }, { id: 'JB0046', corners: [[39.777302,64.41453],[39.78,64.412503],[39.78,64.408449],[39.777302,64.406422],[39.774604,64.408449],[39.774604,64.412503]] }, { id: 'JB0045', corners: [[39.763812,64.408449],[39.76651,64.406422],[39.76651,64.402368],[39.763812,64.400341],[39.761114,64.402368],[39.761114,64.406422]] }], context: [{ id: 'JB0047', corners: [[39.782698,64.41453],[39.785396,64.412503],[39.785396,64.408449],[39.782698,64.406422],[39.78,64.408449],[39.78,64.412503]] }, { id: 'JB0044', corners: [[39.777302,64.402368],[39.78,64.400341],[39.78,64.396288],[39.777302,64.394261],[39.774604,64.396288],[39.774604,64.400341]] }] },
+  rovaniemi: { demo: [{ id: 'JC0987', corners: [[66.497302,25.737813],[66.5,25.733907],[66.5,25.726093],[66.497302,25.722187],[66.494604,25.726093],[66.494604,25.733907]] }, { id: 'JC1012', corners: [[66.5,25.749533],[66.502698,25.745626],[66.502698,25.737813],[66.5,25.733907],[66.497302,25.737813],[66.497302,25.745626]] }, { id: 'JC1011', corners: [[66.494604,25.749533],[66.497302,25.745626],[66.497302,25.737813],[66.494604,25.733907],[66.491906,25.737813],[66.491906,25.745626]] }], context: [{ id: 'JC1013', corners: [[66.505396,25.749533],[66.508094,25.745626],[66.508094,25.737813],[66.505396,25.733907],[66.502698,25.737813],[66.502698,25.745626]] }, { id: 'JC0962', corners: [[66.494604,25.726093],[66.497302,25.722187],[66.497302,25.714374],[66.494604,25.710467],[66.491906,25.714374],[66.491906,25.722187]] }] },
+  oulu: { demo: [{ id: 'JD0764', corners: [[65.012698,25.471844],[65.015396,25.468156],[65.015396,25.460782],[65.012698,25.457095],[65.01,25.460782],[65.01,25.468156]] }, { id: 'JD0784', corners: [[65.015396,25.482905],[65.018094,25.479218],[65.018094,25.471844],[65.015396,25.468156],[65.012698,25.471844],[65.012698,25.479218]] }, { id: 'JD0748', corners: [[65.01,25.460782],[65.012698,25.457095],[65.012698,25.44972],[65.01,25.446033],[65.007302,25.44972],[65.007302,25.457095]] }], context: [{ id: 'JD0805', corners: [[65.007302,25.493967],[65.01,25.49028],[65.01,25.482905],[65.007302,25.479218],[65.004604,25.482905],[65.004604,25.49028]] }, { id: 'JD0765', corners: [[65.018094,25.471844],[65.020792,25.468156],[65.020792,25.460782],[65.018094,25.457095],[65.015396,25.460782],[65.015396,25.468156]] }] },
+  turku: { demo: [{ id: 'JE2837', corners: [[60.451363,22.276084],[60.454061,22.272917],[60.454061,22.266583],[60.451363,22.263417],[60.448665,22.266583],[60.448665,22.272917]] }, { id: 'JE2836', corners: [[60.445967,22.276084],[60.448665,22.272917],[60.448665,22.266583],[60.445967,22.263417],[60.443269,22.266583],[60.443269,22.272917]] }, { id: 'JE2805', corners: [[60.448665,22.266583],[60.451363,22.263417],[60.451363,22.257083],[60.448665,22.253916],[60.445967,22.257083],[60.445967,22.263417]] }], context: [{ id: 'JE2874', corners: [[60.454061,22.285584],[60.456759,22.282417],[60.456759,22.276084],[60.454061,22.272917],[60.451363,22.276084],[60.451363,22.282417]] }, { id: 'JE2804', corners: [[60.443269,22.266583],[60.445967,22.263417],[60.445967,22.257083],[60.443269,22.253916],[60.440571,22.257083],[60.440571,22.263417]] }] },
+  helsinki: { demo: [{ id: 'JF1589', corners: [[60.165469,24.955892],[60.168167,24.952764],[60.168167,24.94651],[60.165469,24.943383],[60.162771,24.94651],[60.162771,24.952764]] }, { id: 'JF1566', corners: [[60.176261,24.937128],[60.178959,24.934001],[60.178959,24.927747],[60.176261,24.924619],[60.173563,24.927747],[60.173563,24.934001]] }, { id: 'JF1590', corners: [[60.176261,24.955892],[60.178959,24.952764],[60.178959,24.94651],[60.176261,24.943383],[60.173563,24.94651],[60.173563,24.952764]] }], context: [{ id: 'JF1577', corners: [[60.178959,24.94651],[60.181657,24.943383],[60.181657,24.937128],[60.178959,24.934001],[60.176261,24.937128],[60.176261,24.943383]] }, { id: 'JF1603', corners: [[60.168167,24.965273],[60.170865,24.962146],[60.170865,24.955892],[60.168167,24.952764],[60.165469,24.955892],[60.165469,24.962146]] }] },
+  strasbourg: { demo: [{ id: 'JG1468', corners: [[48.580792,7.755019],[48.58349,7.752665],[48.58349,7.747957],[48.580792,7.745603],[48.578094,7.747957],[48.578094,7.752665]] }, { id: 'JG1467', corners: [[48.575396,7.755019],[48.578094,7.752665],[48.578094,7.747957],[48.575396,7.745603],[48.572698,7.747957],[48.572698,7.752665]] }, { id: 'JG1420', corners: [[48.578094,7.747957],[48.580792,7.745603],[48.580792,7.740895],[48.578094,7.73854],[48.575396,7.740895],[48.575396,7.745603]] }], context: [{ id: 'JG1421', corners: [[48.58349,7.747957],[48.586188,7.745603],[48.586188,7.740895],[48.58349,7.73854],[48.580792,7.740895],[48.580792,7.745603]] }, { id: 'JG1511', corners: [[48.58349,7.762081],[48.586188,7.759727],[48.586188,7.755019],[48.58349,7.752665],[48.580792,7.755019],[48.580792,7.759727]] }] },
+  paris: { demo: [{ id: 'JH0672', corners: [[48.857302,2.349735],[48.86,2.347368],[48.86,2.342632],[48.857302,2.340265],[48.854604,2.342632],[48.854604,2.347368]] }, { id: 'JH0679', corners: [[48.854604,2.356838],[48.857302,2.354471],[48.857302,2.349735],[48.854604,2.347368],[48.851906,2.349735],[48.851906,2.354471]] }, { id: 'JH0663', corners: [[48.86,2.342632],[48.862698,2.340265],[48.862698,2.335529],[48.86,2.333162],[48.857302,2.335529],[48.857302,2.340265]] }], context: [{ id: 'JH0671', corners: [[48.851906,2.349735],[48.854604,2.347368],[48.854604,2.342632],[48.851906,2.340265],[48.849208,2.342632],[48.849208,2.347368]] }, { id: 'JH0662', corners: [[48.854604,2.342632],[48.857302,2.340265],[48.857302,2.335529],[48.854604,2.333162],[48.851906,2.335529],[48.851906,2.340265]] }] },
+  lyon: { demo: [{ id: 'JI0769', corners: [[45.760396,4.842814],[45.763094,4.840581],[45.763094,4.836116],[45.760396,4.833884],[45.757698,4.836116],[45.757698,4.840581]] }, { id: 'JI0797', corners: [[45.763094,4.849511],[45.765792,4.847279],[45.765792,4.842814],[45.763094,4.840581],[45.760396,4.842814],[45.760396,4.847279]] }, { id: 'JI0768', corners: [[45.755,4.842814],[45.757698,4.840581],[45.757698,4.836116],[45.755,4.833884],[45.752302,4.836116],[45.752302,4.840581]] }], context: [{ id: 'JI0770', corners: [[45.765792,4.842814],[45.76849,4.840581],[45.76849,4.836116],[45.765792,4.833884],[45.763094,4.836116],[45.763094,4.840581]] }, { id: 'JI0735', corners: [[45.757698,4.836116],[45.760396,4.833884],[45.760396,4.829419],[45.757698,4.827186],[45.755,4.829419],[45.755,4.833884]] }] },
+  nice: { demo: [{ id: 'JJ0760', corners: [[43.696906,7.273702],[43.699604,7.271547],[43.699604,7.267238],[43.696906,7.265083],[43.694208,7.267238],[43.694208,7.271547]] }, { id: 'JJ0767', corners: [[43.694208,7.280166],[43.696906,7.278012],[43.696906,7.273702],[43.694208,7.271547],[43.69151,7.273702],[43.69151,7.278012]] }, { id: 'JJ0749', corners: [[43.694208,7.267238],[43.696906,7.265083],[43.696906,7.260774],[43.694208,7.258619],[43.69151,7.260774],[43.69151,7.265083]] }], context: [{ id: 'JJ0777', corners: [[43.696906,7.286631],[43.699604,7.284476],[43.699604,7.280166],[43.696906,7.278012],[43.694208,7.280166],[43.694208,7.284476]] }, { id: 'JJ0778', corners: [[43.707698,7.286631],[43.710396,7.284476],[43.710396,7.280166],[43.707698,7.278012],[43.705,7.280166],[43.705,7.284476]] }] },
+  bordeaux: { demo: [{ id: 'JL0248', corners: [[44.83802,-0.564122],[44.840718,-0.566319],[44.840718,-0.570715],[44.83802,-0.572913],[44.835322,-0.570715],[44.835322,-0.566319]] }, { id: 'JL0249', corners: [[44.843416,-0.564122],[44.846114,-0.566319],[44.846114,-0.570715],[44.843416,-0.572913],[44.840718,-0.570715],[44.840718,-0.566319]] }, { id: 'JL0250', corners: [[44.848812,-0.564122],[44.85151,-0.566319],[44.85151,-0.570715],[44.848812,-0.572913],[44.846114,-0.570715],[44.846114,-0.566319]] }], context: [{ id: 'JL0270', corners: [[44.840718,-0.557529],[44.843416,-0.559726],[44.843416,-0.564122],[44.840718,-0.566319],[44.83802,-0.564122],[44.83802,-0.559726]] }, { id: 'JL0269', corners: [[44.835322,-0.557529],[44.83802,-0.559726],[44.83802,-0.564122],[44.835322,-0.566319],[44.832624,-0.564122],[44.832624,-0.559726]] }] },
+  nantes: { demo: [{ id: 'JM0789', corners: [[47.221114,-1.545087],[47.223812,-1.547381],[47.223812,-1.55197],[47.221114,-1.554264],[47.218416,-1.55197],[47.218416,-1.547381]] }, { id: 'JM0788', corners: [[47.215718,-1.545087],[47.218416,-1.547381],[47.218416,-1.55197],[47.215718,-1.554264],[47.21302,-1.55197],[47.21302,-1.547381]] }, { id: 'JM0810', corners: [[47.218416,-1.538204],[47.221114,-1.540498],[47.221114,-1.545087],[47.218416,-1.547381],[47.215718,-1.545087],[47.215718,-1.540498]] }], context: [{ id: 'JM0768', corners: [[47.223812,-1.55197],[47.22651,-1.554264],[47.22651,-1.558853],[47.223812,-1.561147],[47.221114,-1.558853],[47.221114,-1.554264]] }, { id: 'JM0790', corners: [[47.22651,-1.545087],[47.229208,-1.547381],[47.229208,-1.55197],[47.22651,-1.554264],[47.223812,-1.55197],[47.223812,-1.547381]] }] },
+  dubrovnik: { demo: [{ id: 'JO0730', corners: [[42.648739,18.094591],[42.651437,18.092471],[42.651437,18.088232],[42.648739,18.086113],[42.646041,18.088232],[42.646041,18.092471]] }, { id: 'JO0731', corners: [[42.654135,18.094591],[42.656833,18.092471],[42.656833,18.088232],[42.654135,18.086113],[42.651437,18.088232],[42.651437,18.092471]] }, { id: 'JO0724', corners: [[42.651437,18.088232],[42.654135,18.086113],[42.654135,18.081874],[42.651437,18.079754],[42.648739,18.081874],[42.648739,18.086113]] }], context: [{ id: 'JO0723', corners: [[42.646041,18.088232],[42.648739,18.086113],[42.648739,18.081874],[42.646041,18.079754],[42.643343,18.081874],[42.643343,18.086113]] }, { id: 'JO0735', corners: [[42.646041,18.100949],[42.648739,18.09883],[42.648739,18.094591],[42.646041,18.092471],[42.643343,18.094591],[42.643343,18.09883]] }] },
+  split: { demo: [{ id: 'JQ0533', corners: [[43.509604,16.440633],[43.512302,16.438485],[43.512302,16.434189],[43.509604,16.432041],[43.506906,16.434189],[43.506906,16.438485]] }, { id: 'JQ0549', corners: [[43.506906,16.447077],[43.509604,16.444929],[43.509604,16.440633],[43.506906,16.438485],[43.504208,16.440633],[43.504208,16.444929]] }, { id: 'JQ0532', corners: [[43.504208,16.440633],[43.506906,16.438485],[43.506906,16.434189],[43.504208,16.432041],[43.50151,16.434189],[43.50151,16.438485]] }], context: [{ id: 'JQ0516', corners: [[43.506906,16.434189],[43.509604,16.432041],[43.509604,16.427745],[43.506906,16.425597],[43.504208,16.427745],[43.504208,16.432041]] }, { id: 'JQ0548', corners: [[43.50151,16.447077],[43.504208,16.444929],[43.504208,16.440633],[43.50151,16.438485],[43.498812,16.440633],[43.498812,16.444929]] }] },
+  zadar: { demo: [{ id: 'JR1930', corners: [[44.120571,15.233847],[44.123269,15.231673],[44.123269,15.227327],[44.120571,15.225153],[44.117873,15.227327],[44.117873,15.231673]] }, { id: 'JR1929', corners: [[44.115175,15.233847],[44.117873,15.231673],[44.117873,15.227327],[44.115175,15.225153],[44.112477,15.227327],[44.112477,15.231673]] }, { id: 'JR1904', corners: [[44.117873,15.227327],[44.120571,15.225153],[44.120571,15.220807],[44.117873,15.218633],[44.115175,15.220807],[44.115175,15.225153]] }], context: [{ id: 'JR1905', corners: [[44.123269,15.227327],[44.125967,15.225153],[44.125967,15.220807],[44.123269,15.218633],[44.120571,15.220807],[44.120571,15.225153]] }, { id: 'JR1947', corners: [[44.112477,15.240367],[44.115175,15.238193],[44.115175,15.233847],[44.112477,15.231673],[44.10978,15.233847],[44.10978,15.238193]] }] },
+  rijeka: { demo: [{ id: 'JV0355', corners: [[45.328812,14.449406],[45.33151,14.44719],[45.33151,14.442757],[45.328812,14.440541],[45.326114,14.442757],[45.326114,14.44719]] }, { id: 'JV0345', corners: [[45.326114,14.442757],[45.328812,14.440541],[45.328812,14.436108],[45.326114,14.433892],[45.323416,14.436108],[45.323416,14.440541]] }, { id: 'JV0354', corners: [[45.323416,14.449406],[45.326114,14.44719],[45.326114,14.442757],[45.323416,14.440541],[45.320718,14.442757],[45.320718,14.44719]] }], context: [{ id: 'JV0370', corners: [[45.33151,14.456055],[45.334208,14.453838],[45.334208,14.449406],[45.33151,14.44719],[45.328812,14.449406],[45.328812,14.453838]] }, { id: 'JV0338', corners: [[45.323416,14.436108],[45.326114,14.433892],[45.326114,14.429459],[45.323416,14.427243],[45.320718,14.429459],[45.320718,14.433892]] }] },
+  pula: { demo: [{ id: 'JW0215', corners: [[44.874208,13.854076],[44.876906,13.851878],[44.876906,13.847481],[44.874208,13.845283],[44.87151,13.847481],[44.87151,13.851878]] }, { id: 'JW0206', corners: [[44.87151,13.847481],[44.874208,13.845283],[44.874208,13.840886],[44.87151,13.838687],[44.868812,13.840886],[44.868812,13.845283]] }, { id: 'JW0205', corners: [[44.866114,13.847481],[44.868812,13.845283],[44.868812,13.840886],[44.866114,13.838687],[44.863416,13.840886],[44.863416,13.845283]] }], context: [{ id: 'JW0207', corners: [[44.876906,13.847481],[44.879604,13.845283],[44.879604,13.840886],[44.876906,13.838687],[44.874208,13.840886],[44.874208,13.845283]] }, { id: 'JW0216', corners: [[44.879604,13.854076],[44.882302,13.851878],[44.882302,13.847481],[44.879604,13.845283],[44.876906,13.847481],[44.876906,13.851878]] }] },
+  zagreb: { demo: [{ id: 'JX0801', corners: [[45.79,15.989363],[45.792698,15.987129],[45.792698,15.982661],[45.79,15.980427],[45.787302,15.982661],[45.787302,15.987129]] }, { id: 'JX0794', corners: [[45.79,15.975959],[45.792698,15.973725],[45.792698,15.969257],[45.79,15.967023],[45.787302,15.969257],[45.787302,15.973725]] }, { id: 'JX0797', corners: [[45.787302,15.982661],[45.79,15.980427],[45.79,15.975959],[45.787302,15.973725],[45.784604,15.975959],[45.784604,15.980427]] }], context: [{ id: 'JX0813', corners: [[45.79,16.002766],[45.792698,16.000532],[45.792698,15.996064],[45.79,15.99383],[45.787302,15.996064],[45.787302,16.000532]] }, { id: 'JX0806', corners: [[45.787302,15.996064],[45.79,15.99383],[45.79,15.989363],[45.787302,15.987129],[45.784604,15.989363],[45.784604,15.99383]] }] },
+  podgorica: { demo: [{ id: 'JY0313', corners: [[42.442229,19.26556],[42.444927,19.263448],[42.444927,19.259224],[42.442229,19.257112],[42.439531,19.259224],[42.439531,19.263448]] }, { id: 'JY0312', corners: [[42.436833,19.26556],[42.439531,19.263448],[42.439531,19.259224],[42.436833,19.257112],[42.434135,19.259224],[42.434135,19.263448]] }, { id: 'JY0307', corners: [[42.439531,19.259224],[42.442229,19.257112],[42.442229,19.252888],[42.439531,19.250776],[42.436833,19.252888],[42.436833,19.257112]] }], context: [{ id: 'JY0321', corners: [[42.439531,19.271897],[42.442229,19.269784],[42.442229,19.26556],[42.439531,19.263448],[42.436833,19.26556],[42.436833,19.269784]] }, { id: 'JY0308', corners: [[42.444927,19.259224],[42.447624,19.257112],[42.447624,19.252888],[42.444927,19.250776],[42.442229,19.252888],[42.442229,19.257112]] }] },
+  ulcinj: { demo: [{ id: 'DN0027', corners: [[41.922376,19.216156],[41.925073,19.214063],[41.925073,19.209878],[41.922376,19.207786],[41.919678,19.209878],[41.919678,19.214063]] }, { id: 'DN0029', corners: [[41.919678,19.222433],[41.922376,19.22034],[41.922376,19.216156],[41.919678,19.214063],[41.91698,19.216156],[41.91698,19.22034]] }, { id: 'DN0025', corners: [[41.925073,19.209878],[41.927771,19.207786],[41.927771,19.203601],[41.925073,19.201508],[41.922376,19.203601],[41.922376,19.207786]] }], context: [{ id: 'DN0031', corners: [[41.91698,19.22871],[41.919678,19.226618],[41.919678,19.222433],[41.91698,19.22034],[41.914282,19.222433],[41.914282,19.226618]] }, { id: 'DN0026', corners: [[41.91698,19.216156],[41.919678,19.214063],[41.919678,19.209878],[41.91698,19.207786],[41.914282,19.209878],[41.914282,19.214063]] }] },
+  brno: { demo: [{ id: 'LC0707', corners: [[49.199604,16.634835],[49.202302,16.632451],[49.202302,16.627683],[49.199604,16.625299],[49.196906,16.627683],[49.196906,16.632451]] }, { id: 'LC0708', corners: [[49.205,16.634835],[49.207698,16.632451],[49.207698,16.627683],[49.205,16.625299],[49.202302,16.627683],[49.202302,16.632451]] }, { id: 'LC0706', corners: [[49.194208,16.634835],[49.196906,16.632451],[49.196906,16.627683],[49.194208,16.625299],[49.19151,16.627683],[49.19151,16.632451]] }], context: [{ id: 'LC0709', corners: [[49.210396,16.634835],[49.213094,16.632451],[49.213094,16.627683],[49.210396,16.625299],[49.207698,16.627683],[49.207698,16.632451]] }, { id: 'LC0705', corners: [[49.188812,16.634835],[49.19151,16.632451],[49.19151,16.627683],[49.188812,16.625299],[49.186114,16.627683],[49.186114,16.632451]] }] },
+  prague: { demo: [{ id: 'LE0706', corners: [[50.092376,14.448015],[50.095073,14.445589],[50.095073,14.440736],[50.092376,14.43831],[50.089678,14.440736],[50.089678,14.445589]] }, { id: 'LE0664', corners: [[50.092376,14.433457],[50.095073,14.431031],[50.095073,14.426178],[50.092376,14.423752],[50.089678,14.426178],[50.089678,14.431031]] }, { id: 'LE0687', corners: [[50.095073,14.440736],[50.097771,14.43831],[50.097771,14.433457],[50.095073,14.431031],[50.092376,14.433457],[50.092376,14.43831]] }], context: [{ id: 'LE0727', corners: [[50.095073,14.455295],[50.097771,14.452868],[50.097771,14.448015],[50.095073,14.445589],[50.092376,14.448015],[50.092376,14.452868]] }, { id: 'LE0606', corners: [[50.081584,14.418899],[50.084282,14.416473],[50.084282,14.41162],[50.081584,14.409194],[50.078886,14.41162],[50.078886,14.416473]] }] },
+  geneva: { demo: [{ id: 'LF0235', corners: [[46.201833,6.14964],[46.204531,6.147388],[46.204531,6.142883],[46.201833,6.140631],[46.199135,6.142883],[46.199135,6.147388]] }, { id: 'LF0220', corners: [[46.204531,6.142883],[46.207229,6.140631],[46.207229,6.136126],[46.204531,6.133874],[46.201833,6.136126],[46.201833,6.140631]] }, { id: 'LF0209', corners: [[46.201833,6.136126],[46.204531,6.133874],[46.204531,6.129369],[46.201833,6.127117],[46.199135,6.129369],[46.199135,6.133874]] }], context: [{ id: 'LF0219', corners: [[46.193739,6.142883],[46.196437,6.140631],[46.196437,6.136126],[46.193739,6.133874],[46.191041,6.136126],[46.191041,6.140631]] }, { id: 'LF0208', corners: [[46.196437,6.136126],[46.199135,6.133874],[46.199135,6.129369],[46.196437,6.127117],[46.193739,6.129369],[46.193739,6.133874]] }] },
+  bern: { demo: [{ id: 'LG0925', corners: [[46.95,7.457751],[46.952698,7.455469],[46.952698,7.450906],[46.95,7.448624],[46.947302,7.450906],[46.947302,7.455469]] }, { id: 'LG0911', corners: [[46.952698,7.450906],[46.955396,7.448624],[46.955396,7.44406],[46.952698,7.441778],[46.95,7.44406],[46.95,7.448624]] }, { id: 'LG0910', corners: [[46.947302,7.450906],[46.95,7.448624],[46.95,7.44406],[46.947302,7.441778],[46.944604,7.44406],[46.944604,7.448624]] }], context: [{ id: 'LG0924', corners: [[46.944604,7.457751],[46.947302,7.455469],[46.947302,7.450906],[46.944604,7.448624],[46.941906,7.450906],[46.941906,7.455469]] }, { id: 'LG0937', corners: [[46.952698,7.464597],[46.955396,7.462315],[46.955396,7.457751],[46.952698,7.455469],[46.95,7.457751],[46.95,7.462315]] }] },
+  zurich: { demo: [{ id: 'LH0852', corners: [[47.369208,8.543051],[47.371906,8.540751],[47.371906,8.53615],[47.369208,8.53385],[47.36651,8.53615],[47.36651,8.540751]] }, { id: 'LH0869', corners: [[47.371906,8.549953],[47.374604,8.547652],[47.374604,8.543051],[47.371906,8.540751],[47.369208,8.543051],[47.369208,8.547652]] }, { id: 'LH0853', corners: [[47.374604,8.543051],[47.377302,8.540751],[47.377302,8.53615],[47.374604,8.53385],[47.371906,8.53615],[47.371906,8.540751]] }], context: [{ id: 'LH0868', corners: [[47.36651,8.549953],[47.369208,8.547652],[47.369208,8.543051],[47.36651,8.540751],[47.363812,8.543051],[47.363812,8.547652]] }, { id: 'LH0830', corners: [[47.371906,8.53615],[47.374604,8.53385],[47.374604,8.529249],[47.371906,8.526949],[47.369208,8.529249],[47.369208,8.53385]] }] },
+  lugano: { demo: [{ id: 'LJ0718', corners: [[45.999531,8.956318],[46.002229,8.954074],[46.002229,8.949586],[45.999531,8.947342],[45.996833,8.949586],[45.996833,8.954074]] }, { id: 'LJ0706', corners: [[45.996833,8.949586],[45.999531,8.947342],[45.999531,8.942854],[45.996833,8.94061],[45.994135,8.942854],[45.994135,8.947342]] }, { id: 'LJ0719', corners: [[46.004927,8.956318],[46.007624,8.954074],[46.007624,8.949586],[46.004927,8.947342],[46.002229,8.949586],[46.002229,8.954074]] }], context: [{ id: 'LJ0728', corners: [[46.002229,8.96305],[46.004927,8.960806],[46.004927,8.956318],[46.002229,8.954074],[45.999531,8.956318],[45.999531,8.960806]] }, { id: 'LJ0705', corners: [[45.991437,8.949586],[45.994135,8.947342],[45.994135,8.942854],[45.991437,8.94061],[45.988739,8.942854],[45.988739,8.947342]] }] },
+  stockholm: { demo: [{ id: 'LK1758', corners: [[59.332302,18.077735],[59.335,18.074681],[59.335,18.068572],[59.332302,18.065518],[59.329604,18.068572],[59.329604,18.074681]] }, { id: 'LK1757', corners: [[59.326906,18.077735],[59.329604,18.074681],[59.329604,18.068572],[59.326906,18.065518],[59.324208,18.068572],[59.324208,18.074681]] }, { id: 'LK1728', corners: [[59.329604,18.068572],[59.332302,18.065518],[59.332302,18.05941],[59.329604,18.056355],[59.326906,18.05941],[59.326906,18.065518]] }], context: [{ id: 'LK1781', corners: [[59.329604,18.086897],[59.332302,18.083843],[59.332302,18.077735],[59.329604,18.074681],[59.326906,18.077735],[59.326906,18.083843]] }, { id: 'LK1727', corners: [[59.324208,18.068572],[59.326906,18.065518],[59.326906,18.05941],[59.324208,18.056355],[59.32151,18.05941],[59.32151,18.065518]] }] },
+  malmo: { demo: [{ id: 'LL0257', corners: [[55.601584,13.008706],[55.604282,13.005951],[55.604282,13.000439],[55.601584,12.997683],[55.598886,13.000439],[55.598886,13.005951]] }, { id: 'LL0242', corners: [[55.598886,13.000439],[55.601584,12.997683],[55.601584,12.992172],[55.598886,12.989416],[55.596188,12.992172],[55.596188,12.997683]] }, { id: 'LL0243', corners: [[55.604282,13.000439],[55.60698,12.997683],[55.60698,12.992172],[55.604282,12.989416],[55.601584,12.992172],[55.601584,12.997683]] }], context: [{ id: 'LL0241', corners: [[55.59349,13.000439],[55.596188,12.997683],[55.596188,12.992172],[55.59349,12.989416],[55.590792,12.992172],[55.590792,12.997683]] }, { id: 'LL0258', corners: [[55.60698,13.008706],[55.609678,13.005951],[55.609678,13.000439],[55.60698,12.997683],[55.604282,13.000439],[55.604282,13.005951]] }] },
+  gothenburg: { demo: [{ id: 'LM1141', corners: [[57.71,11.975832],[57.712698,11.972916],[57.712698,11.967084],[57.71,11.964168],[57.707302,11.967084],[57.707302,11.972916]] }, { id: 'LM1140', corners: [[57.704604,11.975832],[57.707302,11.972916],[57.707302,11.967084],[57.704604,11.964168],[57.701906,11.967084],[57.701906,11.972916]] }, { id: 'LM1142', corners: [[57.715396,11.975832],[57.718094,11.972916],[57.718094,11.967084],[57.715396,11.964168],[57.712698,11.967084],[57.712698,11.972916]] }], context: [{ id: 'LM1127', corners: [[57.712698,11.967084],[57.715396,11.964168],[57.715396,11.958336],[57.712698,11.95542],[57.71,11.958336],[57.71,11.964168]] }, { id: 'LM1152', corners: [[57.707302,11.98458],[57.71,11.981664],[57.71,11.975832],[57.707302,11.972916],[57.704604,11.975832],[57.704604,11.981664]] }] },
+  kiruna: { demo: [{ id: 'LN0630', corners: [[67.862698,20.250666],[67.865396,20.246533],[67.865396,20.238267],[67.862698,20.234133],[67.86,20.238267],[67.86,20.246533]] }, { id: 'LN0631', corners: [[67.868094,20.250666],[67.870792,20.246533],[67.870792,20.238267],[67.868094,20.234133],[67.865396,20.238267],[67.865396,20.246533]] }, { id: 'LN0581', corners: [[67.86,20.213467],[67.862698,20.209334],[67.862698,20.201067],[67.86,20.196934],[67.857302,20.201067],[67.857302,20.209334]] }], context: [{ id: 'LN0650', corners: [[67.865396,20.263066],[67.868094,20.258933],[67.868094,20.250666],[67.865396,20.246533],[67.862698,20.250666],[67.862698,20.258933]] }, { id: 'LN0582', corners: [[67.865396,20.213467],[67.868094,20.209334],[67.868094,20.201067],[67.865396,20.196934],[67.862698,20.201067],[67.862698,20.209334]] }] },
 }

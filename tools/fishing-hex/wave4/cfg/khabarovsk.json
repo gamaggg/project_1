@@ -1,0 +1,23 @@
+{
+ "prefix": "ID",
+ "bbox": {
+  "s": 48.05,
+  "w": 134.49,
+  "n": 48.88,
+  "e": 135.63
+ },
+ "gridFrom": {
+  "s": 48.05,
+  "w": 134.49,
+  "n": 48.88,
+  "e": 135.63
+ },
+ "boundaryFile": "boundary_khabarovsk.geojson",
+ "coreFile": "boundary_khabarovsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

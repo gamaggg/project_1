@@ -6,10 +6,12 @@
 //       'caspian' (как Баку)
 // ru/ka: [название, где («в …» без «в»), чего (родительный)], en: название; b: подпись зоны (ru, en, ka)
 import { META23 } from './meta23.mjs';
+import { META6 } from '../wave6/w6.mjs';
 
 export const META = {
   crimea: {
-    country: 'crimea', // нейтрально: отдельная строка без флага, не в России (12.12.2026) tz: 'Europe/Simferopol', theme: 'sea', fish: 'blacksea',
+    country: 'crimea', // нейтрально: отдельная строка без флага, не в России (12.12.2026)
+    tz: 'Europe/Simferopol', theme: 'sea', fish: 'blacksea',
     center: [44.617, 33.524], sea: [44.55, 33.4], note: 'Sevastopol, Artillery Bay',
     ru: ['Крым', 'Крыму', 'Крыма'], en: 'Crimea', ka: ['ყირიმი', 'ყირიმში', 'ყირიმის'],
     b: ['Море, реки и водохранилища Крыма', 'The sea, rivers and reservoirs of Crimea', 'ყირიმის ზღვა, მდინარეები და წყალსაცავები'],
@@ -130,4 +132,49 @@ export const META = {
     b: ['Риони, Цхалцитела и озёра Кутаиси и окрестностей', 'The Rioni, the Tskaltsitela and the lakes of Kutaisi and around', 'რიონი, წყალწითელა და ქუთაისისა და შემოგარენის ტბები'],
   },
   ...META23,
+  // Волна 5 (14.12.2026): города вокруг Москвы.
+  tula: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [54.197, 37.62], sea: null, note: 'Upa by the kremlin',
+    ru: ['Тула', 'Туле', 'Тулы'], en: 'Tula', ka: ['ტულა', 'ტულაში', 'ტულის'],
+    b: ['Упа, Воронка и озёра Тулы и окрестностей', 'The Upa, the Voronka and the lakes of Tula and around', 'ტულისა და შემოგარენის უპა, ვორონკა და ტბები'],
+  },
+  kaluga: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [54.507, 36.255], sea: null, note: 'Oka embankment',
+    ru: ['Калуга', 'Калуге', 'Калуги'], en: 'Kaluga', ka: ['კალუგა', 'კალუგაში', 'კალუგის'],
+    b: ['Ока, Угра и озёра Калуги и окрестностей', 'The Oka, the Ugra and the lakes of Kaluga and around', 'კალუგისა და შემოგარენის ოკა, უგრა და ტბები'],
+  },
+  tver: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [56.862, 35.905], sea: null, note: 'Volga embankment',
+    ru: ['Тверь', 'Твери', 'Твери'], en: 'Tver', ka: ['ტვერი', 'ტვერში', 'ტვერის'],
+    b: ['Волга, Тверца и озёра Твери и окрестностей', 'The Volga, the Tvertsa and the lakes of Tver and around', 'ტვერისა და შემოგარენის ვოლგა, ტვერცა და ტბები'],
+  },
+  yaroslavl: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [57.621, 39.903], sea: null, note: 'Strelka, Volga and Kotorosl',
+    ru: ['Ярославль', 'Ярославле', 'Ярославля'], en: 'Yaroslavl', ka: ['იაროსლავლი', 'იაროსლავლში', 'იაროსლავლის'],
+    b: ['Волга, Которосль и озёра Ярославля и окрестностей', 'The Volga, the Kotorosl and the lakes of Yaroslavl and around', 'იაროსლავლისა და შემოგარენის ვოლგა, კოტოროსლი და ტბები'],
+  },
+  ivanovo: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [57.0, 40.975], sea: null, note: 'Uvod in the centre',
+    ru: ['Иваново', 'Иванове', 'Иванова'], en: 'Ivanovo', ka: ['ივანოვო', 'ივანოვოში', 'ივანოვოს'],
+    b: ['Уводь, Талка и озёра Иванова и окрестностей', 'The Uvod, the Talka and the lakes of Ivanovo and around', 'ივანოვოსა და შემოგარენის უვოდი, ტალკა და ტბები'],
+  },
+  vladimir: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [56.12, 40.41], sea: null, note: 'Klyazma',
+    ru: ['Владимир', 'Владимире', 'Владимира'], en: 'Vladimir', ka: ['ვლადიმირი', 'ვლადიმირში', 'ვლადიმირის'],
+    b: ['Клязьма, Нерль и озёра Владимира и окрестностей', 'The Klyazma, the Nerl and the lakes of Vladimir and around', 'ვლადიმირისა და შემოგარენის კლიაზმა, ნერლი და ტბები'],
+  },
+  ryazan: {
+    country: 'ru', tz: 'Europe/Moscow', theme: 'fresh', fish: 'moscow',
+    center: [54.637, 39.75], sea: null, note: 'Trubezh by the kremlin',
+    ru: ['Рязань', 'Рязани', 'Рязани'], en: 'Ryazan', ka: ['რიაზანი', 'რიაზანში', 'რიაზანის'],
+    b: ['Ока, Трубеж и озёра Рязани и окрестностей', 'The Oka, the Trubezh and the lakes of Ryazan and around', 'რიაზანისა და შემოგარენის ოკა, ტრუბეჟი და ტბები'],
+  },
+  // Волна 6 (14.12.2026): 176 городов, данные в wave6/list.mjs.
+  ...META6,
 }

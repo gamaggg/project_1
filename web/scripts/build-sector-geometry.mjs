@@ -50,7 +50,7 @@ async function fetchAllRows() {
   let last = ''
   for (;;) {
     const after = last ? `&id=gt.${encodeURIComponent(last)}` : ''
-    const res = await fetch(`${base}/rest/v1/territories_with_stats?select=id,kind,lat,lng,corners,is_deleted&order=id&limit=${page}${after}`, {
+    const res = await fetch(`${base}/rest/v1/territories_with_stats?select=id,kind,lat,lng,is_deleted&order=id&limit=${page}${after}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
     })
     if (!res.ok) throw new Error(`territories_with_stats: HTTP ${res.status} after ${last || 'start'}`)
@@ -69,7 +69,7 @@ const readJson = (name) => {
 
 // What is already there: the per-city files.
 const existing = new Map()
-const fileNames = readdirSync(dataDir).filter((n) => /^sectors-[A-Z]\.[0-9TZ]+\.json$/.test(n)).sort()
+const fileNames = readdirSync(dataDir).filter((n) => /^sectors-[A-Z]+\.[0-9TZ]+\.json$/.test(n)).sort()
 for (const name of fileNames) for (const s of readJson(name).sectors) existing.set(s.id, s) // older versions first, newest last
 
 const rows = await fetchAllRows()
@@ -90,7 +90,8 @@ for (const old of existing.values()) {
 }
 for (const row of rows) {
   if (sectors.has(row.id) || row.is_deleted) continue
-  if (!row.corners || row.lat == null || row.lng == null || !row.kind) {
+  // Corners are not needed (the file has none); wave 6 rows (14.12.2026) have none in the database either.
+  if (row.lat == null || row.lng == null || !row.kind) {
     stats.noShape++
     continue
   }

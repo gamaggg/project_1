@@ -1,0 +1,23 @@
+{
+ "prefix": "HG",
+ "bbox": {
+  "s": 43.71,
+  "w": 42.55,
+  "n": 44.37,
+  "e": 43.61
+ },
+ "gridFrom": {
+  "s": 43.71,
+  "w": 42.55,
+  "n": 44.37,
+  "e": 43.61
+ },
+ "boundaryFile": "boundary_pyatigorsk.geojson",
+ "coreFile": "boundary_pyatigorsk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "WF",
+ "bbox": {
+  "s": 37.84,
+  "w": 21.26,
+  "n": 38.62,
+  "e": 22.29
+ },
+ "gridFrom": {
+  "s": 37.84,
+  "w": 21.26,
+  "n": 38.62,
+  "e": 22.29
+ },
+ "boundaryFile": "boundary_patras.geojson",
+ "coreFile": "boundary_patras_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

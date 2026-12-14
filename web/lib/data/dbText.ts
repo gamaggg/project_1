@@ -23,8 +23,10 @@ export function localBuff(id: string, name: string, description: string): { name
 }
 
 export function localChallenge(id: string, name: string, description: string): { name: string; description: string } {
-  if (isRu() || !has(`dbText.ch_${id}_n`)) return { name, description }
-  return { name: T(`dbText.ch_${id}_n`), description: T(`dbText.ch_${id}_d`) }
+  // «Двустихийник» has a copy per sea city (dvustihiynik_sochi, …): they all read as the one challenge.
+  const key = id.startsWith('dvustihiynik_') ? 'dvustihiynik' : id
+  if (isRu() || !has(`dbText.ch_${key}_n`)) return { name, description }
+  return { name: T(`dbText.ch_${key}_n`), description: T(`dbText.ch_${key}_d`) }
 }
 
 // Notifications carry only a challenge's name — find it by the Russian name.

@@ -1,0 +1,24 @@
+{
+ "prefix": "WP",
+ "bbox": {
+  "s": 39,
+  "w": -0.79,
+  "n": 39.84,
+  "e": 0.08
+ },
+ "gridFrom": {
+  "s": 39,
+  "w": -0.79,
+  "n": 39.84,
+  "e": 0.08
+ },
+ "boundaryFile": "boundary_valencia.geojson",
+ "coreFile": "boundary_valencia_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

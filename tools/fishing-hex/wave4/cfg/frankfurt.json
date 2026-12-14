@@ -1,0 +1,23 @@
+{
+ "prefix": "FS",
+ "bbox": {
+  "s": 49.74,
+  "w": 8.05,
+  "n": 50.5,
+  "e": 9.23
+ },
+ "gridFrom": {
+  "s": 49.74,
+  "w": 8.05,
+  "n": 50.5,
+  "e": 9.23
+ },
+ "boundaryFile": "boundary_frankfurt.geojson",
+ "coreFile": "boundary_frankfurt_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

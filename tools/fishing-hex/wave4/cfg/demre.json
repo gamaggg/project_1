@@ -1,0 +1,24 @@
+{
+ "prefix": "LV",
+ "bbox": {
+  "s": 35.89,
+  "w": 29.73,
+  "n": 36.68,
+  "e": 30.21
+ },
+ "gridFrom": {
+  "s": 35.89,
+  "w": 29.73,
+  "n": 36.68,
+  "e": 30.21
+ },
+ "boundaryFile": "boundary_demre.geojson",
+ "coreFile": "boundary_demre_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

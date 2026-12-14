@@ -1,0 +1,23 @@
+{
+ "prefix": "IP",
+ "bbox": {
+  "s": 60.64,
+  "w": 68.37,
+  "n": 61.39,
+  "e": 69.98
+ },
+ "gridFrom": {
+  "s": 60.64,
+  "w": 68.37,
+  "n": 61.39,
+  "e": 69.98
+ },
+ "boundaryFile": "boundary_khmansiysk.geojson",
+ "coreFile": "boundary_khmansiysk_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

@@ -1,0 +1,24 @@
+{
+ "prefix": "IB",
+ "bbox": {
+  "s": 59.16,
+  "w": 149.96,
+  "n": 60.28,
+  "e": 151.71
+ },
+ "gridFrom": {
+  "s": 59.16,
+  "w": 149.96,
+  "n": 60.28,
+  "e": 151.71
+ },
+ "boundaryFile": "boundary_magadan.geojson",
+ "coreFile": "boundary_magadan_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

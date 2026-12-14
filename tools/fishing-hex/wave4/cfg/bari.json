@@ -1,0 +1,24 @@
+{
+ "prefix": "XC",
+ "bbox": {
+  "s": 40.74,
+  "w": 16.35,
+  "n": 41.44,
+  "e": 17.4
+ },
+ "gridFrom": {
+  "s": 40.74,
+  "w": 16.35,
+  "n": 41.44,
+  "e": 17.4
+ },
+ "boundaryFile": "boundary_bari.geojson",
+ "coreFile": "boundary_bari_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

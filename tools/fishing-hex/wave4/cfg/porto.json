@@ -1,0 +1,24 @@
+{
+ "prefix": "ZO",
+ "bbox": {
+  "s": 40.86,
+  "w": -9.05,
+  "n": 41.46,
+  "e": -8.19
+ },
+ "gridFrom": {
+  "s": 40.86,
+  "w": -9.05,
+  "n": 41.46,
+  "e": -8.19
+ },
+ "boundaryFile": "boundary_porto.geojson",
+ "coreFile": "boundary_porto_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

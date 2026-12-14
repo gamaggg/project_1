@@ -1,0 +1,23 @@
+{
+ "prefix": "WY",
+ "bbox": {
+  "s": 43.45,
+  "w": 10.77,
+  "n": 44.11,
+  "e": 11.72
+ },
+ "gridFrom": {
+  "s": 43.45,
+  "w": 10.77,
+  "n": 44.11,
+  "e": 11.72
+ },
+ "boundaryFile": "boundary_florence.geojson",
+ "coreFile": "boundary_florence_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

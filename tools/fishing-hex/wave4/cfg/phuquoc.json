@@ -1,0 +1,24 @@
+{
+ "prefix": "FO",
+ "bbox": {
+  "s": 9.88,
+  "w": 103.62,
+  "n": 10.56,
+  "e": 104.3
+ },
+ "gridFrom": {
+  "s": 9.88,
+  "w": 103.62,
+  "n": 10.56,
+  "e": 104.3
+ },
+ "boundaryFile": "boundary_phuquoc.geojson",
+ "coreFile": "boundary_phuquoc_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

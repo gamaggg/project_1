@@ -1,0 +1,23 @@
+{
+ "prefix": "ZF",
+ "bbox": {
+  "s": 51.82,
+  "w": 20.41,
+  "n": 52.64,
+  "e": 21.72
+ },
+ "gridFrom": {
+  "s": 51.82,
+  "w": 20.41,
+  "n": 52.64,
+  "e": 21.72
+ },
+ "boundaryFile": "boundary_warsaw.geojson",
+ "coreFile": "boundary_warsaw_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

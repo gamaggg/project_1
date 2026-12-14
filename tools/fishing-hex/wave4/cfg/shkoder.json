@@ -1,0 +1,23 @@
+{
+ "prefix": "HW",
+ "bbox": {
+  "s": 41.76,
+  "w": 19.23,
+  "n": 42.36,
+  "e": 19.91
+ },
+ "gridFrom": {
+  "s": 41.76,
+  "w": 19.23,
+  "n": 42.36,
+  "e": 19.91
+ },
+ "boundaryFile": "boundary_shkoder.geojson",
+ "coreFile": "boundary_shkoder_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

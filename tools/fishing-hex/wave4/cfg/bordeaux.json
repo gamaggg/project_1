@@ -1,0 +1,23 @@
+{
+ "prefix": "JL",
+ "bbox": {
+  "s": 44.54,
+  "w": -1.02,
+  "n": 45.19,
+  "e": -0.15
+ },
+ "gridFrom": {
+  "s": 44.54,
+  "w": -1.02,
+  "n": 45.19,
+  "e": -0.15
+ },
+ "boundaryFile": "boundary_bordeaux.geojson",
+ "coreFile": "boundary_bordeaux_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

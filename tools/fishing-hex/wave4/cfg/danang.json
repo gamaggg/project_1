@@ -1,0 +1,24 @@
+{
+ "prefix": "FJ",
+ "bbox": {
+  "s": 15.71,
+  "w": 107.86,
+  "n": 16.39,
+  "e": 108.56
+ },
+ "gridFrom": {
+  "s": 15.71,
+  "w": 107.86,
+  "n": 16.39,
+  "e": 108.56
+ },
+ "boundaryFile": "boundary_danang.geojson",
+ "coreFile": "boundary_danang_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

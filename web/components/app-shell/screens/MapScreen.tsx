@@ -1,6 +1,7 @@
 'use client'
 
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { onCityPreload, takeCityArrived } from '@/lib/map/cityArrival'
 import { useFirstSteps, usePartnerPoints } from '@/lib/supabase/queries'
 import { PartnerPointSheet } from '@/components/app-shell/PartnerPointSheet'
 import { trackPartner } from '@/lib/partnerTrack'
@@ -287,6 +288,7 @@ export const MapScreen = forwardRef<
     showUserLocation: (lat: number, lng: number) => mapRef.current?.showUserLocation(lat, lng),
     flyToLocation: (lat: number, lng: number) => mapRef.current?.flyToLocation(lat, lng),
     flyToCity: (center: [number, number], zoom: number) => mapRef.current?.flyToCity(center, zoom),
+    jumpToCity: (center: [number, number], zoom: number) => mapRef.current?.jumpToCity(center, zoom),
     flyToView: (center: [number, number], zoom: number) => mapRef.current?.flyToView(center, zoom),
     zoomIn: () => mapRef.current?.zoomIn(),
     zoomOut: () => mapRef.current?.zoomOut(),
@@ -305,12 +307,19 @@ export const MapScreen = forwardRef<
   // straight at CITIES[city]'s own center/zoom (see the init effect below,
   // fallbackCenter/fallbackZoom), so there's nowhere to "arrive from" yet.
   const cityMounted = useRef(false)
+  // The city picker dives into a city: stand on it now, hidden under the picker, so it is loaded when it shows.
+  useEffect(() => {
+    onCityPreload((id) => mapRef.current?.jumpToCity(CITIES[id].center, CITIES[id].zoom))
+    return () => onCityPreload(null)
+  }, [])
   useEffect(() => {
     if (!cityMounted.current) {
       cityMounted.current = true
       return
     }
-    mapRef.current?.flyToCity(CITIES[city].center, CITIES[city].zoom)
+    // Chosen on the city picker's map, which has already dived into the city: open on it, no second flight.
+    if (takeCityArrived()) mapRef.current?.jumpToCity(CITIES[city].center, CITIES[city].zoom)
+    else mapRef.current?.flyToCity(CITIES[city].center, CITIES[city].zoom)
   }, [city])
 
   // Self-contained "locate me" button — just recenters the map on the

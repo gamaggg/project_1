@@ -1636,7 +1636,11 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
   border-radius:var(--radius-l);
   padding:14px 16px 16px;
   display:flex; flex-direction:column;
+  /* Comes in softly when the sectors have loaded (a transition, so the selection pulse's animation is untouched). */
+  transition:opacity .45s var(--ease-out), translate .45s var(--ease-out);
 }
+@starting-style{.map-sheet-card{opacity:0; translate:0 18px;}}
+@media (prefers-reduced-motion: reduce){.map-sheet-card{transition:none;}}
 /* A map tap swaps what the card shows: the new sector's contents come in
    (keyed by sector id) — a short fade and slide instead of the text
    jumping in place. */
@@ -5968,3 +5972,66 @@ button.geo-fact{cursor:pointer;}
 .recap-sticker-city{font-size:12.5px;}
 .recap-sticker-dates{font-size:10.5px; margin-top:1px;}
 .recap-sticker-wrap{align-self:flex-end;}
+
+/* ---------- The map on the city picker (CityMap, 14.12.2026): countries as flag bubbles, cities as dots ---------- */
+.city-map{position:relative; height:clamp(230px, 38vh, 340px); margin:0 0 14px; border-radius:var(--radius-m); overflow:hidden; border:1px solid var(--line); background:#DCE6EC; box-shadow:var(--shadow-sm); isolation:isolate;}
+.city-map .city-map-canvas{position:absolute; inset:0; width:100%; height:100%;}
+.city-map-canvas .mapboxgl-ctrl-attrib{font-size:10px;}
+.city-map-hint{position:absolute; left:50%; bottom:40px; transform:translateX(-50%); z-index:2; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.92); box-shadow:0 4px 12px -6px rgba(23,24,27,.35); font-size:12px; font-weight:800; color:var(--ink-soft); white-space:nowrap; pointer-events:none;}
+.city-map-country{
+  display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 6px; border:0; border-radius:999px;
+  background:#fff; color:var(--ink); box-shadow:0 4px 12px -4px rgba(23,24,27,.45); cursor:pointer;
+  font-size:12.5px; font-weight:800; animation:city-map-in .25s var(--ease) both;
+}
+.city-map-country svg{border-radius:3px;}
+.city-map-country.mine{background:var(--accent); color:#fff;}
+.city-map-city{position:relative; display:flex; align-items:center; justify-content:center; width:26px; height:26px; padding:0; border:0; background:transparent; cursor:pointer; animation:city-map-in .2s var(--ease) both;}
+.city-map-dot{width:12px; height:12px; border-radius:50%; background:var(--accent); border:2.5px solid #fff; box-shadow:0 2px 6px rgba(23,24,27,.4); transition:transform .2s var(--ease);}
+.city-map-city.mine .city-map-dot{background:#17181B;}
+.city-map-city.picked .city-map-dot{transform:scale(1.45); box-shadow:0 0 0 5px rgba(252,82,0,.25), 0 2px 6px rgba(23,24,27,.4);}
+.city-map-name{position:absolute; left:50%; top:24px; transform:translateX(-50%); padding:2px 7px; border-radius:7px; background:rgba(255,255,255,.94); box-shadow:0 2px 8px -3px rgba(23,24,27,.35); font-size:11.5px; font-weight:800; color:var(--ink); white-space:nowrap; pointer-events:none;}
+.city-map-city.picked .city-map-name{background:var(--accent); color:#fff;}
+@keyframes city-map-in{from{opacity:0; transform:scale(.7);}to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){.city-map-country, .city-map-city{animation:none;} .city-map-dot{transition:none;}}
+.country-list .city-map{width:100%; height:220px; margin:0 0 4px;}
+.city-map:not(.ready) .mapboxgl-marker{visibility:hidden;}
+.city-pick-onmap{margin-bottom:18px;}
+
+/* The choice on the map itself (14.12.2026): a card over the tapped dot, «now» and «nearest» over the map, the dive. */
+.city-map-popup-anchor{z-index:5;}
+.city-map-popup{
+  position:relative; width:max-content; min-width:180px; max-width:230px; padding:11px 12px 12px; border-radius:16px;
+  background:var(--surface); color:var(--ink); box-shadow:0 12px 28px -10px rgba(23,24,27,.55); text-align:left;
+  animation:city-map-pop .28s cubic-bezier(.2,.9,.3,1.2) both; transform-origin:50% 100%;
+}
+.city-map-popup::after{content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; background:var(--surface); transform:translateX(-50%) rotate(45deg); border-radius:2px;}
+.city-map-popup-x{position:absolute; top:7px; right:7px; display:flex; align-items:center; justify-content:center; width:22px; height:22px; border:0; border-radius:50%; background:#EFEDE8; color:var(--ink-soft); cursor:pointer;}
+.city-map-popup-name{display:flex; align-items:center; gap:7px; padding-right:24px; font-size:15px; font-weight:800; line-height:1.2;}
+.city-map-popup-name svg{flex:0 0 auto; border-radius:2px;}
+.city-map-popup-sub{margin-top:3px; font-size:12px; line-height:1.35; color:var(--ink-soft);}
+.city-map-popup-go{
+  position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:38px; margin-top:10px;
+  border:0; border-radius:11px; background:var(--accent); color:#fff; font-size:14px; font-weight:800; cursor:pointer;
+}
+.city-map-popup-here{position:relative; z-index:1; margin-top:10px; padding:9px 0; border-radius:11px; background:#FFF4EC; color:var(--accent); font-size:13.5px; font-weight:800; text-align:center;}
+@keyframes city-map-pop{from{opacity:0; transform:translateY(6px) scale(.85);}to{opacity:1; transform:none;}}
+.city-map-now{
+  position:absolute; left:10px; top:10px; z-index:3; display:flex; align-items:center; gap:7px; max-width:calc(100% - 70px); height:34px; padding:0 12px 0 10px;
+  border:0; border-radius:999px; background:rgba(255,255,255,.95); color:var(--ink); box-shadow:0 4px 12px -5px rgba(23,24,27,.45); cursor:pointer;
+  font-size:13px; font-weight:800;
+}
+.city-map-now-dot{flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:#17181B; border:2px solid #fff; box-shadow:0 0 0 1.5px #17181B;}
+.city-map-now-text{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.city-map-locate{
+  position:absolute; right:10px; top:10px; z-index:3; display:flex; align-items:center; justify-content:center; width:34px; height:34px;
+  border:0; border-radius:50%; background:rgba(255,255,255,.95); color:var(--accent); box-shadow:0 4px 12px -5px rgba(23,24,27,.45); cursor:pointer;
+}
+.city-map-locate:disabled{opacity:.8;}
+.city-map-locate .spin{animation:city-map-spin 1s linear infinite;}
+@keyframes city-map-spin{to{transform:rotate(360deg);}}
+.city-pick-note--map{margin:-6px 4px 12px;}
+/* The dive: the map grows over the whole screen (CityMap.choose); dots, flags and the card leave it at once (mapbox sets
+   its own opacity on markers, so visibility), and the map rises above the search field and the list. */
+.city-map.diving{z-index:60;}
+.city-map.diving .mapboxgl-marker, .city-map.diving .city-map-hint{visibility:hidden !important;}
+@media (prefers-reduced-motion: reduce){.city-map-popup{animation:none;} .city-map-locate .spin{animation:none;}}

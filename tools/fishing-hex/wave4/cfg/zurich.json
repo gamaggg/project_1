@@ -1,0 +1,23 @@
+{
+ "prefix": "LH",
+ "bbox": {
+  "s": 47.05,
+  "w": 8.04,
+  "n": 47.71,
+  "e": 9.03
+ },
+ "gridFrom": {
+  "s": 47.05,
+  "w": 8.04,
+  "n": 47.71,
+  "e": 9.03
+ },
+ "boundaryFile": "boundary_zurich.geojson",
+ "coreFile": "boundary_zurich_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

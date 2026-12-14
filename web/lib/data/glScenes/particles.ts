@@ -162,12 +162,12 @@ export function particlesUniforms(p: ParticlesProps) {
   }
 }
 
-export const PARTICLES_PRESETS: { id: string; ru: string; en: string; props: ParticlesProps }[] = [
-  { id: 'dust', ru: 'Пыль', en: 'Dust', props: {} },
-  { id: 'classic', ru: 'Классика', en: 'Classic', props: { count: 180, depth: 0, softness: 0.1, twinkle: 0 } },
-  { id: 'embers', ru: 'Угли', en: 'Embers', props: { accent: 0.5, accentColor: '#ff4d2e', color: '#ff9a3d', count: 220, direction: 90, drift: 1.6, intensity: 1.5, softness: 0.7, twinkle: 0.8, variety: 0.3 } },
-  { id: 'lagoon', ru: 'Лагуна', en: 'Lagoon', props: { accent: 0.5, accentColor: '#a05cff', color: '#19d3c5', count: 420, drift: 0.4, softness: 0.6, wander: 1.8 } },
-  { id: 'mono', ru: 'Серебро', en: 'Mono', props: { accent: 0.4, accentColor: '#8a8f98', softness: 0.3, twinkle: 0.2 } },
-  { id: 'orbs', ru: 'Шары', en: 'Orbs', props: { accent: 0.5, accentColor: '#a05cff', color: '#4f7dff', count: 90, depth: 0.5, drift: 0.5, size: 8, softness: 1 } },
-  { id: 'swarm', ru: 'Рой', en: 'Swarm', props: { accent: 0.2, count: 600, depth: 0.4, drift: 0.3, size: 2, softness: 0.2, wander: 2 } },
+export const PARTICLES_PRESETS: { id: string; ru: string; en: string; ka: string; props: ParticlesProps }[] = [
+  { id: 'dust', ru: 'Пыль', en: 'Dust', ka: 'მტვერი', props: {} },
+  { id: 'classic', ru: 'Классика', en: 'Classic', ka: 'კლასიკა', props: { count: 180, depth: 0, softness: 0.1, twinkle: 0 } },
+  { id: 'embers', ru: 'Угли', en: 'Embers', ka: 'ნაკვერჩხლები', props: { accent: 0.5, accentColor: '#ff4d2e', color: '#ff9a3d', count: 220, direction: 90, drift: 1.6, intensity: 1.5, softness: 0.7, twinkle: 0.8, variety: 0.3 } },
+  { id: 'lagoon', ru: 'Лагуна', en: 'Lagoon', ka: 'ლაგუნა', props: { accent: 0.5, accentColor: '#a05cff', color: '#19d3c5', count: 420, drift: 0.4, softness: 0.6, wander: 1.8 } },
+  { id: 'mono', ru: 'Серебро', en: 'Mono', ka: 'ვერცხლი', props: { accent: 0.4, accentColor: '#8a8f98', softness: 0.3, twinkle: 0.2 } },
+  { id: 'orbs', ru: 'Шары', en: 'Orbs', ka: 'ბურთები', props: { accent: 0.5, accentColor: '#a05cff', color: '#4f7dff', count: 90, depth: 0.5, drift: 0.5, size: 8, softness: 1 } },
+  { id: 'swarm', ru: 'Рой', en: 'Swarm', ka: 'გუნდი', props: { accent: 0.2, count: 600, depth: 0.4, drift: 0.3, size: 2, softness: 0.2, wander: 2 } },
 ]

@@ -1,0 +1,23 @@
+{
+ "prefix": "JM",
+ "bbox": {
+  "s": 46.91,
+  "w": -2.04,
+  "n": 47.57,
+  "e": -1.08
+ },
+ "gridFrom": {
+  "s": 46.91,
+  "w": -2.04,
+  "n": 47.57,
+  "e": -1.08
+ },
+ "boundaryFile": "boundary_nantes.geojson",
+ "coreFile": "boundary_nantes_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

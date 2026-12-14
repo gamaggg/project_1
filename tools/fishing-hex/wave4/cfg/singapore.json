@@ -1,0 +1,24 @@
+{
+ "prefix": "ZT",
+ "bbox": {
+  "s": 1.01,
+  "w": 103.48,
+  "n": 1.69,
+  "e": 104.16
+ },
+ "gridFrom": {
+  "s": 1.01,
+  "w": 103.48,
+  "n": 1.69,
+  "e": 104.16
+ },
+ "boundaryFile": "boundary_singapore.geojson",
+ "coreFile": "boundary_singapore_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

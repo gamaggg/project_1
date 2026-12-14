@@ -101,6 +101,57 @@ const SCIENTIFIC_NAME_TO_BASE_KEY: Record<string, string> = {
   'sphyraena sphyraena': 'barrakuda',
   'scomber scombrus': 'skumbriya',
   'coregonus lavaretus': 'sig',
+  // Waves 5–6 (14.12.2026): rows base + _w6 / _w6b.
+  'caranx ignobilis': 'gigantskiy_karanks',
+  'epinephelus coioides': 'gruper',
+  'lutjanus argentimaculatus': 'krasny_lutsian',
+  'scomberomorus commerson': 'korolevskaya_makrel',
+  'thunnus albacares': 'zheltopery_tunets',
+  'coryphaena hippurus': 'korifena',
+  'istiophorus platypterus': 'parusnik',
+  'lates calcarifer': 'barramundi',
+  'oreochromis niloticus': 'tilapiya',
+  'pangasianodon hypophthalmus': 'pangasius',
+  'catlocarpio siamensis': 'siamskiy_karp',
+  'clarias batrachus': 'klariyevy_som',
+  'dentex dentex': 'zuban',
+  'seriola dumerili': 'seriola',
+  'thunnus thynnus': 'goluboy_tunets',
+  'merluccius merluccius': 'merluza',
+  'conger conger': 'konger',
+  'xiphias gladius': 'ryba_mech',
+  'sardina pilchardus': 'sardina',
+  'pagrus pagrus': 'pagr',
+  'engraulis encrasicolus': 'khamsa',
+  'micropterus salmoides': 'blek_bass',
+  'pollachius virens': 'sayda',
+  'melanogrammus aeglefinus': 'piksha',
+  'hippoglossus hippoglossus': 'paltus',
+  'hippoglossus stenolepis': 'paltus',
+  'anarhichas lupus': 'zubatka',
+  'sebastes norvegicus': 'morskoy_okun_sev',
+  'sebastes marinus': 'morskoy_okun_sev',
+  'oncorhynchus kisutch': 'kizhuch',
+  'oncorhynchus nerka': 'nerka',
+  'oncorhynchus gorbuscha': 'gorbusha',
+  'oncorhynchus keta': 'keta',
+  'salvelinus malma': 'malma',
+  // Микижа — тот же вид, что радужная форель (oncorhynchus mykiss → raduzhnaya_forel выше): по фото не различить.
+  'eleginus gracilis': 'navaga',
+  'hexagrammos otakii': 'terpug',
+  'pleurogrammus azonus': 'terpug',
+  'hucho taimen': 'taymen',
+  'stenodus nelma': 'nelma',
+  'stenodus leucichthys': 'nelma',
+  'coregonus muksun': 'muksun',
+  'coregonus nasus': 'chir',
+  'chanodichthys erythropterus': 'verkhoglyad',
+  'culter erythropterus': 'verkhoglyad',
+  'tachysurus fulvidraco': 'kosatka_skripun',
+  'pelteobagrus fulvidraco': 'kosatka_skripun',
+  'silurus asotus': 'amursky_som',
+  'hucho hucho': 'khuchen',
+  'salmo trutta lacustris': 'ozernaya_forel',
 }
 
 // The Gulf of Finland and Neva Bay species Saint Petersburg adds (keys *_spb). Checked first: they
@@ -135,7 +186,7 @@ export function matchFishialSpecies(candidates: { scientificName: string; confid
     if (availableKeys.has(baseKey)) return baseKey
     // A city's own row of the same fish: leshch_msk → leshch_az in Ganja, chekhon → chekhon_krd in Krasnodar.
     const bare = baseKey.replace(/_msk$/, '')
-    for (const suffix of ['_krd', '_az', '_csp', '_w4', '_w4b']) if (availableKeys.has(bare + suffix)) return bare + suffix
+    for (const suffix of ['_krd', '_az', '_csp', '_w4', '_w4b', '_w6', '_w6b']) if (availableKeys.has(bare + suffix)) return bare + suffix
   }
   return null
 }

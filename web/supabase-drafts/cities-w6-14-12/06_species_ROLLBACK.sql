@@ -1,0 +1,4 @@
+-- Откат 06_species.sql: убрать виды 5–6 волны, пока на них нет уловов (улов ссылается на вид — удалить не даст).
+delete from public.species s
+ where s.key in ('gigantskiy_karanks_w6', 'gruper_w6', 'krasny_lutsian_w6', 'korolevskaya_makrel_w6', 'zheltopery_tunets_w6', 'korifena_w6', 'parusnik_w6', 'barramundi_w6', 'tilapiya_w6', 'pangasius_w6', 'siamskiy_karp_w6', 'klariyevy_som_w6', 'zuban_w6', 'seriola_w6', 'goluboy_tunets_w6', 'merluza_w6', 'konger_w6', 'ryba_mech_w6', 'sardina_w6', 'pagr_w6', 'khamsa_w6', 'blek_bass_w6', 'usach_w6', 'sayda_w6', 'piksha_w6', 'paltus_w6', 'zubatka_w6', 'morskoy_okun_sev_w6', 'kizhuch_w6', 'nerka_w6', 'gorbusha_w6', 'keta_w6', 'malma_w6', 'mikizha_w6', 'navaga_w6', 'terpug_w6', 'taymen_w6', 'nelma_w6', 'muksun_w6', 'chir_w6', 'verkhoglyad_w6', 'kosatka_skripun_w6', 'amursky_som_w6', 'zmeegolov_w6', 'khuchen_w6', 'ozernaya_forel_w6', 'kharius_w6b')
+  and not exists (select 1 from public.catches c where c.species = s.key);

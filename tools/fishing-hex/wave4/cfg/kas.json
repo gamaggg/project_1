@@ -1,0 +1,24 @@
+{
+ "prefix": "LW",
+ "bbox": {
+  "s": 35.89,
+  "w": 29.26,
+  "n": 36.51,
+  "e": 29.87
+ },
+ "gridFrom": {
+  "s": 35.89,
+  "w": 29.26,
+  "n": 36.51,
+  "e": 29.87
+ },
+ "boundaryFile": "boundary_kas.geojson",
+ "coreFile": "boundary_kas_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

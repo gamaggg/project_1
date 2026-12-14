@@ -1,0 +1,23 @@
+{
+ "prefix": "IY",
+ "bbox": {
+  "s": 57.43,
+  "w": 40.28,
+  "n": 58.16,
+  "e": 41.57
+ },
+ "gridFrom": {
+  "s": 57.43,
+  "w": 40.28,
+  "n": 58.16,
+  "e": 41.57
+ },
+ "boundaryFile": "boundary_kostroma.geojson",
+ "coreFile": "boundary_kostroma_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

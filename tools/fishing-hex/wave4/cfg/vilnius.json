@@ -1,0 +1,23 @@
+{
+ "prefix": "XM",
+ "bbox": {
+  "s": 54.29,
+  "w": 24.55,
+  "n": 55.11,
+  "e": 25.95
+ },
+ "gridFrom": {
+  "s": 54.29,
+  "w": 24.55,
+  "n": 55.11,
+  "e": 25.95
+ },
+ "boundaryFile": "boundary_vilnius.geojson",
+ "coreFile": "boundary_vilnius_city.geojson",
+ "priority": [
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

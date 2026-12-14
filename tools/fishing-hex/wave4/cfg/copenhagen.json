@@ -1,0 +1,24 @@
+{
+ "prefix": "WI",
+ "bbox": {
+  "s": 55.34,
+  "w": 11.97,
+  "n": 56.01,
+  "e": 12.96
+ },
+ "gridFrom": {
+  "s": 55.34,
+  "w": 11.97,
+  "n": 56.01,
+  "e": 12.96
+ },
+ "boundaryFile": "boundary_copenhagen.geojson",
+ "coreFile": "boundary_copenhagen_city.geojson",
+ "priority": [
+  "sea",
+  "river",
+  "lake",
+  "pond"
+ ],
+ "canalAsRiver": false
+}

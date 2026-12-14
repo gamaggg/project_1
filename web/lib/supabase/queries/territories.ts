@@ -4,9 +4,10 @@ import { useQuery, useQueryClient, keepPreviousData, useMutation } from '@tansta
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/components/providers/AuthProvider'
 import type { TerritoryKind, Territory } from '@/lib/data/types'
-import { type CityId, CITIES, cityForSectorId } from '@/lib/data/city'
+import { type CityId, CITIES, cityForSectorId, sectorIdRange } from '@/lib/data/city'
 import { fetchTerritoryRows } from '@/lib/data/territoryRows'
 import { SECTOR_GEOMETRY_VERSION } from '@/lib/data/sectorGeometryVersion'
+import { hexCorners } from '@/lib/data/hexGrid'
 import {
   TERRITORY_COLUMNS,
   geometryCitiesNeeded,
@@ -61,8 +62,9 @@ export async function fetchSectorsById(ids: string[], userId: string | undefined
     if (!row.id || row.is_deleted) continue
     const g = geomById.get(row.id)
     if (g) out.push(territoryFromRow(row, row.id, (row.kind as TerritoryKind | null) ?? g.kind, g.lat, g.lng, g.corners, userId))
-    else if (row.corners && row.kind && row.lat != null && row.lng != null)
-      out.push(territoryFromRow(row, row.id, row.kind as TerritoryKind, row.lat, row.lng, row.corners as unknown as [number, number][], userId))
+    // Not in a file yet: corners from the row, or (wave 6 rows have none) from the centre by the city grid.
+    else if (row.kind && row.lat != null && row.lng != null)
+      out.push(territoryFromRow(row, row.id, row.kind as TerritoryKind, row.lat, row.lng, (row.corners as unknown as [number, number][] | null) ?? hexCorners(row.lat, row.lng, cityForSectorId(row.id)), userId))
   }
   return out
 }
@@ -122,10 +124,13 @@ export function useTerritories(city: CityId | null) {
 // 13.12.2026: loaded only while the bulk-add window is open (`enabled`), always fresh, paged by key. Before, every
 // super admin app open (and every refocus after 2 min) pulled all ~148k ids in 149 OFFSET pages — part of the
 // load that took the database down on 13.12 (docs/70 Журнал).
-export function useAllTerritoryIds(enabled: boolean) {
+// The ids of one city's sectors (its code letters: a key range, prefix ≤ id < the next prefix), not of every city:
+// 14.12.2026 the 5–6 waves make it ~482 000 sectors, ~482 pages for the whole table on each opening of the window.
+export function useAllTerritoryIds(enabled: boolean, prefix: string) {
   const isSuperAdmin = useIsSuperAdmin()
+  const upper = sectorIdRange(prefix).to
   return useQuery({
-    queryKey: ['all-territory-ids'],
+    queryKey: ['all-territory-ids', prefix],
     enabled: isSuperAdmin && enabled,
     staleTime: 0,
     gcTime: 0,
@@ -140,8 +145,8 @@ export function useAllTerritoryIds(enabled: boolean) {
       const ids: string[] = []
       let last: string | null = null
       for (;;) {
-        let q = supabase.from('territories').select('id').order('id').limit(pageSize)
-        if (last !== null) q = q.gt('id', last)
+        let q = supabase.from('territories').select('id').lt('id', upper).order('id').limit(pageSize)
+        q = last !== null ? q.gt('id', last) : q.gte('id', prefix)
         const { data, error } = await q
         if (error) throw error
         ids.push(...data.map((row) => row.id))
