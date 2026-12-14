@@ -2616,7 +2616,7 @@ export function FishZoneApp() {
         }
         onToast={showToast}
       />
-      {/* Once, for Moscow players: WTFish's meetup «Jingle Baits» with the promo code, after 3 s on the map. */}
+      {/* Partner windows (PARTNER_EVENTS), each once, for players of that city, after 3 s on the map; one per launch. */}
       <PartnerEventOffer
         city={myProfile?.city ?? null}
         blocked={

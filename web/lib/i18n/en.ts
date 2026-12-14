@@ -308,6 +308,10 @@ export const en: Dict = {
     eventTap: 'Tap the code to copy it',
     eventMore: 'About the meetup',
     eventSite: 'Website',
+    saleAlt: 'New Year sale at WTFish',
+    saleWhen: 'New Year sale · until 21 December',
+    saleText: 'WTFish has New Year discounts: lots of tackle at a sweet price. A good time to get gifts for yourself and your friends.',
+    saleSite: 'See the deals',
   },
   conditions: {
     title: 'Weather at the catch',
