@@ -145,6 +145,10 @@ export function applyServerClan(d: DemoState, s: Json, notes: Json[]): void {
     ruins: ruins ? { sectorId: String(ruins.territory_id), by: String(ruins.by_clan_id ?? ''), loot: num(ruins.loot), fellAt: t(ruins.fell_at), until: t(ruins.until) } : null,
     freeRebuild: s.hq_free_rebuild === true,
   }
+  // The HQ mark on the clan's sectors follows the server, not this device: placed on another phone, by another
+  // member or after the browser's data was cleared, the HQ sector stood as a plain one, and the rent sheet showed
+  // 8 a day for it instead of 16 (ticket #14, 14.12.2026). The server always paid the double rent.
+  for (const sec of d.sectors) sec.hq = sec.id === d.hq.sectorId ? 'mine' : null
 
   // «Выход»: the phase follows from its times and the cooldown.
   d.buff = buffOf(s.buff as Json | null, d.settings.buffCooldownHours, d.buff.lastBonus)

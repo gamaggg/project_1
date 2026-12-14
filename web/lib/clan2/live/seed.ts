@@ -109,8 +109,11 @@ export function syncLiveState(d: DemoState, input: LiveInput, now: number = Date
   const { clan, userId, territories } = input
   const fresh = liveSectors(clan.id, territories, now)
   const old = new Map(d.sectors.map((x) => [x.id, x]))
+  // With the server keeping the clan, the HQ mark comes from its answer (d.hq) and the defence is the real one.
+  const server = serverOn()
   d.sectors = fresh.map((f) => {
     const o = old.get(f.id)
+    if (server) return { ...f, skin: o?.skin ?? null, hq: f.id === d.hq.sectorId ? ('mine' as const) : null }
     if (!o) return f
     // The local game owns the headquarters sector's defence (the real one keeps its own count).
     return { ...f, skin: o.skin, hq: o.hq, defense: o.hq ? o.defense : f.defense }

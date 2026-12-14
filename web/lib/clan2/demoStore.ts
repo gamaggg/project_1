@@ -976,7 +976,8 @@ export function applyReal(r: RealClan, hueOf: (id: string) => number): Result {
     // The records: the real ones only (the clan's city, read fresh each time), so a record that no longer counts —
     // another city's, or one saved by an older build — does not linger in the saved state.
     d.hall = r.hall
-      .map((h) => ({ species: h.species, member: h.member, cm: h.cm, kg: h.kg, at: h.at, hue: hueOf(h.userId), photo: h.photo }))
+      // The catch id too: without it a record does not open its photo (the swipe there pages through the hall).
+      .map((h) => ({ species: h.species, member: h.member, cm: h.cm, kg: h.kg, at: h.at, hue: hueOf(h.userId), photo: h.photo, avatarUrl: h.avatarUrl ?? null, catchId: h.catchId }))
       .sort((a, b) => (b.cm ?? -1) - (a.cm ?? -1))
   })
 }
