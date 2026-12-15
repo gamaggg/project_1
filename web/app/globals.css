@@ -6060,7 +6060,7 @@ button.geo-fact{cursor:pointer;}
   background:var(--surface); color:var(--ink); font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 6px 16px -8px rgba(23,24,27,.45);
 }
 .city-top-list svg{color:var(--accent);}
-.city-top-chips{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.city-top-chips{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;}
 .city-top-chips > *{pointer-events:auto;}
 .city-top-chips .city-map-now, .city-top-chips .city-map-locate{position:static;}
 .city-top-chips .city-map-now{max-width:calc(100% - 50px);}
@@ -6117,3 +6117,7 @@ button.geo-fact{cursor:pointer;}
 .city-sheet-body{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:2px 14px calc(20px + env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px));}
 .city-sheet-body .city-pick-missing--cta{margin-top:14px;}
 @media (prefers-reduced-motion: reduce){.city-sheet, .city-sheet:not(.open){transition:none;} .city-results, .city-country-chip{animation:none;}}
+
+/* The sign-up step «Город» (CityStep, 15.12.2026) is the same full-screen map; the step has no screen box around it. */
+.city-onb{position:fixed; inset:0; z-index:5; overflow:hidden; overflow:clip;}
+.city-map-now.city-top-ask{cursor:default; padding-left:14px;}

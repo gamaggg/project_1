@@ -10,6 +10,7 @@ import type { TKey } from '@/lib/i18n/core'
 import { cityHaystack, normQuery } from '@/lib/data/citySearch'
 import { cityWaterNote } from '@/lib/data/cityWaterNote'
 import { CityMap } from '@/components/app-shell/CityMap'
+import { useTelegramBackButton } from '@/lib/telegram/useTelegramBackButton'
 
 // «Город» from the profile (11.12.2026, in place of the old CityPickerModal, which in Telegram slid under the
 // top buttons and hid the cities behind one open country at a time). A full screen: search over every city at
@@ -26,6 +27,9 @@ import { CityMap } from '@/components/app-shell/CityMap'
 // under it) and a «Списком» button that pulls up the countries / cities as a sheet; a country tapped on the map
 // gets a chip at the bottom that opens its list. A search that finds nothing offers «Нет твоего города?» as a
 // real button, the request modal opening with what was typed. Mapbox's logo and «i» stay, but are not tappable.
+// 15.12.2026: the same screen is the last step of sign-up (CityStep): `city` is null there (no city yet, so no
+// «сейчас» marks and no player's chip, a «Где будешь ловить?» label instead), `intro` registers Telegram's own
+// «Назад» itself (no FishZoneApp Screen around it) and `preview` keeps the request modal from sending.
 
 function distanceKm(a: [number, number], b: [number, number]): number {
   const r = Math.PI / 180
@@ -64,13 +68,20 @@ export function CityScreen({
   onPick,
   onBack,
   backRef,
+  intro,
+  preview,
 }: {
-  city: CityId
+  // null during sign-up: no city yet.
+  city: CityId | null
   onPick: (id: CityId) => void
   onBack: () => void
   // Set to «close what is open over the map (the list, the search, a country), true if there was something»;
   // FishZoneApp's Screen asks it before popping.
   backRef?: MutableRefObject<(() => boolean) | null>
+  // The sign-up step (CityStep): Telegram's «Назад» is wired here, the label says what to do.
+  intro?: boolean
+  // /onboarding-preview only: the request modal doesn't send.
+  preview?: boolean
 }) {
   const [query, setQuery] = useState('')
   // The country shown: the map flies to it, and its cities are the list's page.
@@ -88,6 +99,7 @@ export function CityScreen({
   // The player's country first, the rest in the usual order.
   const countries = useMemo(() => {
     const all = launchedCountries()
+    if (!city) return all
     const mine = CITIES[city].country
     return [...all.filter((c) => c.id === mine), ...all.filter((c) => c.id !== mine)]
   }, [city])
@@ -113,7 +125,7 @@ export function CityScreen({
     setOnMap(null)
     setSheet(false)
     setQuery('')
-    if (id === city) onBack()
+    if (city && id === city) onBack()
     else onPick(id)
   }
 
@@ -142,6 +154,7 @@ export function CityScreen({
   const back = () => {
     if (!closeTop()) onBack()
   }
+  useTelegramBackButton(intro && viaTelegram ? back : undefined)
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: 0 })
@@ -208,7 +221,7 @@ export function CityScreen({
     </button>
   )
 
-  const note = nearest?.state === 'fail' ? tn('cityPick.nearFail') : nearest?.state === 'done' && nearest.city === city ? tn('cityPick.nearSame') : null
+  const note = nearest?.state === 'fail' ? tn('cityPick.nearFail') : nearest?.state === 'done' && city && nearest.city === city ? tn('cityPick.nearSame') : null
 
   return (
     // Nothing here scrolls: a focused field or the dive could still shift the box (overflow:hidden is scrollable by
@@ -310,10 +323,16 @@ export function CityScreen({
           </div>
         ) : (
           <div className="city-top-chips">
-            <button type="button" className="city-map-now tap-scale" onClick={() => setOnMap(city)}>
-              <span className="city-map-now-dot" />
-              <span className="city-map-now-text">{CITIES[city].name}</span>
-            </button>
+            {city ? (
+              <button type="button" className="city-map-now tap-scale" onClick={() => setOnMap(city)}>
+                <span className="city-map-now-dot" />
+                <span className="city-map-now-text">{CITIES[city].name}</span>
+              </button>
+            ) : (
+              <div className="city-map-now city-top-ask">
+                <span className="city-map-now-text">{tn('onb.whereCatch')}</span>
+              </div>
+            )}
             <button
               type="button"
               className="city-map-locate tap-scale"
@@ -393,7 +412,7 @@ export function CityScreen({
                 <button key={country.id} type="button" className="city-pick-country-row tap-scale" onClick={() => setOpen(country.id)}>
                   <Flag country={country.id} height={20} />
                   <span className="city-pick-country-name">{tn(`country.${country.id}` as TKey)}</span>
-                  {country.id === CITIES[city].country && <span className="city-pick-here">{tn('cityPick.here')}</span>}
+                  {city && country.id === CITIES[city].country && <span className="city-pick-here">{tn('cityPick.here')}</span>}
                   <span className="city-pick-country-count">{tn('country.cities', { count: country.cities.length })}</span>
                   <svg className="city-pick-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M9 5l7 7-7 7" />
@@ -406,7 +425,7 @@ export function CityScreen({
         </div>
       </div>
 
-      {requesting !== null && <CityRequestModal initial={requesting} onClose={() => setRequesting(null)} />}
+      {requesting !== null && <CityRequestModal initial={requesting} preview={preview} onClose={() => setRequesting(null)} />}
     </div>
   )
 }
