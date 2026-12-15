@@ -141,6 +141,13 @@ export const viewport: Viewport = {
 // on iOS.
 const IOS_STANDALONE = `if(navigator.standalone===true)document.documentElement.classList.add('ios-standalone')`
 
+// A t.me/<bot>?startapp=… link (lib/telegram/startParam.ts) opens the Mini App with
+// ?tgWebAppStartParam=<base64url query> (and start_param inside #tgWebAppData). The query is
+// put back into the address here, before Next.js starts: the router keeps the address it saw
+// at start and restores it, so a later replaceState (readLaunchSearch) lost ?catch= and the rest.
+// Same rules as decodeStartParam in lib/telegram/startParamCodec.ts.
+const TG_START_PARAM = `try{var s=new URLSearchParams(location.search),own=false;s.forEach(function(v,k){if(k.indexOf('tgWebApp')!==0)own=true});var p=s.get('tgWebAppStartParam');if(!p){var d=new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');if(d)p=new URLSearchParams(d).get('start_param')}if(p&&!own&&p.length<=512&&/^[A-Za-z0-9_-]+$/.test(p)){var b=p.replace(/-/g,'+').replace(/_/g,'/');b+='===='.slice(0,(4-b.length%4)%4);var r=atob(b),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);var q=new TextDecoder().decode(u);if(q&&/^[A-Za-z0-9_=&%.:+\\-]*$/.test(q))history.replaceState(history.state,'',location.pathname+'?'+q+location.hash)}}catch(e){}`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" suppressHydrationWarning>
@@ -150,6 +157,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <Script id="ios-standalone" strategy="beforeInteractive">
           {IOS_STANDALONE}
+        </Script>
+        <Script id="tg-start-param" strategy="beforeInteractive">
+          {TG_START_PARAM}
         </Script>
         {/* beforeInteractive so window.Telegram.WebApp exists by the time
             AuthProvider's effect checks for it — harmless no-op outside Telegram. */}

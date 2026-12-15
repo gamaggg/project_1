@@ -69,6 +69,9 @@ export function GuestShareScreen({ share, onSignUp, onSignIn }: { share: GuestSh
   let lead = tn('guest.leadDefault')
   let sub = bonus ? tn('guest.subDefaultBonus', { bonus: BONUS }) : tn('guest.subDefault')
 
+  // A shared catch is shown full-screen, like the catch screen inside the app.
+  const reel = share.kind === 'catch' && !isLoading && !!data
+
   if (isLoading) {
     body = (
       <div className="guest-empty">
@@ -116,13 +119,15 @@ export function GuestShareScreen({ share, onSignUp, onSignIn }: { share: GuestSh
   }
 
   return (
-    <div className="guest-share">
+    <div className={`guest-share${reel ? ' is-reel' : ''}`}>
       <div className="guest-share-scroll">
-        <div className="guest-topbar">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-          <img src="/brand/logo_2.svg" alt="RANGE" className="guest-logo" />
-          <span>{tn('guest.tagline')}</span>
-        </div>
+        {!reel && (
+          <div className="guest-topbar">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
+            <img src="/brand/logo_2.svg" alt="RANGE" className="guest-logo" />
+            <span>{tn('guest.tagline')}</span>
+          </div>
+        )}
         {body}
       </div>
 
@@ -309,46 +314,78 @@ function UserBody({ u, onLocked }: { u: UserPreview; onLocked: (what: string) =>
   )
 }
 
+// A shared catch looks like the catch screen players see (CatchPhotoScreen): the photo over the
+// whole screen, who/what/where at the bottom left, like and comments at the right. Everything
+// that would act asks to sign in first.
 function CatchBody({ c, onLocked }: { c: CatchPreview; onLocked: (what: string) => () => void }) {
   const meta = formatCatchMeta(c.length_cm, c.weight_kg)
+  const species = (c.species ? localSpeciesNameLoose(c.species) : null) ?? tn('guest.catchTitle')
+  const name = c.user.display_name ?? tn('common.angler')
+  const photo = c.photo_url ? thumbUrl(c.photo_url, 960) : null
   return (
-    <>
-      <div className="guest-photo">
-        {c.photo_url ? (
-          // eslint-disable-next-line @next/next/no-img-element -- same thumb pipeline as the rest of the app
-          <img src={thumbUrl(c.photo_url, 960)} alt={c.species ? localSpeciesNameLoose(c.species) : ''} decoding="async" />
-        ) : (
-          <FishIcon size={40} />
-        )}
+    <div className="guest-reel catch-reel">
+      {photo ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- same thumb pipeline as the rest of the app */}
+          <img className="guest-reel-bg" src={photo} alt="" aria-hidden decoding="async" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- same thumb pipeline as the rest of the app */}
+          <img className="guest-reel-photo" src={photo} alt={species} decoding="async" />
+        </>
+      ) : (
+        <div className="guest-reel-photo guest-reel-nophoto" style={{ background: CATEGORY_GRADIENT[(c.category as SpeciesCategory) ?? 'marine'] }}>
+          <FishIcon size={44} />
+        </div>
+      )}
+      <div className="catch-reel-top" />
+      <div className="catch-reel-shade" />
+      <div className="guest-reel-brand">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
+        <img src="/brand/logo_2.svg" alt="RANGE" className="guest-logo" />
+        <span>{tn('guest.tagline')}</span>
       </div>
-      <div className="guest-card">
-        <div className="page-title" style={{ marginTop: 2 }}>
-          {(c.species ? localSpeciesNameLoose(c.species) : null) ?? tn('guest.catchTitle')}
-        </div>
-        {meta && <div className="page-sub" style={{ marginBottom: 0 }}>{meta}</div>}
-        <button className="guest-owner tap-scale" onClick={onLocked(tn('guest.profileAfter'))}>
-          <Avatar url={c.user.avatar_url} name={c.user.display_name} size={44} />
-          <span>
-            <small>{tn('guest.caught', { when: formatWhen(c.caught_at) })}</small>
-            <b>{c.user.display_name ?? tn('common.angler')}</b>
-          </span>
-        </button>
-        <div className="guest-clan-line">
-          <span>
-            {tn('guest.sectorLine')}<b>{c.territory_id}</b>
-            {c.territory_kind ? ` · ${KIND_LABEL[c.territory_kind as TerritoryKind] ?? ''}` : ''}
-          </span>
-        </div>
-        <div className="guest-reactions">
-          <button className="tap-scale" onClick={onLocked(tn('guest.likeAfter'))}>
-            ♥ {c.likes}
+
+      <div className="catch-reel-rail">
+        <div className="reel-act-col">
+          <button className="reel-act tap-scale" onClick={onLocked(tn('guest.likeAfter'))} aria-label={tn('guest.likeAfter')}>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
           </button>
-          <button className="tap-scale" onClick={onLocked(tn('guest.commentsAfter'))}>
-            {tn('guest.commentsCount', { count: c.comments })}
+          <span className="reel-count">{c.likes}</span>
+        </div>
+        <div className="reel-act-col">
+          <button className="reel-act tap-scale" onClick={onLocked(tn('guest.commentsAfter'))} aria-label={tn('guest.commentsAfter')}>
+            <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.1-4a8.4 8.4 0 0 1-1.1-4.5A8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z" />
+            </svg>
           </button>
+          <span className="reel-count">{c.comments}</span>
         </div>
       </div>
-    </>
+
+      <div className="catch-reel-info">
+        <div className="reel-author-row">
+          <button className="reel-author" onClick={onLocked(tn('guest.profileAfter'))}>
+            <span className="reel-avatar" aria-hidden>
+              {/* eslint-disable-next-line @next/next/no-img-element -- same thumb pipeline as the rest of the app */}
+              {c.user.avatar_url ? <img src={thumbUrl(c.user.avatar_url, 96)} alt="" loading="lazy" decoding="async" /> : nameInitials(name, 1)}
+            </span>
+            <span className="reel-author-name">{name}</span>
+          </button>
+        </div>
+        <div className="reel-species">
+          {species}
+          {meta && <span className="reel-meta">{meta}</span>}
+        </div>
+        <div className="reel-where">
+          <span>
+            {tn('guest.sectorLine')}
+            <b className="reel-sector">{c.territory_id}</b>
+          </span>
+          <span>· {formatWhen(c.caught_at)}</span>
+        </div>
+      </div>
+    </div>
   )
 }
 
