@@ -35,11 +35,14 @@ export function shareLink(query: string): string {
 
 // The launch address for this page load: what Telegram passed as start_param
 // is turned back into the query string (only when the page was opened without
-// one of its own), then the query is returned as it stands.
+// one of its own), then the query is returned as it stands. Telegram adds its own
+// tgWebApp* parameters (tgWebAppStartParam on a startapp launch) to the address: those
+// don't count as a query of the page's own.
 export function readLaunchSearch(): string {
   if (typeof window === 'undefined') return ''
   const param = window.Telegram?.WebApp?.initDataUnsafe?.start_param
-  if (param && !window.location.search) {
+  const ownQuery = [...new URLSearchParams(window.location.search).keys()].some((k) => !k.startsWith('tgWebApp'))
+  if (param && !ownQuery) {
     const query = decodeStartParam(param)
     if (query) window.history.replaceState(window.history.state, '', `${window.location.pathname}?${query}`)
   }
