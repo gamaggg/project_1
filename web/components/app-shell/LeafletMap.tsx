@@ -18,6 +18,7 @@ import { resolveTerritorySkin } from '@/lib/data/territorySkins'
 import { useSkinAssetsVersion, useSkinPatterns } from '@/lib/map/skinPattern'
 import { isAnimatedSkin } from '@/lib/map/animatedSkins'
 import { createAnimatedSkinLayer, type AnimatedSkinEntry } from '@/lib/map/animatedSkinLayer'
+import { releaseMapWhileHidden } from '@/lib/map/releaseHiddenMap'
 import { getCurrentCoords, queryGeolocationPermission } from '@/lib/geolocation'
 import { hapticSuccess, hapticTap, hapticWarning } from '@/lib/telegram/haptics'
 import { applyCurrentLightPreset } from '@/lib/mapbox/lightPreset'
@@ -351,6 +352,7 @@ export const LeafletMap = forwardRef<
     const getSkinPattern = useSkinPatterns()
     // Paints the animated skins over the map's own canvas (see animatedSkinLayer.ts).
     const animatedSkinsRef = useRef<ReturnType<typeof createAnimatedSkinLayer> | null>(null)
+    const releaseHiddenRef = useRef<(() => void) | null>(null)
     // Skin SVGs load async — this ticks once a given skin's file lands, so
     // sectors using it repaint with the real pattern instead of staying on
     // the flat-color fallback they render with while it's still loading.
@@ -1020,6 +1022,7 @@ export const LeafletMap = forwardRef<
         leafletRef.current = L
         guardMapboxBridge(L)
 
+        const sectorRenderer = L.canvas({ padding: load.polygonPadding })
         const map = L.map(containerRef.current, {
           zoomControl: false,
           attributionControl: false,
@@ -1036,7 +1039,7 @@ export const LeafletMap = forwardRef<
           // redrawn into it on every settled move. 0.3 (~2.6× area) still
           // covers an ordinary swipe and roughly halves both costs, which
           // matters on phones where this sat next to the GL map's own buffers.
-          renderer: L.canvas({ padding: load.polygonPadding }),
+          renderer: sectorRenderer,
         })
         mapRef.current = map
 
@@ -1091,6 +1094,12 @@ export const LeafletMap = forwardRef<
         // Undefined on a phone where WebGL cannot start (see guardMapboxBridge):
         // the map then goes on without its background, sectors on plain ground.
         const mapboxMap = (glLayer as unknown as { getMapboxMap: () => import('mapbox-gl').Map | undefined }).getMapboxMap()
+        // Off the map screen for a while, its canvases let go of their pixels (lib/map/releaseHiddenMap.ts).
+        releaseHiddenRef.current = releaseMapWhileHidden(
+          containerRef.current,
+          sectorRenderer as unknown as Parameters<typeof releaseMapWhileHidden>[1],
+          (mapboxMap ?? null) as unknown as Parameters<typeof releaseMapWhileHidden>[2],
+        )
         if (mapboxMap) {
           mapboxMap.once('load', () => applyCurrentLightPreset(mapboxMap))
           // The map screen stays mounted for the whole app session, so a long
@@ -1231,6 +1240,8 @@ export const LeafletMap = forwardRef<
         // into the mapbox-gl bridge after the map is gone ("Cannot read
         // properties of null (reading 'getZoom')").
         mapRef.current?.stop()
+        releaseHiddenRef.current?.()
+        releaseHiddenRef.current = null
         animatedSkinsRef.current?.destroy()
         animatedSkinsRef.current = null
         mapRef.current?.remove()
