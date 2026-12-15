@@ -7,8 +7,9 @@ import { tn } from '@/lib/i18n/runtime'
 // «Нет твоего города?» (CityStep): the player types the city that is missing; it goes to the super admins
 // (request_city → «Активность» and Telegram). After sending, a thank-you and a hint to pick the nearest city
 // for now. `preview` (the /onboarding-preview page): nothing is sent, the thank-you shows straight away.
-export function CityRequestModal({ onClose, preview }: { onClose: () => void; preview?: boolean }) {
-  const [city, setCity] = useState('')
+// `initial`: what the player typed in the search that found nothing (CityScreen, 15.12.2026).
+export function CityRequestModal({ onClose, preview, initial }: { onClose: () => void; preview?: boolean; initial?: string }) {
+  const [city, setCity] = useState(initial ?? '')
   const [done, setDone] = useState<null | 'sent' | 'limit'>(null)
   const request = useRequestCity()
   const text = city.replace(/\s+/g, ' ').trim()

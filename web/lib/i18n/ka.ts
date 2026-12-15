@@ -3366,6 +3366,7 @@ export const ka: Dict = {
     rows: 'სახეობები',
   },
   cityPick: {
+    list: 'სიით',
     playHere: 'აქ ვითამაშებ',
     youHere: 'შენ აქ თამაშობ',
     choose: 'არჩევა',

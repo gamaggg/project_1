@@ -3374,6 +3374,7 @@ export const ru = {
     rows: 'Виды',
   },
   cityPick: {
+    list: 'Списком',
     playHere: 'Играть здесь',
     youHere: 'Ты играешь здесь',
     choose: 'Выбрать',

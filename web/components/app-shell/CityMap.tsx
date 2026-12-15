@@ -30,6 +30,15 @@ const CITY_ZOOM = 4.3
 const LABEL_ZOOM = 5.3
 
 type Country = { id: CountryId; cities: CityInfo[] }
+
+// The full-screen map's first view: the globe a little wider than the screen's short side (a globe's diameter is
+// 512·2^zoom/π px), turned to the middle of all the cities — every country at once, nothing small in a corner.
+function wideView(cities: CityInfo[], el: HTMLElement): { center: [number, number]; zoom: number } {
+  const side = Math.max(240, Math.min(el.clientWidth, el.clientHeight))
+  const lng = cities.reduce((s, c) => s + c.center[1], 0) / cities.length
+  const lat = cities.reduce((s, c) => s + c.center[0], 0) / cities.length
+  return { center: [lng, lat], zoom: Math.log2((side * 1.05 * Math.PI) / 512) }
+}
 type LngLat = [number, number]
 
 const lngLat = (c: CityInfo): LngLat => [c.center[1], c.center[0]]
@@ -58,6 +67,9 @@ export function CityMap({
   onChoose,
   overlay,
   className,
+  wide,
+  pad,
+  onFailed,
 }: {
   countries: Country[]
   // The player's city (marked as theirs) and the one tapped on the map or chosen (marked as picked).
@@ -81,6 +93,13 @@ export function CityMap({
   // Buttons laid over the map (the profile's «now» chip and «nearest»).
   overlay?: ReactNode
   className?: string
+  // The full-screen map of the profile's «Город» (15.12.2026): opens on every country at once, not on the player's
+  // city, and keeps `pad` (px) clear of what lies over it (the search bar on top, the country chip below) when it
+  // fits countries or the found cities.
+  wide?: boolean
+  pad?: { top: number; bottom: number }
+  // The map could not load (style, token, WebGL): the screen opens its list instead.
+  onFailed?: () => void
 }) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapboxMap | null>(null)
@@ -95,10 +114,14 @@ export function CityMap({
 
   const cities = useMemo(() => countries.flatMap((c) => c.cities), [countries])
   const onlySet = useMemo(() => (only ? new Set(only) : null), [only])
-  const latest = useRef({ countries, cities, focus, onlySet, picked, current, onClose })
+  const fitPad = { top: pad?.top ?? 50, bottom: pad?.bottom ?? 40, left: 56, right: 56 }
+  const latest = useRef({ countries, cities, focus, onlySet, picked, current, onClose, wide, fitPad })
   useLayoutEffect(() => {
-    latest.current = { countries, cities, focus, onlySet, picked, current, onClose }
+    latest.current = { countries, cities, focus, onlySet, picked, current, onClose, wide, fitPad }
   })
+  useEffect(() => {
+    if (failed) onFailed?.()
+  }, [failed, onFailed])
 
   // The bubble of a country stands at the middle of its cities.
   const centreOf = (c: Country): LngLat => [c.cities.reduce((s, x) => s + x.center[1], 0) / c.cities.length, c.cities.reduce((s, x) => s + x.center[0], 0) / c.cities.length]
@@ -112,15 +135,15 @@ export function CityMap({
       try {
         const mapboxgl = (await import('mapbox-gl')).default
         if (cancelled || !box.current) return
-        const { cities: all, picked: start, current: mine } = latest.current
-        const home = start ?? mine
+        const { cities: all, picked: start, current: mine, wide: atAll } = latest.current
+        const home = atAll ? start : start ?? mine
         const homeCity = home ? all.find((c) => c.id === home) : null
         map = new mapboxgl.Map({
           container: box.current,
           style: MAPBOX_STYLE_URL,
           accessToken: MAPBOX_TOKEN,
           projection: 'globe',
-          ...(homeCity ? { center: lngLat(homeCity), zoom: 3.4 } : { bounds: boundsOf(all), fitBoundsOptions: { padding: 24 } }),
+          ...(homeCity ? { center: lngLat(homeCity), zoom: 3.4 } : atAll ? wideView(all, box.current) : { bounds: boundsOf(all), fitBoundsOptions: { padding: 24 } }),
           minZoom: 0.6,
           maxZoom: 9,
           dragRotate: false,
@@ -255,10 +278,11 @@ export function CityMap({
     // The country opened because its city was just picked on the map: stay on the city.
     const p = latest.current.picked
     if (!only && focus && p && cities.find((c) => c.id === p)?.country === focus) return
+    if (!only && !focus && latest.current.wide && box.current) return void map.flyTo({ ...wideView(cities, box.current), duration: 900 })
     const target = only ? cities.filter((c) => onlySet!.has(c.id)) : focus ? countries.find((c) => c.id === focus)?.cities ?? [] : cities
     if (target.length === 0) return
     if (target.length === 1) map.flyTo({ center: lngLat(target[0]), zoom: 7, duration: 900 })
-    else map.fitBounds(boundsOf(target), { padding: { top: 50, bottom: 40, left: 56, right: 56 }, maxZoom: 7, duration: 900 })
+    else map.fitBounds(boundsOf(target), { padding: latest.current.fitPad, maxZoom: 7, duration: 900 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flyKey, els])
 
@@ -334,7 +358,8 @@ export function CityMap({
       map.resize()
       map.setMaxZoom(9)
       const c = current ? latest.current.cities.find((x) => x.id === current) : null
-      map.jumpTo({ pitch: 0, ...(c ? { center: lngLat(c), zoom: 3.4 } : {}) })
+      if (latest.current.wide && el) map.jumpTo({ pitch: 0, ...wideView(latest.current.cities, el) })
+      else map.jumpTo({ pitch: 0, ...(c ? { center: lngLat(c), zoom: 3.4 } : {}) })
     }, 500)
     return () => clearTimeout(timer)
   }, [current])

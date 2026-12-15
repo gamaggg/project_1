@@ -2730,8 +2730,9 @@ export function FishZoneApp() {
         audience={!myProfile?.onboardingCompleted || firstSteps === undefined ? null : firstSteps?.eligible ? 'newcomer' : 'whatsNew'}
         memberSince={myProfile?.createdAt ?? null}
       />
-      {/* No bottom menu on the secret box's own screen either (owner, 25.11.2026): it is a game screen, «Назад» leads out. */}
-      {currentScreen !== 'screen-camera' && currentScreen !== 'screen-clan-editor' && currentScreen !== 'screen-clan-chat' && currentScreen !== 'screen-secret-box' && !showingTrophyScene && !(geoPlay && currentScreen === 'screen-map') && (
+      {/* No bottom menu on the secret box's own screen either (owner, 25.11.2026): it is a game screen, «Назад» leads out.
+          Nor on «Город»: the whole screen is its map (15.12.2026). */}
+      {currentScreen !== 'screen-camera' && currentScreen !== 'screen-clan-editor' && currentScreen !== 'screen-clan-chat' && currentScreen !== 'screen-secret-box' && currentScreen !== 'screen-city' && !showingTrophyScene && !(geoPlay && currentScreen === 'screen-map') && (
         <BottomNav
           active={NAV_SCREENS.includes(currentScreen) ? (currentScreen as TabScreenId) : navScreen}
           onNavigate={navClick}

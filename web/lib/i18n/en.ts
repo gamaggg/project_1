@@ -3364,6 +3364,7 @@ export const en: Dict = {
     rows: 'Species',
   },
   cityPick: {
+    list: 'List',
     playHere: 'Play here',
     youHere: 'You play here',
     choose: 'Choose',

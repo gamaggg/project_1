@@ -6035,3 +6035,85 @@ button.geo-fact{cursor:pointer;}
 .city-map.diving{z-index:60;}
 .city-map.diving .mapboxgl-marker, .city-map.diving .city-map-hint{visibility:hidden !important;}
 @media (prefers-reduced-motion: reduce){.city-map-popup{animation:none;} .city-map-locate .spin{animation:none;}}
+
+/* «Город» as one full-screen map (15.12.2026): the map under everything, the search + «Списком» on top (results drop
+   down under them), the open country's chip at the bottom, the list as a sheet. No bottom menu on this screen. */
+#screen-city{padding-top:0; overflow:hidden; overflow:clip;}
+.city-full{position:absolute; inset:0; overflow:hidden; overflow:clip; background:#DCE6EC;}
+.city-map.city-map--full{position:absolute; inset:0; height:auto; margin:0; border:0; border-radius:0; box-shadow:none;}
+.city-map--full .city-map-hint{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px) + 34px);}
+.city-map--full .mapboxgl-ctrl-bottom-left, .city-map--full .mapboxgl-ctrl-bottom-right{bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px));}
+/* Mapbox's logo and «i» stay on the map (their terms) but do nothing on a tap: they opened Mapbox's site in the
+   middle of choosing a city. */
+.city-map .mapboxgl-ctrl, .city-map .mapboxgl-ctrl *{pointer-events:none !important;}
+.city-map .mapboxgl-ctrl-attrib{opacity:.7;}
+.city-top{
+  position:absolute; left:0; right:0; top:0; z-index:10; display:flex; flex-direction:column; gap:8px;
+  padding:calc(env(safe-area-inset-top) + var(--tg-safe-area-top, 0px) + 10px) 12px 0; pointer-events:none;
+}
+.city-top-row{display:flex; align-items:center; gap:8px; pointer-events:auto;}
+.city-top-back{width:46px; height:46px; border:0; box-shadow:0 6px 16px -8px rgba(23,24,27,.45);}
+.city-pick-search.city-top-search{position:relative; flex:1; min-width:0; margin:0; height:46px; border-color:transparent; box-shadow:0 6px 16px -8px rgba(23,24,27,.45);}
+.city-pick-search.city-top-search:focus-within{border-color:var(--accent);}
+.city-top-list{
+  flex:0 0 auto; display:flex; align-items:center; gap:6px; height:46px; padding:0 14px 0 12px; border:0; border-radius:14px;
+  background:var(--surface); color:var(--ink); font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 6px 16px -8px rgba(23,24,27,.45);
+}
+.city-top-list svg{color:var(--accent);}
+.city-top-chips{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.city-top-chips > *{pointer-events:auto;}
+.city-top-chips .city-map-now, .city-top-chips .city-map-locate{position:static;}
+.city-top-chips .city-map-now{max-width:calc(100% - 50px);}
+.city-top-note{align-self:flex-start; max-width:100%; padding:8px 12px; border-radius:12px; background:rgba(255,255,255,.95); box-shadow:0 4px 12px -6px rgba(23,24,27,.4); font-size:12.5px; line-height:1.4; color:var(--ink-soft); pointer-events:auto;}
+.city-results{
+  display:flex; flex-direction:column; max-height:calc(100dvh - env(safe-area-inset-top) - var(--tg-safe-area-top, 0px) - 120px);
+  padding:6px 0 10px; border-radius:18px; background:var(--surface); box-shadow:0 14px 34px -14px rgba(23,24,27,.5); pointer-events:auto;
+  animation:city-results-in .2s var(--ease) both;
+}
+@keyframes city-results-in{from{opacity:0; transform:translateY(-6px);}to{opacity:1; transform:none;}}
+.city-results-label{padding:6px 16px 4px; font-size:12px; font-weight:800; color:var(--ink-soft);}
+.city-results-scroll{flex:0 1 auto; min-height:0; max-height:min(46dvh, 420px); overflow-y:auto; overscroll-behavior:contain;}
+.city-result{display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:10px 16px; border:0; background:transparent; color:var(--ink); text-align:left; cursor:pointer;}
+.city-result + .city-result{border-top:1px solid var(--line);}
+.city-result svg{flex:0 0 auto; border-radius:2px;}
+.city-result-name{font-size:15.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.city-result-country{flex:1; min-width:0; font-size:12.5px; font-weight:700; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.city-result.current{background:#FFF4EC;}
+.city-results .city-pick-empty{padding:18px 16px 4px;}
+.city-results .city-pick-missing--cta{width:auto; margin:10px 10px 0;}
+/* «Нет твоего города?» as a plain button you can see is a button: accent edge, a plus, a chevron. */
+.city-pick-missing.city-pick-missing--cta{
+  flex-direction:row; align-items:center; gap:12px; padding:12px 14px; text-align:left;
+  border:1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); background:#FFF4EC;
+}
+.city-pick-missing-icon{flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff;}
+.city-pick-missing-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+.city-pick-missing--cta .city-pick-missing-sub{text-align:left;}
+.city-pick-missing--cta .city-pick-chevron{color:var(--accent);}
+.city-bottom{position:absolute; left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px) + 26px); z-index:10; display:flex; justify-content:center; pointer-events:none;}
+.city-country-chip{display:flex; align-items:center; gap:4px; max-width:100%; padding:4px; border-radius:999px; background:var(--surface); box-shadow:0 10px 26px -10px rgba(23,24,27,.55); pointer-events:auto; animation:city-results-in .2s var(--ease) both;}
+.city-country-chip-main{display:flex; align-items:center; gap:8px; min-width:0; height:40px; padding:0 6px 0 12px; border:0; background:transparent; color:var(--ink); cursor:pointer;}
+.city-country-chip-main svg{flex:0 0 auto; border-radius:2px;}
+.city-country-chip-name{font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.city-country-chip-count{font-size:12.5px; font-weight:700; color:var(--ink-faint); white-space:nowrap;}
+.city-country-chip-list{margin-left:4px; padding:7px 12px; border-radius:999px; background:var(--accent); color:#fff; font-size:13px; font-weight:800; white-space:nowrap;}
+.city-country-chip-x{flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:32px; height:32px; margin-right:4px; border:0; border-radius:50%; background:#EFEDE8; color:var(--ink-soft); cursor:pointer;}
+.city-sheet-backdrop{position:absolute; inset:0; z-index:20; background:rgba(10,14,18,.35); opacity:0; pointer-events:none; transition:opacity .28s var(--ease);}
+.city-sheet-backdrop.open{opacity:1; pointer-events:auto;}
+.city-sheet{
+  position:absolute; left:0; right:0; bottom:0; z-index:21; display:flex; flex-direction:column;
+  max-height:calc(100% - env(safe-area-inset-top) - var(--tg-safe-area-top, 0px) - 56px); height:78%;
+  border-radius:22px 22px 0 0; background:var(--bg); box-shadow:0 -12px 30px -12px rgba(23,24,27,.4);
+  transform:translateY(105%); transition:transform .34s cubic-bezier(.32,.72,0,1); visibility:hidden;
+}
+.city-sheet.open{transform:none; visibility:visible;}
+.city-sheet:not(.open){transition:transform .28s var(--ease), visibility 0s linear .28s;}
+.city-sheet-head{flex:0 0 auto; padding:8px 14px 10px; touch-action:none; cursor:grab;}
+.city-sheet-grab{width:40px; height:5px; margin:0 auto 10px; border-radius:3px; background:rgba(23,24,27,.18);}
+.city-sheet-title-row{display:flex; align-items:center; gap:10px; min-height:32px;}
+.city-sheet-title{flex:1; min-width:0; display:flex; align-items:center; gap:8px; font-size:17px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.city-sheet-title svg{flex:0 0 auto; border-radius:2px;}
+.city-sheet-back, .city-sheet-x{flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:32px; height:32px; border:0; border-radius:50%; background:#EFEDE8; color:var(--ink); cursor:pointer;}
+.city-sheet-body{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:2px 14px calc(20px + env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px));}
+.city-sheet-body .city-pick-missing--cta{margin-top:14px;}
+@media (prefers-reduced-motion: reduce){.city-sheet, .city-sheet:not(.open){transition:none;} .city-results, .city-country-chip{animation:none;}}
