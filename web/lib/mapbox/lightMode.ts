@@ -22,7 +22,8 @@ export function markDeviceStrained() {
   }
 }
 
-function wasStrained(): boolean {
+// Also read by lib/stillBackgrounds.ts: such a phone keeps its live backgrounds on a still frame.
+export function wasStrained(): boolean {
   try {
     const at = Number(window.localStorage.getItem(STRAINED_KEY) ?? 0)
     return at > 0 && Date.now() - at < STRAINED_FOR_MS

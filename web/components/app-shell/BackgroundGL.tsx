@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
 import { disposeGlCanvas, makeGlCanvas, useGlLive } from '@/lib/glLive'
+import { stillBackgrounds } from '@/lib/stillBackgrounds'
 
 // A small WebGL2 runner for the paid profile backgrounds (25.11.2026): one fragment shader per background, drawn over a
 // dark surface, with a shared set of helpers (noise, colours mixed in OKLab, light that adds to the surface, film grain).
@@ -277,7 +278,7 @@ export function BackgroundGL({ scene, numbers, vec2s, colors, palettes, surface 
       return locs.get(name)!
     }
 
-    const reduceMotion = frozen || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = frozen || stillBackgrounds()
     // A soft image: no need for the full device resolution, which keeps the shaders cheap on phones.
     const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
     let t = reduceMotion ? still : 8

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
+import { stillBackgrounds } from '@/lib/stillBackgrounds'
 
 // Concentric arcs sweeping slowly around an off-centre point, each ring at
 // its own speed so the motion never reads as one mechanically synced spin —
@@ -19,7 +20,7 @@ export function CirclesBackground({ color = '#7C8CFF' }: { color?: string }) {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !container || !ctx) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = stillBackgrounds()
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     let w = 0
     let h = 0

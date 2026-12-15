@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
 import { disposeGlCanvas, makeGlCanvas, useGlLive } from '@/lib/glLive'
+import { stillBackgrounds } from '@/lib/stillBackgrounds'
 
 // «Северное сияние» (25.11.2026): curtains of light hung across the box, on one WebGL fragment shader.
 //
@@ -259,7 +260,7 @@ export function AuroraGL({ colors = AURORA_COLORS, amplitude = 1, height = 0.42,
     const uReach = U('uReach')
     const uScale = U('uScale')
 
-    const reduceMotion = frozen || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = frozen || stillBackgrounds()
     // A soft image: no need for the full device resolution, which keeps the shader cheap on phones.
     const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
     // Starts a few seconds in (and at a still frame of its own with reduced motion), like the other live backgrounds.

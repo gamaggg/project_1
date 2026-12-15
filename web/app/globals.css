@@ -3146,18 +3146,15 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
   box-shadow:0 6px 14px rgba(9,25,32,0.18), inset 0 0 0 1px rgba(255,255,255,0.15), 0 0 0 4px var(--bg), 0 0 22px 6px var(--swatch-color);
 }
 
-/* Aurora hero background (see AuroraBackground.tsx) — the animated part is
-   just this element's own background-position, so unlike the canvas-based
-   live backgrounds (WavyBackground/CirclesBackground/HalftoneBackground)
-   there's no per-frame JS draw loop. Relies on the same parent stacking
-   context (isolation:isolate / a real z-index) as those. */
+/* Aurora hero background (see AuroraBackground.tsx). Relies on the same parent stacking
+   context (isolation:isolate / a real z-index) as the other live backgrounds. */
 .hero-aurora-layer{
+  /* The bands, their blur and their drift are drawn by AuroraBackground.tsx on a small canvas inside (15.12.2026: the
+     blurred, background-position-animated CSS layer was repainted every frame at ×3 in Safari). Box, opacity and blend
+     mode stay here. */
   position:absolute; inset:-20px; z-index:-1; pointer-events:none;
-  background-size:300% 300%;
-  filter:blur(18px);
   opacity:.65;
   mix-blend-mode:screen;
-  animation:heroAurora 24s linear infinite;
 }
 .hero-aurora-layer--light{
   /* screen only ever brightens — over the near-white base aurora-light
@@ -3167,31 +3164,6 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
      the white ground show through — no blend-mode trick needed here. */
   opacity:.9;
   mix-blend-mode:normal;
-  filter:blur(14px);
-}
-@keyframes heroAurora{
-  /* background-size is 300% — for a repeating gradient, a position shift
-     only loops seamlessly (no visible snap back at 0%/100%) when it's an
-     exact multiple of the tile period, which for a 300%-sized background
-     works out to 150% (see the on-screen offset formula: 100% of
-     background-position maps to (size-1)×the element's width, so
-     150% × 2 = 300%, exactly one full tile). Any other end value — 200%
-     was the bug here — lands mid-tile and jumps on every loop. */
-  0%{background-position:0% 50%;}
-  100%{background-position:150% 50%;}
-}
-/* Small previews (shop and clan-editor swatches): a 150% background shows
-   two thirds of the pattern at once, so a light preset's colour band is in
-   frame most of the loop. Same rule as above for a seamless loop — shift by
-   size/(size-1) = 150%/50% = 300% — and the same 24s, so swatches stay in
-   phase with each other (AuroraBackground locks the phase to the clock). */
-.hero-aurora-layer--swatch{background-size:150% 150%; animation-name:heroAuroraSwatch;}
-@keyframes heroAuroraSwatch{
-  0%{background-position:0% 50%;}
-  100%{background-position:300% 50%;}
-}
-@media (prefers-reduced-motion: reduce){
-  .hero-aurora-layer{animation:none;}
 }
 
 /* ---------- CoinIcon / CoinCountUp (see CoinIcon.tsx) ---------- */
