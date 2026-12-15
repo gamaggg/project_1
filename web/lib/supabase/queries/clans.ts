@@ -72,7 +72,9 @@ export function useClanEligibility(enabled: boolean) {
       const r = data as Record<string, unknown>
       return {
         sectors: Number(r.sectors ?? 0),
-        sectorsNeeded: Number(r.sectors_needed ?? 3),
+        // Before the catches migration the server still checks sectors: fall back to them.
+        catches: Number(r.catches ?? r.sectors ?? 0),
+        catchesNeeded: Number(r.catches_needed ?? r.sectors_needed ?? 3),
         coins: Number(r.coins ?? 0),
         price: Number(r.price ?? 1000),
         inClan: !!r.in_clan,

@@ -130,7 +130,7 @@ export function ClanEditorScreen({
   const update = useUpdateClan()
   const busy = create.isPending || update.isPending
 
-  const sectorsOk = !eligibility || eligibility.sectors >= eligibility.sectorsNeeded
+  const catchesOk = !eligibility || eligibility.catches >= eligibility.catchesNeeded
   const coinsOk = !eligibility || eligibility.coins >= CLAN_PRICE
   const cooldown = eligibility?.cooldownUntil ? new Date(eligibility.cooldownUntil) : null
 
@@ -386,8 +386,8 @@ export function ClanEditorScreen({
             {!isEdit && (
               <div className="clan-price-card">
                 <div className="clan-req-row">
-                  <span className={`clan-req-dot${sectorsOk ? ' ok' : ''}`}>{sectorsOk ? '✓' : '✕'}</span>
-                  {tn('clanEditor.sectorsReq', { have: eligibility?.sectors ?? '…', need: eligibility?.sectorsNeeded ?? 3 })}
+                  <span className={`clan-req-dot${catchesOk ? ' ok' : ''}`}>{catchesOk ? '✓' : '✕'}</span>
+                  {tn('clanEditor.catchesReq', { have: eligibility?.catches ?? '…', need: eligibility?.catchesNeeded ?? 3 })}
                 </div>
                 <div className="clan-req-row">
                   <span className={`clan-req-dot${coinsOk ? ' ok' : ''}`}>{coinsOk ? '✓' : '✕'}</span>
@@ -423,7 +423,7 @@ export function ClanEditorScreen({
                 {tn('common.next')}
               </button>
             ) : (
-              <button className="btn-primary clan-create-btn" disabled={busy || !sectorsOk || !coinsOk || (!!cooldown && cooldown > new Date())} onClick={submit}>
+              <button className="btn-primary clan-create-btn" disabled={busy || !catchesOk || !coinsOk || (!!cooldown && cooldown > new Date())} onClick={submit}>
                 {busy ? (
                   tn('clanEditor.creating')
                 ) : (

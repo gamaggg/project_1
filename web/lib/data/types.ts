@@ -507,8 +507,11 @@ export type ClanDetail = {
 }
 
 export type ClanEligibility = {
+  /** Captured sectors: the bar for joining clans that ask for sectors. */
   sectors: number
-  sectorsNeeded: number
+  /** Confirmed catches: the bar for creating a clan. */
+  catches: number
+  catchesNeeded: number
   coins: number
   price: number
   inClan: boolean

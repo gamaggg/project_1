@@ -42,7 +42,7 @@ export function ClanListScreen({
   const inClan = !!me?.clanId
   const { data: eligibility } = useClanEligibility(!inClan)
 
-  const sectorsOk = !!eligibility && eligibility.sectors >= eligibility.sectorsNeeded
+  const catchesOk = !!eligibility && eligibility.catches >= eligibility.catchesNeeded
   const coinsOk = !!eligibility && eligibility.coins >= CLAN_PRICE
 
   return (
@@ -95,15 +95,15 @@ export function ClanListScreen({
             <div className="clan-create-kicker">{tn('clanList.createKicker')}</div>
             <div className="clan-create-title">{tn('clanList.createTitle')}</div>
             <div className="clan-create-reqs">
-              <span className={`clan-create-req${sectorsOk ? ' ok' : ''}`}>
-                {sectorsOk ? tn('clanList.sectorsOk') : tn('clanList.sectorsNo', { have: eligibility?.sectors ?? '…', need: eligibility?.sectorsNeeded ?? 3 })}
+              <span className={`clan-create-req${catchesOk ? ' ok' : ''}`}>
+                {catchesOk ? tn('clanList.catchesOk') : tn('clanList.catchesNo', { have: eligibility?.catches ?? '…', need: eligibility?.catchesNeeded ?? 3 })}
               </span>
               <span className={`clan-create-req${coinsOk ? ' ok' : ''}`}>
                 {coinsOk ? tn('clanList.coinsOk', { price: CLAN_PRICE }) : tn('clanList.coinsNo', { have: eligibility?.coins ?? '…', price: CLAN_PRICE })}
               </span>
             </div>
             <button className="btn-primary" style={{ marginTop: 14 }} onClick={onCreate}>
-              {sectorsOk && coinsOk ? tn('clanList.create') : tn('clanList.builder')}
+              {catchesOk && coinsOk ? tn('clanList.create') : tn('clanList.builder')}
             </button>
           </div>
         )}

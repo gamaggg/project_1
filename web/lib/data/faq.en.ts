@@ -291,7 +291,7 @@ export const FAQ_EN: FaqSection[] = [
         q: 'How do I join a clan or create my own?',
         a: [
           'You can join a clan of your city: an open one right away, the others by request or invitation.',
-          'A clan can be created by a player who has claimed at least 3 sectors. It costs 700 coins.',
+          'A clan can be created by a player who has at least 3 catches. It costs 700 coins.',
         ],
       },
       {
