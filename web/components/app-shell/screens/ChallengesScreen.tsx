@@ -300,7 +300,10 @@ export function ChallengesScreen({ onBack, active, onSwitchCity }: { onBack: () 
                         </>
                       )}
                     </div>
-                    <div className="challenge-tip">{done ? tn(TIER_HINT[ch.tier]) : tn('weekly.partialHint')}</div>
+                    {/* With a target of 1 nothing is paid by progress, so the partial-pay hint is left out. */}
+                    {(done || ch.target > 1) && (
+                      <div className="challenge-tip">{done ? tn(TIER_HINT[ch.tier]) : tn('weekly.partialHint')}</div>
+                    )}
                     {canSwap && (
                       <button
                         className="challenge-swap-btn"
