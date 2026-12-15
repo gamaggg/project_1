@@ -1808,6 +1808,7 @@ export type Database = {
           shield_until: string | null
           owner_equipped_skin: string | null
           owner_territory_color: string | null
+          touched: boolean | null
         }
         Relationships: [
           {

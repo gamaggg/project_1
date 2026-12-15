@@ -54,6 +54,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The map's sector files (scripts/build-sector-geometry.mjs) carry their build in the name, and a
+        // rebuild is a new name: a file never changes. Without this they went out «max-age=0, must-revalidate»,
+        // and where there is no service worker (Telegram on iPhone) every start asked the server about them again
+        // before the map had its shapes. Only the versioned names: sectors-<letters>.<YYYYMMDDTHHMMSSZ>.json.
+        source: "/data/:file(sectors-[A-Z]+\\.\\d{8}T\\d{6}Z\\.json)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         // The service worker (public/sw.js) must never be served from a stale
         // cache, or a fix to it would not reach phones for days.
         source: "/sw.js",
