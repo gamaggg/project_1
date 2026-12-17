@@ -304,17 +304,16 @@ export const FAQ_EN: FaqSection[] = [
       {
         q: 'What is the Clan battle?',
         a: [
-          'A weekly race of rowing boats. Only clans whose leader or a co-leader has opened the battle take part: on the clan screen, the «Clan battle» tab → «Join the clan battle». They pick the roster — from 3 players up to the whole clan («Select all» and «Clear selection» are there, and each player’s result from last week is shown) — and confirm. It can be opened any time in the week until Sunday, but metres count from the start, and after it players can only be added («Add players»; their metres count from when they join and the finish grows by 200 m each), never removed. If it is not opened, the clan does not take part that week.',
-          'The clan’s boat moves forward for catches (+10 m), challenges (+20 m), claims (+30 m) and sectors taken from another clan (+50 m) — only by the players in the roster. One player brings in no more than 150 m a day. Plus +50 m for the whole clan when the leader claims the clan’s task of the week (counted from the start of the battle).',
-          'The finish is 200 m per rostered player (at least as for three). Reach it — 80 coins to every roster player who rowed. If at least two clans are in the battle, 1st, 2nd and 3rd place get another 120, 60 or 30. There is no penalty for taking part without a result. Battle and chest coins go only to those who caught at least one fish that week.',
-          'The chest and the battle count metres each on their own: the chest collects everything the whole clan brought in during the week, with no daily limit and no sign-up — it works for every clan.',
+          'A weekly race of the boats of one city’s clans. Every clan and every member is in it: nobody is picked and nobody signs up. Any catch by anyone in the clan moves the boat, and those who don’t fish don’t hold the clan back.',
+          'The boat moves forward for catches (+10 m), challenges (+20 m), claims (+30 m) and sectors taken from another clan (+50 m). One player brings in no more than 150 m a day. Plus +50 m for the whole clan when the leader claims the clan’s task of the week.',
+          'There is no finish: the clan that goes farthest wins. The river has three buoys: 300 m — 100 coins, 600 m — another 100, 1 000 m — another 150 (all three — 350). If at least two clans in the city are rowing, 1st, 2nd and 3rd place get another 120, 60 or 30. A clan that has not moved a metre all week is still in the results with its place, but gets no place reward. Results on Monday night. Buoy, place and chest coins go to everyone in the clan who caught at least one fish that week.',
+          'The chest and the battle count on their own: the chest collects everything the whole clan brought in during the week, with no daily limit.',
         ],
       },
       {
-        q: 'What happens if a roster player leaves the clan or is kicked during the battle?',
+        q: 'What happens if a player leaves the clan or is kicked during the battle?',
         a: [
           'The metres they brought in while in the clan stay with the boat. After they leave, their catches and claims no longer move the clan’s boat.',
-          'Their place in the roster is not freed: the finish stays 200 m for every roster player and does not get shorter. Other players can still be added, but each one makes the finish another 200 m longer.',
           'Battle and chest rewards go only to those who are in the clan on Sunday night, when the results are counted. A player who left or was kicked gets none, even if they rowed.',
         ],
       },

@@ -345,7 +345,7 @@ export type ActivityEntry = {
   clanRole: string | null
   // clan_chest_reward / clan_race_* — the week's numbers from the payload
   // (see settle_clan_week and clan_race_tick).
-  clanWeek: { tier: number | null; coins: number | null; place: number | null; finished: boolean; ahead: string | null; trophies: number | null; xp: number | null } | null
+  clanWeek: { tier: number | null; coins: number | null; place: number | null; finished: boolean; ahead: string | null; trophies: number | null; xp: number | null; buoy: number | null; meters: number | null } | null
   // 'system_alert' only — super admins' «something is broken» text (see
   // system_health_tick).
   alertText: string | null
@@ -551,7 +551,7 @@ export type ClanRace = {
   // This week's meters per rower of the viewer's own clan (daily cap applied).
   myRowers: { userId: string; displayName: string; avatarUrl: string | null; meters: number }[]
   clans: ClanRaceEntry[]
-  lastWeek: { id: number; name: string; crest: unknown; place: number; finished: boolean; meters: number; finish: number }[]
+  lastWeek: { id: number; name: string; crest: unknown; place: number; finished: boolean; meters: number; finish: number; far: boolean }[]
   // The week runs by sign-up: only clans whose leader or co-leader opened the war
   // (with a roster of 3 or more) race, and only the roster's metres count.
   warMode: boolean
@@ -560,6 +560,10 @@ export type ClanRace = {
   myWar: { startedAt: string; size: number; meIn: boolean; roster: { userId: string; displayName: string; avatarUrl: string | null }[] } | null
   // This viewer may open the war now (leader / co-leader, clan of 3+, not opened yet).
   canStart: boolean
+  // 21.12.2026, «Дальний заплыв»: no sign-up and no finish — every member's catches move the boat, places by
+  // metres; buoys along the river pay coins (get_clan_race buoys). `finish` is then only the last buoy (1000).
+  farMode: boolean
+  buoys: { meters: number; coins: number }[]
 }
 
 // One member on the roster screen: last week's activity next to the face.

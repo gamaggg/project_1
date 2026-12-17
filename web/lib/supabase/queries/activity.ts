@@ -168,6 +168,9 @@ export function useActivity() {
                     ahead: (payload.ahead as string | undefined) ?? null,
                     trophies: (payload.trophies as number | undefined) ?? null,
                     xp: clanWeekXp(kind, payload),
+                    // «Дальний заплыв»: the buoy just passed (clan_race_finished) or the last one at the results, and the week's metres.
+                    buoy: (payload.buoy as number | undefined) ?? null,
+                    meters: (payload.meters as number | undefined) ?? null,
                   }
                 : null,
             alertText: kind === 'system_alert' ? ((payload.text as string) ?? null) : null,

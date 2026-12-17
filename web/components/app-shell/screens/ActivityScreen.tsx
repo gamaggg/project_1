@@ -703,6 +703,10 @@ export function ActivityScreen({
                     ? tn('activity.warReminder', { clan: clanName })
                     : a.kind === 'clan_chest_reward'
                   ? tn('activity.chestOpened', { tier: ['I', 'II', 'III', 'IV', 'V'][(w?.tier ?? 1) - 1] ?? '', clan: clanName })
+                  : a.kind === 'clan_race_result' && w?.meters != null
+                    ? tn('activity.raceEndedFar', { clan: clanName, place: w?.place ?? '—', m: w.meters })
+                  : a.kind === 'clan_race_finished' && w?.buoy
+                    ? tn('activity.buoyPassed', { clan: clanName, m: w.buoy })
                   : a.kind === 'clan_race_result'
                     ? w?.finished
                       ? tn('activity.raceFinishedPlace', { clan: clanName, place: w?.place ?? '—' })
@@ -719,6 +723,8 @@ export function ActivityScreen({
                   ? w?.ahead
                     ? tn('activity.ahead', { name: w.ahead })
                     : tn('activity.pull')
+                  : a.kind === 'clan_race_finished' && w?.buoy
+                    ? tn('activity.buoySub', { coins: w?.coins ?? 0 })
                   : a.kind === 'clan_race_finished'
                     ? tn('activity.resultsNight')
                     : a.kind === 'clan_race_result' && w?.trophies
@@ -736,7 +742,8 @@ export function ActivityScreen({
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.35 }}>{title}</div>
                     {sub && <div style={{ fontSize: 12.5, color: 'var(--ink-soft)', marginTop: 2 }}>{sub}</div>}
-                    {!!w?.coins && (
+                    {/* A buoy's coins come only at the results: no «+N» on the buoy note itself. */}
+                    {!!w?.coins && !(a.kind === 'clan_race_finished' && w.buoy) && (
                       <div style={{ fontSize: 12.5, color: 'var(--ink)', marginTop: 4, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 4 }}>
                         +{w.coins} <CoinIcon size={16} />
                       </div>

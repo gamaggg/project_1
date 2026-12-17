@@ -3663,6 +3663,8 @@ html:not([lang="ru"]) .map-layer-opt{flex:1 1 auto; min-width:0; overflow:hidden
 .race-kicker{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#8FE1F5;}
 .race-card-title{font-weight:800; font-size:17px; margin-top:3px;}
 .race-hero-title{font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-weight:700; font-size:28px; line-height:1.05; margin-top:4px; text-wrap:balance;}
+.race-far-next{margin:8px 2px 0; font-size:12.5px; font-weight:700; color:#FFD679;}
+.race-far-next::first-letter{text-transform:uppercase;}
 .race-hero-sub{margin:8px 2px 0; font-size:13px; line-height:1.45; color:rgba(255,255,255,.7); max-width:34ch;}
 .race-card-line{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:0 2px; font-size:13px; color:rgba(255,255,255,.72); font-variant-numeric:tabular-nums;}
 .race-card-line b{color:#fff; font-size:15px;}
@@ -3722,6 +3724,51 @@ button.race-lane{cursor:pointer;}
 .race-boat-tag{position:absolute; left:0; bottom:100%; margin-bottom:1px; display:flex; align-items:center; gap:4px; white-space:nowrap; font-size:10px; font-weight:800; line-height:1; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.5);}
 .race-boat-tag-text{max-width:150px; overflow:hidden; text-overflow:ellipsis;}
 .race-lane-empty{display:flex; align-items:center; justify-content:center; padding:0 40px;}
+/* «Дальний заплыв»: buoys across the river where the bow has to reach (--b = buoy / river length), the metres and
+   coins on top; a passed buoy (some clan reached it) turns gold. */
+.race-river.far{padding-top:44px;}
+.race-buoy{position:absolute; top:35px; bottom:4px; left:calc(30px + var(--boat) + (100% - 42px - var(--boat)) * var(--b)); width:0; border-left:1.5px dashed rgba(255,255,255,.32); z-index:0; pointer-events:none;}
+.race-buoy-label{position:absolute; top:-27px; left:0; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:1px; white-space:nowrap; font-size:9px; line-height:1.1; font-weight:800; color:rgba(255,255,255,.75);}
+.race-buoy-label b{display:inline-flex; align-items:center; gap:2px; font-size:10px; font-weight:800; color:#FFD679;}
+.race-buoy-label .race-buoy-coin{width:11px !important; height:11px !important;}
+.race-buoy-label .race-buoy-coin img{width:11px; height:11px;}
+.race-buoy-dot{position:absolute; top:-3px; left:-4.5px; width:8px; height:8px; border-radius:50%; background:#FF7A3D; box-shadow:0 0 0 1.5px rgba(255,255,255,.75);}
+.race-buoy.end .race-buoy-label{transform:translateX(calc(-100% + 6px)); align-items:flex-end;}
+.race-buoy.passed{border-left-color:rgba(255,214,120,.6);}
+.race-buoy.passed .race-buoy-label{color:#FFD679;}
+.race-buoy.passed .race-buoy-dot{background:#FFC94D;}
+/* «Дальний заплыв» on the full screen: the river scrolls sideways at one scale (FAR_WINDOW per screen). The places
+   stay on the left, boats off the screen get a tag at the end of their lane, the edges darken where there is more. */
+.race-river.scroll{padding:0;}
+.race-scroll{position:relative; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch; z-index:1;}
+.race-scroll::-webkit-scrollbar{display:none;}
+.race-scroll-in{position:relative; padding:44px 0 4px; overflow-x:clip;}
+.race-ranks{position:absolute; top:44px; left:0; width:34px; z-index:3; pointer-events:none;}
+.race-rank-row{position:relative; height:var(--lane);}
+.race-rank-row.mine .race-lane-rank{background:#fff; color:#10485F;}
+.race-river.scroll::before, .race-river.scroll::after{content:""; position:absolute; top:0; bottom:0; width:56px; z-index:2; pointer-events:none; opacity:0; transition:opacity .3s;}
+.race-river.scroll::before{left:0; background:linear-gradient(90deg, rgba(18,80,104,.7), rgba(18,80,104,.35) 45%, rgba(18,80,104,0));}
+.race-river.scroll::after{right:0; background:linear-gradient(270deg, rgba(18,80,104,.6), rgba(18,80,104,.25) 45%, rgba(18,80,104,0));}
+.race-river.scroll.can-l::before, .race-river.scroll.can-r::after{opacity:1;}
+.race-mark{position:absolute; top:35px; bottom:4px; left:calc(30px + var(--boat) + (100% - 42px - var(--boat)) * var(--b)); width:0; border-left:1px dashed rgba(255,255,255,.14); z-index:0; pointer-events:none;}
+.race-mark-label{position:absolute; top:-12px; left:0; transform:translateX(-50%); white-space:nowrap; font-size:9px; font-weight:800; color:rgba(255,255,255,.4);}
+.race-off{position:absolute; height:22px; margin-top:calc(var(--lane) / 2 - 11px); display:flex; align-items:center; gap:4px; max-width:58%; padding:0 8px; border:none; border-radius:11px; font:inherit; font-size:10px; font-weight:700; color:#fff; white-space:nowrap; background:rgba(8,32,45,.72); box-shadow:inset 3px 0 0 var(--c); z-index:4; cursor:pointer;}
+.race-off.right{right:6px;}
+.race-off.left{left:36px; box-shadow:inset -3px 0 0 var(--c);}
+.race-off b{font-weight:800; color:#FFD679;}
+.race-off-name{overflow:hidden; text-overflow:ellipsis;}
+.race-off:active{transform:scale(.96);}
+/* The whole race in one line above the river: buoys, a dot per clan (own bigger, leader gold-ringed) and the
+   frame of what is on the screen; tap or drag it to move the river. */
+.race-overview{position:relative; height:26px; margin-top:12px; cursor:pointer; touch-action:none;}
+.race-ov-line{position:absolute; left:0; right:0; top:12px; height:3px; border-radius:2px; background:rgba(255,255,255,.18);}
+.race-ov-buoy{position:absolute; top:9px; width:2px; height:9px; margin-left:-1px; border-radius:1px; background:#FFC94D;}
+.race-ov-frame{position:absolute; top:2px; bottom:2px; border-radius:7px; border:1.5px solid rgba(255,255,255,.7); background:rgba(255,255,255,.1); transition:left .08s linear;}
+.race-ov-dot{position:absolute; top:9px; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:var(--c); box-shadow:0 0 0 1.5px rgba(16,72,95,.9);}
+.race-ov-dot.lead{box-shadow:0 0 0 1.5px #FFC94D;}
+.race-ov-dot.mine{top:7px; width:13px; height:13px; margin-left:-6.5px; box-shadow:0 0 0 2px #fff;}
+/* A small card's river ends at FAR_WINDOW: the metres of a boat that went further. */
+.race-far-over{position:absolute; right:6px; top:3px; padding:1px 6px; border-radius:8px; font-size:9.5px; font-weight:800; color:#FFD679; background:rgba(8,32,45,.6); z-index:3;}
 .race-empty-text{font-size:12.5px; font-weight:700; color:rgba(255,255,255,.75); text-align:center;}
 
 /* Screen parts */

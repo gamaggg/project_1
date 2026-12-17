@@ -266,7 +266,7 @@ export async function cityRace(admin: Admin, city: CityId, myClanId: number | nu
   const { data, error } = await admin.rpc('get_clan_race', { p_city: city })
   if (error || !data) return null
   const r = data as Record<string, unknown>
-  return raceChatData({ weekEnd: String(r.week_end ?? ''), myClanId, clans: lanesFromRace(r.clans) })
+  return raceChatData({ weekEnd: String(r.week_end ?? ''), myClanId, clans: lanesFromRace(r.clans), far: !!r.far_mode })
 }
 
 // A forecast per point is counted once per run (one evening's messages share it).

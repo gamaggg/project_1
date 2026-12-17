@@ -7,7 +7,7 @@ import { PullIndicator, pullShift, usePullToRefresh } from '@/components/app-she
 import { BackButton } from '@/components/app-shell/BackButton'
 import { FramedCrest } from '@/components/clan2/ClanItems'
 import { ChallengeCountdown } from '@/components/app-shell/ChallengeCountdown'
-import { ClanWarCard, RaceRiver, RaceRulesCard, formatMeters, raceHeadline, raceProgress } from '@/components/app-shell/ClanRace'
+import { ClanWarCard, RaceRiver, RaceRulesCard, farBuoyLine, farTrack, formatMeters, raceHeadline, raceProgress } from '@/components/app-shell/ClanRace'
 import { currentLocale, tn } from '@/lib/i18n/runtime'
 import type { CityId } from '@/lib/data/city'
 import { nameInitials } from '@/lib/initials'
@@ -39,6 +39,8 @@ export function ClanRaceScreen({
   const mine = race?.clans.find((c) => c.id === race.myClanId) ?? null
   const todayPct = race ? Math.min(1, race.myToday / Math.max(1, race.dailyCap)) : 0
   const maxRower = Math.max(1, ...(race?.myRowers.map((r) => r.meters) ?? []))
+  // «Дальний заплыв»: the standings' bars are measured against the river's length, not each clan's finish.
+  const track = race?.farMode ? farTrack(race.clans, race.buoys) : undefined
 
   return (
     <>
@@ -57,12 +59,13 @@ export function ClanRaceScreen({
               <div className="race-card-head">
                 <div>
                   <div className="race-kicker">{tn('race.thisWeek')}</div>
-                  <div className="race-hero-title">{mine ? raceHeadline(mine, race) : tn('race.whoFirst')}</div>
+                  <div className="race-hero-title">{mine ? raceHeadline(mine, race) : race.farMode ? tn('race.farWhoFirst') : tn('race.whoFirst')}</div>
                 </div>
                 <ChallengeCountdown endsAt={race.weekEnd} />
               </div>
-              <p className="race-hero-sub">{tn('race.heroSub')}</p>
-              <RaceRiver clans={race.clans} highlightId={race.myClanId} onOpenClan={onOpenClan} />
+              <p className="race-hero-sub">{race.farMode ? tn('race.farHeroSub') : tn('race.heroSub')}</p>
+              <RaceRiver clans={race.clans} highlightId={race.myClanId} onOpenClan={onOpenClan} far={race.farMode ? { buoys: race.buoys } : null} scroll />
+              {mine && race.farMode && <div className="race-far-next">{farBuoyLine(mine.meters, race.buoys)}</div>}
             </div>
 
             {mine ? (
@@ -113,11 +116,13 @@ export function ClanRaceScreen({
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span className="clan-list-name">{c.name}</span>
                       <span className="race-standing-bar">
-                        <span className="race-standing-fill" style={{ transform: `scaleX(${raceProgress(c)})` }} />
+                        <span className="race-standing-fill" style={{ transform: `scaleX(${raceProgress(c, track)})` }} />
                       </span>
                     </span>
                     <span className="race-standing-meters">
-                      {c.finishedAt ? (
+                      {race.farMode ? (
+                        <b>{formatMeters(c.meters)}</b>
+                      ) : c.finishedAt ? (
                         <>
                           <span className="race-finished-chip">{tn('race.finish')}</span>
                           <span>{finishTime(c.finishedAt)}</span>
@@ -131,7 +136,7 @@ export function ClanRaceScreen({
                     </span>
                   </button>
                 ))}
-                {race.clans.length === 1 && <div className="race-solo-note">{tn('race.soloNote')}</div>}
+                {race.clans.length === 1 && <div className="race-solo-note">{race.farMode ? tn('race.farSoloNote') : tn('race.soloNote')}</div>}
               </div>
             )}
 
@@ -174,7 +179,7 @@ export function ClanRaceScreen({
                         <FramedCrest crest={c.crest} frame={frames[c.id]} size={i === 1 ? 64 : 48} shine={i === 1} />
                         <span className="clan-podium-place">{c.place}</span>
                         <span className="clan-podium-name">{c.name}</span>
-                        <span className="clan-podium-trophies">{c.finished ? tn('race.arrived') : tn('race.pctShort', { pct: Math.floor((c.meters / Math.max(1, c.finish)) * 100) })}</span>
+                        <span className="clan-podium-trophies">{c.far ? formatMeters(c.meters) : c.finished ? tn('race.arrived') : tn('race.pctShort', { pct: Math.floor((c.meters / Math.max(1, c.finish)) * 100) })}</span>
                       </button>
                     ) : (
                       <div key={`empty-${i}`} className="clan-podium-item" aria-hidden />
@@ -184,7 +189,7 @@ export function ClanRaceScreen({
               </div>
             )}
 
-            <RaceRulesCard signup={race.warMode} />
+            <RaceRulesCard signup={race.warMode} far={race.farMode ? race.buoys : null} />
           </>
         )}
       </div>

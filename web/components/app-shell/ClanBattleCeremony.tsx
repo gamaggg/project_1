@@ -38,13 +38,18 @@ export function ClanBattleCeremony({ race, clanId, onOpenRace, onClose }: { race
   const results = race.lastWeek
   const mine = results.find((c) => c.id === clanId)
   if (!mine) return null
-  const solo = results.length === 1
+  // «Дальний заплыв»: a clan with 0 m has its place but does not count as a rival (no place rewards then).
+  const solo = mine.far ? results.filter((c) => c.meters > 0 && c.id !== mine.id).length === 0 : results.length === 1
   const won = !solo && mine.place === 1
   const pct = Math.min(100, Math.floor((mine.meters / Math.max(1, mine.finish)) * 100))
   // Podium order on screen: 2nd, 1st, 3rd — the classic stand.
-  const podium = solo ? [null, results[0], null] : [results.find((c) => c.place === 2), results.find((c) => c.place === 1), results.find((c) => c.place === 3)]
+  const podium = solo ? [null, mine.far ? mine : results[0], null] : [results.find((c) => c.place === 2), results.find((c) => c.place === 1), results.find((c) => c.place === 3)]
+  // «Дальний заплыв» (mine.far): no finish — the clan's metres instead of «доплыли» / «% пути».
+  const meters = `${mine.meters.toLocaleString(currentLocale())} ${tn('fmt.m')}`
   const headline = solo
-    ? mine.finished
+    ? mine.far
+      ? tn('battle.farSolo', { m: meters })
+      : mine.finished
       ? tn('battle.soloDone')
       : tn('battle.soloClose')
     : won
@@ -52,7 +57,11 @@ export function ClanBattleCeremony({ race, clanId, onOpenRace, onClose }: { race
       : mine.place > 3
         ? tn('battle.placeOf', { name: mine.name, place: tn('race.place', { rank: mine.place }), total: results.length })
         : tn('battle.place', { name: mine.name, place: tn('race.place', { rank: mine.place }) })
-  const sub = solo
+  const sub = mine.far
+    ? solo
+      ? tn('battle.farSoloSub')
+      : tn('battle.farSub', { m: meters })
+    : solo
     ? mine.finished
       ? tn('battle.soloSubDone')
       : tn('battle.soloSubWait', { pct })

@@ -654,6 +654,7 @@ export function useClanRace(city: CityId, enabled: boolean) {
           finished: !!c.finished,
           meters: Number(c.meters ?? 0),
           finish: Number(c.finish ?? 0),
+          far: !!c.far,
         })),
         // A server from before the sign-up weeks has none of these: the old race for everyone.
         warMode: !!r.war_mode,
@@ -661,6 +662,8 @@ export function useClanRace(city: CityId, enabled: boolean) {
         myClanActive: Number(r.my_clan_active ?? 0),
         myWar: toMyWar(r.my_war),
         canStart: !!r.can_start,
+        farMode: !!r.far_mode,
+        buoys: ((r.buoys as Record<string, unknown>[]) ?? []).map((b) => ({ meters: Number(b.meters ?? 0), coins: Number(b.coins ?? 0) })),
       }
     },
   })

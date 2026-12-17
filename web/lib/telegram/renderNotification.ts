@@ -195,8 +195,15 @@ export function renderMessage(notification: NotificationRef): Message | null {
       const coins = notification.payload?.coins as number | undefined
       const ahead = notification.payload?.ahead as string | undefined
       const placeText = tn('race.place', { rank: place ?? '?' })
+      // «Дальний заплыв»: the results carry the week's metres, a passed buoy its metres (payload.buoy).
+      const meters = notification.payload?.meters as number | undefined
+      const buoy = notification.payload?.buoy as number | undefined
       const text =
-        notification.kind === 'clan_race_result'
+        notification.kind === 'clan_race_result' && meters != null
+          ? tn('tg.raceResultFar', { clan: clanName, place: placeText, m: meters, coins: coins ? tn('tg.raceCoinsSuffix', { coins }) : '' })
+          : notification.kind === 'clan_race_finished' && buoy
+            ? tn('tg.raceBuoy', { clan: clanName, m: buoy, coins: coins ?? 0 })
+          : notification.kind === 'clan_race_result'
           ? tn('tg.raceResult', {
               clan: clanName,
               place: placeText,

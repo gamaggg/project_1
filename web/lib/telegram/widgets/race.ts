@@ -35,6 +35,9 @@ export type RaceWidgetData = {
   weekEnd: string
   myClanId: number | null
   clans: RaceLane[]
+  // «Дальний заплыв» (get_clan_race far_mode): every boat one size, no «N игроков», the river as long as the last
+  // buoy or a bit past the leader (raceChatData sends it as every lane's finish), no «из N м».
+  far?: boolean
 }
 
 const CSS = `
@@ -85,7 +88,7 @@ function sh(h,a){var n=parseInt(h.slice(1),16),t=a<0?0:255,q=Math.abs(a),c=funct
 function pl(n,fs){var a=n%10,b=n%100;return S.lang==='ru'?(a===1&&b!==11?fs[0]:a>=2&&a<=4&&(b<12||b>14)?fs[1]:fs[2]):S.lang==='en'&&n===1?fs[0]:fs[2]}
 function num(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,S.lang==='en'?',':'\\u00a0')}
 function mt(m){return num(m)+'\\u00a0'+S.m}
-function crew(fin){return Math.max(3,Math.min(60,Math.round(fin/200)))}
+function crew(fin){return D.w?3:Math.max(3,Math.min(60,Math.round(fin/200)))}
 function g(fr,o){return fr.replace(/@Z/g,S.hd).replace(/@(\\w)/g,function(x,k){return o[k]})}
 function tr(x,y,c){return '<g transform="translate('+x+' '+y+')">'+c+'</g>'}
 function boat(id,p,s,cw){
@@ -107,12 +110,12 @@ document.getElementById('r').innerHTML='<div class="rc"><div class="hd"><div><di
 var q=function(s){return document.querySelector(s)};
 q('.k').textContent=S.wk;q('.cd span').textContent=cd();
 q('.ti').textContent=me?me.x?f(S.fp,{place:f(S.pc,{rank:me.r})}):f(S.po,{rank:me.r,total:D.n||cs.length}):'';
-q('.bl span').innerHTML=me?'<b>'+mt(me.m)+'</b> '+e(f(S.of,{total:mt(me.f)})):'';
+q('.bl span').innerHTML=me?'<b>'+mt(me.m)+'</b>'+(D.w?'':' '+e(f(S.of,{total:mt(me.f)}))):'';
 var w=q('.rv').clientWidth||300,tk=Math.max(120,w-42),mx=3;for(i=0;i<cs.length;i++)mx=Math.max(mx,crew(cs[i].f));
 var u=Math.max(.2,Math.min(62/80,.5*tk/(mx*13+52))),lh=Math.round(54*u)+18,h='';
 for(i=0;i<cs.length;i++){var c=cs[i],cw=crew(c.f),L=cw*13+52,p=c.x?1:Math.max(0,Math.min(1,c.m/Math.max(1,c.f))),mine=me&&c.i===me.i;
-h+='<div class="ln'+(mine?' me':'')+(c.x?' dn':'')+'" style="--lane:'+lh+'px;--boat:'+(L*u)+'px;--p:'+p+';--b:'+(i*-.7)+'s"><span class="rk">'+c.r+'</span><span class="tr"><span class="ps"><span class="bb"><span class="tg"><i style="background:'+c.p+';border-color:'+c.s+'"></i>'+e(f(pl(cw,S.pl),{count:cw}))+'</span><svg width="'+(L*u)+'" height="'+(54*u)+'" viewBox="0 0 '+L+' 54">'+boat('b'+i,c.p,c.s,cw)+'</svg></span></span></span>'+(mine?'<span class="yu">'+e(S.you)+'</span>':'')+'</div>'}
-q('.rv').innerHTML=h+'<div class="fi"></div>'}
+h+='<div class="ln'+(mine?' me':'')+(c.x?' dn':'')+'" style="--lane:'+lh+'px;--boat:'+(L*u)+'px;--p:'+p+';--b:'+(i*-.7)+'s"><span class="rk">'+c.r+'</span><span class="tr"><span class="ps"><span class="bb"><span class="tg"><i style="background:'+c.p+';border-color:'+c.s+'"></i>'+(D.w?'':e(f(pl(cw,S.pl),{count:cw})))+'</span><svg width="'+(L*u)+'" height="'+(54*u)+'" viewBox="0 0 '+L+' 54">'+boat('b'+i,c.p,c.s,cw)+'</svg></span></span></span>'+(mine?'<span class="yu">'+e(S.you)+'</span>':'')+'</div>'}
+q('.rv').innerHTML=h+(D.w?'':'<div class="fi"></div>')}
 draw();
 if(W&&W.request&&D.me)W.request('r:'+D.me).then(function(r){var o=null;try{o=JSON.parse(r&&r.result||'null')}catch(x){}if(o&&o.c){o.me=D.me;D=o;draw()}},function(){});
 `
@@ -180,11 +183,16 @@ export function raceLanes(clans: RaceLane[], myClanId: number | null): RaceLane[
 
 // The race as the widget reads it, from chatData or from the bot's answer (≤ 1024 bytes).
 export function raceChatData(d: RaceWidgetData): string {
-  const lanes = raceLanes(d.clans, d.myClanId)
+  // «Дальний заплыв»: every lane's «finish» is the river's length (as farTrack in ClanRace.tsx), so the widget's
+  // metres ÷ finish puts the boats in the same places as the app.
+  const lead = Math.max(0, ...d.clans.map((c) => c.meters))
+  const track = Math.max(1000, Math.ceil((lead * 1.1) / 100) * 100)
+  const lanes = raceLanes(d.far ? d.clans.map((c) => ({ ...c, finish: track })) : d.clans, d.myClanId)
   const pack1 = (nameBytes: number) =>
     JSON.stringify({
       e: Date.parse(d.weekEnd) || 0,
       me: d.myClanId,
+      w: d.far ? 1 : 0,
       n: d.clans.length,
       c: lanes.map((c) => ({
         i: c.id,

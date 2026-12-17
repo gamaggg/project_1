@@ -143,8 +143,17 @@ export function eventText(e: ClanEvent): string {
       const tier = Number(e.payload?.tier ?? 0)
       // place 1 without a win means the clan raced alone (a win needs 2+ clans).
       const alone = place === 1 && !e.payload?.won
+      // «Дальний заплыв» (payload.meters): the clan's metres instead of «доплыли».
+      const far = e.payload?.meters != null
+      const m = Number(e.payload?.meters ?? 0)
       const race = e.payload?.voided
         ? tn('clan.raceVoided')
+        : far && (e.payload?.in_race === false || m === 0)
+          ? tn('clan.raceFarZero')
+        : far && !e.payload?.won
+          ? alone
+            ? tn('clan.raceFarAlone', { m })
+            : tn('clan.raceFarPlace', { place, m })
         : e.payload?.in_race === false
           ? tn('clan.raceNotIn')
         : e.payload?.won
