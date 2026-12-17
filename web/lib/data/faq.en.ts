@@ -377,8 +377,8 @@ export const FAQ_EN: FaqSection[] = [
       {
         q: 'What is the clan «Outing»?',
         a: [
-          'A clan buff in place of the personal «Double coins». The leader or the co-leader plans an «Outing» for 300 treasury coins to start in 5–180 minutes. Those who tap «I\'m in» get one more fish price per catch for 2 hours (×2), and their catches and sector captures bring one and a half times more metres in the clan battle (a catch 15 m instead of 10). The chest points do not change.',
-          'At least three members must tap «I\'m in»: otherwise the «Outing» is cancelled and the coins go back to the treasury. After an «Outing» the clan rests for 12 hours. An «Outing» adds one more fish price per catch on top of everything else: with a hot sector or with «Double coins» it is ×3, with all three ×4.',
+          'A clan buff in place of the personal «Double coins». The leader or the co-leader plans an «Outing» for 400 treasury coins to start in 5–180 minutes. Those who tap «I\'m in» get one more fish price per catch for 2 hours (×2), and their catches and sector captures bring one and a half times more metres in the clan battle (a catch 15 m instead of 10). The chest points do not change.',
+          'At least two members must tap «I\'m in»: otherwise the «Outing» is cancelled and the coins go back to the treasury. After an «Outing» the clan rests for 12 hours. An «Outing» adds one more fish price per catch on top of everything else: with a hot sector or with «Double coins» it is ×3, with all three ×4.',
         ],
       },
       {

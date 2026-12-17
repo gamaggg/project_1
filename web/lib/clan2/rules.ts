@@ -19,9 +19,9 @@ export const DEFAULT_SETTINGS: EconomySettings = {
   // A two-hour window of a clan brings 74 coins from catches on average (median 55,
   // top tenth 155, best 250; a catch pays 15.4): ×2 on that alone is worth little,
   // so the buff is priced in hundreds and also lifts the chest and battle metres.
-  buffPrice: 300,
+  buffPrice: 400,
   buffCooldownHours: 12,
-  buffMinRsvp: 3,
+  buffMinRsvp: 2,
   taxMax: 10,
   // The share of the clan chest's and the battle's coins that goes to the treasury.
   chestShare: 25,
