@@ -169,7 +169,8 @@ def you_are(name, title, pairs, foot='Отметь друга, пусть узн
 # ---- сборка недели ----
 SLOTS = {  # (платформа, слот): время UTC (Батуми = UTC+4)
  ('facebook',1):'07:00', ('instagram',1):'08:00', ('threads',1):'08:30',
- ('telegram',1):'14:00', ('facebook',2):'14:00', ('instagram',2):'15:00', ('threads',2):'16:00',
+ ('telegram',0):'07:00', ('telegram',1):'14:00',  # 0: утро в Telegram с 17.12.2026
+ ('facebook',2):'14:00', ('instagram',2):'15:00', ('threads',2):'16:00',
  ('facebook',3):'17:00', ('instagram',3):'17:30', ('threads',3):'18:00', ('telegram',3):'17:00',  # 3: новогодние допы 22–30.12
  ('facebook','ny'):'20:00', ('instagram','ny'):'20:00', ('threads','ny'):'20:00', ('telegram','ny'):'20:00'}  # 'ny': 31.12 20:00 UTC = полночь в Батуми
 class Week:
