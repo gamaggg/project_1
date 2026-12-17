@@ -2317,6 +2317,8 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
    rest tucked under its edge (the padding keeps the white rings between faces); at 340px and less
    there is no room even for that, so the faces and crest are cut off rather than overlap (03.12.2026). */
 .map-sheet-holders .avatar-stack{flex:0 1 auto; min-width:28px; overflow:hidden; padding:2px; margin:-2px;}
+/* 17.12.2026: the stack clips (overflow) with only 2px to spare, so the avatar's drop shadow was cut into a square; here only the ring that parts the faces. */
+.map-sheet-holders .avatar-stack .avatar{box-shadow:0 0 0 2px var(--surface);}
 @media (max-width:340px){ .map-sheet-holders{overflow:hidden;} }
 .map-sheet-owner-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13.5px; font-weight:700;}
 .map-sheet-holder{padding:0; border:none; cursor:pointer;}
