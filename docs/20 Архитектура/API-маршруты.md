@@ -25,7 +25,7 @@ updated: 2026-10-07
 | `/api/telegram/forecast-alert` | pg_cron, 19:00 | «Завтра хороший клёв» ([[Прогноз клёва]]) |
 | `/api/support/notify` | новое обращение или сообщение в поддержку | пересылает супер-админам в бота (и админу, начавшему чат, с флагом `can_message_players`) |
 | `/api/recognize-fish` | экран подтверждения улова | прокси к Fishial: вид рыбы по фото |
-| `/api/catch-conditions` | карточка улова | погода в час улова из Open-Meteo, кэш в `catch_conditions` |
+| `/api/catch-conditions` | карточка улова | погода в час улова из Open-Meteo, кэш в `catch_conditions`; без входа, не больше 60 новых уловов в час |
 | `/api/version` | открытое приложение | версия деплоя, по ней старая вкладка перезагружается |
 
 Маршруты, которые дёргает `pg_cron`, требуют `Authorization: Bearer <CRON_SECRET>` ([[Фоновые задачи (pg_cron)]]).

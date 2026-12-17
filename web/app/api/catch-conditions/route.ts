@@ -11,6 +11,14 @@ import { fetchOpenMeteo } from '@/lib/forecast/openMeteo'
 
 const RECENT_DAYS = 60 // the forecast API keeps ~3 months back; older goes to the historical one
 
+// Anyone may call this, so the Open-Meteo calls it makes are capped (audit 17.12.2026). A saved catch is never
+// fetched again, but a failed one was: it is not saved, so a script could ask for it forever. Now a failed
+// catch rests for an hour (per server instance), and no more than FRESH_PER_HOUR new catches are fetched an
+// hour in all (~21 catches a day, so players never reach it).
+const FRESH_PER_HOUR = 60
+const FAIL_REST_MS = 3600_000
+const failedAt = new Map<number, number>()
+
 type Hourly = Record<string, (number | null)[]> & { time: string[] }
 
 async function hourly(url: string): Promise<Hourly | null> {
@@ -36,6 +44,14 @@ async function handlePOST(request: Request) {
   const { data: existing } = await admin.from('catch_conditions').select('*').eq('catch_id', catchId).maybeSingle()
   if (existing) return NextResponse.json(existing)
 
+  const failed = failedAt.get(catchId)
+  if (failed && Date.now() - failed < FAIL_REST_MS) return NextResponse.json({ error: 'weather unavailable' }, { status: 502 })
+  const { count: fresh } = await admin
+    .from('catch_conditions')
+    .select('catch_id', { count: 'exact', head: true })
+    .gt('fetched_at', new Date(Date.now() - 3600_000).toISOString())
+  if ((fresh ?? 0) >= FRESH_PER_HOUR) return NextResponse.json({ error: 'too many' }, { status: 429 })
+
   const { data: c } = await admin.from('catches').select('id, caught_at, territory_id').eq('id', catchId).maybeSingle()
   if (!c) return NextResponse.json({ error: 'not found' }, { status: 404 })
   const { data: t } = await admin.from('territories').select('lat, lng, kind').eq('id', c.territory_id).maybeSingle()
@@ -55,7 +71,11 @@ async function handlePOST(request: Request) {
     t.kind === 'sea' ? hourly(`https://marine-api.open-meteo.com/v1/marine?${place}&hourly=wave_height,sea_surface_temperature`) : null,
   ])
   const i = weather?.time.indexOf(hourKey) ?? -1
-  if (!weather || i < 0) return NextResponse.json({ error: 'weather unavailable' }, { status: 502 })
+  if (!weather || i < 0) {
+    if (failedAt.size > 5000) failedAt.clear()
+    failedAt.set(catchId, Date.now())
+    return NextResponse.json({ error: 'weather unavailable' }, { status: 502 })
+  }
   const mi = marine?.time.indexOf(hourKey) ?? -1
   const pressure = weather.pressure_msl[i]
   const before = i >= 3 ? weather.pressure_msl[i - 3] : null
