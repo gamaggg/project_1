@@ -9,7 +9,8 @@ import { tn } from '@/lib/i18n/runtime'
 // Handing leadership over and disbanding are in the FAQ and the real clan screen, not here.
 
 const ROLE_KEY: Record<ClanRole, 'roleLeader' | 'roleCo' | 'roleElder' | 'roleMember'> = { leader: 'roleLeader', co_leader: 'roleCo', elder: 'roleElder', member: 'roleMember' }
-const AWAY_MIN = 14 * 24 * 60
+// Older than this, the list says only «больше недели назад».
+const WEEK_MIN = 7 * 24 * 60
 
 export function MembersTab() {
   const s = useDemoState()
@@ -24,7 +25,6 @@ export function MembersTab() {
       <C2Card title={tn('clan2.members.title')} hint={canNudge ? tn('clan2.members.nudgeHint') : undefined} tour="members-list">
         <ul className="c2-members">
           {list.map((m) => {
-            const away = m.lastCatchMin !== null && m.lastCatchMin >= AWAY_MIN
             return (
               <li key={m.id}>
                 <span className="c2-avatar-wrap">
@@ -39,9 +39,11 @@ export function MembersTab() {
                     </span>
                     <span className={`c2-role ${m.role}`}>{tn(`clan2.members.${ROLE_KEY[m.role]}`)}</span>
                   </div>
-                  <div className="c2-muted small">
-                    {away ? tn('clan2.members.away') : m.lastCatchMin === null ? tn('clan2.time.never') : fmtAgo(m.lastCatchMin * 60_000)}
-                  </div>
+                  {m.lastCatchMin !== null && (
+                    <div className="c2-muted small">
+                      {m.lastCatchMin >= WEEK_MIN ? tn('clan2.members.lastCatchOld') : tn('clan2.members.lastCatch', { t: fmtAgo(m.lastCatchMin * 60_000) })}
+                    </div>
+                  )}
                 </div>
                 {/* The sandbox's members list carries the month's treasury column too (the live app adds it to its own list). */}
                 {!s.live && (

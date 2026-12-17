@@ -133,7 +133,6 @@ export const clan2En = {
     h: "h",
     m: "min",
     d: "d",
-    never: "no catch this week",
   },
   treasury: {
     balance: "In the treasury",
@@ -494,11 +493,12 @@ export const clan2En = {
     roleElder: "Elder",
     roleMember: "Member",
     online: "online",
-    away: "away for long",
     nudge: "Call to the water",
     nudgeHint: "The leader and elders can call a member to the water once a day: a Telegram push goes out.",
     monthHead: "On the right: the coins each member gave to the treasury this month. The count starts again on the 1st.",
     monthShort: "to treasury",
+    lastCatch: "Caught {t}",
+    lastCatchOld: "Caught over a week ago",
   },
   map: {
     layerPlayers: "Players",

@@ -133,7 +133,6 @@ export const clan2Ru = {
     h: "ч",
     m: "мин",
     d: "дн.",
-    never: "не ловил на этой неделе",
   },
   treasury: {
     balance: "В общаке",
@@ -494,11 +493,12 @@ export const clan2Ru = {
     roleElder: "Старейшина",
     roleMember: "Участник",
     online: "в сети",
-    away: "давно не заходил",
     nudge: "Позвать на воду",
     nudgeHint: "Глава и старейшины могут раз в сутки позвать участника на воду: придёт пуш в Telegram.",
     monthHead: "Справа — сколько монет каждый отдал в общак в этом месяце. С 1-го числа счёт начинается заново.",
     monthShort: "в общак",
+    lastCatch: "Улов {t}",
+    lastCatchOld: "Улов больше недели назад",
   },
   map: {
     layerPlayers: "Игроки",
