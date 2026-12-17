@@ -631,7 +631,7 @@ export function ClanScreen({
 
         {tab === 'members' && (
           <div className="clan-tab-body" key="members">
-            {!isMember && <ForeignBase clanId={clan.id} level={clan.level} members={clan.members.length} capacity={clan.capacity} />}
+            {!isMember && <ForeignBase clanId={clan.id} city={clan.city} name={clan.name} crest={clan.crest} level={clan.level} members={clan.members.length} capacity={clan.capacity} />}
             {clan.announcement && (
               <div className="clan-announcement">
                 <div className="clan-announcement-kicker">{tn('clan.announcement')}</div>
