@@ -63,6 +63,7 @@ export function CameraScreen({
   onBack,
   onCapture,
   allowGallery,
+  sectorId,
 }: {
   active: boolean
   onBack: () => void
@@ -73,6 +74,8 @@ export function CameraScreen({
   // camera note above, so this stays off unless the caller explicitly
   // enables it for an admin-initiated catch.
   allowGallery?: boolean
+  // The sector this catch goes to — a chip on top of the live preview.
+  sectorId?: string | null
 }) {
   const [state, setState] = useState<CameraState>('intro')
   const [torchSupported, setTorchSupported] = useState(false)
@@ -82,6 +85,9 @@ export function CameraScreen({
   const [flashOnShot, setFlashOnShot] = useState(false)
   // A sensor still takes a moment (Android) — the shutter waits for it.
   const [shooting, setShooting] = useState(false)
+  // A short white blink over the preview the moment the shutter is pressed —
+  // the photo is taken, even while the still is still encoding.
+  const [blink, setBlink] = useState(false)
   // One tap, one photo: set by the first tap and kept until this camera session ends (FishZoneApp remounts the
   // screen for every new one, key={cameraSessionId}). Without it the shutter on the preview-frame path (iPhone)
   // took a photo per tap while the first was still encoding, each one was uploaded (and counted by abuse_scan:
@@ -277,6 +283,8 @@ export function CameraScreen({
     if (!video || !video.videoWidth || takenRef.current) return
     takenRef.current = true
     setShooting(true)
+    setBlink(true)
+    navigator.vibrate?.(15)
     const track = streamRef.current?.getVideoTracks()[0]
     const flashNow = torchOn && !torchSupported
     if (track && (!torchOn || flashNow) && typeof ImageCapture !== 'undefined') {
@@ -337,26 +345,54 @@ export function CameraScreen({
 
   const isLive = state === 'live'
 
+  const torchButton = isLive && (torchSupported || flashOnShot) && (
+    <button
+      type="button"
+      className={`cam-round-btn cam-side-btn tap-scale${torchOn ? ' active' : ''}`}
+      onClick={toggleTorch}
+      aria-label={tn('catch.torchAria')}
+      aria-pressed={torchOn}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill={torchOn ? '#fff' : 'none'} stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
+      </svg>
+    </button>
+  )
+  const galleryButton = allowGallery && (
+    <button type="button" className="cam-round-btn cam-side-btn tap-scale" onClick={() => galleryInputRef.current?.click()} aria-label={tn('catch.fromGalleryAria')}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none" />
+        <path d="M3 16l5.5-5 4 4 3-3L21 17" />
+      </svg>
+    </button>
+  )
+
   return (
-    <div className={`camera-screen${isLive ? '' : ' camera-screen-intro'}`}>
-      <div className={`camera-view${isLive ? '' : ' camera-view-intro'}`}>
+    <div className={`camera-screen${isLive ? ' camera-screen-live' : ' camera-screen-intro'}`}>
+      <div className={`camera-view${isLive ? ' camera-view-live' : ' camera-view-intro'}`}>
         <div className="camera-top">
-          <div className="cam-round-btn tap-scale" onClick={handleBack}>
+          <button type="button" className="cam-round-btn tap-scale" onClick={handleBack} aria-label={tn('catch.closeCameraAria')}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isLive ? '#fff' : '#17181B'} strokeWidth="2.4" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
-          </div>
-          {isLive && (torchSupported || flashOnShot) && (
-            <div className={`cam-round-btn tap-scale${torchOn ? ' active' : ''}`} onClick={toggleTorch}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill={torchOn ? '#fff' : 'none'} stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
-              </svg>
-            </div>
-          )}
+          </button>
+          {isLive && sectorId && <div className="cam-chip">{tn('catch.cameraSector', { id: sectorId })}</div>}
+          {isLive && <span className="cam-top-spacer" aria-hidden="true" />}
         </div>
 
         {isLive ? (
-          <video ref={videoRef} className="camera-live-video" autoPlay playsInline muted />
+          <>
+            <video ref={videoRef} className="camera-live-video" autoPlay playsInline muted disablePictureInPicture disableRemotePlayback controls={false} />
+            <div className="cam-frame" aria-hidden="true">
+              <i className="tl" />
+              <i className="tr" />
+              <i className="bl" />
+              <i className="br" />
+            </div>
+            <div className="cam-hint">{tn('catch.cameraHint')}</div>
+            {blink && <div className="cam-blink" onAnimationEnd={() => setBlink(false)} aria-hidden="true" />}
+          </>
         ) : (
           <div className="camera-intro-content">
             <div className="camera-icon">
@@ -383,18 +419,16 @@ export function CameraScreen({
       </div>
       <div className="camera-controls">
         {isLive ? (
-          <>
-            <div className={`shutter tap-scale${shooting ? ' busy' : ''}`} onClick={shoot} />
-            {allowGallery && (
-              <div className="cam-round-btn camera-gallery-btn tap-scale" onClick={() => galleryInputRef.current?.click()} aria-label={tn('catch.fromGalleryAria')}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none" />
-                  <path d="M3 16l5.5-5 4 4 3-3L21 17" />
-                </svg>
-              </div>
-            )}
-          </>
+          <div className="cam-row">
+            <div className="cam-slot">{galleryButton}</div>
+            <button
+              type="button"
+              className={`shutter${shooting ? ' busy' : ''}`}
+              onClick={shoot}
+              aria-label={tn('catch.shutterAria')}
+            />
+            <div className="cam-slot">{torchButton}</div>
+          </div>
         ) : (
           <div className="camera-controls-btn">
             <button className="btn-primary" disabled={state === 'requesting'} onClick={requestCamera}>

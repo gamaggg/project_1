@@ -618,6 +618,18 @@ export function FishZoneApp() {
       // An older Telegram without the method — the strip just stays white.
     }
   }, [darkScreen, showingTrophyScene])
+  // The camera is dark edge to edge: Telegram's own header above the page
+  // (outside full screen) goes dark with it and back to white after.
+  const cameraUp = currentScreen === 'screen-camera'
+  useEffect(() => {
+    const webApp = window.Telegram?.WebApp
+    if (!webApp?.setHeaderColor || !webApp.isVersionAtLeast?.('6.1')) return
+    try {
+      webApp.setHeaderColor(cameraUp ? '#0E1013' : '#FFFFFF')
+    } catch {
+      // An older Telegram — the header keeps its colour.
+    }
+  }, [cameraUp])
   const online = useOnline()
   // Offline mode: a word when the connection goes or comes back, and one at
   // launch when there is none — the screens then show what the phone kept.
@@ -2117,6 +2129,7 @@ export function FishZoneApp() {
             onBack={pop}
             onCapture={handleCapture}
             allowGallery={isAdminCatchFlow && canAddCatchFromGallery}
+            sectorId={catchTerritoryId}
           />
         </Screen>
         <Screen id="screen-confirm" current={currentScreen} onBack={backToCamera}>
