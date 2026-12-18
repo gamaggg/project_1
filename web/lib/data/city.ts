@@ -16,7 +16,7 @@ export type CityId = 'batumi' | 'moscow' | 'spb' | 'sochi' | 'tbilisi' | 'kazan'
 // Wave 4 (11.12.2026) adds Central Asia, Mongolia, Belarus, Moldova, the Baltics, Serbia, Montenegro, Turkey, Cyprus.
 // 'crimea' is not a country: Crimea is its own neutral row (no flag, under no country), last in the list,
 // and not counted among the countries (12.12.2026).
-export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'at' | 'al' | 'be' | 'ba' | 'hu' | 'de' | 'gr' | 'dk' | 'es' | 'it' | 'lu' | 'nl' | 'no' | 'pl' | 'pt' | 'ro' | 'sk' | 'si' | 'fi' | 'fr' | 'hr' | 'cz' | 'ch' | 'se' | 'lb' | 'vn' | 'kh' | 'th' | 'my' | 'sg' | 'crimea'
+export type CountryId = 'ge' | 'ru' | 'bg' | 'ua' | 'am' | 'az' | 'kz' | 'kg' | 'uz' | 'tj' | 'tm' | 'mn' | 'by' | 'md' | 'lv' | 'lt' | 'ee' | 'rs' | 'me' | 'tr' | 'cy' | 'at' | 'al' | 'be' | 'ba' | 'hu' | 'de' | 'gr' | 'dk' | 'es' | 'it' | 'lu' | 'nl' | 'no' | 'pl' | 'pt' | 'ro' | 'sk' | 'si' | 'fi' | 'fr' | 'hr' | 'cz' | 'ch' | 'se' | 'lb' | 'vn' | 'kh' | 'th' | 'my' | 'sg' | 'gb' | 'ie' | 'is' | 'il' | 'eg' | 'ma' | 'tn' | 'za' | 'mg' | 'ae' | 'qa' | 'bh' | 'om' | 'in' | 'lk' | 'mv' | 'cn' | 'hk' | 'mo' | 'tw' | 'kr' | 'jp' | 'mm' | 'id' | 'ph' | 'tl' | 'pg' | 'au' | 'nz' | 'us' | 'ca' | 'mx' | 'cu' | 'bs' | 'jm' | 'ht' | 'do' | 'pr' | 'bz' | 'gt' | 'hn' | 'sv' | 'ni' | 'cr' | 'pa' | 'co' | 've' | 'gy' | 'sr' | 'ec' | 'pe' | 'bo' | 'br' | 'py' | 'uy' | 'ar' | 'cl' | 'fk' | 'crimea'
 
 export type CityInfo = {
   id: CityId
@@ -414,9 +414,10 @@ export const CITY_LIST: CityInfo[] = LAUNCHED_CITIES.map((id) => CITIES[id])
 
 // Countries that have a launched city, in the order the picker shows them; each with its
 // launched cities.
-export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy', 'at', 'al', 'be', 'ba', 'hu', 'de', 'gr', 'dk', 'es', 'it', 'lu', 'nl', 'no', 'pl', 'pt', 'ro', 'sk', 'si', 'fi', 'fr', 'hr', 'cz', 'ch', 'se', 'lb', 'vn', 'kh', 'th', 'my', 'sg', 'crimea']
+export const COUNTRY_ORDER: CountryId[] = ['ge', 'ru', 'bg', 'ua', 'am', 'az', 'kz', 'kg', 'uz', 'tj', 'tm', 'mn', 'by', 'md', 'lv', 'lt', 'ee', 'rs', 'me', 'tr', 'cy', 'at', 'al', 'be', 'ba', 'hu', 'de', 'gr', 'dk', 'es', 'it', 'lu', 'nl', 'no', 'pl', 'pt', 'ro', 'sk', 'si', 'fi', 'fr', 'hr', 'cz', 'ch', 'se', 'lb', 'vn', 'kh', 'th', 'my', 'sg', 'gb', 'ie', 'is', 'il', 'eg', 'ma', 'tn', 'za', 'mg', 'ae', 'qa', 'bh', 'om', 'in', 'lk', 'mv', 'cn', 'hk', 'mo', 'kr', 'jp', 'mm', 'id', 'ph', 'tl', 'pg', 'au', 'nz', 'us', 'ca', 'mx', 'cu', 'bs', 'jm', 'ht', 'do', 'pr', 'bz', 'gt', 'hn', 'sv', 'ni', 'cr', 'pa', 'co', 've', 'gy', 'sr', 'ec', 'pe', 'bo', 'br', 'py', 'uy', 'ar', 'cl', 'tw', 'fk', 'crimea']
 // Rows of the country list that are regions, not countries: shown, but not counted as countries.
-export const NOT_A_COUNTRY: CountryId[] = ['crimea']
+// Taiwan and the Falklands (18.12.2026) the same way: a neutral badge, not counted as countries.
+export const NOT_A_COUNTRY: CountryId[] = ['tw', 'fk', 'crimea']
 export function launchedCountries(): { id: CountryId; cities: CityInfo[] }[] {
   return COUNTRY_ORDER.map((id) => ({ id, cities: CITY_LIST.filter((c) => c.country === id) })).filter((c) => c.cities.length > 0)
 }
@@ -428,7 +429,10 @@ const CITY_BY_PREFIX: Record<string, CityId> = Object.fromEntries(Object.values(
 // sorts text by ICU rules, which a LIKE prefix cannot use; measured 3–7 times slower, and it grows with
 // each city added). Sector ids are one capital letter and digits, so the next letter closes the range.
 // A sector id is its city's prefix (one capital letter for the first 16 cities, two for the later ones,
-// e.g. CR0001, 11.12.2026) and then digits; no prefix is the start of another.
+// e.g. CR0001, 11.12.2026; four from wave 7, DX + two letters, e.g. DXAB0001, 18.12.2026) and then digits;
+// no prefix is the start of another and none ends in Z (the next «letter» after Z is «[», an empty range).
+// The database holds both rules (city_config_prefix_check, city_config_prefix_guard); new codes and a check:
+// tools/fishing-hex/wave4/prefixes.mjs.
 export function sectorIdRange(prefix: string): { from: string; to: string } {
   return { from: prefix, to: prefix.slice(0, -1) + String.fromCharCode(prefix.charCodeAt(prefix.length - 1) + 1) }
 }

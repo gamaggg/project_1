@@ -211,6 +211,43 @@ for (const id of Object.keys(W6_EXTRA) as CityId[]) {
   if (W6_EXTRA[id] === WEST_FRESH) EXCLUDED_SPECIES[id] = ['rotan_msk']
 }
 
+// Wave 7 (18.12.2026): the world. Only fish already drawn (no new rows); what is still missing is listed in
+// docs/40 Функции/Рыбы для городов 7-й волны.md. Same patterns as waves 5–6.
+const W7_TROPIC_SEA = ['cairns', 'darwin', 'brisbane', 'goldcoast', 'nassau', 'belizecity', 'rio', 'florianopolis', 'salvador', 'recife', 'fortaleza', 'caracas', 'dili', 'portauprince',
+  'roatan', 'puntacana', 'santodomingo', 'jakarta', 'bali', 'lombok', 'rajaampat', 'cartagena', 'tamarindo', 'havana', 'varadero', 'nosybe', 'cancun', 'playadelcarmen',
+  'puertovallarta', 'loscabos', 'lapazmx', 'panama', 'portmoresby', 'sanjuan', 'paramaribo', 'miami', 'keywest', 'honolulu', 'manila', 'cebu', 'elnido', 'boracay', 'colombo',
+  'galle', 'trincomalee', 'guayaquil', 'galapagos', 'montegobay', 'naha', 'georgetown', 'male', 'taipei', 'halong', 'phanthiet', 'mumbai', 'goa', 'hongkong', 'shenzhen',
+  'macau', 'sanya', 'kotakinabalu', 'durban']
+for (const id of W7_TROPIC_SEA) OWN_SPECIES[id as CityId] = [...TROPIC_SEA, ...TROPIC_FRESH]
+// The Persian Gulf, the Gulf of Oman and the Red Sea: the tropical sea fish; almost no rivers there.
+for (const id of ['doha', 'manama', 'dubai', 'abudhabi', 'fujairah', 'rasalkhaimah', 'muscat', 'salalah', 'hurghada', 'sharm', 'marsaalam', 'eilat']) OWN_SPECIES[id as CityId] = [...TROPIC_SEA, 'tilapiya_w6']
+// Tropical and subtropical cities away from the sea: rivers and lakes only.
+for (const id of ['manaus', 'iquitos', 'yangon', 'antananarivo', 'granada', 'asuncion', 'fozdoiguacu', 'guangzhou', 'saopaulo', 'brasilia', 'guatemala', 'sanjose', 'sansalvador']) {
+  OWN_SPECIES[id as CityId] = TROPIC_FRESH
+  CATEGORIES_BY_CITY[id as CityId] = ['freshwater']
+}
+// Salmon coasts of the North Pacific, as Kamchatka.
+for (const id of ['vancouver', 'seattle', 'anchorage', 'sapporo', 'hakodate']) OWN_SPECIES[id as CityId] = PACIFIC
+const W7_EXTRA: Record<string, string[]> = {
+  ...Object.fromEntries(['marseille', 'ajaccio', 'chania', 'kyrenia', 'famagusta', 'tunis', 'sousse', 'djerba', 'alexandria', 'telaviv', 'haifa', 'ibiza', 'tangier'].map((id) => [id, MED])),
+  ...Object.fromEntries(['tenerife', 'laspalmas', 'funchal', 'pontadelgada', 'casablanca', 'agadir', 'essaouira'].map((id) => [id, ATLANTIC])),
+  ...Object.fromEntries(['edinburgh', 'aberdeen', 'inverness', 'glasgow', 'belfast', 'reykjavik', 'halifax', 'boston'].map((id) => [id, NORTH_SEA])),
+  ...Object.fromEntries(['liverpool', 'cardiff', 'plymouth', 'brighton', 'dublin', 'galway', 'cork', 'brestfr', 'sansebastian', 'newyork'].map((id) => [id, ['treska_w4', 'sayda_w6', 'piksha_w6']])),
+  ...Object.fromEntries(['london', 'manchester', 'birmingham', 'toulouse', 'lille', 'zaragoza'].map((id) => [id, WEST_FRESH])),
+  katowice: ['usach_w6'],
+  // North America's rivers and lakes: the black bass is at home there.
+  ...Object.fromEntries(['toronto', 'montreal', 'ottawa', 'quebec', 'winnipeg', 'edmonton', 'calgary', 'chicago', 'lasvegas', 'denver', 'minneapolis', 'portland', 'dallas',
+    'detroit', 'washington', 'atlanta', 'nashville', 'saltlake', 'phoenix'].map((id) => [id, ['blek_bass_w6']])),
+}
+for (const [id, keys] of Object.entries(W7_EXTRA)) EXTRA_SPECIES[id as CityId] = keys
+// No Black Sea trout and herring outside the Black Sea, no rotan (an Amur fish) outside Eurasia and Poland.
+const W7_ALL = W4_IDS.slice(W4_IDS.indexOf('sydney' as W4CityId))
+for (const id of W7_ALL) {
+  if (OWN_SPECIES[id]) continue
+  if (W4_FISH[id] === 'blacksea') EXCLUDED_SPECIES[id] = ['chernomorskaya_forel', 'chernomorskaya_selyd']
+  else if (id !== 'katowice') EXCLUDED_SPECIES[id] = ['rotan_msk']
+}
+
 const cityIds = Object.keys(CITIES) as CityId[]
 
 // One fish, whatever the city: Moscow's and Petersburg's rows of a fish the

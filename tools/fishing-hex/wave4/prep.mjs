@@ -67,7 +67,9 @@ if (S.w6) {
   const bb = turf.bbox(zone);
   const hit = (b) => b[0] <= bb[2] && bb[0] <= b[2] && b[1] <= bb[3] && bb[1] <= b[3];
   const cut = (ex, why) => { if (!hit(turf.bbox(ex))) return; const z = turf.difference(turf.featureCollection([zone, ex])); if (z) { zone = z; console.log('минус', why); } };
-  const OLD = [...Object.keys(W4).filter((k) => !W4[k].w6), 'anapa', 'baku', 'ganja', 'kazan', 'krasnodar', 'nnov', 'odesa', 'kyiv', 'qusar', 'sevan', 'sochi', 'spb', 'tbilisi', 'yerevan'];
+  // Волна 7 (18.12.2026): для неё и волна 6 уже «старая» — её зона вычитается целиком, пополам делим только внутри волны 7.
+  const isNew = (k) => (S.w7 ? !!W4[k].w7 : !!W4[k].w6);
+  const OLD = [...Object.keys(W4).filter((k) => !isNew(k)), 'anapa', 'baku', 'ganja', 'kazan', 'krasnodar', 'nnov', 'odesa', 'kyiv', 'qusar', 'sevan', 'sochi', 'spb', 'tbilisi', 'yerevan'];
   for (const o of OLD) if (fs.existsSync(`boundary_${o}.geojson`)) cut(unite(JSON.parse(fs.readFileSync(`boundary_${o}.geojson`, 'utf8')).features), o);
   if (fs.existsSync('a108_ring.geojson')) cut(unite(JSON.parse(fs.readFileSync('a108_ring.geojson', 'utf8')).features), 'moscow');
   const DATA = new URL('../../../web/public/data/', import.meta.url);
@@ -80,7 +82,7 @@ if (S.w6) {
   const [la, lo] = META[id].center;
   const k = Math.cos((la * Math.PI) / 180);
   for (const o of Object.keys(W4)) {
-    if (o === id || !W4[o].w6 || !META[o]) continue;
+    if (o === id || !isNew(o) || !META[o]) continue;
     const [lb, lob] = META[o].center;
     if (turf.distance([lo, la], [lob, lb]) > 200) continue;
     // половина плоскости ближе к нашему центру (в координатах x = lon·cos(lat), y = lat)

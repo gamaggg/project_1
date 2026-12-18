@@ -7,6 +7,7 @@
 // ru/ka: [название, где («в …» без «в»), чего (родительный)], en: название; b: подпись зоны (ru, en, ka)
 import { META23 } from './meta23.mjs';
 import { META6 } from '../wave6/w6.mjs';
+import { META7 } from '../wave7/w7.mjs';
 
 export const META = {
   crimea: {
@@ -177,4 +178,5 @@ export const META = {
   },
   // Волна 6 (14.12.2026): 176 городов, данные в wave6/list.mjs.
   ...META6,
+  ...META7, // волна 7
 }

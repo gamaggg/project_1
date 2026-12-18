@@ -1,0 +1,968 @@
+{
+ "sydney": {
+  "circle": 14,
+  "why": "круг всегда (FORCE)"
+ },
+ "melbourne": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "brisbane": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "goldcoast": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "perth": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "adelaide": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "cairns": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "ushuaia": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "bariloche": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "mardelplata": {
+  "circle": 9,
+  "why": "круг всегда (FORCE)"
+ },
+ "nassau": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "belizecity": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "rio": {
+  "circle": 13,
+  "why": "круг всегда (FORCE)"
+ },
+ "saopaulo": {
+  "circle": 15,
+  "why": "круг всегда (FORCE)"
+ },
+ "manaus": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "brasilia": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "london": {
+  "circle": 15,
+  "why": "круг всегда (FORCE)"
+ },
+ "inverness": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "puntacana": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "rajaampat": {
+  "circle": 8,
+  "why": "круг всегда (FORCE)"
+ },
+ "halifax": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "ottawa": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "bogota": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "tamarindo": {
+  "circle": 4,
+  "why": "круг всегда (FORCE)"
+ },
+ "varadero": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "mexicocity": {
+  "circle": 14,
+  "why": "круг всегда (FORCE)"
+ },
+ "cancun": {
+  "circle": 8,
+  "why": "круг всегда (FORCE)"
+ },
+ "loscabos": {
+  "circle": 8,
+  "why": "круг всегда (FORCE)"
+ },
+ "puertovallarta": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "playadelcarmen": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "lapazmx": {
+  "circle": 8,
+  "why": "круг всегда (FORCE)"
+ },
+ "auckland": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "christchurch": {
+  "circle": 9,
+  "why": "круг всегда (FORCE)"
+ },
+ "queenstown": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "taupo": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "dubai": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "abudhabi": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "fujairah": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "rasalkhaimah": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "muscat": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "salalah": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "panama": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "lima": {
+  "circle": 13,
+  "why": "круг всегда (FORCE)"
+ },
+ "losangeles": {
+  "circle": 14,
+  "why": "круг всегда (FORCE)"
+ },
+ "houston": {
+  "circle": 14,
+  "why": "круг всегда (FORCE)"
+ },
+ "anchorage": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "honolulu": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "dallas": {
+  "circle": 11,
+  "why": "круг всегда (FORCE)"
+ },
+ "nashville": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "phoenix": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "djerba": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "puntadeleste": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "manila": {
+  "circle": 9,
+  "why": "круг всегда (FORCE)"
+ },
+ "elnido": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "boracay": {
+  "circle": 4,
+  "why": "круг всегда (FORCE)"
+ },
+ "santiago": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "puertomontt": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "puntaarenas": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "guayaquil": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "galapagos": {
+  "circle": 8,
+  "why": "круг всегда (FORCE)"
+ },
+ "capetown": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "durban": {
+  "circle": 11,
+  "why": "круг всегда (FORCE)"
+ },
+ "johannesburg": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "portelizabeth": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "montegobay": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "tokyo": {
+  "circle": 15,
+  "why": "круг всегда (FORCE)"
+ },
+ "stanley": {
+  "circle": 4,
+  "why": "круг всегда (FORCE)"
+ },
+ "georgetown": {
+  "circle": 6,
+  "why": "круг всегда (FORCE)"
+ },
+ "alexandria": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "cairo": {
+  "circle": 13,
+  "why": "круг всегда (FORCE)"
+ },
+ "sharm": {
+  "circle": 7,
+  "why": "круг всегда (FORCE)"
+ },
+ "marsaalam": {
+  "circle": 5,
+  "why": "круг всегда (FORCE)"
+ },
+ "goa": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "hongkong": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "shenzhen": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "guangzhou": {
+  "circle": 12,
+  "why": "круг всегда (FORCE)"
+ },
+ "hangzhou": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "shanghai": {
+  "circle": 15,
+  "why": "круг всегда (FORCE)"
+ },
+ "qingdao": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "beijing": {
+  "circle": 15,
+  "why": "круг всегда (FORCE)"
+ },
+ "dalian": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "harbin": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "sanya": {
+  "circle": 8,
+  "why": "круг всегда (FORCE)"
+ },
+ "yangon": {
+  "circle": 10,
+  "why": "круг всегда (FORCE)"
+ },
+ "kyrenia": {
+  "circle": 6,
+  "why": "граница — весь район Гирне 642 км²"
+ },
+ "famagusta": {
+  "rel": 16301094,
+  "al": "7",
+  "km2": 85
+ },
+ "marseille": {
+  "rel": 1686370,
+  "al": "7",
+  "km2": 685
+ },
+ "annecy": {
+  "circle": 5,
+  "why": "граница — округ 1276 км²"
+ },
+ "halong": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "phanthiet": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "chania": {
+  "rel": 2187320,
+  "al": "7",
+  "km2": 351
+ },
+ "kotakinabalu": {
+  "rel": 15975929,
+  "al": "6",
+  "km2": 337
+ },
+ "funchal": {
+  "rel": 8421413,
+  "al": "7",
+  "km2": 76
+ },
+ "katowice": {
+  "rel": 332321,
+  "al": "6",
+  "km2": 164
+ },
+ "darwin": {
+  "rel": 5515884,
+  "al": "6",
+  "km2": 140
+ },
+ "hobart": {
+  "rel": 10625466,
+  "al": "6",
+  "km2": 78
+ },
+ "lapazbo": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "manama": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "doha": {
+  "rel": 27332,
+  "al": "4",
+  "km2": 211
+ },
+ "buenosaires": {
+  "rel": 1224652,
+  "al": "8",
+  "km2": 206
+ },
+ "rosario": {
+  "rel": 3594027,
+  "al": "8",
+  "km2": 155
+ },
+ "mendoza": {
+  "rel": 4206710,
+  "al": "8",
+  "km2": 106
+ },
+ "florianopolis": {
+  "rel": 296561,
+  "al": "8",
+  "km2": 670
+ },
+ "portoalegre": {
+  "rel": 242397,
+  "al": "8",
+  "km2": 495
+ },
+ "salvador": {
+  "rel": 362362,
+  "al": "8",
+  "km2": 696
+ },
+ "recife": {
+  "rel": 303585,
+  "al": "8",
+  "km2": 220
+ },
+ "fortaleza": {
+  "rel": 302588,
+  "al": "8",
+  "km2": 313
+ },
+ "fozdoiguacu": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "asuncion": {
+  "rel": 3654543,
+  "al": "8",
+  "km2": 125
+ },
+ "caracas": {
+  "rel": 11219583,
+  "al": "8",
+  "km2": 782
+ },
+ "dili": {
+  "rel": 4631022,
+  "al": "4",
+  "km2": 224
+ },
+ "portauprince": {
+  "rel": 387318,
+  "al": "5",
+  "km2": 729
+ },
+ "santodomingo": {
+  "rel": 53161,
+  "al": "4",
+  "km2": 92
+ },
+ "guatemala": {
+  "rel": 67992,
+  "al": "6",
+  "km2": 226
+ },
+ "roatan": {
+  "rel": 3146641,
+  "al": "6",
+  "km2": 70
+ },
+ "telaviv": {
+  "rel": 1382494,
+  "al": "8",
+  "km2": 57
+ },
+ "haifa": {
+  "rel": 1387888,
+  "al": "8",
+  "km2": 83
+ },
+ "eilat": {
+  "rel": 1377284,
+  "al": "8",
+  "km2": 102
+ },
+ "tiberias": {
+  "rel": 1387273,
+  "al": "8",
+  "km2": 16
+ },
+ "bali": {
+  "rel": 7789828,
+  "al": "5",
+  "km2": 126
+ },
+ "lombok": {
+  "rel": 14315479,
+  "al": "5",
+  "km2": 61
+ },
+ "jakarta": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "dublin": {
+  "rel": 282800,
+  "al": "6",
+  "km2": 924
+ },
+ "galway": {
+  "rel": 1390623,
+  "al": "7",
+  "km2": 50
+ },
+ "cork": {
+  "rel": 11797890,
+  "al": "7",
+  "km2": 186
+ },
+ "reykjavik": {
+  "rel": 2580605,
+  "al": "6",
+  "km2": 243
+ },
+ "tenerife": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "laspalmas": {
+  "rel": 340783,
+  "al": "8",
+  "km2": 104
+ },
+ "sansebastian": {
+  "rel": 346465,
+  "al": "8",
+  "km2": 61
+ },
+ "ibiza": {
+  "rel": 2181664,
+  "al": "7",
+  "km2": 572
+ },
+ "zaragoza": {
+  "rel": 345740,
+  "al": "8",
+  "km2": 973
+ },
+ "vancouver": {
+  "rel": 1852574,
+  "al": "8",
+  "km2": 136
+ },
+ "manchester": {
+  "rel": 146656,
+  "al": "8",
+  "km2": 115
+ },
+ "liverpool": {
+  "rel": 172987,
+  "al": "8",
+  "km2": 133
+ },
+ "birmingham": {
+  "rel": 162378,
+  "al": "8",
+  "km2": 267
+ },
+ "edinburgh": {
+  "rel": 1920901,
+  "al": "6",
+  "km2": 272
+ },
+ "glasgow": {
+  "rel": 1906767,
+  "al": "6",
+  "km2": 176
+ },
+ "aberdeen": {
+  "rel": 1900654,
+  "al": "6",
+  "km2": 205
+ },
+ "cardiff": {
+  "rel": 1625787,
+  "al": "6",
+  "km2": 149
+ },
+ "plymouth": {
+  "rel": 189924,
+  "al": "6",
+  "km2": 84
+ },
+ "brighton": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "belfast": {
+  "rel": 19414244,
+  "al": "7",
+  "km2": 137
+ },
+ "toronto": {
+  "rel": 324211,
+  "al": "6",
+  "km2": 665
+ },
+ "montreal": {
+  "rel": 1571328,
+  "al": "5",
+  "km2": 622
+ },
+ "quebec": {
+  "rel": 2319206,
+  "al": "8",
+  "km2": 484
+ },
+ "calgary": {
+  "rel": 3227127,
+  "al": "6",
+  "km2": 849
+ },
+ "edmonton": {
+  "rel": 2564500,
+  "al": "6",
+  "km2": 781
+ },
+ "winnipeg": {
+  "rel": 1790696,
+  "al": "6",
+  "km2": 473
+ },
+ "cartagena": {
+  "rel": 1343457,
+  "al": "6",
+  "km2": 614
+ },
+ "medellin": {
+  "rel": 1343264,
+  "al": "6",
+  "km2": 376
+ },
+ "sanjose": {
+  "rel": 4069041,
+  "al": "6",
+  "km2": 45
+ },
+ "havana": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "antananarivo": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "nosybe": {
+  "rel": 3210390,
+  "al": "6",
+  "km2": 301
+ },
+ "casablanca": {
+  "rel": 4072985,
+  "al": "8",
+  "km2": 216
+ },
+ "marrakesh": {
+  "rel": 2799538,
+  "al": "8",
+  "km2": 201
+ },
+ "agadir": {
+  "rel": 2529624,
+  "al": "8",
+  "km2": 112
+ },
+ "tangier": {
+  "rel": 2758781,
+  "al": "8",
+  "km2": 149
+ },
+ "essaouira": {
+  "rel": 2821038,
+  "al": "8",
+  "km2": 135
+ },
+ "granada": {
+  "rel": 21816654,
+  "al": "10",
+  "km2": 11
+ },
+ "portmoresby": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "wellington": {
+  "rel": 4266321,
+  "al": "6",
+  "km2": 291
+ },
+ "iquitos": {
+  "rel": 1994100,
+  "al": "8",
+  "km2": 369
+ },
+ "puno": {
+  "rel": 1913513,
+  "al": "8",
+  "km2": 462
+ },
+ "sansalvador": {
+  "rel": 3624436,
+  "al": "4",
+  "km2": 905
+ },
+ "paramaribo": {
+  "rel": 5740855,
+  "al": "4",
+  "km2": 313
+ },
+ "newyork": {
+  "rel": 175905,
+  "al": "5",
+  "km2": 1217
+ },
+ "sandiego": {
+  "rel": 253832,
+  "al": "8",
+  "km2": 965
+ },
+ "sanfrancisco": {
+  "rel": 111968,
+  "al": "6",
+  "km2": 601
+ },
+ "chicago": {
+  "rel": 122604,
+  "al": "8",
+  "km2": 606
+ },
+ "minneapolis": {
+  "rel": 136712,
+  "al": "8",
+  "km2": 148
+ },
+ "seattle": {
+  "rel": 237385,
+  "al": "8",
+  "km2": 372
+ },
+ "portland": {
+  "rel": 186579,
+  "al": "8",
+  "km2": 374
+ },
+ "washington": {
+  "rel": 162069,
+  "al": "4",
+  "km2": 177
+ },
+ "tunis": {
+  "rel": 1435835,
+  "al": "4",
+  "km2": 287
+ },
+ "sousse": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "montevideo": {
+  "rel": 1634207,
+  "al": "4",
+  "km2": 530
+ },
+ "brestfr": {
+  "rel": 1076124,
+  "al": "8",
+  "km2": 49
+ },
+ "toulouse": {
+  "rel": 35738,
+  "al": "8",
+  "km2": 118
+ },
+ "lille": {
+  "rel": 1643919,
+  "al": "7",
+  "km2": 879
+ },
+ "ajaccio": {
+  "rel": 73283,
+  "al": "8",
+  "km2": 82
+ },
+ "cebu": {
+  "rel": 12455830,
+  "al": "6",
+  "km2": 310
+ },
+ "valparaiso": {
+  "rel": 110808,
+  "al": "8",
+  "km2": 317
+ },
+ "colombo": {
+  "rel": 16132,
+  "al": "8",
+  "km2": 47
+ },
+ "galle": {
+  "rel": 5345077,
+  "al": "8",
+  "km2": 23
+ },
+ "trincomalee": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "osaka": {
+  "rel": 358674,
+  "al": "7",
+  "km2": 290
+ },
+ "kyoto": {
+  "rel": 357794,
+  "al": "7",
+  "km2": 828
+ },
+ "sapporo": {
+  "rel": 4085749,
+  "al": "7",
+  "km2": 1119
+ },
+ "hakodate": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "hiroshima": {
+  "rel": 4097196,
+  "al": "7",
+  "km2": 971
+ },
+ "male": {
+  "rel": 6599336,
+  "al": "4",
+  "km2": 13
+ },
+ "fukuoka": {
+  "circle": 7,
+  "why": "кандидатов 2"
+ },
+ "naha": {
+  "rel": 4556097,
+  "al": "7",
+  "km2": 92
+ },
+ "hurghada": {
+  "circle": 7,
+  "why": "кандидатов 0"
+ },
+ "mumbai": {
+  "rel": 7888990,
+  "al": "8",
+  "km2": 476
+ },
+ "taipei": {
+  "rel": 1293250,
+  "al": "4",
+  "km2": 270
+ },
+ "macau": {
+  "rel": 1867188,
+  "al": "3",
+  "km2": 117
+ },
+ "pontadelgada": {
+  "rel": 7540361,
+  "al": "7",
+  "km2": 233
+ },
+ "busan": {
+  "circle": 7,
+  "why": "кандидатов 1"
+ },
+ "seoul": {
+  "rel": 2297418,
+  "al": "4",
+  "km2": 606
+ },
+ "jeju": {
+  "circle": 7,
+  "why": "кандидатов 2"
+ },
+ "sanjuan": {
+  "rel": 4468264,
+  "al": "6",
+  "km2": 128
+ },
+ "boston": {
+  "rel": 2315704,
+  "al": "8",
+  "km2": 246
+ },
+ "neworleans": {
+  "rel": 131885,
+  "al": "8",
+  "km2": 910
+ },
+ "miami": {
+  "rel": 1216769,
+  "al": "8",
+  "km2": 143
+ },
+ "tampa": {
+  "rel": 1216849,
+  "al": "8",
+  "km2": 460
+ },
+ "keywest": {
+  "rel": 3661510,
+  "al": "8",
+  "km2": 19
+ },
+ "lasvegas": {
+  "rel": 170117,
+  "al": "8",
+  "km2": 368
+ },
+ "denver": {
+  "rel": 1411339,
+  "al": "6",
+  "km2": 401
+ },
+ "detroit": {
+  "rel": 134591,
+  "al": "7",
+  "km2": 370
+ },
+ "atlanta": {
+  "rel": 119557,
+  "al": "8",
+  "km2": 352
+ },
+ "charleston": {
+  "rel": 194119,
+  "al": "8",
+  "km2": 330
+ },
+ "saltlake": {
+  "rel": 198770,
+  "al": "8",
+  "km2": 291
+ }
+}

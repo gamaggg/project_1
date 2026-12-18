@@ -15,6 +15,7 @@
 // allowZones охранные зоны, где рыбачить можно (Прибайкальский нацпарк у Листвянки)
 // sea       Каспий (в OSM «озеро») считаем морем по имени
 import { W6 } from '../wave6/w6.mjs';
+import { W7 } from '../wave7/w7.mjs';
 export const W4 = {
   // ---------- часть 1 ----------
   crimea: { prefix: 'CR', rels: [3795586, 3788485], km: 2, coreAll: true, priority: ['sea', 'river', 'lake'], reservoirOnly: true },
@@ -96,4 +97,5 @@ export const W4 = {
   ryazan: { prefix: 'DR', rels: [1066115], exclude: ['a108_ring.geojson'], priority: ['river', 'lake', 'pond'] },
   // ---------- волна 6 (14.12.2026): 176 городов, данные в wave6/ ----------
   ...W6,
+  ...W7, // волна 7 (18.12.2026)
 }

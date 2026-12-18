@@ -443,9 +443,13 @@ grid.features.forEach((f, i) => {
 
 // Номера по порядку (P0001…), а не по месту в сетке: у большой рамки индекс сетки не
 // влезает в 4 цифры. Номера фиксируются при импорте и дальше не меняются.
+// Короткий код из 3 букв (DOA…, 7-я волна, 18.12.2026) — для небольших городов: номер из 3 цифр (DOA001),
+// чтобы весь номер был не длиннее CR0001. Больше 999 секторов — такому городу нужен код DX.. (wave4/prefixes.mjs).
+const ID_DIGITS = CFG.prefix.length === 3 ? 3 : 4;
+if (ID_DIGITS === 3 && kept.length + (CFG.idStart ?? 1) - 1 > 999) throw new Error(`${CFG.prefix}: ${kept.length} секторов не влезают в 3 цифры — дайте городу код DX.. (node wave4/prefixes.mjs next 1)`);
 const features = kept.map((x, n) => ({
   type: 'Feature',
-  properties: { id: CFG.prefix + String(n + (CFG.idStart ?? 1)).padStart(4, '0'), kind: x.kind, core: true, ...(x.f.properties.gx !== undefined ? { gx: x.f.properties.gx, gy: x.f.properties.gy } : {}), ...x.touches },
+  properties: { id: CFG.prefix + String(n + (CFG.idStart ?? 1)).padStart(ID_DIGITS, '0'), kind: x.kind, core: true, ...(x.f.properties.gx !== undefined ? { gx: x.f.properties.gx, gy: x.f.properties.gy } : {}), ...x.touches },
   geometry: { type: 'Polygon', coordinates: [round(x.f.geometry.coordinates[0])] },
 }));
 fs.writeFileSync(`hex_${OUT}.geojson`, JSON.stringify({ type: 'FeatureCollection', features }));

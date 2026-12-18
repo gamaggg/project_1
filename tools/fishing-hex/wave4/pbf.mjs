@@ -5,6 +5,7 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { REGION6 } from '../wave6/w6.mjs';
+import { REGION7 } from '../wave7/w7.mjs';
 
 const DIR = decodeURIComponent(new URL('../pbf/', import.meta.url).pathname);
 const OSMIUM = fs.existsSync('/opt/homebrew/bin/osmium') ? '/opt/homebrew/bin/osmium' : 'osmium';
@@ -32,6 +33,7 @@ export const REGION = {
   tula: 'central-fed-district', kaluga: 'central-fed-district', tver: 'central-fed-district', yaroslavl: 'central-fed-district',
   ivanovo: 'central-fed-district', vladimir: 'central-fed-district', ryazan: 'central-fed-district',
   ...REGION6, // волна 6
+  ...REGION7, // волна 7
 };
 
 export function regionFile(id) {

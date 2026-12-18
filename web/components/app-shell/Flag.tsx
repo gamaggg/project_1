@@ -27,7 +27,26 @@ const v3 = (a: string, b: string, c: string) => (
     <rect x="20" width="10" height="20" fill={c} />
   </>
 )
-const MORE: Partial<Record<CountryId, React.ReactNode>> = {
+// Union Jack in a w×h box at the top-left (Britain itself; the canton of Australia and New Zealand).
+const unionJack = (w: number, h: number) => (
+  <g>
+    <rect width={w} height={h} fill="#012169" />
+    <path d={`M0 0L${w} ${h}M${w} 0L0 ${h}`} stroke="#FFFFFF" strokeWidth={h * 0.2} />
+    <path d={`M0 0L${w} ${h}M${w} 0L0 ${h}`} stroke="#C8102E" strokeWidth={h * 0.08} />
+    <path d={`M${w / 2} 0v${h}M0 ${h / 2}h${w}`} stroke="#FFFFFF" strokeWidth={h * 0.33} />
+    <path d={`M${w / 2} 0v${h}M0 ${h / 2}h${w}`} stroke="#C8102E" strokeWidth={h * 0.2} />
+  </g>
+)
+// Places that are not shown as anyone's country (Crimea; from 18.12.2026 Taiwan and the Falklands): a grey badge with a wave.
+const neutral = (
+  <>
+    <rect width="30" height="20" fill="#E6E9ED" />
+    <path d="M4 12.5q2.75-3 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#8A94A3" strokeWidth="1.8" strokeLinecap="round" />
+  </>
+)
+// Every country but the six drawn in Flag below must be here: a full Record, so a missing one is a type
+// error and not a silent Georgian flag (Canada was missed on 18.12.2026 and showed Georgia on the globe).
+const MORE: Record<Exclude<CountryId, 'ge' | 'ru' | 'ua' | 'am' | 'az' | 'bg'>, React.ReactNode> = {
   // Wave 6 (14.12.2026): 30 more countries, simplified the same way (stripes, crosses, one sign).
   at: h3('#C8102E', '#FFFFFF', '#C8102E'),
   de: h3('#000000', '#DD0000', '#FFCE00'),
@@ -189,6 +208,397 @@ const MORE: Partial<Record<CountryId, React.ReactNode>> = {
       {[[9.4, 2.6], [11.4, 3.9], [10.7, 6.3], [8.1, 6.3], [7.4, 3.9]].map(([x, y]) => <polygon key={`${x}`} points={star(x, y, 0.75)} fill="#FFFFFF" />)}
     </>
   ),
+  // Wave 7 (18.12.2026): 56 more, simplified the same way. Taiwan and the Falklands get the neutral badge, like Crimea.
+  gb: unionJack(30, 20),
+  au: (
+    <>
+      <rect width="30" height="20" fill="#012169" />
+      {unionJack(15, 10)}
+      <polygon points={star(7.5, 15, 2.2)} fill="#FFFFFF" />
+      {[[22.5, 4], [19.5, 9], [25.5, 8], [22.5, 16]].map(([x, y]) => <polygon key={`${x}${y}`} points={star(x, y, 1.1)} fill="#FFFFFF" />)}
+    </>
+  ),
+  nz: (
+    <>
+      <rect width="30" height="20" fill="#012169" />
+      {unionJack(15, 10)}
+      {[[22.5, 4], [19.5, 9], [25.5, 8], [22.5, 16]].map(([x, y]) => <polygon key={`${x}${y}`} points={star(x, y, 1.3)} fill="#C8102E" stroke="#FFFFFF" strokeWidth="0.35" />)}
+    </>
+  ),
+  ar: (
+    <>
+      {h3('#74ACDF', '#FFFFFF', '#74ACDF')}
+      <circle cx="15" cy="10" r="2" fill="#F6B40E" />
+    </>
+  ),
+  bs: (
+    <>
+      {h3('#00778B', '#FFC72C', '#00778B')}
+      <path d="M0 0l11 10L0 20z" fill="#000000" />
+    </>
+  ),
+  bh: (
+    <>
+      <rect width="30" height="20" fill="#CE1126" />
+      <path d="M0 0h8l3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2H0z" fill="#FFFFFF" />
+    </>
+  ),
+  bz: (
+    <>
+      <rect width="30" height="20" fill="#003F87" />
+      <rect width="30" height="2" fill="#CE1126" />
+      <rect y="18" width="30" height="2" fill="#CE1126" />
+      <circle cx="15" cy="10" r="5" fill="#FFFFFF" />
+      <circle cx="15" cy="10" r="4.2" fill="none" stroke="#2D8C3C" strokeWidth="0.8" />
+    </>
+  ),
+  bo: h3('#D52B1E', '#F9E300', '#007934'),
+  br: (
+    <>
+      <rect width="30" height="20" fill="#009C3B" />
+      <path d="M15 2.2L27.4 10 15 17.8 2.6 10z" fill="#FFDF00" />
+      <circle cx="15" cy="10" r="4.4" fill="#002776" />
+      <path d="M10.8 9.2q4.4-1.2 8.4 1.4" fill="none" stroke="#FFFFFF" strokeWidth="0.7" />
+    </>
+  ),
+  ve: (
+    <>
+      {h3('#FFCC00', '#00247D', '#CF142B')}
+      {Array.from({ length: 8 }, (_, i) => { const a = Math.PI * (0.15 + (i * 0.7) / 7); return <polygon key={i} points={star(15 - 5.2 * Math.cos(a), 12.6 - 4.2 * Math.sin(a), 0.6)} fill="#FFFFFF" /> })}
+    </>
+  ),
+  tl: (
+    <>
+      <rect width="30" height="20" fill="#DC241F" />
+      <path d="M0 0l15 10L0 20z" fill="#FFC726" />
+      <path d="M0 0l10 10L0 20z" fill="#000000" />
+      <polygon points={star(3.8, 10, 2)} fill="#FFFFFF" />
+    </>
+  ),
+  ht: (
+    <>
+      <rect width="30" height="10" fill="#00209F" />
+      <rect y="10" width="30" height="10" fill="#D21034" />
+      <rect x="11" y="6.5" width="8" height="7" fill="#FFFFFF" />
+      <path d="M13 12h4l-2-3.5z" fill="#016A16" />
+    </>
+  ),
+  gt: (
+    <>
+      {v3('#4997D0', '#FFFFFF', '#4997D0')}
+      <circle cx="15" cy="10" r="2.6" fill="none" stroke="#6C9E41" strokeWidth="0.9" />
+    </>
+  ),
+  hn: (
+    <>
+      {h3('#0073CF', '#FFFFFF', '#0073CF')}
+      {[[15, 10], [11.5, 8.6], [11.5, 11.4], [18.5, 8.6], [18.5, 11.4]].map(([x, y]) => <polygon key={`${x}${y}`} points={star(x, y, 0.9)} fill="#0073CF" />)}
+    </>
+  ),
+  do: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect width="13" height="8.5" fill="#002D62" />
+      <rect x="17" y="11.5" width="13" height="8.5" fill="#002D62" />
+      <rect x="17" width="13" height="8.5" fill="#CE1126" />
+      <rect y="11.5" width="13" height="8.5" fill="#CE1126" />
+    </>
+  ),
+  il: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect y="2" width="30" height="2.4" fill="#0038B8" />
+      <rect y="15.6" width="30" height="2.4" fill="#0038B8" />
+      <path d="M15 6.2l3.3 5.7h-6.6zM15 13.8l3.3-5.7h-6.6z" fill="none" stroke="#0038B8" strokeWidth="0.8" />
+    </>
+  ),
+  id: (
+    <>
+      <rect width="30" height="10" fill="#CE1126" />
+      <rect y="10" width="30" height="10" fill="#FFFFFF" />
+    </>
+  ),
+  ie: v3('#169B62', '#FFFFFF', '#FF883E'),
+  is: (
+    <>
+      <rect width="30" height="20" fill="#02529C" />
+      <rect x="8" width="6" height="20" fill="#FFFFFF" />
+      <rect y="7" width="30" height="6" fill="#FFFFFF" />
+      <rect x="9.5" width="3" height="20" fill="#DC1E35" />
+      <rect y="8.5" width="30" height="3" fill="#DC1E35" />
+    </>
+  ),
+  qa: (
+    <>
+      <rect width="30" height="20" fill="#8A1538" />
+      <path d="M0 0h9l2.4 1.1L9 2.2l2.4 1.1L9 4.4l2.4 1.1L9 6.7l2.4 1.1L9 8.9l2.4 1.1L9 11.1l2.4 1.1L9 13.3l2.4 1.1L9 15.6l2.4 1.1L9 17.8l2.4 1.1L9 20H0z" fill="#FFFFFF" />
+    </>
+  ),
+  co: (
+    <>
+      <rect width="30" height="10" fill="#FCD116" />
+      <rect y="10" width="30" height="5" fill="#003893" />
+      <rect y="15" width="30" height="5" fill="#CE1126" />
+    </>
+  ),
+  cr: (
+    <>
+      <rect width="30" height="20" fill="#002B7F" />
+      <rect y="3.33" width="30" height="13.34" fill="#FFFFFF" />
+      <rect y="6.67" width="30" height="6.66" fill="#CE1126" />
+    </>
+  ),
+  cu: (
+    <>
+      {Array.from({ length: 5 }, (_, i) => <rect key={i} y={i * 4} width="30" height="4.05" fill={i % 2 ? '#FFFFFF' : '#002A8F'} />)}
+      <path d="M0 0l13 10L0 20z" fill="#CF142B" />
+      <polygon points={star(4.6, 10, 2.4)} fill="#FFFFFF" />
+    </>
+  ),
+  mg: (
+    <>
+      <rect width="30" height="10" fill="#FC3D32" />
+      <rect y="10" width="30" height="10" fill="#007E3A" />
+      <rect width="10" height="20" fill="#FFFFFF" />
+    </>
+  ),
+  ma: (
+    <>
+      <rect width="30" height="20" fill="#C1272D" />
+      <polygon points={star(15, 10.4, 4.4)} fill="none" stroke="#006233" strokeWidth="0.9" />
+    </>
+  ),
+  mx: (
+    <>
+      {v3('#006847', '#FFFFFF', '#CE1126')}
+      <circle cx="15" cy="10" r="2.2" fill="#8C5A2B" />
+    </>
+  ),
+  ni: (
+    <>
+      {h3('#0067C6', '#FFFFFF', '#0067C6')}
+      <path d="M15 7.6l2.4 4.2h-4.8z" fill="none" stroke="#2D8C3C" strokeWidth="0.7" />
+    </>
+  ),
+  ae: (
+    <>
+      {h3('#00732F', '#FFFFFF', '#000000')}
+      <rect width="8" height="20" fill="#FF0000" />
+    </>
+  ),
+  om: (
+    <>
+      <rect width="30" height="20" fill="#DB161B" />
+      <rect x="9" width="21" height="6.67" fill="#FFFFFF" />
+      <rect x="9" y="13.33" width="21" height="6.67" fill="#008000" />
+    </>
+  ),
+  pa: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect x="15" width="15" height="10" fill="#DA121A" />
+      <rect y="10" width="15" height="10" fill="#072357" />
+      <polygon points={star(7.5, 5, 2)} fill="#072357" />
+      <polygon points={star(22.5, 15, 2)} fill="#DA121A" />
+    </>
+  ),
+  pg: (
+    <>
+      <rect width="30" height="20" fill="#000000" />
+      <path d="M0 0h30v20z" fill="#CE1126" />
+      {[[6, 9], [9, 12.5], [6, 16], [3.5, 12.5]].map(([x, y]) => <polygon key={`${x}${y}`} points={star(x, y, 1.1)} fill="#FFFFFF" />)}
+      <path d="M18 5q4-1 6 2-2 0-3 1.5z" fill="#FCD116" />
+    </>
+  ),
+  py: (
+    <>
+      {h3('#D52B1E', '#FFFFFF', '#0038A8')}
+      <circle cx="15" cy="10" r="2.2" fill="none" stroke="#0038A8" strokeWidth="0.7" />
+    </>
+  ),
+  pe: v3('#D91023', '#FFFFFF', '#D91023'),
+  pr: (
+    <>
+      {Array.from({ length: 5 }, (_, i) => <rect key={i} y={i * 4} width="30" height="4.05" fill={i % 2 ? '#FFFFFF' : '#ED0000'} />)}
+      <path d="M0 0l13 10L0 20z" fill="#0050F0" />
+      <polygon points={star(4.6, 10, 2.4)} fill="#FFFFFF" />
+    </>
+  ),
+  sv: (
+    <>
+      {h3('#0F47AF', '#FFFFFF', '#0F47AF')}
+      <circle cx="15" cy="10" r="2.2" fill="none" stroke="#FFCC00" strokeWidth="0.8" />
+    </>
+  ),
+  sr: (
+    <>
+      <rect width="30" height="20" fill="#377E3F" />
+      <rect y="4" width="30" height="12" fill="#FFFFFF" />
+      <rect y="5.6" width="30" height="8.8" fill="#B40A2D" />
+      <polygon points={star(15, 10.2, 3.4)} fill="#ECC81D" />
+    </>
+  ),
+  ca: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <rect width="7.5" height="20" fill="#D80621" />
+      <rect x="22.5" width="7.5" height="20" fill="#D80621" />
+      <path d="M15 3.2l1.3 2.5 1.4-.7-.5 3.1 1.9-1.9.4 1 2.2-.4-.8 2.3 1 .5-3.3 2.8.3 1.1-3.3-.4.1 3.5h-1.4l.1-3.5-3.3.4.3-1.1-3.3-2.8 1-.5-.8-2.3 2.2.4.4-1 1.9 1.9-.5-3.1 1.4.7z" fill="#D80621" />
+    </>
+  ),
+  us: (
+    <>
+      {Array.from({ length: 13 }, (_, i) => <rect key={i} y={(i * 20) / 13} width="30" height={20 / 13 + 0.05} fill={i % 2 ? '#FFFFFF' : '#B22234'} />)}
+      <rect width="12" height="10.77" fill="#3C3B6E" />
+      {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={1.6 + (i % 4) * 2.9 + ((i >> 2) % 2) * 1.4} cy={1.8 + (i >> 2) * 3.4} r="0.55" fill="#FFFFFF" />)}
+    </>
+  ),
+  tn: (
+    <>
+      <rect width="30" height="20" fill="#E70013" />
+      <circle cx="15" cy="10" r="5" fill="#FFFFFF" />
+      <circle cx="15" cy="10" r="3.6" fill="#E70013" />
+      <circle cx="16" cy="10" r="2.9" fill="#FFFFFF" />
+      <polygon points={star(16.3, 10, 1.8)} fill="#E70013" />
+    </>
+  ),
+  uy: (
+    <>
+      {Array.from({ length: 9 }, (_, i) => <rect key={i} y={(i * 20) / 9} width="30" height={20 / 9 + 0.05} fill={i % 2 ? '#0038A8' : '#FFFFFF'} />)}
+      <rect width="11" height="11.1" fill="#FFFFFF" />
+      <circle cx="5.5" cy="5.5" r="2.8" fill="#FCD116" />
+    </>
+  ),
+  ph: (
+    <>
+      <rect width="30" height="10" fill="#0038A8" />
+      <rect y="10" width="30" height="10" fill="#CE1126" />
+      <path d="M0 0l17 10L0 20z" fill="#FFFFFF" />
+      <circle cx="5.6" cy="10" r="2.2" fill="#FCD116" />
+    </>
+  ),
+  cl: (
+    <>
+      <rect width="30" height="10" fill="#FFFFFF" />
+      <rect y="10" width="30" height="10" fill="#D52B1E" />
+      <rect width="10" height="10" fill="#0039A6" />
+      <polygon points={star(5, 5, 2.6)} fill="#FFFFFF" />
+    </>
+  ),
+  lk: (
+    <>
+      <rect width="30" height="20" fill="#FFBE29" />
+      <rect x="1.2" y="1.2" width="3.6" height="17.6" fill="#00534E" />
+      <rect x="4.8" y="1.2" width="3.6" height="17.6" fill="#EB7400" />
+      <rect x="9.6" y="1.2" width="19.2" height="17.6" fill="#8D153A" />
+      <path d="M15 13.5v-4l2-2 2.5 1 2 -1.5 1 2-1.5 1.5v3z" fill="#FFBE29" />
+    </>
+  ),
+  ec: (
+    <>
+      <rect width="30" height="10" fill="#FFDD00" />
+      <rect y="10" width="30" height="5" fill="#034EA2" />
+      <rect y="15" width="30" height="5" fill="#ED1C24" />
+      <circle cx="15" cy="10" r="2.4" fill="#8C5A2B" />
+    </>
+  ),
+  za: (
+    <>
+      <rect width="30" height="10" fill="#E03C31" />
+      <rect y="10" width="30" height="10" fill="#001489" />
+      <path d="M0 0l12 10L0 20" fill="none" stroke="#FFFFFF" strokeWidth="6.4" />
+      <path d="M12 10h18" stroke="#FFFFFF" strokeWidth="6.4" />
+      <path d="M0 0l12 10L0 20" fill="none" stroke="#007749" strokeWidth="4" />
+      <path d="M12 10h18" stroke="#007749" strokeWidth="4" />
+      <path d="M0 3.2L8.2 10 0 16.8z" fill="#FFB81C" />
+      <path d="M0 5l6.1 5L0 15z" fill="#000000" />
+    </>
+  ),
+  jm: (
+    <>
+      <rect width="30" height="20" fill="#009B3A" />
+      <path d="M0 0l15 10L0 20zM30 0L15 10l15 10z" fill="#000000" />
+      <path d="M0 0l30 20M30 0L0 20" stroke="#FED100" strokeWidth="2.6" />
+    </>
+  ),
+  jp: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <circle cx="15" cy="10" r="5.6" fill="#BC002D" />
+    </>
+  ),
+  gy: (
+    <>
+      <rect width="30" height="20" fill="#009E49" />
+      <path d="M0 0l30 10L0 20z" fill="#FFFFFF" />
+      <path d="M0 1.2l27 8.8L0 18.8z" fill="#FCD116" />
+      <path d="M0 0l15 10L0 20z" fill="#000000" />
+      <path d="M0 1.6l12.6 8.4L0 18.4z" fill="#CE1126" />
+    </>
+  ),
+  mv: (
+    <>
+      <rect width="30" height="20" fill="#D21034" />
+      <rect x="7.5" y="5" width="15" height="10" fill="#007E3A" />
+      <circle cx="15.4" cy="10" r="3" fill="#FFFFFF" />
+      <circle cx="16.4" cy="10" r="2.5" fill="#007E3A" />
+    </>
+  ),
+  eg: (
+    <>
+      {h3('#CE1126', '#FFFFFF', '#000000')}
+      <path d="M15 7.5l1.4 1.2v3.3h-2.8V8.7z" fill="#C09300" />
+    </>
+  ),
+  in: (
+    <>
+      {h3('#FF9933', '#FFFFFF', '#138808')}
+      <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.6" />
+      <circle cx="15" cy="10" r="0.5" fill="#000080" />
+    </>
+  ),
+  cn: (
+    <>
+      <rect width="30" height="20" fill="#EE1C25" />
+      <polygon points={star(5, 5, 3)} fill="#FFFF00" />
+      {[[10, 2], [12, 4], [12, 7], [10, 9]].map(([x, y]) => <polygon key={`${x}${y}`} points={star(x, y, 1)} fill="#FFFF00" />)}
+    </>
+  ),
+  hk: (
+    <>
+      <rect width="30" height="20" fill="#DE2910" />
+      {Array.from({ length: 5 }, (_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return <ellipse key={i} cx={15 + 2.6 * Math.cos(a)} cy={10 + 2.6 * Math.sin(a)} rx="1.4" ry="2.4" transform={`rotate(${(i * 72) + 15} ${15 + 2.6 * Math.cos(a)} ${10 + 2.6 * Math.sin(a)})`} fill="#FFFFFF" /> })}
+    </>
+  ),
+  mo: (
+    <>
+      <rect width="30" height="20" fill="#00785E" />
+      <path d="M11 12.5q4 1.6 8 0M15 7l1.6 4h-3.2z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="0.5" />
+      {[[11, 4.6], [13, 3.6], [15, 3.2], [17, 3.6], [19, 4.6]].map(([x, y]) => <polygon key={`${x}`} points={star(x, y, 0.7)} fill="#FBD116" />)}
+    </>
+  ),
+  mm: (
+    <>
+      {h3('#FECB00', '#34B233', '#EA2839')}
+      <polygon points={star(15, 10.8, 5.6)} fill="#FFFFFF" />
+    </>
+  ),
+  kr: (
+    <>
+      <rect width="30" height="20" fill="#FFFFFF" />
+      <circle cx="15" cy="10" r="4" fill="#0047A0" />
+      <path d="M11 10a4 4 0 0 1 8 0 2 2 0 0 1-4 0 2 2 0 0 0-4 0z" fill="#CD2E3A" />
+      {[[5.5, 4.5, 34], [24.5, 15.5, 34], [24.5, 4.5, -34], [5.5, 15.5, -34]].map(([x, y, r]) => (
+        <g key={`${x}${y}`} transform={`rotate(${r} ${x} ${y})`} fill="#000000">
+          <rect x={x - 2} y={y - 1.6} width="4" height="0.8" />
+          <rect x={x - 2} y={y - 0.4} width="4" height="0.8" />
+          <rect x={x - 2} y={y + 0.8} width="4" height="0.8" />
+        </g>
+      ))}
+    </>
+  ),
+  tw: neutral,
+  fk: neutral,
   // Crimea is not a country in the list (12.12.2026): no flag of anyone, a neutral grey badge with a wave.
   crimea: (
     <>
@@ -326,7 +736,7 @@ export function Flag({ country, height = 18 }: { country: CountryId; height?: nu
   return (
     <svg className="flag" width={width} height={height} viewBox="0 0 30 20" aria-hidden role="img">
       <g>
-        {MORE[country] ?? (country === 'ru' ? (
+        {(MORE as Partial<Record<CountryId, React.ReactNode>>)[country] ?? (country === 'ru' ? (
           <>
             <rect width="30" height="7" fill="#FFFFFF" />
             <rect y="6.67" width="30" height="6.67" fill="#1C57A5" />

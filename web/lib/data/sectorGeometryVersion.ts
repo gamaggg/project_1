@@ -1,2 +1,2 @@
 // Written by scripts/build-sector-geometry.mjs: which build of public/data/sectors-<prefix>.<version>.json the app asks for.
-export const SECTOR_GEOMETRY_VERSION = '20261215T075000Z'
+export const SECTOR_GEOMETRY_VERSION = '20261218T170548Z'

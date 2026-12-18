@@ -155,16 +155,19 @@ export function useChallengeWeekState(city: CityId) {
 // get_my_other_city_challenges). Null when the shown city has its own set or there is none.
 export function useOtherCityChallenges(city: CityId, enabled: boolean) {
   const { user } = useAuth()
-  return useQuery({
+  // Typed as a plain string inside: with ~480 cities, react-query's types over the CityId union are
+  // "too complex" for tsc (TS2590). The value is always asCityId's, so the cast below is exact.
+  const query = useQuery<string | null, Error>({
     queryKey: ['other-city-challenges', user?.id ?? null, city],
     enabled: !!user && enabled,
-    queryFn: async (): Promise<CityId | null> => {
+    queryFn: async (): Promise<string | null> => {
       const supabase = createClient()
       const { data, error } = await supabase.rpc('get_my_other_city_challenges', { p_city: city })
       if (error) throw error
       return data ? asCityId(data) : null
     },
   })
+  return query as Omit<typeof query, 'data'> & { data: CityId | null | undefined }
 }
 
 export function useSwapChallenge(city: CityId) {

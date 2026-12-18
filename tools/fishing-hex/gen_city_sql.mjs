@@ -21,7 +21,8 @@ const P = CFG.prefix;
 const FIRST = CFG.idStart ?? 1;
 const LAST = FIRST + feats.length - 1;
 // Номер — 4 цифры, а где их не хватает (Москва до А-108, 09.12.2026: с M10001) — 5; в одной пачке ширина одна.
-const W = Math.max(4, String(LAST).length);
+// Трёхбуквенный код (DOA…, с 18.12.2026) — 3 цифры (DOA001), как пишет build_hex_city.
+const W = Math.max(P.length === 3 ? 3 : 4, String(LAST).length);
 if (String(FIRST).length < W && W > 4) throw new Error(`ids ${FIRST}…${LAST} mix widths: start from ${10 ** (W - 1)}`);
 if (feats.some((f, i) => f.properties.id !== P + String(FIRST + i).padStart(W, '0'))) throw new Error('ids are not sequential');
 const letter = { sea: 's', river: 'r', lake: 'l', pond: 'p' };

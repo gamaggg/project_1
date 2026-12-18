@@ -179,16 +179,21 @@ export function draftHexAt(lat: number, lng: number, kind: TerritoryKind, city: 
 // (a mixed id list — the app has no per-city query for this — would
 // otherwise let Moscow's higher numbers push new Batumi ids way out, or vice
 // versa). Four digits, five where a city ran out of them (Moscow, from M10001).
+// Small cities with a three-letter code (DOA…, wave 7, 18.12.2026) are numbered with three digits (DOA001):
+// a new id keeps the width the city already has, four where it has no sectors yet.
 export function nextSectorId(existingIds: Iterable<string>, offset: number, prefix: string): string {
   let max = 0
+  let width = 0
   for (const id of existingIds) {
     if (!id.startsWith(prefix)) continue
-    const n = parseInt(id.slice(prefix.length), 10)
-    if (!Number.isNaN(n)) max = Math.max(max, n)
+    const digits = id.slice(prefix.length)
+    if (!/^\d+$/.test(digits)) continue
+    max = Math.max(max, parseInt(digits, 10))
+    width = Math.max(width, digits.length)
   }
   const next = max + offset
   // Moscow's sectors up to the A-108 (09.12.2026) are numbered from M10001: five digits are fine (a city's sectors
   // are a key range, id >= 'M' and id < 'N'); more than that means existingIds was not the real set.
   if (next > 99999) throw new Error(`sector id ${prefix}${next} would exceed 5 digits`)
-  return prefix + String(next).padStart(4, '0')
+  return prefix + String(next).padStart(width || 4, '0')
 }
