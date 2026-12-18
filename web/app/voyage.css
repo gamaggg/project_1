@@ -471,3 +471,8 @@ ol.vy-ahead li button:active{transform:scale(.98);}
 .bt-live .vy-loading{position:absolute; inset:0; display:grid; place-items:center; color:rgba(255,255,255,.7);}
 .bt-switch.at-world .bt-switch-pill{transform:translateX(calc(100% + 3px));}
 .race-screen > .bt-switch{margin:4px 0 14px;}
+
+/* Кругосветка без нижнего меню (html.on-voyage ставит VoyageLayer): уезжает вниз, «Назад» ведёт обратно. */
+.bottomnav{transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease;}
+html.on-voyage .bottomnav{transform:translateY(140%); opacity:0; pointer-events:none;}
+html.on-voyage .nav-edge{display:none;}

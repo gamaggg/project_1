@@ -90,6 +90,12 @@ export function VoyageLayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, host])
 
+  // Пока открыта Кругосветка, нижнего меню нет: это экран-карта, выход по «Назад» (владелец, 18.12.2026).
+  useEffect(() => {
+    document.documentElement.classList.toggle('on-voyage', open)
+    return () => document.documentElement.classList.remove('on-voyage')
+  }, [open])
+
   // «История месяца»: итоги прошлого месяца своего клана, один раз.
   useEffect(() => {
     if (!data?.last || !data.myClanId) return

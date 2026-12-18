@@ -317,7 +317,8 @@ create or replace function public.get_world_voyage()
  returns jsonb language sql stable security definer set search_path to 'public'
 as $$
   with mine as (
-    select cm.clan_id from public.clan_members cm where cm.user_id = auth.uid() and cm.left_at is null limit 1
+    -- Клан города из профиля, как во всём приложении (игрок может состоять в кланах разных городов).
+    select clan_id from public._my_clan_membership(auth.uid())
   ),
   clans as (
     select c.id, c.name, c.city, c.crest, c.trophies,

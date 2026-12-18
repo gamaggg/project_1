@@ -2,6 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
+import { useAuth } from '@/components/providers/AuthProvider'
+import { useProfile } from '@/lib/supabase/queries/profile'
 import type { CityId } from '@/lib/data/city'
 import type { VoyageClan } from '@/lib/voyage/rules'
 
@@ -21,8 +23,11 @@ export type VoyageMonthRow = { clanId: number; worldPlace: number; group: string
 const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1
 
 export function useWorldVoyage(enabled: boolean) {
+  // Свой клан — клан города из профиля (как во всём приложении): сменил город — перечитываем.
+  const { user } = useAuth()
+  const city = useProfile(user?.id ?? null).data?.city ?? null
   return useQuery({
-    queryKey: ['world-voyage'],
+    queryKey: ['world-voyage', city],
     enabled,
     staleTime: 60_000,
     queryFn: async (): Promise<WorldVoyage> => {
