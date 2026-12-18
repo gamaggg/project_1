@@ -26,7 +26,23 @@ const env = Object.fromEntries(
     .filter((l) => /^[A-Z_]+=/.test(l))
     .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')])
 )
-const supabase = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } })
+// Gentle on the database (18.12.2026): with ~825k sectors an unpaused run of thousands of view queries made
+// the small database miss the guest's 3 s timeout, for players too. A pause before each request, and a
+// 5xx (a statement timeout) is retried after a rest instead of ending the run.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const pauseMs = Number(process.argv.find((a) => a.startsWith('--pause='))?.slice(8) ?? 150)
+let retries = 0
+const gentleFetch = async (input, init) => {
+  for (let attempt = 0; ; attempt++) {
+    await sleep(pauseMs)
+    const res = await fetch(input, init)
+    if (res.status < 500 || attempt >= 5) return res
+    retries++
+    console.log(`  database answered ${res.status}, resting 10 s (retry ${attempt + 1})`)
+    await sleep(10_000)
+  }
+}
+const supabase = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false }, global: { fetch: gentleFetch } })
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3)
 const noKindChanged = process.argv.includes('--no-kind-changed')
 const breakClauses = (arg('break') ?? '').split(',').filter(Boolean)
@@ -107,4 +123,5 @@ for (const city of CITY_LIST) {
 }
 console.log(`rows asked for from the database, summed over all ${checked} checks: new ${newRowsTotal} vs old ${oldRowsTotal} (${((1 - newRowsTotal / oldRowsTotal) * 100).toFixed(1)}% fewer)`)
 console.log(bad ? `FAILED: ${bad} of ${checked} checks differ` : `OK: all ${checked} checks identical`)
+console.log(`database 5xx retried: ${retries}`)
 process.exit(bad ? 1 : 0)
