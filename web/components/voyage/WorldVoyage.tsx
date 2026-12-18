@@ -439,7 +439,10 @@ export function WorldVoyage({ data, onClose, onFindClan, lightPreset = 'night', 
     const sc = scrollRef.current
     const tabsEl = sc?.querySelector<HTMLElement>('.vy-tabs')
     if (!sc || !tabsEl) return
-    sc.classList.toggle('stuck', sc.scrollTop > 0 && tabsEl.getBoundingClientRect().top - sc.getBoundingClientRect().top <= 1)
+    const stuck = sc.scrollTop > 0 && tabsEl.getBoundingClientRect().top - sc.getBoundingClientRect().top <= 1
+    sc.classList.toggle('stuck', stuck)
+    // Карточки уходят под ручку: мягко тают у края (класс fade), пока меню вкладок не прилипло.
+    sc.classList.toggle('fade', sc.scrollTop > 0 && !stuck)
   }
 
   // Смена вкладки или «Кланы | Города»: если список уже прокручен ниже меню, плавно возвращаем к началу новой вкладки.
