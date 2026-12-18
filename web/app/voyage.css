@@ -472,7 +472,14 @@ ol.vy-ahead li button:active{transform:scale(.98);}
 .bt-switch.at-world .bt-switch-pill{transform:translateX(calc(100% + 3px));}
 .race-screen > .bt-switch{margin:4px 0 14px;}
 
-/* Кругосветка без нижнего меню (html.on-voyage ставит VoyageLayer): уезжает вниз, «Назад» ведёт обратно. */
-.bottomnav{transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease;}
-html.on-voyage .bottomnav{transform:translateY(140%); opacity:0; pointer-events:none;}
+/* Кругосветка без нижнего меню (html.on-voyage ставит VoyageLayer), «Назад» ведёт обратно.
+   Только растворяется, без сдвига: уехавшее вниз меню (transform) удлиняло страницу, и в Telegram на iPhone весь экран прокручивался вверх с белой полосой снизу. */
+.bottomnav{transition:opacity .25s ease, visibility 0s;}
+html.on-voyage .bottomnav{opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, visibility 0s linear .25s;}
 html.on-voyage .nav-edge{display:none;}
+/* Без меню низ шторки открыт: отступ под полоской «домой» не глухой полосой у шторки, а запасом в конце прокрутки — список доходит до края экрана. */
+.vy-sheet{padding-bottom:0;}
+.vy-scroll .vy-body{padding-bottom:calc(20px + env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px));}
+/* Верх шторки: прокрутка уходила под ручку жёстким срезом в 16px от края. Больше места под ручкой и мягкое затухание вместо среза. */
+.vy-grip.vy-grip-in{position:relative; z-index:3; height:16px; padding-top:8px;}
+.vy-grip.vy-grip-in::after{content:""; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none; background:linear-gradient(180deg, rgb(20,23,40) 0%, rgba(20,23,40,.7) 45%, rgba(20,23,40,0) 100%);}
