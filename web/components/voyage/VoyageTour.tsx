@@ -12,18 +12,15 @@ import { useState } from 'react'
 
 // Онбординг Кругосветки (18.12.2026): при первом входе в «Битву кланов» (из чата, с экрана клана, с главной —
 // все ведут в один экран) — в стиле тура клана: вступительная карточка, затем экран темнеет и подсвечивается
-// переключатель, карточка клана на глобусе и вкладки. Один раз на аккаунт (user_ui_state), «Пропустить» — тоже.
+// только переключатель «Кругосветка» (владелец, 18.12.2026: один пункт, сам на глобус не переключает).
+// Один раз на аккаунт (user_ui_state), «Пропустить» — тоже.
 const SEEN = 'voyage_tour_seen'
 
-const STEPS: TourStep[] = [
-  { target: 'voyage-switch', tab: 'clan', sub: 'week', text: 'voyage.tourSwitch' },
-  { target: 'voyage-me', tab: 'clan', sub: 'world', text: 'voyage.tourRules' },
-  { target: 'voyage-tabs', tab: 'clan', sub: 'world', text: 'voyage.tourTabs' },
-]
+const STEPS: TourStep[] = [{ target: 'voyage-switch', tab: 'clan', sub: 'week', text: 'voyage.tourSwitch' }]
 
 const RING_COUNTRIES = new Set(VOYAGE_PORTS.map((p) => CITIES[p.id]?.country).filter(Boolean)).size
 
-export function VoyageTour({ onOpenWorld }: { onOpenWorld: () => void }) {
+export function VoyageTour() {
   const ui = useUiState()
   const [closed, setClosed] = useState(false)
   if (closed || !ui.ready || ui.state?.[SEEN] === true) return null
@@ -31,7 +28,7 @@ export function VoyageTour({ onOpenWorld }: { onOpenWorld: () => void }) {
     <C2Tour
       live
       steps={STEPS}
-      onStep={(st) => st.sub === 'world' && onOpenWorld()}
+      onStep={() => {}}
       onClose={() => {
         ui.set(SEEN, true)
         setClosed(true)

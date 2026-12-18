@@ -114,8 +114,6 @@ export const voyageEn: Dict['voyage'] = {
   tourTitle: 'New: Round the World',
   tourText: 'The clan battle now has a journey around the world: {cities} cities in {countries} countries. The whole clan travels together.',
   tourStart: 'Show me',
-  tourSwitch: 'Switch here: «Week» is your city’s usual battle, «Round the World» is your clan’s journey across the globe.',
-  tourRules: 'Nothing new to do: every metre of the weekly battle is {km} km of the journey. A new country gives the clan +{country} trophies, a full lap +{lap}. Results every month.',
-  tourTabs: '«Route» shows your clan’s next ports and countries, «Rating» the month’s race in your league, «Rewards» what the month’s end brings.',
+  tourSwitch: '«Week» is your city’s usual battle, «Round the World» is your clan’s journey across the globe. Nothing new to do: every metre of the week is {km} km of the journey, a new country gives the clan +{country} trophies, a full lap +{lap}.',
   frameShopHint: 'A Round the World prize: 1st place in the league for the month. Not for sale, worn the whole next month.',
 }

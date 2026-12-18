@@ -233,7 +233,7 @@ export function ClanRaceScreen({
         )}
       </div>
       {active && layer && <VoyageLayer open={mode === 'world'} origin={origin} onWeek={() => setMode('week')} onBack={onBack} onFindClan={onOpenClans} onClosed={() => setLayer(false)} />}
-      {active && <VoyageTour onOpenWorld={() => mode !== 'world' && openWorld()} />}
+      {active && <VoyageTour />}
     </>
   )
 }

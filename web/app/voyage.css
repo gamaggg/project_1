@@ -480,6 +480,13 @@ html.on-voyage .nav-edge{display:none;}
 /* Без меню низ шторки открыт: отступ под полоской «домой» не глухой полосой у шторки, а запасом в конце прокрутки — список доходит до края экрана. */
 .vy-sheet{padding-bottom:0;}
 .vy-scroll .vy-body{padding-bottom:calc(20px + env(safe-area-inset-bottom) + var(--tg-safe-area-bottom, 0px));}
-/* Верх шторки: прокрутка уходила под ручку жёстким срезом. Больше места под ручкой и мягкое таяние содержимого (маска, а не цветная плашка: та была видна прямоугольником). */
+/* Верх шторки: прокрутка уходила под ручку жёстким срезом. Больше места под ручкой и тень у края, только при прокрутке. Не маска на списке: её включение посреди жеста обрывало прокрутку на iPhone. */
 .vy-grip.vy-grip-in{height:16px; padding-top:8px;}
-.vy-scroll.fade{-webkit-mask-image:linear-gradient(180deg, transparent 0, #000 16px); mask-image:linear-gradient(180deg, transparent 0, #000 16px);}
+.vy-grip.vy-grip-in{position:relative; z-index:3;}
+.vy-grip.vy-grip-in::after{content:""; position:absolute; left:14px; right:14px; top:100%; height:16px; pointer-events:none; opacity:0; transition:opacity .2s; background:linear-gradient(180deg, rgb(20,23,40) 0%, rgba(20,23,40,.75) 40%, rgba(20,23,40,0) 100%);}
+.vy-sheet.fade .vy-grip.vy-grip-in::after{opacity:1;}
+/* Пока открыта Кругосветка, само приложение не прокручивается: на iPhone (версия с главного экрана) жест мог сдвинуть экран целиком. */
+html.on-voyage .app-shell{overflow:hidden;}
+/* Прилипшие вкладки закрывают и тонкую полосу над собой: на iPhone при быстрой прокрутке прилипание отстаёт на кадр,
+   и в щели между ручкой и вкладками мелькали строки списка. */
+.vy-sheet .vy-scroll .vy-tabs{box-shadow:0 -12px 0 0 rgb(20,23,40);}

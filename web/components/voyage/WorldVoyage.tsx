@@ -441,8 +441,9 @@ export function WorldVoyage({ data, onClose, onFindClan, lightPreset = 'night', 
     if (!sc || !tabsEl) return
     const stuck = sc.scrollTop > 0 && tabsEl.getBoundingClientRect().top - sc.getBoundingClientRect().top <= 1
     sc.classList.toggle('stuck', stuck)
-    // Карточки уходят под ручку: мягко тают у края (класс fade), пока меню вкладок не прилипло.
-    sc.classList.toggle('fade', sc.scrollTop > 0 && !stuck)
+    // Карточки уходят под ручку: мягкая тень у края (класс fade на панели, не на списке: смена стиля самого списка
+    // посреди жеста обрывает прокрутку на iPhone), пока меню вкладок не прилипло.
+    sheetRef.current?.classList.toggle('fade', sc.scrollTop > 0 && !stuck)
   }
 
   // Смена вкладки или «Кланы | Города»: если список уже прокручен ниже меню, плавно возвращаем к началу новой вкладки.
@@ -487,7 +488,8 @@ export function WorldVoyage({ data, onClose, onFindClan, lightPreset = 'night', 
       if (e && e.cancelable) e.preventDefault()
       const max = sheet.offsetHeight - MINI_PEEK
       let t = base + dy
-      if (t < 0) t = t * 0.3
+      // Выше раскрытого места панель не тянется: иначе под ней открывался низ глобуса с логотипом Mapbox.
+      if (t < 0) t = 0
       if (t > max) t = max + (t - max) * 0.3
       sheet.style.transform = `translateY(${t}px)`
     }
