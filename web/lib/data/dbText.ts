@@ -57,6 +57,8 @@ const TITLE_KIND: Record<string, string> = {
   'Молния': 'lightning',
   'Ночной страж': 'night_watch',
   'Легенда сезона': 'season_legend',
+  'Кругосветчик': 'voyage_lap',
+  'Город месяца': 'voyage_city_month',
 }
 
 export function localAwardTitle(title: string): string {
@@ -83,7 +85,7 @@ export function localAwardSubtitle(title: string, subtitle: string): string {
       ? sub(subtitle, /^(.+), (\d+) неделя$/, (m) => T('dbText.awWeekOfMonth', { month: monthName(m[1]), week: m[2] }))
       : kind === 'catch_of_month'
         ? sub(subtitle, /^(\S+) (\d{4})$/, (m) => T('dbText.awMonthYear', { month: monthName(m[1]), year: m[2] }))
-        : kind === 'clan_race_winner'
+        : kind === 'clan_race_winner' || kind === 'voyage_lap'
           ? sub(subtitle, /^Клан «(.+)»$/, (m) => T('dbText.awClan', { name: m[1] }))
           : kind === 'duelist'
             ? sub(subtitle, /^Победа над (.+)$/, (m) => T('dbText.awBeat', { name: m[1] }))
@@ -110,6 +112,8 @@ export function localAwardDescription(title: string, description: string): strin
       : kind === 'catch_of_month'
         ? (sub(description, /^Самый крупный зафиксированный улов на всём побережье за (.+)\.$/, (m) => T('dbText.awDescMonthOld', { month: monthName(m[1]) })) ??
           sub(description, /^Ты поймал самую крупную рыбу города за месяц — (.+), (\d+) см\.$/, (m) => T('dbText.awDescMonth', { species: localSpeciesNameLoose(m[1]), cm: m[2] })))
+        : kind === 'voyage_lap' || kind === 'voyage_city_month'
+          ? T(`medals.how_${kind}`)
         : kind === 'clan_race_winner'
           ? sub(description, /^Клан «(.+)» победил в битве кланов недели (\S+)\.$/, (m) => T('dbText.awDescClan', { name: m[1], range: m[2] }))
           : kind === 'duelist'

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { VOYAGE_MEDAL } from '@/components/voyage/VoyageMedals'
 import type { AwardKind } from '@/lib/data/types'
 import { HOT_FLAME_PATH } from '@/lib/map/hotFlame'
 
@@ -142,6 +143,8 @@ export const AWARD_ICONS: Record<AwardKind, React.ReactNode> = {
       <path transform="translate(4.08 2.76) scale(.66)" style={CUT} d={HOT_FLAME_PATH} />
     </svg>
   ),
+  voyage_lap: VOYAGE_MEDAL.voyage_lap.icon,
+  voyage_city_month: VOYAGE_MEDAL.voyage_city_month.icon,
 }
 
 export const AWARD_COLOR: Record<AwardKind, { color: string; colorHi: string }> = {
@@ -154,6 +157,9 @@ export const AWARD_COLOR: Record<AwardKind, { color: string; colorHi: string }> 
   duelist: { color: '#E0483E', colorHi: '#FFD3CF' },
   clan_race_winner: { color: '#1E8FB5', colorHi: '#BFEAF7' },
   hot_sector: { color: '#D7261E', colorHi: '#FFB38A' },
+  // Кругосветка (18.12.2026): знаки и цвета — components/voyage/VoyageMedals.
+  voyage_lap: { color: VOYAGE_MEDAL.voyage_lap.color, colorHi: VOYAGE_MEDAL.voyage_lap.colorHi },
+  voyage_city_month: { color: VOYAGE_MEDAL.voyage_city_month.color, colorHi: VOYAGE_MEDAL.voyage_city_month.colorHi },
 }
 
 // The colours the .award-medal rim, gloss and glyph cut-outs are drawn from.

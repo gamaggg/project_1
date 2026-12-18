@@ -723,6 +723,7 @@ export const clan2Ka = {
       frame_gold: "ოქროს",
       frame_legend: "ლეგენდარული",
       frame_champion: "ჩემპიონის",
+      frame_voyage: "მსოფლიოს გარშემო",
     },
   },
   cap: {

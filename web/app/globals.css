@@ -3376,6 +3376,9 @@ html.ios-standalone .guest-cta{bottom:calc(-1 * var(--vp-gap));}
 /* The champion's frame (clan level 10): rays turning, the halo and the glow breathing, the sparks
    twinkling. */
 .c2-frame_champion .c2-frame-rays{transform-box:view-box; transform-origin:50px 50px; animation:c2-frame-spin 26s linear infinite;}
+/* «Кругосветка»: огонёк обходит кольцо-орбиту. */
+.c2-frame_voyage .c2-frame-orbit{transform-box:view-box; transform-origin:50px 50px; animation:c2-frame-spin 9s linear infinite;}
+@media (prefers-reduced-motion: reduce){.c2-frame_voyage .c2-frame-orbit{animation:none; transform:rotate(45deg);}}
 .c2-frame_champion .c2-frame-halo{transform-box:view-box; transform-origin:50px 50px; animation:c2-frame-halo 3.2s ease-in-out infinite;}
 .c2-frame_champion .c2-frame-glow{animation:c2-frame-champ-glow 2.4s ease-in-out infinite;}
 .c2-frame_champion .c2-frame-spark{transform-box:view-box; opacity:0; animation:c2-frame-spark 2.8s ease-in-out infinite;}

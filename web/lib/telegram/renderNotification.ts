@@ -1,5 +1,6 @@
 // The text and button of one Telegram notification (moved out of app/api/telegram/send-notifications/route.ts
 // on 01.12.2026, so the merged Monday message and the before/after preview can use it).
+import { voyageNoticeText } from '@/lib/voyage/notice'
 import { SITE_URL } from '@/lib/site'
 import { pluralSectors, pluralCatches } from '@/lib/format'
 import { tn, tnd } from '@/lib/i18n/runtime'
@@ -343,6 +344,17 @@ export function renderMessage(notification: NotificationRef): Message | null {
       const n = (notification.payload?.catches as number | undefined) ?? 0
       if (!notification.territory_id) return null
       return { text: tn('tg.legendGained', { id: notification.territory_id, catches: `${n} ${pluralCatches(n)}` }), ...sector(notification.territory_id) }
+    }
+    // Кругосветка (supabase-drafts/voyage): те же слова, что в «Активности», кнопка открывает глобус.
+    case 'clan_voyage_country':
+    case 'clan_voyage_lap':
+    case 'clan_voyage_month':
+    case 'clan_voyage_meet':
+    case 'clan_voyage_visit':
+    case 'clan_voyage_overtake':
+    case 'clan_voyage_overtaken': {
+      const text = voyageNoticeText(notification.kind, (notification.payload ?? {}) as Record<string, unknown>)
+      return text ? { text, buttonLabel: tn('voyage.btnOpen'), url: `${SITE_URL}/?race=1&voyage=1` } : null
     }
     case 'rating_overtaken': {
       const rank = notification.payload?.rank as number | undefined

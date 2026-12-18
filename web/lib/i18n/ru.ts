@@ -1,5 +1,6 @@
 import { clan2Ru } from '@/lib/i18n/clan2.ru'
 import { nyRu } from '@/lib/i18n/ny.ru'
+import { voyageRu } from '@/lib/i18n/voyage.ru'
 import { w4Ru } from '@/lib/i18n/w4.ru'
 // Source dictionary. en.ts and ka.ts must mirror every key here (enforced by
 // the Dict type in core.ts). Plural entries: { one, few, many, other } —
@@ -2368,7 +2369,7 @@ export const ru = {
     levelsTitle: 'Уровни и бонусы',
     xpNow: 'сразу',
     xpNeed: '{xp} опыта',
-    trophies: { one: '{count} трофеев', few: '{count} трофеев', many: '{count} трофеев', other: '{count} трофеев' },
+    trophies: { one: '{count} трофей', few: '{count} трофея', many: '{count} трофеев', other: '{count} трофеев' },
     toLeague: ' · до лиги «{label}» ещё {left}',
     topLeague: ' · высшая лига',
     trophyTitle: 'Как получить трофеи',
@@ -3038,6 +3039,8 @@ export const ru = {
     how_duelist: 'Забери сектор у игрока из топ-3 прошлой недели.',
     how_clan_race_winner: 'Будь в составе клана, который занял 1 место в битве кланов (в битве не меньше двух кланов), и принеси ему хотя бы 10 м.',
     how_hot_sector: 'Удержи горячий сектор до конца недели — если за неделю на нём кто-нибудь поймал рыбу.',
+    how_voyage_lap: 'Будь в клане хотя бы 4 недели и принеси ему от 10 м битвы за последние 4 недели, когда клан проходит полный круг Кругосветки.',
+    how_voyage_city_month: 'Принеси своему клану от 10 м битвы за месяц, когда кланы твоего города прошли в Кругосветке больше всех в мире.',
   },
   dbText: {
     buff_challenge_swap_n: 'Замена челленджа',
@@ -3135,6 +3138,8 @@ export const ru = {
     awTitle_duelist: 'Дуэлянт',
     awTitle_guardian: 'Хранитель сектора',
     awTitle_hot_sector: 'Хозяин горячего сектора',
+    awTitle_voyage_lap: 'Кругосветчик',
+    awTitle_voyage_city_month: 'Город месяца',
     awTitle_lightning: 'Молния',
     awTitle_night_watch: 'Ночной страж',
     awTitle_season_legend: 'Легенда сезона',
@@ -3546,6 +3551,7 @@ export const ru = {
   },
   clan2: clan2Ru,
   ny: nyRu,
+  voyage: voyageRu,
   maintenance: {
     title: 'Идут технические работы',
     text: 'Готовим обновление RANGE. Уловы, сектора и монеты на месте — скоро вернёмся.',

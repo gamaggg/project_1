@@ -1,5 +1,6 @@
 'use client'
 
+import { VOYAGE_OPEN_FLAG } from '@/lib/voyage/text'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Clan2LiveLazy as Clan2Live } from '@/components/clan2/live/lazy'
 import { useClan2Enabled } from '@/lib/clan2/live/flag'
@@ -1706,8 +1707,15 @@ export function FishZoneApp() {
   const raceDeepLinkOpened = useRef(false)
   useEffect(() => {
     if (raceDeepLinkOpened.current || !user || myProfileLoading) return
-    if (new URLSearchParams(window.location.search).get('race') !== '1') return
+    const q = new URLSearchParams(window.location.search)
+    if (q.get('race') !== '1') return
     raceDeepLinkOpened.current = true
+    // Уведомления Кругосветки (?race=1&voyage=1) открывают «Битву» сразу на глобусе.
+    if (q.get('voyage') === '1') {
+      try {
+        sessionStorage.setItem(VOYAGE_OPEN_FLAG, '1')
+      } catch {}
+    }
     openClanRace()
     window.history.replaceState(null, '', window.location.pathname)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2074,7 +2082,7 @@ export function FishZoneApp() {
           )}
         </Screen>
         <Screen id="screen-clan-race" current={currentScreen} onBack={pop}>
-          {myProfile && <ClanRaceScreen city={myProfile.city} onBack={pop} onOpenClan={openClan} onOpenUser={openUserProfile} onOpenClans={openClans} />}
+          {myProfile && <ClanRaceScreen city={myProfile.city} active={currentScreen === 'screen-clan-race'} onBack={pop} onOpenClan={openClan} onOpenUser={openUserProfile} onOpenClans={openClans} />}
         </Screen>
         <Screen id="screen-clan-editor" current={currentScreen} onBack={pop}>
           {clanEditor && (

@@ -1,5 +1,6 @@
 import { clan2Ka } from '@/lib/i18n/clan2.ka'
 import { nyKa } from '@/lib/i18n/ny.ka'
+import { voyageKa } from '@/lib/i18n/voyage.ka'
 import { w4Ka } from '@/lib/i18n/w4.ka'
 import type { Dict } from '@/lib/i18n/core'
 
@@ -3031,6 +3032,8 @@ export const ka: Dict = {
     how_duelist: 'წაართვი სექტორი გასული კვირის ტოპ-3-ის მოთამაშეს.',
     how_clan_race_winner: 'იყავი კლანის შემადგენლობაში, რომელმაც კლანების ბრძოლაში 1-ლი ადგილი დაიკავა (ბრძოლაში მინიმუმ ორი კლანია), და მოუტანე მას მინიმუმ 10 მ.',
     how_hot_sector: 'შეინარჩუნე ცხელი სექტორი კვირის ბოლომდე — თუ კვირაში მასზე ვინმემ თევზი დაიჭირა.',
+    how_voyage_lap: 'იყავი კლანში მინიმუმ 4 კვირა და მოუტანე მას ბრძოლის 10 მ ან მეტი ბოლო 4 კვირაში, როცა კლანი «მსოფლიოს გარშემო» სრულ წრეს გადის.',
+    how_voyage_city_month: 'მოუტანე კლანს ბრძოლის 10 მ ან მეტი თვეში, როცა შენი ქალაქის კლანებმა «მსოფლიოს გარშემო»-ში ყველაზე მეტი გაიარეს.',
   },
   dbText: {
     buff_challenge_swap_n: 'გამოწვევის ჩანაცვლება',
@@ -3128,6 +3131,8 @@ export const ka: Dict = {
     awTitle_duelist: 'დუელისტი',
     awTitle_guardian: 'სექტორის მცველი',
     awTitle_hot_sector: 'ცხელი სექტორის პატრონი',
+    awTitle_voyage_lap: 'მოგზაური',
+    awTitle_voyage_city_month: 'თვის ქალაქი',
     awTitle_lightning: 'ელვა',
     awTitle_night_watch: 'ღამის მცველი',
     awTitle_season_legend: 'სეზონის ლეგენდა',
@@ -3538,6 +3543,7 @@ export const ka: Dict = {
   },
   clan2: clan2Ka,
   ny: nyKa,
+  voyage: voyageKa,
   maintenance: {
     title: 'მიმდინარეობს ტექნიკური სამუშაოები',
     text: 'ვამზადებთ RANGE-ის განახლებას. დაჭერები, სექტორები და მონეტები ადგილზეა — მალე დავბრუნდებით.',

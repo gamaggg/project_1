@@ -1,5 +1,6 @@
 import { clan2En } from '@/lib/i18n/clan2.en'
 import { nyEn } from '@/lib/i18n/ny.en'
+import { voyageEn } from '@/lib/i18n/voyage.en'
 import { w4En } from '@/lib/i18n/w4.en'
 import type { Dict } from '@/lib/i18n/core'
 
@@ -3029,6 +3030,8 @@ export const en: Dict = {
     how_duelist: 'Take a sector from a player in last week’s top 3.',
     how_clan_race_winner: 'Be in the roster of a clan that takes 1st place in the clan battle (with at least two clans in it) and bring it at least 10 m.',
     how_hot_sector: 'Hold a hot sector to the end of the week — if someone caught a fish there that week.',
+    how_voyage_lap: 'Be in the clan for at least 4 weeks and bring it 10 m of the battle or more over the last 4 weeks when it completes a full lap of Round the World.',
+    how_voyage_city_month: 'Bring your clan 10 m of the battle or more in a month when your city’s clans travel further than anyone in Round the World.',
   },
   dbText: {
     buff_challenge_swap_n: 'Challenge swap',
@@ -3126,6 +3129,8 @@ export const en: Dict = {
     awTitle_duelist: 'Duelist',
     awTitle_guardian: 'Sector guardian',
     awTitle_hot_sector: 'Hot sector owner',
+    awTitle_voyage_lap: 'Globetrotter',
+    awTitle_voyage_city_month: 'City of the month',
     awTitle_lightning: 'Lightning',
     awTitle_night_watch: 'Night watch',
     awTitle_season_legend: 'Season legend',
@@ -3536,6 +3541,7 @@ export const en: Dict = {
   },
   clan2: clan2En,
   ny: nyEn,
+  voyage: voyageEn,
   maintenance: {
     title: 'Maintenance in progress',
     text: 'We are getting a RANGE update ready. Your catches, sectors and coins are safe — back soon.',

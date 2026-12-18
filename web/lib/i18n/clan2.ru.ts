@@ -723,6 +723,7 @@ export const clan2Ru = {
       frame_gold: "Золотая",
       frame_legend: "Легендарная",
       frame_champion: "Чемпионская",
+      frame_voyage: "Кругосветка",
     },
   },
   cap: {

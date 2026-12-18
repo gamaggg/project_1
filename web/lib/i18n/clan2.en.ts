@@ -723,6 +723,7 @@ export const clan2En = {
       frame_gold: "Golden",
       frame_legend: "Legendary",
       frame_champion: "Champion",
+      frame_voyage: "Round the World",
     },
   },
   cap: {

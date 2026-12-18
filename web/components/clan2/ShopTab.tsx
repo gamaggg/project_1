@@ -1,5 +1,6 @@
 'use client'
 
+import { useWorldVoyage } from '@/lib/supabase/queries/voyage'
 import { useState } from 'react'
 import { CoinIcon } from '@/components/app-shell/CoinIcon'
 import { ClanHero } from '@/components/app-shell/ClanHero'
@@ -10,7 +11,7 @@ import { ItemPreview, itemName } from '@/components/clan2/ClanItems'
 import { buyItem, canManage, capOf, equipItem, goalOf, hasItem, setGoal, siegeLocked, useDemoState } from '@/lib/clan2/demoStore'
 import { CLAN_SKIN_FACTOR, SHOP_ITEMS, SHOP_KINDS, fmt, type ShopKind } from '@/lib/clan2/rules'
 import type { DemoState, GoalItem } from '@/lib/clan2/types'
-import { tn } from '@/lib/i18n/runtime'
+import { currentLocale, tn } from '@/lib/i18n/runtime'
 
 // «Магазин» (the third part of «Общак»): what the treasury buys for the whole clan, laid out like the player's own
 // shop in the profile: categories, a grid of cards, «Примерить». The leader and the co-leaders buy and set the goal;
@@ -26,6 +27,13 @@ function rarity(item: GoalItem): string {
   if (p > 500) return 'shop-card-epic'
   if (p > 200) return 'shop-card-rare'
   return 'shop-card-common'
+}
+
+// Подпись награды: уровень клана у Чемпионской, срок у «Кругосветки» (последний день перед until).
+function rewardText(item: GoalItem): string {
+  if (!item.until) return tn('clan2.shop.reward', { n: item.minLevel })
+  const d = new Date(new Date(item.until).getTime() - 86_400_000)
+  return tn('voyage.frameUntil', { date: d.toLocaleDateString(currentLocale(), { day: 'numeric', month: 'long' }) })
 }
 
 const equippedOf = (s: DemoState, item: GoalItem) => (item.kind === 'clan_skin' ? s.equippedSkin === item.id : s.equipped[item.kind] === item.id)
@@ -62,7 +70,10 @@ export function ShopTab() {
   const [open, setOpen] = useState<GoalItem | null>(null)
   const goal = goalOf(s)
   const cap = capOf(s)
-  const items = SHOP_ITEMS.filter((x) => x.kind === kind)
+  // Рамка «Кругосветка» — только у клана, который её выиграл, пока она действует.
+  const vy = useWorldVoyage(kind === 'frame').data
+  const voyage: GoalItem | null = vy?.frameUntil ? { id: 'frame_voyage', kind: 'frame', cost: 0, minLevel: 1, reward: true, until: vy.frameUntil } : null
+  const items = [...(kind === 'frame' && voyage ? [voyage] : []), ...SHOP_ITEMS.filter((x) => x.kind === kind)]
 
   return (
     <div className="c2-stack c2-shop">
@@ -95,7 +106,7 @@ export function ShopTab() {
 
       <div className="shop-grid c2-shop-grid" key={kind}>
         {items.map((item) => {
-          const owned = hasItem(s, item.id)
+          const owned = !!item.until || hasItem(s, item.id)
           const worn = equippedOf(s, item)
           const locked = !owned && s.clan.level < item.minLevel
           const isGoal = s.treasury.goalId === item.id
@@ -115,7 +126,7 @@ export function ShopTab() {
                     {tn('clan2.shop.wear')}
                   </button>
                 ) : (
-                  <span className="c2-shop-state">{item.reward ? tn('clan2.shop.reward', { n: item.minLevel }) : tn('clan2.shop.bought')}</span>
+                  <span className="c2-shop-state">{item.reward ? rewardText(item) : tn('clan2.shop.bought')}</span>
                 )
               ) : locked ? (
                 <span className="c2-shop-lock">
@@ -161,7 +172,7 @@ function TryOn({ item, onDone }: { item: GoalItem; onDone: () => void }) {
   const s = useDemoState()
   const { act } = useC2()
   const manage = canManage(s)
-  const owned = hasItem(s, item.id)
+  const owned = !!item.until || hasItem(s, item.id)
   const worn = equippedOf(s, item)
   const locked = !owned && s.clan.level < item.minLevel
   const isGoal = s.treasury.goalId === item.id
@@ -180,7 +191,7 @@ function TryOn({ item, onDone }: { item: GoalItem; onDone: () => void }) {
         )}
       </div>
       <p className="c2-tryon-what">{tn(`clan2.shop.what_${item.kind}` as TKey)}</p>
-      {item.reward && <p className="c2-hint">{tn('clan2.shop.rewardFree', { n: item.minLevel })}</p>}
+      {item.reward && <p className="c2-hint">{item.until ? tn('voyage.frameShopHint') : tn('clan2.shop.rewardFree', { n: item.minLevel })}</p>}
       <div className="c2-tryon-facts">
         {!item.reward && (
           <span className="challenge-fact">
@@ -190,8 +201,8 @@ function TryOn({ item, onDone }: { item: GoalItem; onDone: () => void }) {
             </b>
           </span>
         )}
-        <span className={`challenge-fact${locked ? '' : ' c2-fact-ok'}`}>{item.reward ? tn('clan2.shop.onlyLevel', { n: item.minLevel }) : tn('clan2.shop.fromLevel', { n: item.minLevel })}</span>
-        {owned && <span className="challenge-fact c2-fact-ok">{worn ? tn('clan2.shop.worn') : item.reward ? tn('clan2.shop.reward', { n: item.minLevel }) : tn('clan2.shop.bought')}</span>}
+        {!item.until && <span className={`challenge-fact${locked ? '' : ' c2-fact-ok'}`}>{item.reward ? tn('clan2.shop.onlyLevel', { n: item.minLevel }) : tn('clan2.shop.fromLevel', { n: item.minLevel })}</span>}
+        {owned && <span className="challenge-fact c2-fact-ok">{worn ? tn('clan2.shop.worn') : item.reward ? rewardText(item) : tn('clan2.shop.bought')}</span>}
       </div>
       {manage ? (
         <>

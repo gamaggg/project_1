@@ -60,6 +60,8 @@ export type GoalItem = {
   minLevel: number
   // Not sold: the clan gets it free on reaching `minLevel` (the champion's frame, level 10).
   reward?: boolean
+  // Рамка «Кругосветка»: приз месяца, не продаётся, действует до этого дня (ISO).
+  until?: string
 }
 
 export type BuffPhase = 'idle' | 'planned' | 'active' | 'cooldown'

@@ -20,7 +20,7 @@ export { itemName } from '@/lib/clan2/itemName'
 // is a laurel wreath closing round the crest with a crown on top, the legendary a pair of wings and a star over the
 // crest. It is drawn round the crest, so the crest keeps its own size and place: `size` is the crest's
 // box.
-type FrameLook = { a: string; b: string; c: string; studs: string; double?: boolean; glow?: string; outline?: 'laurel' | 'wings' | 'rays' }
+type FrameLook = { a: string; b: string; c: string; studs: string; double?: boolean; glow?: string; outline?: 'laurel' | 'wings' | 'rays' | 'orbit' }
 const FRAME_LOOK: Record<string, FrameLook> = {
   frame_bronze: { a: '#F6C995', b: '#B8743F', c: '#6E4020', studs: '#FFE3C2' },
   frame_silver: { a: '#FFFFFF', b: '#B7C0CC', c: '#5F6977', studs: '#FFFFFF', double: true },
@@ -28,6 +28,9 @@ const FRAME_LOOK: Record<string, FrameLook> = {
   frame_legend: { a: '#FFE7A0', b: '#E0447B', c: '#4E2475', studs: '#FFF3C0', glow: '#FFB547', outline: 'wings' },
   // Not sold: the clan gets it at level 10 (lib/clan2/rules.ts, `reward`).
   frame_champion: { a: '#FFF8D6', b: '#F4B63E', c: '#5A2E00', studs: '#FFF4CC', double: true, glow: '#FFC83D', outline: 'rays' },
+  // Not sold: «Кругосветка» — 1–3 место в лиге месяца, на следующий месяц (черновик 18.12.2026). Морская сталь,
+  // кольцо-орбита с румбами и огонёк, который бежит по кругу.
+  frame_voyage: { a: '#E3FAFF', b: '#3FB2D2', c: '#0C3552', studs: '#FFD98A', glow: '#4FD0F0', outline: 'orbit' },
 }
 // The band round a 100 x 100 crest: the crest's outline grown about its middle.
 const BAND = 'translate(50 50) scale(1.15) translate(-50 -50)'
@@ -113,6 +116,34 @@ function Wings({ fill, edge, light }: { fill: string; edge: string; light: strin
           ))}
         </g>
       ))}
+    </g>
+  )
+}
+
+// «Кругосветка»: тонкая наклонная орбита за гербом, кольцо круга с четырьмя румбами и огонёк, который обходит
+// кольцо (CSS .c2-frame_voyage .c2-frame-orbit в globals.css, стоит при reduced motion).
+function OrbitBack({ edge, light }: { edge: string; light: string }) {
+  return (
+    <g fill="none">
+      <ellipse cx={50} cy={50} rx={80} ry={21} transform="rotate(-20 50 50)" stroke={edge} strokeWidth={3.6} opacity={0.55} />
+      <ellipse cx={50} cy={50} rx={80} ry={21} transform="rotate(-20 50 50)" stroke={light} strokeWidth={1.4} opacity={0.85} />
+      <circle cx={50} cy={50} r={69} stroke={edge} strokeWidth={4.6} opacity={0.6} />
+      <circle cx={50} cy={50} r={69} stroke={light} strokeWidth={1.2} opacity={0.55} strokeDasharray="1.5 4" />
+    </g>
+  )
+}
+function OrbitFront({ fill, edge, spark }: { fill: string; edge: string; spark: string }) {
+  const rumb = (deg: number) => (
+    <path key={deg} d="M 50 -24 L 54 -19 L 50 -14 L 46 -19 Z" transform={`rotate(${deg} 50 50)`} fill={fill} stroke={edge} strokeWidth={1.1} strokeLinejoin="round" />
+  )
+  return (
+    <g>
+      {[0, 90, 180, 270].map(rumb)}
+      <g className="c2-frame-orbit">
+        <circle cx={50} cy={-19} r={7.5} fill={spark} opacity={0.3} />
+        <circle cx={50} cy={-19} r={3.6} fill={spark} stroke={edge} strokeWidth={0.9} />
+        <circle cx={48.9} cy={-20.1} r={1.1} fill="#FFFFFF" opacity={0.9} />
+      </g>
     </g>
   )
 }
@@ -219,6 +250,7 @@ export function ClanFrame({ id, size, crest, children }: { id: string | null | u
         {/* The outline of its own, behind the band: the wreath or the wings. */}
         {look.outline === 'laurel' && <Laurel fill={metal} edge={look.c} />}
         {look.outline === 'wings' && <Wings fill={metal} edge={look.c} light={look.a} />}
+        {look.outline === 'orbit' && <OrbitBack edge={look.c} light={look.a} />}
         {/* The dark edge, the metal band, its light inner edge — along the crest's outline. */}
         <path d={d} transform={BAND} fill="none" stroke={look.c} strokeWidth={11.5} strokeLinejoin="round" />
         <path d={d} transform={BAND} fill="none" stroke={metal} strokeWidth={9} strokeLinejoin="round" />
@@ -236,6 +268,7 @@ export function ClanFrame({ id, size, crest, children }: { id: string | null | u
         {/* On top of the band: the gold crown, the legendary star. */}
         {look.outline === 'laurel' && <Crown fill={metal} edge={look.c} gem={look.studs} />}
         {look.outline === 'wings' && <Star fill={metal} edge={look.c} />}
+        {look.outline === 'orbit' && <OrbitFront fill={metal} edge={look.c} spark={look.studs} />}
         {look.outline === 'rays' && (
           <>
             <Spark x={-6} y={14} r={6} delay={0} />

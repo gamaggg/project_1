@@ -11,6 +11,14 @@ import { ClanWarCard, RaceRiver, RaceRulesCard, farBuoyLine, farTrack, formatMet
 import { currentLocale, tn } from '@/lib/i18n/runtime'
 import type { CityId } from '@/lib/data/city'
 import { nameInitials } from '@/lib/initials'
+import dynamic from 'next/dynamic'
+import { useEffect, useRef, useState } from 'react'
+import { BattleSwitch, type BattleMode } from '@/components/voyage/BattleSwitch'
+
+// Кругосветка (18.12.2026): глобус Mapbox грузится, только когда его открыли.
+const VoyageLayer = dynamic(() => import('@/components/voyage/VoyageLayer').then((m) => m.VoyageLayer), { ssr: false })
+const VoyageTour = dynamic(() => import('@/components/voyage/VoyageTour').then((m) => m.VoyageTour), { ssr: false })
+import { VOYAGE_OPEN_FLAG } from '@/lib/voyage/text'
 
 function finishTime(iso: string): string {
   return new Date(iso).toLocaleString(currentLocale(), { weekday: 'short', hour: '2-digit', minute: '2-digit' })
@@ -25,8 +33,10 @@ export function ClanRaceScreen({
   onOpenClan,
   onOpenUser,
   onOpenClans,
+  active = true,
 }: {
   city: CityId
+  active?: boolean
   onBack: () => void
   onOpenClan: (id: number) => void
   onOpenUser: (id: string) => void
@@ -42,6 +52,34 @@ export function ClanRaceScreen({
   // «Дальний заплыв»: the standings' bars are measured against the river's length, not each clan's finish.
   const track = race?.farMode ? farTrack(race.clans, race.buoys) : undefined
 
+  // «Неделя | Кругосветка»: слой с глобусом живёт, пока выбран или пока круг ещё сворачивается.
+  const [mode, setMode] = useState<BattleMode>('week')
+  const [layer, setLayer] = useState(false)
+  const [origin, setOrigin] = useState<DOMRect | null>(null)
+  const worldBtn = useRef<HTMLButtonElement>(null)
+  const openWorld = () => {
+    setOrigin(worldBtn.current?.getBoundingClientRect() ?? null)
+    setMode('world')
+    setLayer(true)
+  }
+  const pick = (m: BattleMode) => (m === 'world' ? openWorld() : setMode('week'))
+  // Ушли с экрана — в следующий раз он снова открывается на неделе (кроме ссылки из уведомления).
+  useEffect(() => {
+    if (!active) {
+      setMode('week')
+      setLayer(false)
+      return
+    }
+    // Ссылка из уведомления Кругосветки (?race=1&voyage=1): экран открывается сразу на глобусе.
+    try {
+      if (sessionStorage.getItem(VOYAGE_OPEN_FLAG)) {
+        sessionStorage.removeItem(VOYAGE_OPEN_FLAG)
+        openWorld()
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active])
+
   return (
     <>
       <div className="header-row">
@@ -51,6 +89,7 @@ export function ClanRaceScreen({
       </div>
       <div className="screen-inner race-screen" ref={ptrRef} style={pullShift(pull, dragging)}>
         <PullIndicator pull={pull} refreshing={refreshing} />
+        <BattleSwitch mode={mode} onChange={pick} refs={[null, worldBtn]} tourTarget />
         {isLoading || !race ? (
           <div className="clan-soon">{isLoading ? <HexLoader size={0.55} /> : tn('common.noData')}</div>
         ) : (
@@ -193,6 +232,8 @@ export function ClanRaceScreen({
           </>
         )}
       </div>
+      {active && layer && <VoyageLayer open={mode === 'world'} origin={origin} onWeek={() => setMode('week')} onBack={onBack} onFindClan={onOpenClans} onClosed={() => setLayer(false)} />}
+      {active && <VoyageTour onOpenWorld={() => mode !== 'world' && openWorld()} />}
     </>
   )
 }

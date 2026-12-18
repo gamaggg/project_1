@@ -24,6 +24,8 @@ const AWARD_BY_TITLE: Record<string, string> = {
   // The weekly race's earlier name — medals already issued keep it.
   'Победитель регаты': 'clan_race_winner',
   'Хозяин горячего сектора': 'hot_sector',
+  'Кругосветчик': 'voyage_lap',
+  'Город месяца': 'voyage_city_month',
 }
 
 const ACHIEVEMENT_BY_TITLE: Record<string, string> = {

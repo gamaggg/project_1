@@ -311,6 +311,21 @@ export const FAQ_EN: FaqSection[] = [
         ],
       },
       {
+        q: 'What is Round the World?',
+        a: [
+          'A world clan battle for a month. All clans of all cities sail one ring around the world: 476 cities, 204 719 km. Each clan starts from its own city (if its city is not on the ring, from the nearest city of the ring). No signing up: 1 metre of the weekly Clan battle is 5 km of the route. The route adds up from the week of 14.12.2026 and never resets; places are counted by km in the month. A month takes the weeks whose Sunday falls in it.',
+          'The «Week | Round the World» switch is at the top of the «Battle» screen.',
+          [
+            'A new country on the way — +5 trophies to the clan. Crimea, Taiwan and the Falklands count as a country of their own.',
+            'A full lap — +500 trophies to the clan and the «Globetrotter» medal for those who have been in the clan for at least 4 weeks and brought it at least 10 m of the battle over the last 4 weeks.',
+            'Month results — on the Monday after the last Sunday of the month. Clans compete in their league by trophies on the 1st; if a league has fewer than 4 clans where someone fished in the last 30 days, it is merged with the league below. 1st, 2nd and 3rd place get +60, +40 and +20 trophies; there are as many prizes as rivals with km (1 clan — none, 2 — one, 3 — two, 4 or more — three).',
+            'The clan in 1st place of its league (with a prize) wears the «Round the World» crest frame all next month: it goes on by itself, and when it runs out the previous frame comes back. The leader can take it off and put it back on.',
+            'City of the month — the city whose clans together covered the most km in the month. The «City of the month» medal goes to players of its clans who brought their clan at least 10 m of the battle in that month’s weeks.',
+          ],
+          'New countries, a full lap, month results, meetings with other clans, overtakes and another clan passing your city come as notifications in «Activity» and in Telegram.',
+        ],
+      },
+      {
         q: 'What happens if a player leaves the clan or is kicked during the battle?',
         a: [
           'The metres they brought in while in the clan stay with the boat. After they leave, their catches and claims no longer move the clan’s boat.',

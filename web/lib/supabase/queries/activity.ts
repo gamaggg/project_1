@@ -1,5 +1,6 @@
 'use client'
 
+import { VOYAGE_KINDS } from '@/lib/voyage/notice'
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/components/providers/AuthProvider'
@@ -29,7 +30,9 @@ const GAME_EVENT_KINDS = new Set(['hot_sector_week', 'hot_sector_won', 'legend_g
   // 20.11: the attacker's clan hears of its siege, of it being broken and of the HQ taken (hq-attackers-20-11).
   'clan_hq_siege_ours', 'clan_hq_siege_broken', 'clan_hq_taken', 'clan_quest_done', 'clan_quest_ready', 'clan_project_done', 'clan_item_bought', 'clan_recruit_joined', 'clan_recruit_paid', 'clan_week_digest', 'clan_nudge',
   // Новый год (supabase-drafts/new-year-2027): поздравление 31 декабря.
-  'ny_greeting', 'ny_advent_reminder'])
+  'ny_greeting', 'ny_advent_reminder',
+  // Кругосветка (supabase-drafts/voyage/01_voyage.sql).
+  ...VOYAGE_KINDS])
 
 // The clan's experience from the week's chest or battle (30.11.2026). The server writes it into the payload
 // (_settle_clan_week_at, supabase-drafts/clan-fixes-30-11/03); older rows are worked out from the same rules:

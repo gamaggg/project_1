@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ClanCrest } from '@/components/app-shell/ClanCrest'
 import type { TourStep } from '@/lib/clan2/tours'
 import { useDemoState } from '@/lib/clan2/demoStore'
@@ -13,7 +13,8 @@ import { tn } from '@/lib/i18n/runtime'
 type Box = { x: number; y: number; w: number; h: number; ph: number }
 
 // live: the real app (the layer covers the whole screen, the elements are looked for in the whole page).
-export function C2Tour({ steps, onStep, onClose, live = false }: { steps: TourStep[]; onStep: (step: TourStep) => void; onClose: () => void; live?: boolean }) {
+// intro: своя первая карточка (картинка, заголовок, текст, кнопка) вместо карточки тура клана — у Кругосветки.
+export function C2Tour({ steps, onStep, onClose, live = false, intro, vars }: { steps: TourStep[]; onStep: (step: TourStep) => void; onClose: () => void; live?: boolean; intro?: { pic: ReactNode; title: string; text: string; start: string }; vars?: Record<string, string | number> }) {
   const s = useDemoState()
   const [i, setI] = useState(-1)
   const [box, setBox] = useState<Box | null>(null)
@@ -148,13 +149,11 @@ export function C2Tour({ steps, onStep, onClose, live = false }: { steps: TourSt
     <div className={`c2-tour${live ? ' live' : ''}`} ref={root}>
       {i < 0 ? (
         <div className="c2-tour-intro">
-          <div className="c2-tour-crest">
-            <ClanCrest crest={s.clan.crest} size={92} shine />
-          </div>
-          <h2>{tn('clan2.tour.introTitle')}</h2>
-          <p>{tn('clan2.tour.introText')}</p>
+          <div className="c2-tour-crest">{intro ? intro.pic : <ClanCrest crest={s.clan.crest} size={92} shine />}</div>
+          <h2>{intro ? intro.title : tn('clan2.tour.introTitle')}</h2>
+          <p>{intro ? intro.text : tn('clan2.tour.introText')}</p>
           <button className="btn-primary" onClick={() => setI(0)}>
-            {tn('clan2.tour.introStart')}
+            {intro ? intro.start : tn('clan2.tour.introStart')}
           </button>
           <button className="c2-link" onClick={onClose}>
             {tn('clan2.tour.skip')}
@@ -168,7 +167,7 @@ export function C2Tour({ steps, onStep, onClose, live = false }: { steps: TourSt
             <div className="c2-tour-dim" />
           )}
           <div className={`c2-tour-card${phase === 'out' ? ' out' : ''}`} style={cardStyle} aria-live="polite">
-            <p>{shownStep ? tn(shownStep.text) : ''}</p>
+            <p>{shownStep ? tn(shownStep.text, vars) : ''}</p>
             <div className="c2-tour-foot">
               <span className="c2-muted small">{tn('clan2.tour.of', { a: shown + 1, b: steps.length })}</span>
               <span className="c2-tour-btns">

@@ -57,12 +57,12 @@ const CLAN_TOUR_SEEN = 'clan2_tour_seen'
 const C2Tour = dynamic(() => import('@/components/clan2/C2Tour').then((m) => m.C2Tour), { ssr: false })
 const CLAN2_TABS = ['treasury', 'shop', 'exit', 'week', 'hq', 'glory'] as const
 // With the clan update on, the sections group under four tabs, each with a switch inside:
-// treasury + HQ + the clan shop, outing + week, members + hall of fame, clan battle + chest.
+// treasury + HQ + the clan shop, clan battle + chest, members + hall of fame, outing + week (order set 17.12.2026).
 const CLAN2_GROUPS: { id: ClanGroupId; label: string; tabs: Tab[] }[] = [
   { id: 'money', label: 'clan2.sub.treasury', tabs: ['treasury', 'hq', 'shop'] },
-  { id: 'outing', label: 'clan2.sub.exit', tabs: ['exit', 'week'] },
-  { id: 'people', label: 'clan2.sub.people', tabs: ['members', 'glory'] },
   { id: 'battle', label: 'clan2.sub.race', tabs: ['race', 'chest'] },
+  { id: 'people', label: 'clan2.sub.people', tabs: ['members', 'glory'] },
+  { id: 'outing', label: 'clan2.sub.exit', tabs: ['exit', 'week'] },
 ]
 const CLAN2_PART_LABEL: Partial<Record<Tab, string>> = {
   treasury: 'clan2.sub.treasury',

@@ -1,5 +1,7 @@
 'use client'
 
+import { isVoyageKind, voyageNoticeText } from '@/lib/voyage/notice'
+import { VOYAGE_OPEN_FLAG } from '@/lib/voyage/text'
 import { itemKindWord, itemName } from '@/lib/clan2/itemName'
 import { SkeletonRows } from '@/components/app-shell/Skeleton'
 import { useEffect, useMemo, useState } from 'react'
@@ -534,6 +536,17 @@ export function ActivityScreen({
                 const changes = Array.isArray(p.changes) ? (p.changes as string[]).join('; ') : ''
                 sub = [typeof p.species === 'string' ? p.species : null, a.territoryId ? `сектор ${a.territoryId}` : null].filter(Boolean).join(' · ') + (changes ? `: ${changes}` : '')
                 if (a.catchId) action = () => onOpenPhoto(a.catchId!)
+              } else if (isVoyageKind(ev.kind)) {
+                // Кругосветка: всё открывает «Битву кланов» сразу на глобусе.
+                tone = ev.kind === 'clan_voyage_overtaken' ? 'red' : ev.kind === 'clan_voyage_lap' || ev.kind === 'clan_voyage_month' ? 'gold' : 'blue'
+                icon = ev.kind === 'clan_voyage_lap' || ev.kind === 'clan_voyage_month' ? FEED_ICONS.medal : FEED_ICONS.target
+                title = voyageNoticeText(ev.kind, p) ?? ''
+                action = () => {
+                  try {
+                    sessionStorage.setItem(VOYAGE_OPEN_FLAG, '1')
+                  } catch {}
+                  onOpenRace()
+                }
               } else if (ev.kind === 'rating_overtaken') {
                 // Went down from the top 10 of the city's weekly rating (rating_tick).
                 icon = FEED_ICONS.podium

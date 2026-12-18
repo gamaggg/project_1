@@ -1,0 +1,473 @@
+/* «Кругосветка» — мировая битва кланов (черновик 17.12.2026). Всё здесь начинается с vy-. */
+.vy-root{position:fixed; inset:0; background:#05070f; color:#fff; overflow:hidden; font-family:var(--font-manrope),var(--font-georgian),-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; -webkit-font-smoothing:antialiased;}
+.vy-globe{position:absolute; inset:0; opacity:0; transition:opacity .9s ease;}
+.vy-globe.ready{opacity:1;}
+.vy-globe .mapboxgl-ctrl-attrib{opacity:.5; margin-top:calc(env(safe-area-inset-top) + 64px)!important;}
+.vy-vignette{position:absolute; inset:0; pointer-events:none; background:
+  linear-gradient(180deg, rgba(5,7,15,.78) 0%, rgba(5,7,15,0) 18%),
+  linear-gradient(0deg, rgba(5,7,15,.6) 0%, rgba(5,7,15,0) 30%);}
+.vy-loading{position:absolute; inset:0; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; color:rgba(255,255,255,.6); font-size:13px; font-weight:700;}
+.vy-loading-ring{width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,255,255,.12); border-top-color:#FC5200; animation:vy-spin 1s linear infinite;}
+@keyframes vy-spin{to{transform:rotate(360deg)}}
+
+/* Шапка */
+.vy-top{position:absolute; left:0; right:0; top:0; z-index:10; display:flex; align-items:center; gap:12px; padding:calc(var(--tg-safe-area-top, env(safe-area-inset-top)) + 12px) 16px 0;}
+.vy-round{flex:0 0 auto; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(20,24,40,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff; display:grid; place-items:center; cursor:pointer;}
+.vy-title{flex:1; min-width:0; line-height:1;}
+.vy-kicker{display:block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#FF8A4C; margin-bottom:4px;}
+.vy-title h1{margin:0; font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:28px; font-weight:700; line-height:1.05; letter-spacing:.01em; color:#fff; text-shadow:0 2px 16px rgba(0,0,0,.5);}
+.vy-month{flex:0 0 auto; text-align:right; padding:7px 12px; border-radius:14px; background:rgba(20,24,40,.55); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); line-height:1.15;}
+.vy-month b{display:block; font-size:13.5px; font-weight:800;}
+.vy-month span{font-size:11px; color:rgba(255,255,255,.62); font-weight:600;}
+
+/* Лодки на глобусе */
+.vy-boat-anchor{width:0; height:0;}
+.vy-boat{position:relative; transform:translate(-50%,-50%); display:flex; align-items:center; gap:0; padding:0; border:0; background:none; cursor:pointer; color:#fff;}
+.vy-boat-crest{position:relative; z-index:2; display:grid; place-items:center; padding:3px; border-radius:50%; background:rgba(8,10,20,.72); box-shadow:0 0 0 2px var(--clan), 0 0 18px 2px color-mix(in srgb, var(--clan) 70%, transparent); transition:transform .3s cubic-bezier(.2,.9,.3,1.3);}
+.vy-boat.focus .vy-boat-crest{transform:scale(1.12); box-shadow:0 0 0 2.5px #fff, 0 0 0 5px var(--clan), 0 0 30px 6px color-mix(in srgb, var(--clan) 80%, transparent);}
+.vy-boat-wake{position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; border:2px solid var(--clan); opacity:0; animation:vy-ping 2.4s ease-out infinite;}
+.vy-boat.focus .vy-boat-wake, .vy-boat.mine .vy-boat-wake{opacity:1;}
+@keyframes vy-ping{0%{transform:scale(.8); opacity:.9}100%{transform:scale(2.6); opacity:0}}
+.vy-boat-tag{position:absolute; left:calc(100% - 6px); top:50%; transform:translateY(-50%); z-index:1; display:flex; align-items:center; gap:6px; padding:4px 10px 4px 12px; border-radius:0 999px 999px 0; background:rgba(8,10,20,.78); border:1px solid rgba(255,255,255,.1); border-left:0; white-space:nowrap; font-size:12px; font-weight:700; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
+.vy-boat-tag b{display:grid; place-items:center; min-width:17px; height:17px; padding:0 4px; border-radius:6px; background:var(--clan); font-size:10.5px; color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.35);}
+.vy-boat:not(.focus):not(.mine) .vy-boat-tag span{max-width:74px; overflow:hidden; text-overflow:ellipsis;}
+
+.vy-home{display:inline-flex; align-items:center; gap:4px; padding:2px 7px 2px 5px; border-radius:999px; background:rgba(255,255,255,.9); color:#14161f; font-size:10.5px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.35); transform:translateY(-8px);}
+.vy-home::after{content:''; position:absolute; left:50%; bottom:-4px; width:6px; height:6px; margin-left:-3px; background:inherit; transform:rotate(45deg);}
+.vy-home{position:relative;}
+.vy-next{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:#FC5200; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; box-shadow:0 6px 18px rgba(252,82,0,.45); animation:vy-pop .5s cubic-bezier(.22,1,.36,1) both;}
+.vy-next-dot{width:7px; height:7px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.35);}
+@keyframes vy-pop{from{transform:translateY(8px) scale(.7); opacity:0}to{transform:none; opacity:1}}
+
+/* Панель */
+.vy-sheet{position:absolute; left:0; right:0; bottom:0; z-index:20; max-width:560px; margin:0 auto; height:52dvh; display:flex; flex-direction:column; border-radius:26px 26px 0 0; background:linear-gradient(180deg, rgba(22,26,44,.82), rgba(12,14,26,.94)); border:1px solid rgba(255,255,255,.1); border-bottom:0; backdrop-filter:blur(22px) saturate(1.3); -webkit-backdrop-filter:blur(22px) saturate(1.3); box-shadow:0 -20px 60px rgba(0,0,0,.45); transition:height .45s cubic-bezier(.2,.8,.2,1); padding-bottom:env(safe-area-inset-bottom);}
+.vy-sheet.open{height:86dvh;}
+.vy-grip{flex:0 0 auto; height:22px; border:0; background:none; cursor:pointer; display:grid; place-items:center;}
+.vy-grip span{width:38px; height:4.5px; border-radius:3px; background:rgba(255,255,255,.28);}
+
+.vy-mine{margin:0 14px; padding:14px; border-radius:20px; background:
+  radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--clan) 38%, transparent), transparent 60%),
+  rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);}
+.vy-mine-head{display:flex; align-items:center; gap:12px;}
+.vy-mine-name{flex:1; min-width:0; line-height:1.2;}
+.vy-mine-name b{display:block; font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:20px; font-weight:700; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.vy-mine-name span{display:inline-flex; align-items:center; gap:5px; font-size:12px; color:rgba(255,255,255,.65); font-weight:600;}
+.vy-mine-name i{font-style:normal; font-weight:700;}
+.vy-mine-km{text-align:right; line-height:1;}
+.vy-mine-km b{display:block; font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; color:#fff; text-shadow:0 0 24px color-mix(in srgb, var(--clan) 80%, transparent);}
+.vy-mine-km span{display:block; margin-top:3px; font-size:11px; color:rgba(255,255,255,.6); font-weight:600;}
+.vy-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.vy-chip{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.08); font-size:12px; font-weight:700;}
+.vy-chip em{font-style:normal; font-weight:600; color:rgba(255,255,255,.55);}
+.vy-chip i, .vy-leagues i{width:8px; height:8px; border-radius:50%; background:var(--lg);}
+.vy-chip.hot{background:#FC5200;}
+.vy-chip.hot em{color:rgba(255,255,255,.8);}
+.vy-chip.gold{background:rgba(224,166,58,.18); color:#FFD27A;}
+.vy-lap{margin-top:12px;}
+.vy-lap-bar{position:relative; height:8px; border-radius:6px; background:rgba(255,255,255,.08); overflow:hidden;}
+.vy-lap-bar span{position:absolute; inset:0 auto 0 0; border-radius:6px; background:linear-gradient(90deg, color-mix(in srgb, var(--clan) 60%, #fff 0%), var(--clan)); box-shadow:0 0 12px var(--clan);}
+.vy-lap-bar::after{content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 11px, rgba(5,7,15,.55) 11px 12px);}
+.vy-lap-text{display:flex; justify-content:space-between; margin-top:6px; font-size:12px; color:rgba(255,255,255,.62); font-weight:500;}
+.vy-lap-text b{color:#fff; font-weight:700; font-variant-numeric:tabular-nums;}
+.vy-ahead, .vy-passport{margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+.vy-ahead-label{width:100%; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.45);}
+.vy-port{display:inline-flex; align-items:center; gap:5px; padding:5px 9px; border-radius:10px; background:rgba(255,255,255,.06); font-size:12.5px; font-weight:700;}
+.vy-port em{font-style:normal; color:rgba(255,255,255,.5); font-weight:600;}
+.vy-port.next{background:rgba(252,82,0,.18); box-shadow:inset 0 0 0 1px rgba(252,82,0,.5);}
+.vy-port.next em{color:#FFB48A;}
+.vy-stamps{display:flex; gap:8px; flex-wrap:wrap;}
+.vy-stamp{display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:2px dashed rgba(255,255,255,.35); transform:rotate(var(--r,0deg)); background:rgba(255,255,255,.04); animation:vy-stamp .5s cubic-bezier(.22,1,.36,1) both;}
+.vy-stamp:nth-child(2){animation-delay:.08s}.vy-stamp:nth-child(3){animation-delay:.16s}.vy-stamp:nth-child(4){animation-delay:.24s}.vy-stamp:nth-child(5){animation-delay:.32s}
+.vy-stamp.empty{color:rgba(255,255,255,.3); font-weight:800; border-style:dotted;}
+@keyframes vy-stamp{from{transform:scale(1.8) rotate(-20deg); opacity:0}to{transform:rotate(var(--r,0deg)); opacity:1}}
+.vy-laps{display:inline-block; margin-top:4px; padding:4px 10px; border-radius:999px; background:linear-gradient(90deg,#E0A63A,#FFE29A); color:#3A2600; font-size:12px; font-weight:800;}
+.vy-noclan{margin:0 14px; padding:14px; border-radius:18px; background:rgba(255,255,255,.06); display:flex; flex-direction:column; gap:4px; font-size:13px; color:rgba(255,255,255,.7);}
+.vy-noclan b{color:#fff; font-size:15.5px; font-weight:800;}
+
+.vy-tabs{display:flex; gap:4px; margin:14px 14px 0; padding:4px; border-radius:14px; background:rgba(255,255,255,.06);}
+.vy-tabs button{flex:1; padding:9px 0; border:0; border-radius:10px; background:none; color:rgba(255,255,255,.6); font:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:background .2s, color .2s;}
+.vy-tabs button.on{background:rgba(255,255,255,.14); color:#fff;}
+.vy-body{flex:1; min-height:0; overflow-y:auto; padding:12px 14px 20px; -webkit-overflow-scrolling:touch;}
+
+.vy-leagues{display:flex; gap:6px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none;}
+.vy-leagues button{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:none; color:rgba(255,255,255,.75); font:inherit; font-size:12px; font-weight:700; cursor:pointer;}
+.vy-leagues button.on{background:#fff; color:#14161f; border-color:#fff;}
+.vy-rows{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.vy-row{width:100%; display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:16px; border:1px solid transparent; background:rgba(255,255,255,.045); color:#fff; font:inherit; text-align:left; cursor:pointer; transition:background .2s, border-color .2s;}
+.vy-row.city{cursor:default;}
+.vy-row.mine{background:rgba(252,82,0,.12); border-color:rgba(252,82,0,.35);}
+.vy-row.focus{border-color:color-mix(in srgb, var(--clan) 70%, #fff 0%);}
+.vy-place{flex:0 0 auto; width:24px; text-align:center; font-size:13.5px; font-weight:800; color:rgba(255,255,255,.55); font-variant-numeric:tabular-nums;}
+.vy-place.p1{color:#FFD27A;}.vy-place.p2{color:#D7DEE8;}.vy-place.p3{color:#E0A070;}
+.vy-row-name{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; line-height:1.15;}
+.vy-row-name b{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.vy-row-name b em{font-style:normal; margin-left:6px; padding:1px 6px; border-radius:6px; background:#FC5200; font-size:10px; font-weight:800; vertical-align:2px;}
+.vy-row-name > span:not(.vy-row-bar){display:flex; align-items:center; gap:5px; font-size:12px; color:rgba(255,255,255,.55); font-weight:500;}
+.vy-lg{font-style:normal; margin-left:4px; padding:1px 6px; border-radius:6px; color:var(--lg); background:color-mix(in srgb, var(--lg) 16%, transparent); font-size:10.5px; font-weight:700;}
+.vy-row-bar{display:block; height:3px; border-radius:2px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:2px;}
+.vy-row-bar span{display:block; height:100%; border-radius:2px; background:var(--clan, #FC5200); box-shadow:0 0 8px var(--clan, #FC5200);}
+.vy-row.city .vy-row-bar span{background:linear-gradient(90deg,#FC5200,#FFB36B);}
+.vy-row-km{flex:0 0 auto; text-align:right; line-height:1.1; display:flex; flex-direction:column; align-items:flex-end;}
+.vy-row-km b{font-size:15px; font-weight:800; font-variant-numeric:tabular-nums;}
+.vy-row-km span{font-size:11px; color:rgba(255,255,255,.5); font-weight:500;}
+.vy-row-km em{font-style:normal; margin-top:3px; font-size:11px; font-weight:700; color:#FFD27A;}
+.vy-city-flag{flex:0 0 auto; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.07);}
+.vy-note{margin:12px 2px 0; font-size:12.5px; font-weight:500; line-height:1.45; color:rgba(255,255,255,.55);}
+.vy-empty-cities{margin-top:12px; padding:16px; border-radius:18px; border:1px dashed rgba(255,255,255,.2); display:flex; flex-direction:column; gap:6px; font-size:12.5px; font-weight:500; color:rgba(255,255,255,.6); line-height:1.45;}
+.vy-empty-cities b{color:#fff; font-size:14px; font-weight:700;}
+.vy-cta{align-self:flex-start; margin-top:6px; padding:10px 18px; border:0; border-radius:12px; background:linear-gradient(160deg,#FF6A1F,#FC5200 65%); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 8px 20px rgba(252,82,0,.35);}
+
+.vy-prizes{display:flex; flex-direction:column; gap:8px;}
+.vy-prize{display:flex; gap:12px; padding:14px; border-radius:18px; background:rgba(255,255,255,.05);}
+.vy-prize-icon{flex:0 0 auto; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:rgba(255,255,255,.08); font-size:20px;}
+.vy-prize b{font-size:15px; font-weight:800;}
+.vy-prize p{margin:5px 0 0; font-size:13px; font-weight:500; line-height:1.45; color:rgba(255,255,255,.7);}
+.vy-prize p b{font-size:inherit; font-weight:700; color:#fff;}
+.vy-prize p.faint{color:rgba(255,255,255,.45);}
+
+/* Демо-панель превью */
+.vy-demo{position:fixed; right:12px; top:50%; transform:translateY(-50%); z-index:40; display:flex; flex-direction:column; gap:6px; padding:10px; border-radius:16px; background:rgba(255,255,255,.92); color:#14161f; font:700 12px system-ui,sans-serif; box-shadow:0 10px 30px rgba(0,0,0,.4); max-width:180px;}
+.vy-demo b{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#9a5b00;}
+.vy-demo select, .vy-demo button{font:inherit; padding:6px 8px; border-radius:8px; border:1px solid #ddd; background:#fff; cursor:pointer;}
+.vy-demo p{margin:0; font-weight:600; font-size:11px; color:#555; line-height:1.35;}
+@media (max-width:720px){.vy-demo{top:auto; bottom:calc(52dvh + 10px); transform:none; right:8px; padding:8px; max-width:150px;}}
+
+@media (prefers-reduced-motion: reduce){
+  .vy-boat-wake, .vy-stamp, .vy-next{animation:none;}
+}
+
+/* Панель: всё листается, вкладки прилипают */
+.vy-sheet{height:40%; background:linear-gradient(180deg, rgba(20,23,40,.97), rgba(11,13,24,.99)); touch-action:pan-y;}
+.vy-sheet.open{height:64%;}
+.vy-grip{cursor:grab;}
+.vy-scroll{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
+.vy-scroll .vy-tabs{position:sticky; top:0; z-index:2; margin:12px 0 0; border-radius:0; padding:8px 14px; background:rgba(14,17,31,.96); backdrop-filter:blur(10px);}
+.vy-scroll .vy-tabs::before{content:''; position:absolute; inset:8px 14px; border-radius:14px; background:rgba(255,255,255,.06); z-index:-1;}
+.vy-scroll .vy-tabs button{position:relative;}
+.vy-scroll .vy-body{overflow:visible; padding-top:6px;}
+.vy-mine{padding:12px 14px;}
+.vy-chips{margin-top:10px;}
+.vy-lap{margin-top:10px;}
+.vy-next-line{color:rgba(255,255,255,.75); font-weight:500;}
+.vy-next-line b{color:#FFB48A;}
+.vy-route{display:flex; flex-direction:column; gap:6px;}
+.vy-route .vy-ahead, .vy-route .vy-passport{margin-top:6px;}
+.vy-log ol{list-style:none; margin:8px 0 0; padding:0 0 0 14px; border-left:2px dashed rgba(255,255,255,.18); display:flex; flex-direction:column; gap:8px;}
+.vy-log li{position:relative; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:rgba(255,255,255,.85);}
+.vy-log li::before{content:''; position:absolute; left:-20px; width:10px; height:10px; border-radius:50%; background:#14182a; border:2px solid rgba(255,255,255,.5);}
+.vy-log li:first-child::before{background:#FC5200; border-color:#FC5200; box-shadow:0 0 10px #FC5200;}
+.vy-log li.home::before{background:#fff; border-color:#fff;}
+.vy-log em{font-style:normal; font-size:11px; color:rgba(255,255,255,.45);}
+.vy-log{margin-top:10px;}
+.vy-globe .mapboxgl-ctrl-top-left{top:auto; bottom:8px; pointer-events:none;}
+.vy-globe .mapboxgl-ctrl-top-left *{pointer-events:none !important;}
+.vy-globe .mapboxgl-ctrl-attrib{margin-top:0!important;}
+@media (max-width:720px){.vy-demo{bottom:calc(44dvh + 10px);}}
+.vy-demo{top:calc(env(safe-area-inset-top) + 64px); bottom:auto!important; transform:none; right:12px;}
+.vy-demo summary{cursor:pointer; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:#9a5b00; list-style:none;}
+.vy-demo[open]{gap:6px;}
+.vy-demo:not([open]){padding:6px 10px;}
+.vy-demo > *:not(summary){margin-top:6px;}
+.vy-boat-rank{position:absolute; right:-5px; top:-5px; z-index:3; min-width:16px; height:16px; padding:0 3px; border-radius:8px; display:grid; place-items:center; background:var(--clan); border:1.5px solid #0a0d18; font-size:9.5px; font-weight:800; color:#fff;}
+.vy-boat:not(.focus):not(.mine){opacity:.92;}
+
+/* Вход в Кругосветку на экране «Битва кланов» */
+.vy-entry{position:relative; width:100%; margin-top:12px; display:flex; align-items:center; gap:12px; padding:14px 14px 14px 12px; border:0; border-radius:22px; text-align:left; cursor:pointer; color:#fff; font:inherit; overflow:hidden; isolation:isolate;
+  background:radial-gradient(120% 140% at 0% 0%, rgba(46,78,143,.55), transparent 60%), linear-gradient(160deg,#0E1430,#070A18);
+  box-shadow:0 10px 26px rgba(7,10,24,.28);}
+.vy-entry::before{content:''; position:absolute; inset:0; z-index:-1; opacity:.5;
+  background-image:radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1px 1px at 85% 70%, #fff, transparent), radial-gradient(1px 1px at 45% 80%, #fff, transparent), radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,.7), transparent);}
+.vy-entry-globe{flex:0 0 auto; filter:drop-shadow(0 0 12px rgba(80,130,255,.35));}
+.vy-entry-spin{animation:vy-drift 9s linear infinite;}
+@keyframes vy-drift{from{transform:translateX(0)}to{transform:translateX(-8px)}}
+.vy-entry-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; line-height:1.2;}
+.vy-entry-text .vy-kicker{margin:0; font-size:10.5px; color:#FF8A4C;}
+.vy-entry-text b{font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-weight:700; font-size:22px; line-height:1.05;}
+.vy-entry-line{margin-top:3px; font-size:13px; font-weight:600; color:rgba(255,255,255,.78);}
+.vy-entry-line em{font-style:normal; font-weight:800; color:#fff;}
+.vy-entry-next{font-size:12px; font-weight:500; color:#FFB48A;}
+.vy-entry-go{flex:0 0 auto; color:rgba(255,255,255,.6);}
+@media (prefers-reduced-motion: reduce){.vy-entry-spin{animation:none;}}
+
+/* Макет «где вход» */
+.vy-mock-mark{position:relative;}
+.vy-mock-mark::after{content:''; position:absolute; inset:-5px; border-radius:26px; border:2px dashed #FC5200; pointer-events:none; animation:vy-mark 1.6s ease-in-out infinite;}
+@keyframes vy-mark{50%{opacity:.35}}
+.vy-mock-tip{display:inline-block; margin:14px 0 0; padding:5px 10px; border-radius:999px; background:#FC5200; color:#fff; font-size:12px; font-weight:700;}
+
+/* 17.12 вечер: упрощённая панель и переключатель «Неделя | Кругосветка» */
+.vy-switch{flex:1; min-width:0; display:flex; padding:3px; border-radius:14px; background:rgba(14,17,31,.82); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
+.vy-switch button{flex:1; height:34px; border:0; border-radius:11px; background:none; color:rgba(255,255,255,.6); font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; transition:background .2s, color .2s;}
+.vy-switch button.on{background:#fff; color:#14161f;}
+.vy-mine{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);}
+.vy-mine-next{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:10px 12px; border-radius:14px; background:rgba(252,82,0,.14); font-size:13.5px; font-weight:600; color:rgba(255,255,255,.8);}
+.vy-mine-next b{color:#fff; font-weight:800;}
+.vy-mine-next em{font-style:normal; font-weight:700; color:#FFB48A; white-space:nowrap;}
+.vy-lead{margin:2px 2px 12px; font-size:13.5px; font-weight:500; line-height:1.45; color:rgba(255,255,255,.72);}
+.vy-block{margin-top:14px;}
+.vy-label{display:block; margin-bottom:8px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.45);}
+ol.vy-ahead{display:flex; flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:6px; margin:0; padding:0; list-style:none;}
+ol.vy-ahead li{display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:14px; background:rgba(255,255,255,.05); font-size:14px;}
+ol.vy-ahead li b{flex:1; font-weight:700;}
+ol.vy-ahead li em{font-style:normal; font-weight:600; color:rgba(255,255,255,.55);}
+ol.vy-ahead li.next{background:rgba(252,82,0,.14); box-shadow:inset 0 0 0 1px rgba(252,82,0,.45);}
+ol.vy-ahead li.next em{color:#FFB48A;}
+.vy-hint{display:block; margin-top:10px; font-size:12.5px; font-weight:500; color:rgba(255,255,255,.5);}
+.vy-prizes .vy-prize{align-items:center;}
+.vy-empty-cities{flex-direction:row; align-items:center; justify-content:space-between;}
+
+/* Демо на компьютере: экран в рамке iPhone 13 (390×844), а не на всё окно. transform делает рамку
+   «окном» для position:fixed внутри, поэтому экран живёт в ней как на телефоне. */
+@media (min-width:600px){
+  .vy-phone-stage{min-height:100dvh; display:grid; place-items:center; padding:24px 0; background:#0b0d16;}
+  .vy-phone{position:relative; width:390px; height:844px; border-radius:44px; overflow:hidden; transform:translateZ(0); box-shadow:0 0 0 10px #1c1f2b, 0 30px 80px rgba(0,0,0,.6);}
+  .vy-phone.light{background:var(--bg); overflow-y:auto;}
+  .vy-demo{right:24px; top:50%; bottom:auto; transform:translateY(-50%);}
+}
+
+/* Экран «Битва кланов» (демо): общая шапка «Неделя | Кругосветка» и переход между ними */
+.bt-shell{position:fixed; inset:0; overflow:hidden; background:var(--bg);}
+.bt-week{position:absolute; inset:0; overflow-y:auto; padding-top:var(--bt-head); background:var(--bg); transform-origin:50% 0; transition:transform var(--bt-dur) cubic-bezier(.65,0,.35,1), opacity var(--bt-dur) ease;}
+.bt-shell.world .bt-week{transform:scale(.94); opacity:.4;}
+.bt-globe{position:absolute; inset:0; z-index:10; transform:translateZ(0); background:#05070f; transition:clip-path var(--bt-dur) cubic-bezier(.65,0,.35,1);}
+.bt-head{position:absolute; top:0; left:0; right:0; z-index:60; padding:var(--tg-safe-area-top, env(safe-area-inset-top)) 0 12px;}
+.bt-title{font-weight:800; font-size:15px; color:var(--ink); transition:color var(--bt-dur) ease;}
+.bt-shell.world .bt-title{color:#fff;}
+.bt-switch{position:relative; display:flex; gap:3px; margin:8px 20px 0; padding:3px; border-radius:12px; background:#F3F1EC; transition:background var(--bt-dur) ease, box-shadow var(--bt-dur) ease;}
+.bt-shell.world .bt-switch{background:rgba(20,24,40,.78); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
+.bt-switch button{position:relative; z-index:1; flex:1; padding:8px 4px; border:none; border-radius:9px; background:none; font:inherit; font-size:12.5px; font-weight:800; color:var(--ink-soft); cursor:pointer; transition:color var(--bt-dur) ease;}
+.bt-switch button.on{color:var(--ink);}
+.bt-shell.world .bt-switch button{color:rgba(255,255,255,.62);}
+.bt-shell.world .bt-switch button.on{color:#14161f;}
+.bt-switch-pill{position:absolute; top:3px; bottom:3px; left:3px; width:calc(50% - 4.5px); border-radius:9px; background:#fff; box-shadow:0 1px 3px rgba(20,30,40,.12); transition:transform var(--bt-dur) cubic-bezier(.65,0,.35,1);}
+.bt-shell.world .bt-switch-pill{transform:translateX(calc(100% + 3px));}
+.vy-top.embedded{justify-content:flex-end; pointer-events:none;}
+.vy-top.embedded .vy-month{pointer-events:auto;}
+@media (prefers-reduced-motion: reduce){.bt-week, .bt-globe, .bt-switch-pill{transition:none;}}
+@media (min-width:600px){.vy-phone .bt-shell{position:absolute;}}
+@media (max-width:599px){.vy-demo{top:auto; bottom:12px; right:8px; transform:none;}}
+/* Шапка без своего фона: светлая подложка живёт в слое недели, тёмная — в слое глобуса,
+   поэтому круг перехода закрывает и шапку тоже. */
+.bt-week-top{position:sticky; top:calc(-1 * var(--bt-head)); z-index:5; height:var(--bt-head); margin-top:calc(-1 * var(--bt-head)); background:var(--bg);}
+.bt-week{scroll-padding-top:var(--bt-head);}
+.bt-globe-top{position:absolute; left:0; right:0; top:0; z-index:25; height:calc(var(--bt-head) + 24px); pointer-events:none; background:linear-gradient(180deg, rgba(5,7,15,.92) 0%, rgba(5,7,15,.6) 70%, rgba(5,7,15,0) 100%);}
+.bt-switch button:focus{outline:none;}
+.bt-switch button:focus-visible{outline:2px solid #FC5200; outline-offset:2px;}
+/* Панель: при прокрутке поднимается на ~треть (40% → 54%), край прокрутки под ручкой мягкий, без среза. */
+.vy-sheet.open{height:54%;}
+.vy-grip:focus{outline:none;}
+.vy-grip:focus-visible{outline:2px solid #FC5200; outline-offset:-4px; border-radius:12px;}
+/* Тело вкладки не короче панели: при прокрутке вкладки доходят до верха, без обрезка карточки над ними. */
+.vy-scroll .vy-body{min-height:min(440px, 50dvh);}
+.vy-sheet{transition:height .5s cubic-bezier(.22,1,.36,1);}
+.vy-scroll{padding-top:14px;}
+.vy-scroll .vy-tabs{top:-14px;}
+/* Панель стоит на месте (без подъёма при прокрутке), внутри — обычная прокрутка. */
+.vy-sheet, .vy-sheet.open{height:44%;}
+/* Меню вкладок при прокрутке — цвета панели, под ним мягкая тень-растушёвка, полосы прокрутки нет. */
+.vy-scroll{scrollbar-width:none;}
+.vy-scroll::-webkit-scrollbar{display:none;}
+.vy-scroll .vy-tabs{background:rgb(20,23,40); backdrop-filter:none; -webkit-backdrop-filter:none;}
+.vy-scroll .vy-tabs::after{content:''; position:absolute; left:0; right:0; top:100%; height:22px; pointer-events:none; background:linear-gradient(180deg, rgb(20,23,40) 0%, rgba(20,23,40,.85) 35%, rgba(20,23,40,0) 100%);}
+/* Свёрнутая панель: уезжает вниз, остаётся полоска со своим кланом; глобус виден целиком. */
+.vy-sheet{transition:transform .45s cubic-bezier(.22,1,.36,1);}
+.vy-sheet.mini{transform:translateY(calc(100% - 92px)); cursor:pointer;}
+.vy-sheet.mini .vy-scroll{overflow:hidden;}
+/* Фон панели ровный и непрозрачный — меню вкладок того же цвета, без полосы под карточкой клана. */
+.vy-sheet{background:rgb(20,23,40);}
+/* «Рейтинг»: переключатель Кланы | Города. */
+.vy-seg{display:flex; gap:3px; margin:4px 0 12px; padding:3px; border-radius:12px; background:rgba(255,255,255,.06);}
+.vy-seg button{flex:1; padding:8px 4px; border:0; border-radius:9px; background:none; color:rgba(255,255,255,.6); font:inherit; font-size:12.5px; font-weight:800; cursor:pointer;}
+.vy-seg button.on{background:rgba(255,255,255,.14); color:#fff;}
+/* Группа кланов в одной точке: значок с числом; пульс и сильное свечение — только у своего и выбранного клана. */
+.vy-boat-count{position:absolute; right:-7px; top:-7px; z-index:3; min-width:20px; height:20px; padding:0 5px; border-radius:10px; display:grid; place-items:center; background:#fff; color:#14161f; font-size:11.5px; font-weight:800; box-shadow:0 2px 8px rgba(0,0,0,.45);}
+.vy-boat:not(.focus):not(.mine) .vy-boat-wake{display:none; animation:none;}
+.vy-boat:not(.focus):not(.mine) .vy-boat-crest{box-shadow:0 0 0 2px var(--clan), 0 2px 8px rgba(0,0,0,.5);}
+/* Полоска снова внутри панели, над карточкой клана: узкая и тусклая, просто подсказка «панель тянется». */
+.vy-grip.vy-grip-in{height:12px; padding-top:7px; place-items:start center; cursor:default; pointer-events:none;}
+.vy-grip.vy-grip-in::before{content:""; width:28px; height:3px; border-radius:2px; background:rgba(255,255,255,.14);}
+.vy-sheet .vy-scroll{padding-top:4px;}
+.vy-sheet .vy-scroll .vy-tabs{top:-4px;}
+/* Тень под меню видна, только когда меню прилипло и под ним листается список (иначе она ложится на «Кланы | Города»). */
+.vy-scroll .vy-tabs::after{opacity:0; transition:opacity .2s;}
+.vy-scroll.stuck .vy-tabs::after{opacity:1;}
+/* «Дальше по пути»: город — кнопка, показывает путь до него на глобусе. */
+ol.vy-ahead li{padding:0; background:none;}
+ol.vy-ahead li button{width:100%; display:flex; align-items:center; gap:10px; padding:11px 12px; border:0; border-radius:14px; background:rgba(255,255,255,.05); color:#fff; font:inherit; font-size:14px; text-align:left; cursor:pointer; transition:background .2s, box-shadow .2s;}
+ol.vy-ahead li button b{flex:1; font-weight:700;}
+ol.vy-ahead li button em{font-style:normal; font-weight:600; color:rgba(255,255,255,.55);}
+ol.vy-ahead li button svg{color:rgba(255,255,255,.3);}
+ol.vy-ahead li button.next{background:rgba(252,82,0,.14); box-shadow:inset 0 0 0 1px rgba(252,82,0,.45);}
+ol.vy-ahead li button.next em{color:#FFB48A;}
+ol.vy-ahead li button.picked{background:rgba(255,255,255,.14); box-shadow:inset 0 0 0 1.5px #fff;}
+ol.vy-ahead li button.picked em, ol.vy-ahead li button.picked svg{color:#fff;}
+ol.vy-ahead li button:active{transform:scale(.98);}
+/* Подпись клана на карте: название и км (без голых цифр мест). */
+.vy-boat-tag i{font-style:normal; font-weight:800; color:rgba(255,255,255,.6);}
+/* Карточка чужого клана в панели. */
+.vy-other{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--clan) 55%, transparent);}
+.vy-other-x{flex:0 0 auto; width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.08); color:rgba(255,255,255,.75); cursor:pointer;}
+.vy-other-stats{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:12px;}
+.vy-other-stats div{padding:9px 4px; border-radius:12px; background:rgba(255,255,255,.05); text-align:center; line-height:1.15;}
+.vy-other-stats b{display:block; font-size:16px; font-weight:800; color:#fff;}
+.vy-other-stats span{font-size:10.5px; font-weight:600; color:rgba(255,255,255,.5);}
+.vy-other .vy-mine-next{background:color-mix(in srgb, var(--clan) 16%, transparent);}
+.vy-other .vy-mine-next em{color:#fff;}
+/* Подпись не залезает под герб: у выбранного клана герб увеличен и обведён кольцами — подпись отодвинута. */
+.vy-boat-tag{padding-left:16px;}
+.vy-boat.focus .vy-boat-tag{left:calc(100% + 2px); padding-left:12px;}
+/* «Где уже побывал клан»: подсказка про +10 сразу под заголовком, внизу — ближайшая новая страна. */
+.vy-hint.vy-hint-top{display:block; margin:2px 0 10px;}
+.vy-next-country{display:flex; align-items:center; gap:8px; margin-top:12px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); font-size:13.5px; color:rgba(255,255,255,.75);}
+.vy-next-country span{flex:1;}
+.vy-next-country b{color:#fff; font-weight:800;}
+.vy-next-country em{font-style:normal; font-weight:700; color:rgba(255,255,255,.55); white-space:nowrap;}
+/* Ровные отступы блока стран: заголовок → подсказка 4px, подсказка → флаги 12px, между блоками 22px. */
+.vy-route .vy-block + .vy-block{margin-top:22px;}
+.vy-route .vy-label{margin-bottom:4px;}
+.vy-route .vy-block:first-of-type .vy-label, .vy-route .vy-block .vy-label:only-child{margin-bottom:8px;}
+.vy-hint.vy-hint-top{margin:0 0 12px; font-size:13px; line-height:1.35;}
+/* «Весь путь дальше» под списком городов. */
+.vy-ahead-more{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin-top:6px; padding:11px; border:0; border-radius:14px; background:none; color:rgba(255,255,255,.65); font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;}
+.vy-ahead-more:active{transform:scale(.98);}
+.vy-hint.vy-ahead-end{margin:12px 2px 0; text-align:center; line-height:1.35;}
+/* Месяц: плотная плашка (не сливается с картой), нажатие открывает подсказку про итоги. */
+.vy-month-wrap{position:relative; flex:0 0 auto; pointer-events:auto;}
+.vy-month{display:block; font:inherit; color:#fff; cursor:pointer; background:rgba(12,14,26,.9); border:1px solid rgba(255,255,255,.16); box-shadow:0 6px 18px rgba(0,0,0,.45);}
+.vy-month span{display:inline-flex; align-items:center; gap:4px;}
+.vy-month span::after{content:"?"; display:inline-grid; place-items:center; width:13px; height:13px; border-radius:50%; background:rgba(255,255,255,.16); font-size:9px; font-weight:800; color:#fff;}
+.vy-month-pop{position:absolute; right:0; top:calc(100% + 8px); z-index:30; width:250px; padding:13px 14px; border-radius:16px; background:rgb(20,23,40); border:1px solid rgba(255,255,255,.14); box-shadow:0 12px 32px rgba(0,0,0,.55); text-align:left; animation:vy-pop .2s cubic-bezier(.22,1,.36,1) both;}
+.vy-month-pop b{display:block; margin-bottom:6px; font-size:14px; font-weight:800;}
+.vy-month-pop p{margin:0; font-size:12.5px; line-height:1.4; color:rgba(255,255,255,.72);}
+.vy-month-pop p + p{margin-top:6px;}
+@keyframes vy-pop{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+/* Итоги месяца — строка внизу карточки клана (вместо плашки поверх карты); подсказка открывается вверх. */
+.vy-month-line{display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:2px 2px; border:0; background:none; color:rgba(255,255,255,.6); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer;}
+.vy-month-line i{display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%; background:rgba(255,255,255,.14); font-style:normal; font-size:10px; font-weight:800; color:#fff;}
+.vy-month-wrap .vy-month-pop{top:auto; bottom:calc(100% + 6px); left:0; right:auto;}
+.vy-noclan .vy-month-wrap{display:block;}
+/* Флаг города без серой подложки — просто флаг, как в остальных списках. */
+.vy-city-flag{width:auto; height:auto; background:none; border-radius:0;}
+.vy-city-flag img, .vy-city-flag svg{border-radius:3px;}
+/* Объяснение итогов раскрывается прямо в карточке, под строкой (всплывашка обрезалась краем панели). */
+.vy-month-wrap .vy-month-pop{position:static; width:auto; margin-top:8px; padding:12px 13px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); box-shadow:none;}
+.vy-month-wrap .vy-month-pop b{font-size:13.5px;}
+/* Всплывашка итогов снова плавает над строкой, но живёт в корне экрана — край панели её не режет. */
+.vy-root > .vy-month-pop{position:absolute; top:auto; right:auto; z-index:40; width:min(270px, calc(100% - 24px)); margin:0; padding:13px 14px; background:rgb(20,23,40); border:1px solid rgba(255,255,255,.14); box-shadow:0 12px 32px rgba(0,0,0,.55);}
+/* Итоги месяца: короткие строки вместо сплошного текста. */
+.vy-month-pop ul{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.vy-month-pop li{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#fff; line-height:1.2;}
+.vy-month-pop li > span:first-child{flex:0 0 auto; width:28px; height:28px; display:grid; place-items:center; border-radius:9px; background:rgba(255,255,255,.07); font-size:15px;}
+.vy-month-pop li em{display:block; font-style:normal; font-size:12px; font-weight:600; color:rgba(255,255,255,.55);}
+.vy-root > .vy-month-pop p{margin-top:10px; padding-top:9px; border-top:1px solid rgba(255,255,255,.08); font-size:12px; color:rgba(255,255,255,.55);}
+.vy-month-pop li > span:first-child{background:rgba(252,82,0,.14); color:#FF9A5C;}
+.bt-globe-ic{display:inline-block; vertical-align:-2px; margin-right:6px;}
+
+/* «История месяца» Кругосветки — сторис на весь экран. */
+.vs-root{position:absolute; inset:0; z-index:60; display:flex; flex-direction:column; color:#fff; font-family:var(--font-manrope),var(--font-georgian),-apple-system,sans-serif; background:radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--clan) 35%, #0b0e1c) 0%, #070914 60%); animation:vs-in .35s cubic-bezier(.22,1,.36,1) both;}
+@keyframes vs-in{from{opacity:0; transform:scale(.97)}to{opacity:1; transform:none}}
+.vs-bars{display:flex; gap:4px; padding:12px 12px 0;}
+.vs-bars span{flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.22); overflow:hidden;}
+.vs-bars i{display:block; height:100%; background:#fff; transform-origin:left; transform:scaleX(0);}
+.vs-head{display:flex; align-items:center; gap:8px; padding:12px 14px 0;}
+.vs-head b{font-size:14px; font-weight:800;}
+.vs-head span{flex:1; font-size:12.5px; font-weight:600; color:rgba(255,255,255,.55);}
+.vs-x{width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.1); color:#fff; cursor:pointer;}
+.vs-stage{position:relative; flex:1; min-height:0; user-select:none; -webkit-user-select:none; cursor:pointer;}
+.vs-slide{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px 26px 40px; text-align:center;}
+.vs-slide > *{animation:vs-up .6s cubic-bezier(.22,1,.36,1) both;}
+.vs-slide > *:nth-child(2){animation-delay:.08s}
+.vs-slide > *:nth-child(3){animation-delay:.16s}
+.vs-slide > *:nth-child(4){animation-delay:.24s}
+.vs-slide > *:nth-child(5){animation-delay:.32s}
+.vs-slide > *:nth-child(6){animation-delay:.4s}
+@keyframes vs-up{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.vs-kicker{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.6);}
+.vs-slide h2{display:flex; align-items:center; gap:10px; margin:0; font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:34px; font-weight:700; line-height:1.05;}
+.vs-big{font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:84px; font-weight:700; line-height:.95; font-variant-numeric:tabular-nums; text-shadow:0 0 40px color-mix(in srgb, var(--clan) 70%, transparent);}
+.vs-big small{display:block; margin-top:6px; font-family:var(--font-manrope),sans-serif; font-size:16px; font-weight:700; color:rgba(255,255,255,.7); text-shadow:none;}
+.vs-sub{margin:0; max-width:290px; font-size:14px; line-height:1.4; color:rgba(255,255,255,.65);}
+.vs-crest{filter:drop-shadow(0 10px 40px color-mix(in srgb, var(--clan) 60%, transparent));}
+.vs-map{justify-content:flex-start; padding-top:18px;}
+.vs-globe{width:100%; flex:1; min-height:0; border-radius:22px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
+.vs-route{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:800;}
+.vs-route span{display:inline-flex; align-items:center; gap:6px;}
+.vs-route svg{color:rgba(255,255,255,.5);}
+.vs-cities ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; width:100%; max-width:280px;}
+.vs-cities li{display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:12px; background:rgba(255,255,255,.07); font-size:14.5px; font-weight:700; text-align:left; animation:vs-up .5s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(.25s + var(--d));}
+.vs-country{display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:16px; background:color-mix(in srgb, var(--clan) 22%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--clan) 55%, transparent); text-align:left; font-size:14px; font-weight:700;}
+.vs-country b{display:block; font-size:12.5px; color:rgba(255,255,255,.75);}
+.vs-place{display:flex; align-items:center; gap:14px;}
+.vs-place b{font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:110px; line-height:.9; color:var(--lg); text-shadow:0 0 40px color-mix(in srgb, var(--lg) 60%, transparent);}
+.vs-place span{display:flex; flex-direction:column; align-items:flex-start; font-size:16px; font-weight:700; color:rgba(255,255,255,.75);}
+.vs-place i{font-style:normal; font-size:22px; font-weight:800; color:var(--lg);}
+.vs-prizes{display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; max-width:300px;}
+.vs-prizes div{padding:14px 10px; border-radius:16px; background:rgba(255,255,255,.07);}
+.vs-prizes b{display:block; font-family:var(--font-display),var(--font-georgian),'Oswald',sans-serif; font-size:26px;}
+.vs-prizes span{font-size:12px; font-weight:600; color:rgba(255,255,255,.6);}
+.vs-over{margin:0; font-size:14px; color:rgba(255,255,255,.7);}
+.vs-over b{color:#fff;}
+.vs-actions{display:flex; flex-direction:column; gap:8px; width:100%; max-width:300px; margin-top:16px;}
+.vs-share{padding:15px; border:0; border-radius:16px; background:#FC5200; color:#fff; font:inherit; font-size:15px; font-weight:800; cursor:pointer;}
+.vs-ghost{padding:13px; border:0; border-radius:16px; background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer;}
+@media (prefers-reduced-motion: reduce){.vs-root, .vs-slide > *, .vs-cities li{animation:none;}}
+.vs-head span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+/* Доработка сторис: шапка в две строки, ровные карточки, торжественнее фон. */
+.vs-head{gap:10px;}
+.vs-head-t{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.2;}
+.vs-head-t b{font-size:14.5px; font-weight:800;}
+.vs-head-t span{font-size:12px; font-weight:600; color:rgba(255,255,255,.55); white-space:normal; overflow:visible;}
+.vs-root{background:radial-gradient(110% 60% at 50% 8%, color-mix(in srgb, var(--clan) 45%, #0b0e1c) 0%, #0a0c1a 55%, #05060d 100%);}
+.vs-root::before{content:""; position:absolute; left:50%; top:46%; width:150%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background:repeating-radial-gradient(circle, rgba(255,255,255,.045) 0 1px, transparent 1px 46px); -webkit-mask:radial-gradient(circle, #000 30%, transparent 70%); mask:radial-gradient(circle, #000 30%, transparent 70%);}
+.vs-bars, .vs-head, .vs-stage{position:relative; z-index:1;}
+.vs-slide{gap:16px;}
+.vs-kicker{letter-spacing:.16em; color:color-mix(in srgb, var(--clan) 35%, #fff);}
+.vs-big{font-size:92px; letter-spacing:-.01em;}
+.vs-big small{margin-top:10px; letter-spacing:.02em;}
+.vs-sub{line-height:1.45;}
+.vs-prizes{max-width:310px;}
+.vs-prizes div{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:98px; padding:14px 12px; text-align:center; background:linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);}
+.vs-prizes b{line-height:1;}
+.vs-prizes span{line-height:1.3;}
+.vs-place{gap:16px;}
+.vs-place span{gap:2px; line-height:1.2;}
+.vs-over{display:flex; flex-direction:column; align-items:center; gap:8px;}
+.vs-over > span{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.5);}
+.vs-over div{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
+.vs-over b{padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.1); font-size:13.5px;}
+.vs-cities li{justify-content:flex-start;}
+.vs-country{justify-content:center;}
+.vs-country span{line-height:1.3;}
+/* Шапка сторис: герб и крестик одинаковой ширины по краям — название ровно по центру экрана. */
+.vs-head{display:grid; grid-template-columns:34px 1fr 34px; align-items:center;}
+.vs-head-t{align-items:center; text-align:center;}
+/* Подпись выбранного клана не ловит нажатия: клан под ней (справа) можно выбрать. Нажимается сам герб. */
+.vy-boat-tag{pointer-events:none;}
+/* Карточка своего клана: место и лига месяца — две строки («Серебро + Бронза» не влезает в одну). */
+.vy-mine-name span{display:block; white-space:nowrap;}
+.vy-mine-name .vy-mine-lg{display:block; margin-top:2px; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+/* Приз за место в рейтинге лиги: число и значок кубка вместо слова «трофеев». */
+.vy-row-km .vy-row-prize{display:inline-flex; align-items:center; gap:3px;}
+.vy-row-km .vy-row-prize svg{flex:none;}
+/* «Награды» с картинками: рамка на гербе, медали, штамп страны — в одной колонке 56 px. */
+.vy-prize-pic{flex:0 0 56px; height:56px; display:grid; place-items:center;}
+.vy-prize-pic .c2-framed-crest{overflow:visible;}
+.vy-medal{display:grid; place-items:center; border-radius:50%; color:#fff; --medal-drop:0 4px 12px rgba(0,0,0,.3);}
+.vy-medal > svg{width:var(--vy-medal-ic); height:var(--vy-medal-ic);}
+.vy-prize-stamp{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:#FFC46B; background:rgba(255,196,107,.12); box-shadow:inset 0 0 0 1.5px rgba(255,196,107,.35);}
+/* Демо «Медали в профиле». */
+.pm-demo{position:fixed; inset:0; z-index:400; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:var(--bg, #F6F4EF); color:var(--ink, #14161C);}
+.pm-demo-t{margin:0; font-weight:800; font-size:15px;}
+.pm-demo-hint{margin:0; padding:0 30px; text-align:center; font-size:12.5px; color:rgba(0,0,0,.5);}
+.pm-demo-ava{width:108px; height:108px; border-radius:50%; display:grid; place-items:center; font-size:38px; font-weight:800; color:#fff; background:linear-gradient(160deg, #3A7BD5, #1E3C72); box-shadow:0 0 0 5px #fff, 0 8px 24px rgba(0,0,0,.18);}
+.vs-prizes > div:only-child{grid-column:1 / -1;}
+
+/* Настоящая «Битва кланов» (18.12.2026): слой Кругосветки поверх экрана недели (VoyageLayer, портал в .screens),
+   переключатель «Неделя | Кругосветка» под шапкой экрана недели (BattleSwitch). */
+.bt-shell.bt-live{position:absolute; inset:0; z-index:30; background:transparent; pointer-events:none;}
+.bt-live .bt-globe{pointer-events:auto;}
+.bt-live .bt-head{padding-top:calc(env(safe-area-inset-top) + var(--tg-safe-area-top, 0px));}
+.bt-live .vy-loading{position:absolute; inset:0; display:grid; place-items:center; color:rgba(255,255,255,.7);}
+.bt-switch.at-world .bt-switch-pill{transform:translateX(calc(100% + 3px));}
+.race-screen > .bt-switch{margin:4px 0 14px;}
