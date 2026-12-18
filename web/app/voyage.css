@@ -490,3 +490,6 @@ html.on-voyage .app-shell{overflow:hidden;}
 /* Прилипшие вкладки закрывают и тонкую полосу над собой: на iPhone при быстрой прокрутке прилипание отстаёт на кадр,
    и в щели между ручкой и вкладками мелькали строки списка. */
 .vy-sheet .vy-scroll .vy-tabs{box-shadow:0 -12px 0 0 rgb(20,23,40);}
+/* «Назад» в шапке Кругосветки — тёмная, как остальные кнопки над глобусом (была белой общей кнопкой приложения). */
+.bt-live .bt-head .icon-btn{background:rgba(20,24,40,.55); border:1px solid rgba(255,255,255,.14); box-shadow:none; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
+.bt-live .bt-head .icon-btn svg, .bt-live .bt-head .icon-btn svg *{stroke:#fff;}

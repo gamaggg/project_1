@@ -14,6 +14,7 @@ import { nameInitials } from '@/lib/initials'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { BattleSwitch, type BattleMode } from '@/components/voyage/BattleSwitch'
+import { useWorldVoyage } from '@/lib/supabase/queries/voyage'
 
 // Кругосветка (18.12.2026): глобус Mapbox грузится, только когда его открыли.
 const VoyageLayer = dynamic(() => import('@/components/voyage/VoyageLayer').then((m) => m.VoyageLayer), { ssr: false })
@@ -52,6 +53,8 @@ export function ClanRaceScreen({
   // «Дальний заплыв»: the standings' bars are measured against the river's length, not each clan's finish.
   const track = race?.farMode ? farTrack(race.clans, race.buoys) : undefined
 
+  // Кругосветку подгружаем заранее, пока открыт экран битвы: переключатель открывает глобус уже с данными.
+  useWorldVoyage(active)
   // «Неделя | Кругосветка»: слой с глобусом живёт, пока выбран или пока круг ещё сворачивается.
   const [mode, setMode] = useState<BattleMode>('week')
   const [layer, setLayer] = useState(false)
