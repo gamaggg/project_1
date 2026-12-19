@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { createNoise3D } from 'simplex-noise'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
-import { stillBackgrounds } from '@/lib/stillBackgrounds'
+import { backgroundPixelRatio, stillBackgrounds } from '@/lib/stillBackgrounds'
 
 // Close port of ui.aceternity.com/components/wavy-background — same
 // algorithm (5 layered noise waves) and the same prop shape (waveWidth/
@@ -53,7 +53,7 @@ export function WavyBackground({
 
     const reduceMotion = stillBackgrounds()
     const noise3D = createNoise3D()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = backgroundPixelRatio()
     const getSpeed = () => (speed === 'slow' ? 0.001 : 0.002)
     let w = 0
     let h = 0

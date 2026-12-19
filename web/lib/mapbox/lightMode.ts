@@ -22,6 +22,7 @@ export function markDeviceStrained() {
   }
 }
 
+// Also read by lib/stillBackgrounds.ts (backgroundPixelRatio): such a phone draws its 2D live backgrounds at 1.25×.
 export function wasStrained(): boolean {
   try {
     const at = Number(window.localStorage.getItem(STRAINED_KEY) ?? 0)

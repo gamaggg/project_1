@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
-import { stillBackgrounds } from '@/lib/stillBackgrounds'
+import { backgroundPixelRatio, stillBackgrounds } from '@/lib/stillBackgrounds'
 
 // A dot grid whose radius follows a slow-orbiting focal point — the classic
 // newsprint halftone look, animated by moving the "light source" instead of
@@ -21,7 +21,7 @@ export function HalftoneBackground({ color = '#FC5200' }: { color?: string }) {
     if (!canvas || !container || !ctx) return
 
     const reduceMotion = stillBackgrounds()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = backgroundPixelRatio()
     let w = 0
     let h = 0
     let t = 0

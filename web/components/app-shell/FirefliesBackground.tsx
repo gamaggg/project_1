@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
-import { stillBackgrounds } from '@/lib/stillBackgrounds'
+import { backgroundPixelRatio, stillBackgrounds } from '@/lib/stillBackgrounds'
 
 type Firefly = { x: number; y: number; vx: number; vy: number; phase: number; pulse: number; size: number }
 
@@ -28,7 +28,7 @@ export function FirefliesBackground({ color = '#D9F26B' }: { color?: string }) {
     if (!canvas || !container || !ctx) return
 
     const reduceMotion = stillBackgrounds()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = backgroundPixelRatio()
     let w = 0
     let h = 0
     let t = 0

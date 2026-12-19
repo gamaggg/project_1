@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
-import { stillBackgrounds } from '@/lib/stillBackgrounds'
+import { backgroundPixelRatio, stillBackgrounds } from '@/lib/stillBackgrounds'
 
 // The premium (800+) hero backgrounds — each a whole little scene painted
 // on one canvas: «Глубина» (light shafts and drifting motes under water),
@@ -37,7 +37,7 @@ function LiveCanvas({ scene }: { scene: Scene }) {
     if (!canvas || !ctx || !container) return
 
     const reduceMotion = stillBackgrounds()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = backgroundPixelRatio()
     let draw: ((t: number) => void) | null = null
     // Starts a few seconds in so the very first frame isn't every element
     // at its phase-zero spot.

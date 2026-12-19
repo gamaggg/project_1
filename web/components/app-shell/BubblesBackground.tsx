@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { observeScreenActiveReleasing } from '@/lib/observeScreenActive'
-import { stillBackgrounds } from '@/lib/stillBackgrounds'
+import { backgroundPixelRatio, stillBackgrounds } from '@/lib/stillBackgrounds'
 
 type Bubble = { x: number; y: number; r: number; speed: number; phase: number; amp: number }
 
@@ -22,7 +22,7 @@ export function BubblesBackground({ color = '#7FD8F0' }: { color?: string }) {
     if (!canvas || !container || !ctx) return
 
     const reduceMotion = stillBackgrounds()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = backgroundPixelRatio()
     let w = 0
     let h = 0
     let t = 0
