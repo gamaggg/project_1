@@ -493,3 +493,8 @@ html.on-voyage .app-shell{overflow:hidden;}
 /* «Назад» в шапке Кругосветки — тёмная, как остальные кнопки над глобусом (была белой общей кнопкой приложения). */
 .bt-live .bt-head .icon-btn{background:rgba(20,24,40,.55); border:1px solid rgba(255,255,255,.14); box-shadow:none; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
 .bt-live .bt-head .icon-btn svg, .bt-live .bt-head .icon-btn svg *{stroke:#fff;}
+/* Telegram (на весь экран): заголовок «Битва кланов» поднят в полосу кнопок Telegram — между «Назад» и «⋯»,
+   как у других экранов (globals.css, .screen-inner > .header-row). Под картой и вкладками больше места. */
+html.tg-band #screen-clan-race > .header-row:first-child{margin-top:calc(-1 * var(--tg-safe-area-top, 0px)); min-height:var(--tg-safe-area-top, 0px); padding-top:0; padding-bottom:0;}
+html.tg-band .bt-live .bt-head{padding-top:env(safe-area-inset-top);}
+html.tg-band .bt-live .bt-head > .header-row{min-height:var(--tg-safe-area-top, 0px); padding-top:0; padding-bottom:0;}
