@@ -1,10 +1,8 @@
-import { wasStrained } from '@/lib/mapbox/lightMode'
-
-// Whether live backgrounds (profile, clan, shop previews) show one still frame instead of moving: when the player asked
-// for less motion, and — since 15.12.2026 — on a phone whose page iOS has already thrown away in front of the player
-// in the last 30 days (lib/crashBeacon.ts marks it; the same mark puts its map in light mode). The players with a live
-// background were the ones discarded on the profile; the picture and colours stay, only the motion stops.
+// Whether live backgrounds (profile, clan, shop previews) show one still frame instead of moving: only when the player
+// asked for less motion. From 15.12 to 19.12.2026 a phone whose page iOS had discarded in front of the player also got
+// a still frame for 30 days; the owner turned that off (19.12): a background moves while its screen is open and stops
+// only once the player leaves it (lib/observeScreenActive.ts lets the canvas go 10 s after that).
 export function stillBackgrounds(): boolean {
   if (typeof window === 'undefined') return false
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches || wasStrained()
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
